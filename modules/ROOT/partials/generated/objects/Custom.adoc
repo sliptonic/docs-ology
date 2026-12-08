@@ -6,6 +6,7 @@
 * *Comment* (String): An optional comment for this Operation.
 * *Coolant Mode* (Enumeration): Coolant mode for this operation. Values: `None`, `Flood`, `Mist`. Default: `None`.
 * *Gcode* (StringList): The G-code to be inserted.
+* *Gcode File* (File): File containing gcode to be inserted. Shown only for some settings of the other properties.
 * *Post Process Output* (Bool): Pass Custom G-code through Post Processor. Default: `True`.
 * *Source* (Enumeration): Source of gcode (text, file, ...). Values: `Text`, `File`. Default: `Text`.
 * *Tool Controller* (Link): The tool controller that will be used to calculate the path.

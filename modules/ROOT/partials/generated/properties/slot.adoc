@@ -25,7 +25,12 @@
 * *Extend Path Start* (Distance): Positive extends the beginning of the toolpath, negative shortens. Default: `0.00 mm`.
 * *Extend Radius* (Distance): For arcs/circular edges, offset the radius for the toolpath. Default: `0.00 mm`.
 * *Path Orientation* (Enumeration): Choose the toolpath orientation with regard to the feature(s) selected. Values: `Start to End`, `Perpendicular`. Default: `Start to End`.
+* *Reference1* (Enumeration): Choose what point to use on the first selected feature. Values: `Center of Mass`, `Center of BoundBox`, `Lowest Point`, `Highest Point`, `Long Edge`, `Short Edge`, `Vertex`. Default: `Center of Mass`. Shown only for some settings of the other properties.
+* *Reference2* (Enumeration): Choose what point to use on the second selected feature. Values: `Center of Mass`, `Center of BoundBox`, `Lowest Point`, `Highest Point`, `Vertex`. Default: `Center of Mass`. Shown only for some settings of the other properties.
 * *Reverse Direction* (Bool): Enable to reverse the cut direction of the slot toolpath. Default: `False`.
+
+.Debug
+* *Show Temp Objects* (Bool): Show the temporary toolpath construction objects when module is in DEBUG mode. Default: `False`. Shown only for some settings of the other properties.
 
 .Start Point
 * *Start Point* (VectorDistance): The custom start point for the toolpath of this operation. Default: `Vector (0.0, 0.0, 0.0)`.

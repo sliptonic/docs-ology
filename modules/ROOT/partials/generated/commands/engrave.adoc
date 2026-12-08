@@ -6,7 +6,7 @@ image:CAM_Engrave.svg[Engrave,32] *Engrave*
 
 Menu location:: menu:CAM[Engrave]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Engrave`
 --
 

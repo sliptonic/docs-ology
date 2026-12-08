@@ -13,19 +13,14 @@
 * *User Label* (String): User Assigned Label.
 * *Workplane* (Link): The named work plane this operation works in, shared with other operations of the Job. Its local +Z is the tool axis. Empty means the Job's own XY, which is ordinary Z-up milling.
 
-.Depth
-* *Clearance Height* (Distance): The height needed to clear clamps and obstructions. Default: `5.00 mm`.
-* *Final Depth* (Distance): Final Depth of Tool- lowest value in Z. Default: `-1.00 mm`.
-* *Finish Depth* (Distance): Maximum material removed on final pass. Default: `0.00 mm`.
-* *Safe Height* (Distance): Rapid Safety Height between locations. Default: `3.00 mm`.
-* *Start Depth* (Distance): Starting Depth of Tool- first cut depth in Z. Default: `11.00 mm`.
-* *Step Down* (Distance): Incremental Step Down of Tool. Default: `5.00 mm`.
-
 .Pocket
+* *Angle* (Float): Angle of the grid, line and zigzag patterns. Default: `45`. Shown only for some settings of the other properties.
 * *Clearing Pattern* (Enumeration): Clearing pattern to use. Values: `ZigZag`, `Offset`, `Line`, `Grid`, `No clearing`. Default: `Offset`.
 * *Close Open Paths* (Bool): Close open area formed by edges or vertical faces by straight line. Default: `False`.
 * *Cut Mode* (Enumeration): The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW). Values: `Climb`, `Conventional`. Default: `Climb`.
 * *Extra Offset* (Distance): Extra offset to apply to the operation. Direction is operation dependent. Default: `0.00 mm`.
+* *Finishing Offset* (Length): Distance between roughing and finishing passes. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Finishing One Step Down* (Bool): Finishing pass will processing with one step down at final depth. Default: `False`. Shown only for some settings of the other properties.
 * *Finishing Passes* (IntegerConstraint): Adds an additional finishing pass that clears the stock left over from tool deflection. Default: `0`.
 * *Force Max Step Over* (Bool): Force maximum stepover even if not all area is cleared. Without this flag set, the stepover may be reduced (for large stepover, >50%) to ensure full area coverage. Default: `False`.
 * *Retract Threshold* (Length): Set distance which will attempts to avoid unnecessary retractions. Default: `0.00 mm`.
@@ -33,6 +28,14 @@
 * *Step Over* (Percent): Percent of cutter diameter to step over on each pass. Default: `50`.
 * *Use Outline* (Bool): Uses the outline of the base geometry. Default: `False`.
 * *Use Rest Machining* (Bool): Skips machining regions that have already been cleared by previous operations. Default: `False`.
+
+.Depth
+* *Clearance Height* (Distance): The height needed to clear clamps and obstructions. Default: `5.00 mm`.
+* *Final Depth* (Distance): Final Depth of Tool- lowest value in Z. Default: `-1.00 mm`.
+* *Finish Depth* (Distance): Maximum material removed on final pass. Default: `0.00 mm`.
+* *Safe Height* (Distance): Rapid Safety Height between locations. Default: `3.00 mm`.
+* *Start Depth* (Distance): Starting Depth of Tool- first cut depth in Z. Default: `11.00 mm`.
+* *Step Down* (Distance): Incremental Step Down of Tool. Default: `5.00 mm`.
 
 .Linking
 * *Collision Avoidance Strategy* (Enumeration): Method collision detection to create optimal path between areas Clearance Height: no collision detection, uses clearance height for rapid moves between areas Retract Height: no collision detection, uses safe height for rapid moves between areas Line of Sight: fastest - checks the path centerline Tool Diameter: balanced - checks clearance using the tool diameter Tool Shape: safest - checks clearance using the cross section of the tool shape. Values: `Clearance Height`, `Retract Height`, `Line of Sight`, `Tool Diameter`, `Tool Shape`. Default: `Retract Height`.

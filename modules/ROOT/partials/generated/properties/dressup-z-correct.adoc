@@ -6,7 +6,7 @@
 
 .Path
 * *Base* (Link): The base toolpath to modify.
-* *interp Surface* (PartShape):  Default: `<Shape object at 0x56119bfd4700>`.
+* *interp Surface* (PartShape):  Default: `<Shape object at 0x56191b1c2bc0>`.
 
 .ProbeData
 * *probefile* (File): The point file from the surface probing.

@@ -19,6 +19,8 @@
 * *Clearing Pattern* (Enumeration): Clearing pattern to use. Values: `ZigZag`, `Offset`, `Line`, `Grid`, `No clearing`. Default: `ZigZag`.
 * *Cut Mode* (Enumeration): The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW). Values: `Climb`, `Conventional`. Default: `Climb`.
 * *Extra Offset* (Distance): Extra offset to apply to the operation. Direction is operation dependent. Default: `0.00 mm`.
+* *Finishing Offset* (Length): Distance between roughing and finishing passes. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Finishing One Step Down* (Bool): Finishing pass will processing with one step down at final depth. Default: `False`. Shown only for some settings of the other properties.
 * *Finishing Passes* (IntegerConstraint): Adds an additional finishing pass that clears the stock left over from tool deflection. Default: `0`.
 * *Force Max Step Over* (Bool): Force maximum stepover even if not all area is cleared. Without this flag set, the stepover may be reduced (for large stepover, >50%) to ensure full area coverage. Default: `False`.
 * *Handle Multiple Features* (Enumeration): Choose how to process multiple Base Geometry features. Values: `Collectively`, `Individually`. Default: `Collectively`.

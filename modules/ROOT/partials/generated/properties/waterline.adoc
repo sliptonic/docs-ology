@@ -13,14 +13,32 @@
 .Clearing Options
 * *Algorithm* (Enumeration): Select the algorithm to use: OCL Dropcutter*, OCL Adaptive or Experimental (Not OCL based). Values: `OCL Dropcutter`, `OCL Adaptive`, `Experimental`. Default: `OCL Dropcutter`.
 * *Bound Box* (Enumeration): Select the overall boundary for the operation. Values: `BaseBoundBox`, `Stock`. Default: `BaseBoundBox`.
+* *Clear Last Layer* (Enumeration): Set to clear last layer in a `Multi-pass` operation. Values: `Off`, `Circular`, `CircularZigZag`, `Line`, `Offset`, `Spiral`, `ZigZag`. Default: `Off`. Shown only for some settings of the other properties.
 * *Cut Mode* (Enumeration): Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise). Values: `Conventional`, `Climb`. Default: `Conventional`.
+* *Cut Pattern* (Enumeration): Set the geometric clearing pattern to use for the operation. Values: `None`, `Circular`, `CircularZigZag`, `Line`, `Offset`, `Spiral`, `ZigZag`. Default: `None`. Shown only for some settings of the other properties.
+* *Cut Pattern Angle* (Float): The yaw angle used for certain clearing patterns. Default: `0`. Shown only for some settings of the other properties.
+* *Cut Pattern Reversed* (Bool): Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center. Default: `False`. Shown only for some settings of the other properties.
 * *Depth Offset* (Distance): Set the Z-axis depth offset from the target surface. Default: `0.00 mm`.
+* *Ignore Outer Above* (Distance): Ignore outer waterlines above this height. Default: `11.00 mm`. Shown only for some settings of the other properties.
 * *Layer Mode* (Enumeration): Complete the operation in a single pass at depth, or multiple passes to final depth. Values: `Single-pass`, `Multi-pass`. Default: `Single-pass`.
+* *Min Sample Interval* (Distance): Set the minimum sampling resolution. Smaller values quickly increase processing time. Default: `5.00 µm`. Shown only for some settings of the other properties.
+* *Pattern Center At* (Enumeration): Choose location of the center point for starting the cut pattern. Values: `CenterOfMass`, `CenterOfBoundBox`, `XminYmin`, `Custom`. Default: `CenterOfMass`. Shown only for some settings of the other properties.
+* *Pattern Center Custom* (VectorDistance): Set the start point for the cut pattern. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
 * *Sample Interval* (Distance): Set the sampling resolution. Smaller values quickly increase processing time. Default: `1.00 mm`.
+* *Step Over* (Float): Set the stepover percentage, based on the tool's diameter. Default: `100`. Shown only for some settings of the other properties.
 
 .Mesh Conversion
 * *Angular Deflection* (Distance): Smaller values yield a finer, more accurate the mesh. Smaller values increase processing time a lot. Default: `0.25 mm`.
 * *Linear Deflection* (Distance): Smaller values yield a finer, more accurate the mesh. Smaller values do not increase processing time much. Default: `10.00 µm`.
+
+.Selected Geometry Settings
+* *Avoid Last X_Faces* (Integer): Avoid cutting the last 'N' faces in the Base Geometry list of selected faces. Default: `0`. Shown only for some settings of the other properties.
+* *Avoid Last X_Internal Features* (Bool): Do not cut internal features on avoided faces. Default: `True`. Shown only for some settings of the other properties.
+* *Boundary Adjustment* (Distance): Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Boundary Enforcement* (Bool): If true, the cutter will remain inside the boundaries of the model or selected face(s). Default: `True`. Shown only for some settings of the other properties.
+* *Handle Multiple Features* (Enumeration): Choose how to process multiple Base Geometry features. Values: `Collectively`, `Individually`. Default: `Collectively`. Shown only for some settings of the other properties.
+* *Internal Features Adjustment* (Distance): Positive values push the cutter toward, or into, the feature. Negative values retract the cutter away from the feature. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Internal Features Cut* (Bool): Cut internal feature areas within a larger selected face. Default: `True`. Shown only for some settings of the other properties.
 
 .Depth
 * *Clearance Height* (Distance): The height needed to clear clamps and obstructions. Default: `5.00 mm`.
@@ -28,6 +46,15 @@
 * *Safe Height* (Distance): Rapid Safety Height between locations. Default: `3.00 mm`.
 * *Start Depth* (Distance): Starting Depth of Tool- first cut depth in Z. Default: `11.00 mm`.
 * *Step Down* (Distance): Incremental Step Down of Tool. Default: `5.00 mm`.
+
+.Optimization
+* *Gap Sizes* (String): Feedback: three smallest gaps identified in the path geometry. Default: `No gaps identified.`. Shown only for some settings of the other properties.
+* *Gap Threshold* (Distance): Collinear and co-radial artifact gaps that are smaller than this threshold are closed in the path. Default: `5.00 µm`. Shown only for some settings of the other properties.
+* *Optimize Linear Paths* (Bool): Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output. Default: `True`. Shown only for some settings of the other properties.
+* *Optimize Step Over Transitions* (Bool): Enable separate optimization of transitions between, and breaks within, each step over path. Default: `False`. Shown only for some settings of the other properties.
+
+.Debug
+* *Show Temp Objects* (Bool): Show the temporary path construction objects when module is in DEBUG mode. Default: `False`. Shown only for some settings of the other properties.
 
 .Start Point
 * *Start Point* (VectorDistance): The custom start point for the path of this operation. Default: `Vector (0.0, 0.0, 0.0)`.

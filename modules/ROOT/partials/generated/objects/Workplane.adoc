@@ -3,7 +3,7 @@
 .Attachment
 * *Attacher Engine* (Enumeration): Attach engine object driving the attachment. Values: `Engine 3D`, `Engine Plane`, `Engine Line`, `Engine Point`. Default: `Engine 3D`.
 * *Attachment Offset* (Placement): Extra placement to apply in addition to attachment (in local coordinates). Default: `Placement [Pos=(0,0,0), Yaw-Pitch-Roll=(0,0,0)]`.
-* *Attachment Support* (LinkSubList): Support of the 2D geometry. Default: `(<Part::FeaturePython (<draftobjects.clone.Clone object at 0x7f6900562120>)>
+* *Attachment Support* (LinkSubList): Support of the 2D geometry. Default: `(<Part::FeaturePython (<draftobjects.clone.Clone object at 0x7f15f02ba7b0>)>
 , ('',))`.
 * *Map Mode* (Enumeration): Mode of attachment to other object. Values: `Deactivated`, `Translate`, `ObjectXY`, `ObjectXZ`, `ObjectYZ`, `FlatFace`, `TangentPlane`, `NormalToEdge`, `FrenetNB`, `FrenetTN`, `FrenetTB`, `Concentric`, `SectionOfRevolution`, `ThreePointsPlane`, `ThreePointsNormal`, `Folding`, `ObjectX`, `ObjectY`, `ObjectZ`, `AxisOfCurvature`, `Directrix1`, `Directrix2`, `Asymptote1`, `Asymptote2`, `Tangent`, `Normal`, `Binormal`, `TangentU`, `TangentV`, `TwoPointLine`, `IntersectionLine`, `ProximityLine`, `ObjectOrigin`, `Focus1`, `Focus2`, `OnEdge`, `CenterOfCurvature`, `CenterOfMass`, `IntersectionPoint`, `Vertex`, `ProximityPoint1`, `ProximityPoint2`, `AxisOfInertia1`, `AxisOfInertia2`, `AxisOfInertia3`, `InertialCS`, `FaceNormal`, `OZX`, `OZY`, `OXY`, `OXZ`, `OYZ`, `OYX`, `ParallelPlane`, `MidPoint`, `MidPlane`. Default: `ObjectXY`.
 * *Map Reversed* (Bool): Reverse Z-direction (flip sketch upside down). Default: `False`.

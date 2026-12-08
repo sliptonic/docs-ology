@@ -6,7 +6,7 @@ image:CAM_SanityQuick.svg[Quick Validate,32] *Quick Validate*
 
 Menu location:: menu:CAM[Quick Validate]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_QuickValidate`
 --
 

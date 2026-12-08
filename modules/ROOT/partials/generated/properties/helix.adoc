@@ -32,6 +32,7 @@
 * *Side* (Enumeration): Side of profile on which create Path. Values: `Inside`, `Outside`. Default: `Inside`.
 * *Spiral Mill* (Bool): Create spiral mill. Default: `False`.
 * *Start At* (Enumeration): Start cutting from the inside or outside. Values: `Inside`, `Outside`. Default: `Inside`.
+* *Start Cone From Bottom* (Bool): Allows to process cone helix from bottom to top. Default: `False`. Shown only for some settings of the other properties.
 * *Step Over* (Percent): Percent of cutter diameter to step over on each pass. Default: `50`.
 
 .Base
@@ -45,6 +46,7 @@
 
 .Output (read-only)
 * *Cycle Time* (String): Operations Cycle Time Estimation.
+* *Direction* (Enumeration): The direction of the circular cuts, ClockWise (CW) or CounterClockWise (CCW). Values: `CW`, `CCW`. Shown only for some settings of the other properties.
 * *Op Final Depth* (Distance): Holds the calculated value for the FinalDepth.
 * *Op Start Depth* (Distance): Holds the calculated value for the StartDepth.
 * *Op Stock ZMax* (Distance): Holds the max Z value of Stock.

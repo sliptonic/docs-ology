@@ -6,7 +6,7 @@ image:CAM_Waterline.svg[Waterline,32] *Waterline*
 
 Menu location:: menu:CAM[Waterline]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Waterline`
 --
 

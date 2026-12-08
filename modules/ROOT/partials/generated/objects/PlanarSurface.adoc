@@ -10,11 +10,22 @@
 * *User Label* (String): User Assigned Label.
 * *Workplane* (Link): The named work plane this operation works in, shared with other operations of the Job. Its local +Z is the tool axis. Empty means the Job's own XY, which is ordinary Z-up milling.
 
+.AdaptivePatternSettings
+* *Adaptive Accuracy* (Enumeration): Influences calculation performance vs stability and accuracy. Larger values will calculate faster; Smaller values will result in more accurate toolpaths. Values: `0.15`, `0.1`, `0.08`, `0.05`, `0.02`. Default: `0.1`. Shown only for some settings of the other properties.
+* *Enforce Geofence* (Bool): WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution. Default: `True`. Shown only for some settings of the other properties.
+* *Finishing Profile* (Bool): To take a finishing profile path at the end. Default: `True`. Shown only for some settings of the other properties.
+* *Force Inside Out* (Bool): Force plunging into material inside and clearing towards the edges. Default: `False`. Shown only for some settings of the other properties.
+* *Helix Max Diameter Percent* (Percent): Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter. Default: `75`. Shown only for some settings of the other properties.
+* *Helix Max Ramp Angle* (Angle): The maximum allowable helix ramp entry angle (degrees) Set to zero to disable limitation by ramp angle. Default: `3.00°`. Shown only for some settings of the other properties.
+* *Keep Tool Down Threshold* (Distance): Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height. Default: `3.00 mm`. Shown only for some settings of the other properties.
+* *Lift Distance* (Distance): Lift distance for rapid moves. Default: `50.00 µm`. Shown only for some settings of the other properties.
+
 .Performance Optimization
 * *Adaptive Sampling* (Bool): Dynamically adjusts sampling density in high-curvature areas. Default: `False`.
 * *Angular Deflection* (Distance): Smaller values yield a finer, more accurate mesh. Smaller values increase processing time a lot. Default: `0.20 mm`.
 * *Linear Deflection* (Distance): Smaller values yield a finer, more accurate mesh. Smaller values do not increase processing time much. Default: `25.00 µm`.
 * *Mesh Simplification* (Integer): Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the 'pyvista' Python library to be installed). Default: `4`.
+* *Min Sample Interval* (Distance): Set the minimum sampling resolution for Adaptive Sampling. Default: `50.00 µm`. Shown only for some settings of the other properties.
 * *Sample Interval* (Distance): Set the sampling resolution. Smaller values quickly increase processing time. Default: `0.25 mm`.
 
 .Selected Geometry Settings
@@ -26,13 +37,21 @@
 
 .Clearing Options
 * *Bound Box* (Enumeration): Select the overall boundary for the operation. Values: `BaseBoundBox`, `Stock`. Default: `BaseBoundBox`.
+* *Clear Planar Only* (Bool): Clears only detected horizontal floors. Default: `False`. Shown only for some settings of the other properties.
 * *Cut Mode* (Enumeration): Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise). Values: `Conventional`, `Climb`. Default: `Conventional`.
 * *Cut Pattern* (Enumeration): Set the geometric clearing pattern to use for the operation. Values: `Line`, `ZigZag`, `Circular`, `CircularZigZag`, `Spiral`, `Offset`. Default: `Line`.
 * *Cut Pattern Angle* (Float): The yaw angle used for certain clearing patterns. Default: `0`.
 * *Cut Pattern Reversed* (Bool): Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center. Default: `False`.
+* *Cut Pattern ZLevel* (Enumeration): Set the geometric clearing pattern to use for the operation. Values: `None`, `Line`, `ZigZag`, `Offset`, `Adaptive`, `Grid`. Default: `None`. Shown only for some settings of the other properties.
 * *Depth Offset* (Distance): Set the Z-axis depth offset from the target surface. Default: `0.00 mm`.
+* *Fill Selected Holes* (Bool): Selected vertical face(s) in the 'Base Geometry' will be filled/capped. Default: `False`. Shown only for some settings of the other properties.
+* *Ignore Outer* (Bool): Ignore outer waterlines. Default: `False`. Shown only for some settings of the other properties.
 * *Layer Mode* (Enumeration): Complete the operation in a single pass at depth, or multiple passes to final depth. Values: `Single-pass`, `Multi-pass`. Default: `Single-pass`.
+* *Pattern Center At* (Enumeration): Choose the center point for radial patterns. Values: `CenterOfBoundary`, `Custom`. Default: `CenterOfBoundary`. Shown only for some settings of the other properties.
+* *Pattern Center Custom* (VectorDistance): A custom center point for radial patterns. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
+* *Sampling Accuracy* (Enumeration): Number of sub-slices for 3D tool compensation. Values: `4`, `8`, `16`, `32`. Default: `4`. Shown only for some settings of the other properties.
 * *Step Over* (Float): Set the stepover percentage, based on the tool's diameter. Default: `50`.
+* *Stock To Leave* (Distance): Material to leave on the part in the XY plane. Default: `0.00 mm`. Shown only for some settings of the other properties.
 
 .Depth
 * *Clearance Height* (Distance): The height needed to clear clamps and obstructions. Default: `5.00 mm`.
@@ -51,6 +70,10 @@
 * *Lead Feed* (Percent): Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate. Default: `75`.
 * *Lead In Out* (Bool): Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when is active. Default: `False`.
 * *Lead Lift Distance* (Distance): Vertical lift distance applied to the lead-in / lead-out. Default: `1.00 mm`.
+
+.Start Point
+* *Start Point* (VectorDistance): The custom start point for the path of this operation. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
+* *Use Start Point* (Bool): Make True, if specifying a Start Point. Default: `False`. Shown only for some settings of the other properties.
 
 .Strategy
 * *Strategy* (Enumeration): Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback. Values: `SurfaceScan`, `Waterline`, `ZLevelHybrid`. Default: `SurfaceScan`.

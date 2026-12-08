@@ -6,7 +6,7 @@ image:CAM_Deburr.svg[Deburr,32] *Deburr*
 
 Menu location:: menu:CAM[Deburr]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Deburr`
 --
 

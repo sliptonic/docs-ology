@@ -26,7 +26,10 @@
 * *Collision Clearance* (Length): Distance for collision detection. Default: `5.00 mm`.
 
 .Sorting
+* *End Point* (VectorDistance): The end point for sorting. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
 * *Sorting Mode* (Enumeration): Order processing of the wires Manual - Using order from selection without sorting Automatic - Sorting wires by the nearest neighbour method, further improved with 2-opt. Values: `Automatic`, `Manual`. Default: `Automatic`.
+* *Start Point* (VectorDistance): The start point for sorting. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
+* *Use End Point* (Bool): Use end point for sorting. Default: `False`. Shown only for some settings of the other properties.
 
 .Output (read-only)
 * *Cycle Time* (String): Operations Cycle Time Estimation.

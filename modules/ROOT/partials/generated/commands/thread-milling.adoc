@@ -6,7 +6,7 @@ image:CAM_ThreadMilling.svg[Thread Milling,32] *Thread Milling*
 
 Menu location:: menu:CAM[Thread Milling]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_ThreadMilling`
 --
 

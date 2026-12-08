@@ -6,7 +6,7 @@ image:CAM_3DPocket.svg[3D Pocket,32] *3D Pocket*
 
 Menu location:: menu:CAM[3D Pocket]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Pocket3D`
 --
 

@@ -23,6 +23,7 @@
 * *Direction* (Enumeration): Direction of toolpath. Values: `CW`, `CCW`. Default: `CW`.
 * *Entry Point* (Integer): The segment where the toolpath starts. Default: `0`.
 * *Extra Depth* (Distance): The additional depth of the toolpath. Default: `0.50 mm`.
+* *Side* (Enumeration): Side of base object. Values: `Outside`, `Inside`. Default: `Outside`. Shown only for some settings of the other properties.
 * *Width* (Distance): The desired width of the chamfer. Default: `1.00 mm`.
 
 .Output (read-only)

@@ -6,7 +6,7 @@ image:CAM_Post.svg[Post Process,32] *Post Process*
 
 Menu location:: menu:CAM[Post Process]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Post`
 --
 

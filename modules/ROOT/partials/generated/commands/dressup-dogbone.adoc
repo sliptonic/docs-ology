@@ -6,7 +6,7 @@ image:CAM_Dressup.svg[Dogbone,32] *Dogbone*
 
 Menu location:: menu:CAM[Path Dressup > Dogbone]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_DressupDogbone`
 --
 

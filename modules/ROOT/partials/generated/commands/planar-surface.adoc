@@ -6,7 +6,7 @@ image:CAM_PlanarSurface.svg[Planar Surface,32] *Planar Surface*
 
 Menu location:: menu:CAM[Planar Surface]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_PlanarSurface`
 --
 

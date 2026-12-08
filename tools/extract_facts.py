@@ -25,6 +25,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "facts", "cam.json")
 LOG = os.path.join(ROOT, "facts", "extract.log")
 MESSAGES = []
+#: Properties that the source makes visible with setEditorMode(name, <not the constant 2>).
+SHOWN = set()
+
+
+def shown_properties(source):
+    names = set()
+    for path in glob.glob(os.path.join(source, "**", "*.py"), recursive=True):
+        text = open(path, encoding="utf-8", errors="replace").read()
+        for name, mode in re.findall(r'setEditorMode\(\s*["\'](\w+)["\']\s*,\s*([^)]+?)\s*\)', text):
+            if mode != "2":
+                names.add(name)
+    return names
 
 #: Properties that each document object has. They are not facts of the workbench.
 COMMON = {"Label", "Label2", "Placement", "ExpressionEngine", "Visibility", "Proxy", "Shape", "Path"}
@@ -74,8 +86,11 @@ def properties(obj):
             "output": "Output" in kinds or "Output" in status,
         }
         if "Hidden" in status:
-            # The editor mode hides it now. Operations show and hide properties when a
-            # different property (a pattern, a strategy) changes.
+            # The editor mode hides it now. It is conditional (an operation shows it when a
+            # different property changes) only if the source also shows it somewhere.
+            # Otherwise it is internal.
+            if name not in SHOWN:
+                continue
             row["conditional"] = True
         try:
             values = obj.getEnumerationsOfProperty(name)
@@ -120,20 +135,30 @@ def menu_paths():
 
 
 def commands():
-    from PySide import QtGui
-
     workbench = FreeCADGui.activeWorkbench()
     on_toolbar = {}
     for toolbar, items in workbench.getToolbarItems().items():
         for item in items:
             on_toolbar.setdefault(item, toolbar)
-    # A command in a drop-down group of a toolbar: the group button has a menu with its actions.
-    for bar in FreeCADGui.getMainWindow().findChildren(QtGui.QToolBar):
-        for action in bar.actions():
-            menu = action.menu()
-            for sub in (menu.actions() if menu else []):
-                if sub.objectName().startswith("CAM_"):
-                    on_toolbar.setdefault(sub.objectName(), bar.windowTitle() or bar.objectName())
+    # A command in a drop-down group of a toolbar: getAction() of the group gives its actions,
+    # with the menu text but no command name. "Array" is two commands; the one that has its
+    # own toolbar button is not the one in the group.
+    texts = {}
+    for name in FreeCADGui.listCommands():
+        if name.startswith("CAM_"):
+            texts.setdefault(FreeCADGui.Command.get(name).getInfo()["menuText"].replace("&", ""), []).append(name)
+    direct = set(on_toolbar)
+    for group, toolbar in list(on_toolbar.items()):
+        try:
+            actions = FreeCADGui.Command.get(group).getAction()
+        except Exception:
+            continue
+        if len(actions) < 2:
+            continue
+        for action in actions:
+            candidates = [name for name in texts.get(action.text().replace("&", ""), []) if name not in direct]
+            if len(candidates) == 1:
+                on_toolbar.setdefault(candidates[0], toolbar)
     paths = menu_paths()
     rows = []
     for name in sorted(FreeCADGui.listCommands()):
@@ -321,6 +346,7 @@ def main():
         ["git", "-C", source, "log", "-1", "--format=%h %cs", "--", "."], capture_output=True, text=True
     ).stdout.strip()
     facts = {"freecad": ".".join(FreeCAD.Version()[0:3]), "source_commit": commit}
+    SHOWN.update(shown_properties(source))
     facts["commands"] = commands()
     facts["features"] = features()
     facts["tool_shapes"] = tool_shapes()

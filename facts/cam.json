@@ -89,7 +89,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_DressupArray",
@@ -100,7 +100,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupAxisMap",
@@ -111,7 +111,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupDogbone",
@@ -122,7 +122,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupDragKnife",
@@ -133,7 +133,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupLeadInOut",
@@ -144,7 +144,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupMirror",
@@ -155,7 +155,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupPathBoundary",
@@ -166,7 +166,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupPathBoundary2",
@@ -177,7 +177,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupPlungeMilling",
@@ -188,7 +188,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupRampEntry",
@@ -199,7 +199,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupTag",
@@ -210,7 +210,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_DressupTools",
@@ -229,7 +229,7 @@
     "CAM",
     "Path Dressup"
    ],
-   "toolbar": ""
+   "toolbar": "Path Modification"
   },
   {
    "name": "CAM_Drilling",
@@ -239,7 +239,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_DrillingTools",
@@ -257,7 +257,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_EngraveTools",
@@ -293,7 +293,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Helix",
@@ -383,7 +383,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Pocket3D",
@@ -393,7 +393,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Pocket_Shape",
@@ -413,7 +413,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Project Setup"
   },
   {
    "name": "CAM_PostSelected",
@@ -423,7 +423,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Project Setup"
   },
   {
    "name": "CAM_PostTools",
@@ -473,7 +473,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Project Setup"
   },
   {
    "name": "CAM_RotarySurface",
@@ -483,7 +483,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Sanity",
@@ -493,7 +493,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Project Setup"
   },
   {
    "name": "CAM_SanityTools",
@@ -556,7 +556,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Tool Commands"
   },
   {
    "name": "CAM_SimulatorGL",
@@ -566,7 +566,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "Tool Commands"
   },
   {
    "name": "CAM_Slot",
@@ -597,7 +597,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Tapping",
@@ -615,7 +615,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_ToolBitCreate",
@@ -685,7 +685,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Waterline",
@@ -695,7 +695,7 @@
    "menu_path": [
     "CAM"
    ],
-   "toolbar": ""
+   "toolbar": "New Operations"
   },
   {
    "name": "CAM_Workplane",
@@ -999,7 +999,7 @@
      "type": "LinkSubList",
      "group": "Attachment",
      "doc": "Support of the 2D geometry",
-     "default": "(<Part::FeaturePython (<draftobjects.clone.Clone object at 0x7f6900562120>)>\n, ('',))",
+     "default": "(<Part::FeaturePython (<draftobjects.clone.Clone object at 0x7f15f02ba7b0>)>\n, ('',))",
      "read_only": false,
      "output": false
     },
@@ -1359,7 +1359,7 @@
      "type": "String",
      "group": "Base",
      "doc": "The unique ID of the toolbit",
-     "default": "6f68ac0c-6868-44f2-a651-d70784b854f7",
+     "default": "e09fa157-63ed-43fc-87fe-27ac595a1986",
      "read_only": true,
      "output": false
     },
@@ -1548,6 +1548,26 @@
      "output": false
     },
     {
+     "name": "FinishingOffset",
+     "type": "Length",
+     "group": "Profile",
+     "doc": "Distance between roughing and finishing passes",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "FinishingOneStepDown",
+     "type": "Bool",
+     "group": "Profile",
+     "doc": "Finish pass will processing with one step down at final depth",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "FinishingPasses",
      "type": "IntegerConstraint",
      "group": "Profile",
@@ -1633,6 +1653,16 @@
      "output": false
     },
     {
+     "name": "RetractThreshold",
+     "type": "Length",
+     "group": "Profile",
+     "doc": "Set distance which will attempts to avoid unnecessary retractions",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "SafeHeight",
      "type": "Distance",
      "group": "Depth",
@@ -1640,6 +1670,20 @@
      "default": "3.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "Side",
+     "type": "Enumeration",
+     "group": "Profile",
+     "doc": "Side of edge that tool should cut",
+     "default": "Outside",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Outside",
+      "Inside"
+     ]
     },
     {
      "name": "SortingMode",
@@ -1662,6 +1706,20 @@
      "default": "False",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StartAt",
+     "type": "Enumeration",
+     "group": "Profile",
+     "doc": "Start multiple profile from edge or out of edge",
+     "default": "Out of edge",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Out of edge",
+      "Edge"
+     ]
     },
     {
      "name": "StartDepth",
@@ -1689,6 +1747,16 @@
      "default": "5.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "Stepover",
+     "type": "Distance",
+     "group": "Profile",
+     "doc": "If doing multiple passes, the extra offset of each additional pass",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "ToolController",
@@ -1743,6 +1811,36 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "processCircles",
+     "type": "Bool",
+     "group": "Profile",
+     "doc": "Profile round holes. Only with horizontal faces.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "processHoles",
+     "type": "Bool",
+     "group": "Profile",
+     "doc": "Profile holes as well as the outline. Only with horizontal faces.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "processPerimeter",
+     "type": "Bool",
+     "group": "Profile",
+     "doc": "Profile the outline. Only with horizontal faces.",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     }
    ]
   },
@@ -1756,6 +1854,16 @@
      "default": "True",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "Angle",
+     "type": "Float",
+     "group": "Pocket",
+     "doc": "Angle of the grid, line and zigzag patterns",
+     "default": "45",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "Base",
@@ -1923,6 +2031,26 @@
      "default": "0.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "FinishingOffset",
+     "type": "Length",
+     "group": "Pocket",
+     "doc": "Distance between roughing and finishing passes",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "FinishingOneStepDown",
+     "type": "Bool",
+     "group": "Pocket",
+     "doc": "Finishing pass will processing with one step down at final depth",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "FinishingPasses",
@@ -2309,6 +2437,26 @@
      "default": "0.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "FinishingOffset",
+     "type": "Length",
+     "group": "Pocket",
+     "doc": "Distance between roughing and finishing passes",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "FinishingOneStepDown",
+     "type": "Bool",
+     "group": "Pocket",
+     "doc": "Finishing pass will processing with one step down at final depth",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "FinishingPasses",
@@ -2919,6 +3067,20 @@
      "output": false
     },
     {
+     "name": "Direction",
+     "type": "Enumeration",
+     "group": "Helix Drill",
+     "doc": "The direction of the circular cuts, ClockWise (CW) or CounterClockWise (CCW)",
+     "default": "CW",
+     "read_only": true,
+     "output": true,
+     "conditional": true,
+     "values": [
+      "CW",
+      "CCW"
+     ]
+    },
+    {
      "name": "Disabled",
      "type": "StringList",
      "group": "Base",
@@ -3102,6 +3264,16 @@
      ]
     },
     {
+     "name": "StartConeFromBottom",
+     "type": "Bool",
+     "group": "Helix Drill",
+     "doc": "Allows to process cone helix from bottom to top",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "StartDepth",
      "type": "Distance",
      "group": "Depth",
@@ -3282,6 +3454,16 @@
      "output": false
     },
     {
+     "name": "FinishingProfile",
+     "type": "Bool",
+     "group": "Adaptive",
+     "doc": "To take a finishing profile path at the end",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "ForceInsideOut",
      "type": "Bool",
      "group": "Adaptive",
@@ -3298,6 +3480,16 @@
      "default": "0.00°",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "HelixFeedVersion",
+     "type": "Integer",
+     "group": "AdaptiveHelixEntry",
+     "doc": "Helix entry feed: 0 uses VertFeed for compatibility; 1 uses RampFeed",
+     "default": "1",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "HelixMaxDiameterPercent",
@@ -3430,6 +3622,16 @@
      ]
     },
     {
+     "name": "OrderCutsByRegion",
+     "type": "Bool",
+     "group": "Adaptive",
+     "doc": "Orders cuts by region instead of depth. This property is only used if the ModelAwareExperiment is enabled.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "SafeHeight",
      "type": "Distance",
      "group": "Depth",
@@ -3540,6 +3742,16 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "ZStockToLeave",
+     "type": "Distance",
+     "group": "Adaptive",
+     "doc": "Set how much stock to leave on the floor for the operation. This property is only used if the ModelAwareExperiment is enabled.",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     }
    ]
   },
@@ -3739,6 +3951,42 @@
      ]
     },
     {
+     "name": "Reference1",
+     "type": "Enumeration",
+     "group": "Slot",
+     "doc": "Choose what point to use on the first selected feature.",
+     "default": "Center of Mass",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Center of Mass",
+      "Center of BoundBox",
+      "Lowest Point",
+      "Highest Point",
+      "Long Edge",
+      "Short Edge",
+      "Vertex"
+     ]
+    },
+    {
+     "name": "Reference2",
+     "type": "Enumeration",
+     "group": "Slot",
+     "doc": "Choose what point to use on the second selected feature.",
+     "default": "Center of Mass",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Center of Mass",
+      "Center of BoundBox",
+      "Lowest Point",
+      "Highest Point",
+      "Vertex"
+     ]
+    },
+    {
      "name": "ReverseDirection",
      "type": "Bool",
      "group": "Slot",
@@ -3755,6 +4003,16 @@
      "default": "3.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "ShowTempObjects",
+     "type": "Bool",
+     "group": "Debug",
+     "doc": "Show the temporary toolpath construction objects when module is in DEBUG mode.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "StartDepth",
@@ -4664,6 +4922,16 @@
      "output": false
     },
     {
+     "name": "EndPoint",
+     "type": "VectorDistance",
+     "group": "Sorting",
+     "doc": "The end point for sorting",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "FinalDepth",
      "type": "Distance",
      "group": "Depth",
@@ -4758,6 +5026,16 @@
      "output": false
     },
     {
+     "name": "StartPoint",
+     "type": "VectorDistance",
+     "group": "Sorting",
+     "doc": "The start point for sorting",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "StartVertex",
      "type": "IntegerConstraint",
      "group": "Path",
@@ -4783,6 +5061,16 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "UseEndPoint",
+     "type": "Bool",
+     "group": "Sorting",
+     "doc": "Use end point for sorting",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "UserLabel",
@@ -4965,6 +5253,20 @@
      "default": "3.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "Side",
+     "type": "Enumeration",
+     "group": "Deburr",
+     "doc": "Side of base object",
+     "default": "Outside",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Outside",
+      "Inside"
+     ]
     },
     {
      "name": "StartDepth",
@@ -5415,6 +5717,16 @@
      ]
     },
     {
+     "name": "CutPatternAngle",
+     "type": "Float",
+     "group": "Clearing Options",
+     "doc": "The yaw angle used for certain clearing patterns",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "CutPatternReversed",
      "type": "Bool",
      "group": "Clearing Options",
@@ -5422,6 +5734,16 @@
      "default": "False",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "CutterTilt",
+     "type": "Float",
+     "group": "Rotation",
+     "doc": "Stop index(angle) for rotational scan",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "CycleTime",
@@ -5440,6 +5762,30 @@
      "default": "0.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "DropCutterDir",
+     "type": "Enumeration",
+     "group": "Rotation",
+     "doc": "Dropcutter lines are created parallel to this axis.",
+     "default": "X",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "X",
+      "Y"
+     ]
+    },
+    {
+     "name": "DropCutterExtraOffset",
+     "type": "VectorDistance",
+     "group": "Rotation",
+     "doc": "Additional offset to the selected bounding box",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "FinalDepth",
@@ -5624,6 +5970,20 @@
      ]
     },
     {
+     "name": "RotationAxis",
+     "type": "Enumeration",
+     "group": "Rotation",
+     "doc": "The model will be rotated around this axis.",
+     "default": "X",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "X",
+      "Y"
+     ]
+    },
+    {
      "name": "SafeHeight",
      "type": "Distance",
      "group": "Depth",
@@ -5655,6 +6015,16 @@
      ]
     },
     {
+     "name": "ShowTempObjects",
+     "type": "Bool",
+     "group": "Debug",
+     "doc": "Show the temporary path construction objects when module is in DEBUG mode.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "StartDepth",
      "type": "Distance",
      "group": "Depth",
@@ -5662,6 +6032,16 @@
      "default": "11.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StartIndex",
+     "type": "Float",
+     "group": "Rotation",
+     "doc": "Start index(angle) for rotational scan",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "StartPoint",
@@ -5689,6 +6069,16 @@
      "default": "50",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StopIndex",
+     "type": "Float",
+     "group": "Rotation",
+     "doc": "Stop index(angle) for rotational scan",
+     "default": "360",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "ToolController",
@@ -5763,6 +6153,26 @@
      "output": false
     },
     {
+     "name": "AvoidLastX_Faces",
+     "type": "Integer",
+     "group": "Selected Geometry Settings",
+     "doc": "Avoid cutting the last 'N' faces in the Base Geometry list of selected faces.",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "AvoidLastX_InternalFeatures",
+     "type": "Bool",
+     "group": "Selected Geometry Settings",
+     "doc": "Do not cut internal features on avoided faces.",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "Base",
      "type": "LinkSubListGlobal",
      "group": "Path",
@@ -5791,6 +6201,45 @@
      "values": [
       "BaseBoundBox",
       "Stock"
+     ]
+    },
+    {
+     "name": "BoundaryAdjustment",
+     "type": "Distance",
+     "group": "Selected Geometry Settings",
+     "doc": "Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary.",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "BoundaryEnforcement",
+     "type": "Bool",
+     "group": "Selected Geometry Settings",
+     "doc": "If true, the cutter will remain inside the boundaries of the model or selected face(s).",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "ClearLastLayer",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Set to clear last layer in a `Multi-pass` operation.",
+     "default": "Off",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Off",
+      "Circular",
+      "CircularZigZag",
+      "Line",
+      "Offset",
+      "Spiral",
+      "ZigZag"
      ]
     },
     {
@@ -5839,6 +6288,45 @@
      ]
     },
     {
+     "name": "CutPattern",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Set the geometric clearing pattern to use for the operation.",
+     "default": "None",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "None",
+      "Circular",
+      "CircularZigZag",
+      "Line",
+      "Offset",
+      "Spiral",
+      "ZigZag"
+     ]
+    },
+    {
+     "name": "CutPatternAngle",
+     "type": "Float",
+     "group": "Clearing Options",
+     "doc": "The yaw angle used for certain clearing patterns",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "CutPatternReversed",
+     "type": "Bool",
+     "group": "Clearing Options",
+     "doc": "Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "CycleTime",
      "type": "String",
      "group": "Path",
@@ -5866,6 +6354,70 @@
      "output": false
     },
     {
+     "name": "GapSizes",
+     "type": "String",
+     "group": "Optimization",
+     "doc": "Feedback: three smallest gaps identified in the path geometry.",
+     "default": "No gaps identified.",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "GapThreshold",
+     "type": "Distance",
+     "group": "Optimization",
+     "doc": "Collinear and co-radial artifact gaps that are smaller than this threshold are closed in the path.",
+     "default": "5.00 µm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "HandleMultipleFeatures",
+     "type": "Enumeration",
+     "group": "Selected Geometry Settings",
+     "doc": "Choose how to process multiple Base Geometry features.",
+     "default": "Collectively",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "Collectively",
+      "Individually"
+     ]
+    },
+    {
+     "name": "IgnoreOuterAbove",
+     "type": "Distance",
+     "group": "Clearing Options",
+     "doc": "Ignore outer waterlines above this height.",
+     "default": "11.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "InternalFeaturesAdjustment",
+     "type": "Distance",
+     "group": "Selected Geometry Settings",
+     "doc": "Positive values push the cutter toward, or into, the feature. Negative values retract the cutter away from the feature.",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "InternalFeaturesCut",
+     "type": "Bool",
+     "group": "Selected Geometry Settings",
+     "doc": "Cut internal feature areas within a larger selected face.",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "LayerMode",
      "type": "Enumeration",
      "group": "Clearing Options",
@@ -5886,6 +6438,16 @@
      "default": "10.00 µm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "MinSampleInterval",
+     "type": "Distance",
+     "group": "Clearing Options",
+     "doc": "Set the minimum sampling resolution. Smaller values quickly increase processing time.",
+     "default": "5.00 µm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "OpFinalDepth",
@@ -5933,6 +6495,52 @@
      "output": false
     },
     {
+     "name": "OptimizeLinearPaths",
+     "type": "Bool",
+     "group": "Optimization",
+     "doc": "Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output.",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "OptimizeStepOverTransitions",
+     "type": "Bool",
+     "group": "Optimization",
+     "doc": "Enable separate optimization of transitions between, and breaks within, each step over path.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "PatternCenterAt",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Choose location of the center point for starting the cut pattern.",
+     "default": "CenterOfMass",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "CenterOfMass",
+      "CenterOfBoundBox",
+      "XminYmin",
+      "Custom"
+     ]
+    },
+    {
+     "name": "PatternCenterCustom",
+     "type": "VectorDistance",
+     "group": "Clearing Options",
+     "doc": "Set the start point for the cut pattern.",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "SafeHeight",
      "type": "Distance",
      "group": "Depth",
@@ -5949,6 +6557,16 @@
      "default": "1.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "ShowTempObjects",
+     "type": "Bool",
+     "group": "Debug",
+     "doc": "Show the temporary path construction objects when module is in DEBUG mode.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "StartDepth",
@@ -5976,6 +6594,16 @@
      "default": "5.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StepOver",
+     "type": "Float",
+     "group": "Clearing Options",
+     "doc": "Set the stepover percentage, based on the tool's diameter.",
+     "default": "100",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "ToolController",
@@ -6025,6 +6653,23 @@
      "default": "True",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "AdaptiveAccuracy",
+     "type": "Enumeration",
+     "group": "AdaptivePatternSettings",
+     "doc": "Influences calculation performance vs stability and accuracy. Larger values will calculate faster; Smaller values will result in more accurate toolpaths.",
+     "default": "0.1",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "0.15",
+      "0.1",
+      "0.08",
+      "0.05",
+      "0.02"
+     ]
     },
     {
      "name": "AdaptiveSampling",
@@ -6101,6 +6746,16 @@
      "default": "0.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "ClearPlanarOnly",
+     "type": "Bool",
+     "group": "Clearing Options",
+     "doc": "Clears only detected horizontal floors.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "ClearanceHeight",
@@ -6183,6 +6838,24 @@
      "output": false
     },
     {
+     "name": "CutPatternZLevel",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Set the geometric clearing pattern to use for the operation.",
+     "default": "None",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "None",
+      "Line",
+      "ZigZag",
+      "Offset",
+      "Adaptive",
+      "Grid"
+     ]
+    },
+    {
      "name": "CycleTime",
      "type": "String",
      "group": "Path",
@@ -6201,6 +6874,26 @@
      "output": false
     },
     {
+     "name": "EnforceGeofence",
+     "type": "Bool",
+     "group": "AdaptivePatternSettings",
+     "doc": "WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution.",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "FillSelectedHoles",
+     "type": "Bool",
+     "group": "Clearing Options",
+     "doc": "Selected vertical face(s) in the 'Base Geometry' will be filled/capped.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "FinalDepth",
      "type": "Distance",
      "group": "Depth",
@@ -6208,6 +6901,26 @@
      "default": "-1.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "FinishingProfile",
+     "type": "Bool",
+     "group": "AdaptivePatternSettings",
+     "doc": "To take a finishing profile path at the end",
+     "default": "True",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "ForceInsideOut",
+     "type": "Bool",
+     "group": "AdaptivePatternSettings",
+     "doc": "Force plunging into material inside and clearing towards the edges",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "HandleMultipleFeatures",
@@ -6221,6 +6934,36 @@
       "Collectively",
       "Individually"
      ]
+    },
+    {
+     "name": "HelixMaxDiameterPercent",
+     "type": "Percent",
+     "group": "AdaptivePatternSettings",
+     "doc": "Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter",
+     "default": "75",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "HelixMaxRampAngle",
+     "type": "Angle",
+     "group": "AdaptivePatternSettings",
+     "doc": "The maximum allowable helix ramp entry angle (degrees) Set to zero to disable limitation by ramp angle",
+     "default": "3.00°",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "IgnoreOuter",
+     "type": "Bool",
+     "group": "Clearing Options",
+     "doc": "Ignore outer waterlines.",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "KeepToolDown",
@@ -6239,6 +6982,16 @@
      "default": "2",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "KeepToolDownThreshold",
+     "type": "Distance",
+     "group": "AdaptivePatternSettings",
+     "doc": "Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height.",
+     "default": "3.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "LayerMode",
@@ -6281,6 +7034,16 @@
      "output": false
     },
     {
+     "name": "LiftDistance",
+     "type": "Distance",
+     "group": "AdaptivePatternSettings",
+     "doc": "Lift distance for rapid moves",
+     "default": "50.00 µm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "LinearDeflection",
      "type": "Distance",
      "group": "Performance Optimization",
@@ -6297,6 +7060,16 @@
      "default": "4",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "MinSampleInterval",
+     "type": "Distance",
+     "group": "Performance Optimization",
+     "doc": "Set the minimum sampling resolution for Adaptive Sampling.",
+     "default": "50.00 µm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "OpFinalDepth",
@@ -6362,6 +7135,30 @@
      "output": false
     },
     {
+     "name": "PatternCenterAt",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Choose the center point for radial patterns.",
+     "default": "CenterOfBoundary",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "CenterOfBoundary",
+      "Custom"
+     ]
+    },
+    {
+     "name": "PatternCenterCustom",
+     "type": "VectorDistance",
+     "group": "Clearing Options",
+     "doc": "A custom center point for radial patterns.",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "ProfileEdges",
      "type": "Enumeration",
      "group": "Selected Geometry Settings",
@@ -6395,6 +7192,22 @@
      "output": false
     },
     {
+     "name": "SamplingAccuracy",
+     "type": "Enumeration",
+     "group": "Clearing Options",
+     "doc": "Number of sub-slices for 3D tool compensation.",
+     "default": "4",
+     "read_only": false,
+     "output": false,
+     "conditional": true,
+     "values": [
+      "4",
+      "8",
+      "16",
+      "32"
+     ]
+    },
+    {
      "name": "StartDepth",
      "type": "Distance",
      "group": "Depth",
@@ -6402,6 +7215,16 @@
      "default": "11.00 mm",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StartPoint",
+     "type": "VectorDistance",
+     "group": "Start Point",
+     "doc": "The custom start point for the path of this operation",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "StepDown",
@@ -6420,6 +7243,16 @@
      "default": "50",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "StockToLeave",
+     "type": "Distance",
+     "group": "Clearing Options",
+     "doc": "Material to leave on the part in the XY plane.",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "Strategy",
@@ -6443,6 +7276,16 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "UseStartPoint",
+     "type": "Bool",
+     "group": "Start Point",
+     "doc": "Make True, if specifying a Start Point",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "UserLabel",
@@ -7032,6 +7875,16 @@
      "output": false
     },
     {
+     "name": "RampLengthPercent",
+     "type": "IntegerConstraint",
+     "group": "Flute2D",
+     "doc": "Ramp size as a percentage of each wire's own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap.",
+     "default": "100",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "RampLengthType",
      "type": "Enumeration",
      "group": "Flute2D",
@@ -7184,6 +8037,16 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "GcodeFile",
+     "type": "File",
+     "group": "Path",
+     "doc": "File containing gcode to be inserted",
+     "default": "",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "OpStockZMax",
@@ -7507,6 +8370,16 @@
   "DressupArray": {
    "properties": [
     {
+     "name": "Angle",
+     "type": "Angle",
+     "group": "Path",
+     "doc": "Total angle in polar pattern",
+     "default": "0.00°",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "Base",
      "type": "Link",
      "group": "Path",
@@ -7516,6 +8389,16 @@
      "output": false
     },
     {
+     "name": "Centre",
+     "type": "Vector",
+     "group": "Path",
+     "doc": "The centre of rotation in polar pattern",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "Copies",
      "type": "Integer",
      "group": "Path",
@@ -7523,6 +8406,26 @@
      "default": "0",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "CopiesX",
+     "type": "Integer",
+     "group": "Path",
+     "doc": "The number of copies in X-direction in linear pattern",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "CopiesY",
+     "type": "Integer",
+     "group": "Path",
+     "doc": "The number of copies in Y-direction in linear pattern",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "JitterMagnitude",
@@ -7559,6 +8462,16 @@
      "default": "Vector (0.0, 0.0, 0.0)",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "SwapDirection",
+     "type": "Bool",
+     "group": "Path",
+     "doc": "Make copies in X-direction before Y in linear 2D pattern",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "Type",
@@ -8144,6 +9057,46 @@
      "output": false
     },
     {
+     "name": "ChipBreak",
+     "type": "Bool",
+     "group": "Drill",
+     "doc": "Use chipbreaking Can be used only if Peck Depth not a zero",
+     "default": "False",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "DwellTime",
+     "type": "Float",
+     "group": "Drill",
+     "doc": "The time to dwell between peck cycles Set 0 to disable dwell Can be used only if Peck Depth is zero",
+     "default": "0",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "PeckDepth",
+     "type": "Length",
+     "group": "Drill",
+     "doc": "Incremental Drill depth before retracting to clear chips Set 0 to disable pecking",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
+     "name": "PeckRetract",
+     "type": "Distance",
+     "group": "Drill",
+     "doc": "R value: height the tool retracts between pecks",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
+    },
+    {
      "name": "StepOver",
      "type": "Length",
      "group": "Path",
@@ -8182,6 +9135,16 @@
      "default": "",
      "read_only": false,
      "output": false
+    },
+    {
+     "name": "DressupStartDepth",
+     "type": "Distance",
+     "group": "StartDepth",
+     "doc": "The depth where the ramp dressup is enabled. Above this depth ramps are not generated, but motion commands are passed through as is.",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false,
+     "conditional": true
     },
     {
      "name": "Method",
@@ -8244,7 +9207,7 @@
      "type": "PartShape",
      "group": "Path",
      "doc": "",
-     "default": "<Shape object at 0x56119bfd4700>",
+     "default": "<Shape object at 0x56191b1c2bc0>",
      "read_only": false,
      "output": false
     },

@@ -25,11 +25,20 @@
 
 .Profile
 * *Direction* (Enumeration): The direction that the toolpath should go around the part ClockWise (CW) or CounterClockWise (CCW). Values: `CW`, `CCW`. Default: `CW`.
+* *Finishing Offset* (Length): Distance between roughing and finishing passes. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Finishing One Step Down* (Bool): Finish pass will processing with one step down at final depth. Default: `False`. Shown only for some settings of the other properties.
 * *Finishing Passes* (IntegerConstraint): Adds an additional finishing pass that clears the stock left over from tool deflection. Default: `0`.
 * *Handle Multiple Features* (Enumeration): Choose how to process multiple Base Geometry features. Values: `Collectively`, `Individually`. Default: `Individually`.
 * *Num Passes* (IntegerConstraint): The number of passes to do. If more than one, requires a non-zero value for Stepover. Default: `1`.
 * *Offset Extra* (Distance): Set how much stock to leave on the walls for the operation. Default: `0.00 mm`.
+* *Retract Threshold* (Length): Set distance which will attempts to avoid unnecessary retractions. Default: `0.00 mm`. Shown only for some settings of the other properties.
+* *Side* (Enumeration): Side of edge that tool should cut. Values: `Outside`, `Inside`. Default: `Outside`. Shown only for some settings of the other properties.
+* *Start At* (Enumeration): Start multiple profile from edge or out of edge. Values: `Out of edge`, `Edge`. Default: `Out of edge`. Shown only for some settings of the other properties.
+* *Stepover* (Distance): If doing multiple passes, the extra offset of each additional pass. Default: `0.00 mm`. Shown only for some settings of the other properties.
 * *Use Comp* (Bool): Make True, if using Cutter Radius Compensation. Default: `True`.
+* *process Circles* (Bool): Profile round holes. Only with horizontal faces. Default: `False`. Shown only for some settings of the other properties.
+* *process Holes* (Bool): Profile holes as well as the outline. Only with horizontal faces. Default: `False`. Shown only for some settings of the other properties.
+* *process Perimeter* (Bool): Profile the outline. Only with horizontal faces. Default: `True`. Shown only for some settings of the other properties.
 
 .Start Point
 * *Start Point* (VectorDistance): The start point of this path. Default: `Vector (0.0, 0.0, 0.0)`.

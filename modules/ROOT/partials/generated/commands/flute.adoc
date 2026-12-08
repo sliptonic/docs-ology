@@ -6,7 +6,7 @@ image:CAM_Engrave.svg[Flute,32] *Flute*
 
 Menu location:: menu:CAM[Flute]
 Workbenches:: xref:index.adoc[CAM]
-Available in:: menu only
+Available in:: menu and toolbar
 Command name:: `CAM_Flute`
 --
 

@@ -27,6 +27,7 @@
 * *Bound Box* (Enumeration): Select the overall boundary for the operation. Values: `BaseBoundBox`, `Stock`. Default: `BaseBoundBox`.
 * *Cut Mode* (Enumeration): Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise). Values: `Conventional`, `Climb`. Default: `Conventional`.
 * *Cut Pattern* (Enumeration): Set the geometric clearing pattern to use for the operation. Values: `Circular`, `CircularZigZag`, `Line`, `Offset`, `Spiral`, `ZigZag`. Default: `Line`.
+* *Cut Pattern Angle* (Float): The yaw angle used for certain clearing patterns. Default: `0`. Shown only for some settings of the other properties.
 * *Cut Pattern Reversed* (Bool): Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center. Default: `False`.
 * *Depth Offset* (Distance): Set the Z-axis depth offset from the target surface. Default: `0.00 mm`.
 * *Layer Mode* (Enumeration): Complete the operation in a single pass at depth, or multiple passes to final depth. Values: `Single-pass`, `Multi-pass`. Default: `Single-pass`.
@@ -50,8 +51,19 @@
 * *Start Depth* (Distance): Starting Depth of Tool- first cut depth in Z. Default: `11.00 mm`.
 * *Step Down* (Distance): Incremental Step Down of Tool. Default: `5.00 mm`.
 
+.Rotation
+* *Cutter Tilt* (Float): Stop index(angle) for rotational scan. Default: `0`. Shown only for some settings of the other properties.
+* *Drop Cutter Dir* (Enumeration): Dropcutter lines are created parallel to this axis. Values: `X`, `Y`. Default: `X`. Shown only for some settings of the other properties.
+* *Drop Cutter Extra Offset* (VectorDistance): Additional offset to the selected bounding box. Default: `Vector (0.0, 0.0, 0.0)`. Shown only for some settings of the other properties.
+* *Rotation Axis* (Enumeration): The model will be rotated around this axis. Values: `X`, `Y`. Default: `X`. Shown only for some settings of the other properties.
+* *Start Index* (Float): Start index(angle) for rotational scan. Default: `0`. Shown only for some settings of the other properties.
+* *Stop Index* (Float): Stop index(angle) for rotational scan. Default: `360`. Shown only for some settings of the other properties.
+
 .Surface
 * *Scan Type* (Enumeration): Planar: Flat, 3D surface scan. Rotational: 4th-axis rotational scan. Values: `Planar`, `Rotational`. Default: `Planar`.
+
+.Debug
+* *Show Temp Objects* (Bool): Show the temporary path construction objects when module is in DEBUG mode. Default: `False`. Shown only for some settings of the other properties.
 
 .Start Point
 * *Start Point* (VectorDistance): The custom start point for the path of this operation. Default: `Vector (0.0, 0.0, 0.0)`.

@@ -33,6 +33,7 @@
 .Flute2D
 * *Flip Start2 D* (Bool): Reverse which end of the flat wire is treated as the entry point for the 2D ramp profile. Default: `False`.
 * *Fluting Type* (Enumeration): Z profile applied when a flat (2D) wire is selected: RampFull ramps the full length; RampStart ramps only the entry; RampStartEnd ramps both entry and exit. Values: `Ramp Full`, `Ramp Start`, `Ramp Start End`. Default: `Ramp Full`.
+* *Ramp Length Percent* (IntegerConstraint): Ramp size as a percentage of each wire's own length (2D wires only). Used when Ramp Length Type is Percent; applied independently to every selected wire. Capped at 50% for Ramp Start End, since each side already ramps that fraction independently -- beyond 50% the two ramps would overlap. Default: `100`. Shown only for some settings of the other properties.
 * *Ramp Type* (Enumeration): Shape of the Z ramp on 2D wires: Linear is a straight plunge; S-Curve eases at both ends; Smooth is tangent to the floor with an angled entry; Fillet rounds tangentially into the floor. Values: `Linear`, `S-Curve`, `Smooth`, `Fillet`. Default: `Linear`.
 
 .Output (read-only)
