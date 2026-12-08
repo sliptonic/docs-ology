@@ -1,6 +1,6 @@
 # Site assembly. This repository is one documentation component with one version.
 site:
-  title: FreeCAD Sheet Design documentation (prototype)
+  title: "Sliptonic's Documentation Test Bed: Sheet Design (not official FreeCAD documentation)"
   url: https://sliptonic.github.io/SheetDesign_DOC
   start_page: sheetdesign::index.adoc
   keys:

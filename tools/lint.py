@@ -101,6 +101,9 @@ def main():
     pages = {page["path"]: page for page in config.all_pages(structure)}
     known = set(pages) | {section["index"] for section in structure["sections"]} | {"index.adoc"}
     vocabulary = json.load(open(config.VOCABULARY, encoding="utf-8")) if os.path.exists(config.VOCABULARY) else {}
+    # Words of an avoid list that are also ordinary words of a procedure ("step", "task").
+    allowed = {word.lower() for word in structure.get("lint_allow") or []}
+    vocabulary = {term: [word for word in words if word.lower() not in allowed] for term, words in vocabulary.items()}
     selected = [os.path.abspath(arg) for arg in sys.argv[1:]]
     failed = 0
     on_disk = set()

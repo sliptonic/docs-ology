@@ -1,8 +1,8 @@
 # Component descriptor: the Sheet Design documentation, for the prototype branch of the workbench.
 name: sheetdesign
 title: FreeCAD Sheet Design
-version: DEV
-display_version: DEV (prototype)
+version: dev
+display_version: Development (prototype)
 prerelease: true
 start_page: index.adoc
 nav:

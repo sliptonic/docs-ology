@@ -6,9 +6,13 @@ the FreeCAD CAM documentation project (`CAM_DOC`) and its maintenance pipeline (
 The aim: the documentation keeps itself current with the workbench as much as possible, and a
 person guides the structure.
 
-Site: https://sliptonic.github.io/SheetDesign_DOC/
+Site: https://sliptonic.github.io/doc-testbed/sheetdesign/dev/ (part of "Sliptonic's Documentation Test Bed",
+which the hub repository `sliptonic/doc-testbed` assembles. It is not official FreeCAD
+documentation.)
 
-A push to `main` builds the site and deploys it (`.github/workflows/docs.yml`). The job has no FreeCAD, thus the facts, the generated content, and the figures are in the repository. Run `make facts generate figures` on a computer with a build of the workbench before a push.
+A push to `main` checks the build and asks the hub to rebuild (`.github/workflows/docs.yml`). The job has no FreeCAD, thus the facts, the generated content, and the figures are in the repository. Run `make facts generate figures` on a computer with a build of the workbench before a push.
+
+The tools (`tools/config.py`, `generate.py`, `lint.py`, `status.py`) are the same as in `CAM_DOC`. The settings of the workbench are at the top of `structure.yml` (`component`, `title`, `source_root`). Only `tools/extract_facts.py` and `tools/figures/` are specific to the workbench.
 
 ## Who owns what
 
@@ -42,7 +46,7 @@ make site       # build the site into build/site (needs `npm ci` one time)
 make all        # facts, generate, lint, site
 ```
 
-`FREECAD` selects the FreeCAD program. `SHEETDESIGN_SOURCE` selects the source tree of the
+`FREECAD` selects the FreeCAD program. `DOC_SOURCE` selects the source tree of the
 workbench. The defaults are `~/FreeCAD/build/bin/FreeCAD` and `~/FreeCAD/src/Mod/SheetDesign`.
 
 ## How the documentation stays current
@@ -70,4 +74,5 @@ To move a page, change its `path` in `structure.yml` and move the file.
 - The writer and reviewer agents of gypsy (brief, draft, review, revise). `structure.yml` has the
   inputs that they need: a goal and the sources for each page.
 - A manifest of the figures, and a check that each figure is current.
-- Versions and translations. The site has one version, `DEV`.
+- Versions and translations. The documentation has one version, `dev`, until the workbench is in a
+  FreeCAD release.

@@ -79,7 +79,7 @@ def main():
     import SheetDesignViewProviders
 
     module = os.path.dirname(os.path.abspath(SheetDesignCommands.__file__))
-    source = os.environ.get("SHEETDESIGN_SOURCE", "")
+    source = os.environ.get("DOC_SOURCE", os.environ.get("SHEETDESIGN_SOURCE", ""))
     commit = ""
     if source:
         commit = subprocess.run(

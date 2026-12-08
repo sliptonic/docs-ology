@@ -1,6 +1,18 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Paths that the tools share."""
+"""Paths and settings that the tools share.
+
+The tools are the same for each documentation component (CAM, Sheet Design). The settings of a
+component are at the top of its structure.yml:
+
+    component: cam              Antora component name; the facts file is facts/<component>.json
+    title: CAM                  the name of the workbench in the text and the navigation
+    source_root: src/Mod/CAM    the workbench in the FreeCAD source tree
+
+DOC_SOURCE selects a different source tree of the workbench. The default is
+~/FreeCAD/<source_root>.
+"""
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = os.path.join(ROOT, "modules", "ROOT", "pages")
@@ -8,14 +20,24 @@ PARTIALS = os.path.join(ROOT, "modules", "ROOT", "partials", "generated")
 IMAGES = os.path.join(ROOT, "modules", "ROOT", "images")
 NAV = os.path.join(ROOT, "modules", "ROOT", "nav.adoc")
 STRUCTURE = os.path.join(ROOT, "structure.yml")
-FACTS = os.path.join(ROOT, "facts", "sheetdesign.json")
 VOCABULARY = os.path.join(ROOT, "facts", "vocabulary.json")
 
-#: The FreeCAD source tree with the workbench. SHEETDESIGN_SOURCE selects a different one.
-SOURCE = os.environ.get("SHEETDESIGN_SOURCE", os.path.expanduser("~/FreeCAD/src/Mod/SheetDesign"))
-ADR = os.path.join(SOURCE, "Roadmap", "ADR", "ADR-000.md")
-
 FORMS = ("tutorial", "how-to", "reference", "explanation")
+
+
+def _settings():
+    text = open(STRUCTURE, encoding="utf-8").read()
+    found = dict(re.findall(r"^(component|title|source_root):[ \t]*(.+?)[ \t]*$", text, re.M))
+    return found.get("component", "cam"), found.get("title", "CAM"), found.get("source_root", "src/Mod/CAM")
+
+
+COMPONENT, TITLE, SOURCE_ROOT = _settings()
+FACTS = os.path.join(ROOT, "facts", f"{COMPONENT}.json")
+
+#: The FreeCAD source tree of the workbench. DOC_SOURCE selects a different one.
+SOURCE = os.environ.get("DOC_SOURCE", os.path.join(os.path.expanduser("~/FreeCAD"), SOURCE_ROOT))
+ADR = os.path.join(SOURCE, "Roadmap", "ADR", "ADR-000.md")
+ICONS = os.path.join(SOURCE, "Gui", "Resources", "icons")
 
 
 def load_structure():
@@ -41,7 +63,5 @@ def all_pages(structure):
 
 
 def slug(text):
-    import re
-
     text = re.sub(r"\s*\(.*?\)\s*", " ", text)
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")

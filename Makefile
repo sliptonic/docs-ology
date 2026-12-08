@@ -1,6 +1,6 @@
 FREECAD ?= $(HOME)/FreeCAD/build/bin/FreeCAD
-SHEETDESIGN_SOURCE ?= $(HOME)/FreeCAD/src/Mod/SheetDesign
-export SHEETDESIGN_SOURCE
+DOC_SOURCE ?= $(HOME)/FreeCAD/src/Mod/SheetDesign
+export DOC_SOURCE
 
 # An animation from the frames of build/frames/<name>: 15 frames in a second, 720 pixels wide.
 define gif

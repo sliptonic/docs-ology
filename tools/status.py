@@ -58,9 +58,10 @@ def main():
         print(f"{path:<{width}}  {form:<11}  {status:<9}  {words:>5}  {note}")
     total = sum(counts.values())
     print("\n" + ", ".join(f"{name}: {count}" for name, count in sorted(counts.items())) + f", total: {total}")
-    facts = subprocess.run(["git", "-C", config.ROOT, "status", "--porcelain", "--", "facts/sheetdesign.json"], capture_output=True, text=True).stdout.strip()
+    facts_file = os.path.relpath(config.FACTS, config.ROOT)
+    facts = subprocess.run(["git", "-C", config.ROOT, "status", "--porcelain", "--", facts_file], capture_output=True, text=True).stdout.strip()
     if facts:
-        print("facts/sheetdesign.json has changes that are not committed: the workbench changed.")
+        print(f"{facts_file} has changes that are not committed: the workbench changed.")
 
 
 if __name__ == "__main__":

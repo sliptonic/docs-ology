@@ -25,6 +25,7 @@
 #   goal     one sentence: what the reader can do or knows after the page. A writer starts here.
 
 component: sheetdesign
+title: Sheet Design
 source_root: src/Mod/SheetDesign
 
 sections:

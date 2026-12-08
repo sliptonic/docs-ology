@@ -43,10 +43,15 @@ jobs:
           name: site
           path: build/site
 
-      - name: Deploy (push to main)
+      # The hub repository sliptonic/doc-testbed assembles and publishes the site. A push asks
+      # the hub to rebuild. HUB_DISPATCH_TOKEN is a fine-grained token with 'Contents: read and
+      # write' on sliptonic/doc-testbed. Without it, the hub rebuilds on its daily schedule.
+      - name: Ask the hub to rebuild (push to main)
         if: github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/site
-          commit_message: 'deploy: ${{ github.sha }}'
+        env:
+          TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "no HUB_DISPATCH_TOKEN: the hub rebuilds on its schedule"; exit 0; fi
+          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sliptonic/doc-testbed/dispatches \
+            -d '{"event_type":"content-changed","client_payload":{"repo":"${{ github.repository }}","ref":"${{ github.ref_name }}"}}'
