@@ -8,5 +8,5 @@ nav:
 asciidoc:
   attributes:
     page-has-l10n: 'y'
-    site-en-url: https://sliptonic.github.io/doc-testbed
+    site-en-url: https://sliptonic.github.io/docs-ology
     page-component-version: wiki
