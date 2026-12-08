@@ -90,8 +90,10 @@ def check(path, structure_pages, vocabulary):
             if re.search(r"\b" + re.escape(word) + r"\b", lower):
                 warnings.append(f"line {number}: '{word}' (STYLE.md section 2)")
         for term, avoid in vocabulary.items():
+            # a word inside the term itself is correct: "bit" in "Tool Bit"
+            text = lower.replace(term.lower(), " ")
             for word in avoid:
-                if re.search(r"\b" + re.escape(word.lower()) + r"s?\b", lower):
+                if re.search(r"\b" + re.escape(word.lower()) + r"s?\b", text):
                     warnings.append(f"line {number}: '{word}': use the term {term}")
     return errors, warnings
 
