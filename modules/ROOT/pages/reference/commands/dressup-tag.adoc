@@ -1,22 +1,42 @@
 = Tag
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_DressupTag
-:description: Tag.
+:description: The Tag dressup leaves small bridges of material on the bottom of a Toolpath so that the part stays attached to the Stock.
 
 include::partial$generated/commands/dressup-tag.adoc[]
 
 == Description
 
-This section is not written yet.
+The Tag command adds a xref:reference/glossary.adoc#dressup[Dressup] that leaves xref:reference/glossary.adoc#tag[Tags] on a xref:reference/glossary.adoc#toolpath[Toolpath].
+A Tag is a small bridge of uncut material that keeps the part attached to the xref:reference/glossary.adoc#stock[Stock].
+At each Tag, the Toolpath rises over the Tag with the slope of *Angle*.
+The Dressup puts Tags only on the moves at the lowest Z level of the Toolpath.
+When you make the Dressup, it adds Tags along the Toolpath.
 
 == Usage
 
-This section is not written yet.
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view, usually a Profile.
+. Select menu:CAM[Path Dressup > Tag].
+. In the task panel, change the Tags or their size.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+The task panel _Holding Tags_ has these controls:
+
+* The list of Tags: One line for each Tag with its X and Y coordinates. Clear the check box of a Tag to disable it. Double-click a Tag to move it.
+* btn:[Add]: Click points on the Toolpath in the 3D view to add Tags. Press kbd:[Esc] to stop.
+* btn:[Remove]: Removes the selected Tag.
+* btn:[Edit]: Moves the selected Tag. Click the new point on the Toolpath in the 3D view.
+* btn:[Clear]: Removes all Tags.
+* btn:[Enable All] or btn:[Disable All]: Enables or disables all Tags.
+* btn:[Copy]: Replaces all Tags with the Tags of a different Tag dressup. Shown only when the document has a different Tag dressup.
+* *Width*: The width of the Tags.
+* *Height*: The height of the Tags, from the bottom of the Toolpath.
+* *Angle*: The slope of the moves over each Tag.
+* *Radius*: The radius of the fillet at the top of the Tags.
+* _Auto Generate_ group: *Min* and *Max* set the number of Tags on each wire at the bottom of the Toolpath. A longer wire gets more Tags. btn:[Replace Existing Tags] removes all Tags and makes new Tags.
 
 == Properties
 
@@ -24,8 +44,15 @@ include::partial$generated/properties/dressup-tag.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The Dressup disables a Tag that is not on the Toolpath, that overlaps the Tag before it, or that contains the start point.
+* A Tag can be lower than *Height* if *Width* and *Angle* give it a triangular shape.
+* If *Radius* is too large for the Tag, the Dressup makes it smaller. The top of the Tag is then round.
+* Linking moves do not get Tags.
+* The initial values of *Width*, *Height*, *Angle*, *Radius*, and the number of Tags come from the preferences. See menu:Edit[Preferences > CAM > Dressups].
+* If the Dressup cannot use the Toolpath, the report view shows `Cannot insert holding tags for this path - select a profile path`.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/hold-the-part-with-tags.adoc[Hold a part with tags]
+* xref:reference/preferences.adoc[Preferences]
+* xref:explanation/dressups.adoc[Dressups]

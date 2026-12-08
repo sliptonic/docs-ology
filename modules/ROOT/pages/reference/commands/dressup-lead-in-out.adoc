@@ -1,22 +1,42 @@
 = Lead In/Out
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_DressupLeadInOut
-:description: Lead In/Out.
+:description: The Lead In/Out dressup adds an entry move before each cut and an exit move after it.
 
 include::partial$generated/commands/dressup-lead-in-out.adoc[]
 
 == Description
 
-This section is not written yet.
+The Lead In/Out command adds a xref:reference/glossary.adoc#dressup[Dressup] that adds a lead-in move before each cut and a lead-out move after it.
+The tool then enters and leaves the material along a curve or a line, not with a straight plunge at the wall.
+The Dressup reads the *Side* and the *Direction* of the base xref:reference/glossary.adoc#operation[Operation].
+If the Operation has no *Side*, the Dressup uses `Inside`. If it has no *Direction*, the Dressup uses `CCW`.
 
 == Usage
 
-This section is not written yet.
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Lead In/Out].
+. Set the values in the task panel.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+The task panel _LeadInOut_ has a group _Lead In_ and a group _Lead Out_.
+Clear the check box of a group to remove that lead.
+Each group has these controls. The panel shows only the controls that apply to the selected style.
+
+* *Style*: The shape of the lead: `Arc`, `Line`, `Perpendicular`, `Tangent`, `Arc3d`, `ArcZ`, `ArcZFollow`, `Helix`, `Line3d`, `LineZ`, `LineZFollow`, `No Retract`, or `Vertical`.
+* *Radius* or *Length*: The radius of an arc style, or the length of a line style.
+* *Angle*: The angle of the lead.
+* *Extend*: Makes the lead longer. Only for `Arc`, `Line`, `Perpendicular`, and `Tangent`.
+* *Offset Entrance Location* or *Offset Exit Location*: Moves the start point or the end point along the Toolpath.
+* *Invert Direction*: Turns the lead to the other side.
+
+Below the groups:
+
+* *Rapid plunge*: The plunge before the lead-in is a rapid move (`G0`), not a feed move.
+* *Retract Threshold*: If the distance to the next cut is less than this value, the Dressup does not retract.
 
 == Properties
 
@@ -24,8 +44,15 @@ include::partial$generated/properties/dressup-lead-in-out.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The command sets these values: both leads on, style `Arc`, *Angle* `45°`. *Radius In* and *Radius Out* get an expression: 0.75 × the diameter of the tool.
+* The lead-in uses the *Lead In Feed* of the xref:reference/glossary.adoc#tool-controller[Tool Controller]. If it is zero, the lead-in uses the *Vertical Feed*.
+* The lead-out uses the *Lead Out Feed* of the Tool Controller. If it is zero, the lead-out uses the *Horizontal Feed*.
+* The maximum *Angle* is 180°, 179° for `ArcZ` and `ArcZFollow`, and 89° for `LineZFollow`.
+* The Dressup needs the *Clearance Height* and the *Safe Height*. If it cannot find them in the Operation or in its Toolpath, the Toolpath is empty and the report view shows a warning.
+* If the base Operation is not active, the Toolpath is empty.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/enter-and-leave-the-material.adoc[Enter and leave the material smoothly]
+* xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry]
+* xref:explanation/dressups.adoc[Dressups]

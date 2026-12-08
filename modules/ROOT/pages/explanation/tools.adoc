@@ -1,13 +1,71 @@
 = Tool bits, libraries, and Tool Controllers
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/Controller.py, Path/Tool/toolbit, Path/Tool/shape, Path/Tool/library
-:description: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
-
-This page is not written yet.
-
-Goal of the page: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
+:description: How a Tool Shape, a Tool Bit, a Tool Library, and a Tool Controller relate, and which of them a Job keeps.
 
 == Overview
 
+FreeCAD describes a tool with four objects:
+
+* A xref:reference/glossary.adoc#tool-shape[Tool Shape] is a parametric model of a type of tool, for example `Endmill` or `VBit`.
+* A xref:reference/glossary.adoc#tool-bit[Tool Bit] is one tool. It is a Tool Shape with values for each dimension, for example a diameter of 6 mm.
+* A xref:reference/glossary.adoc#tool-library[Tool Library] is a list of Tool Bits with a tool number for each.
+* A xref:reference/glossary.adoc#tool-controller[Tool Controller] is the use of one Tool Bit in a xref:reference/glossary.adoc#job[Job], with a tool number, a xref:reference/glossary.adoc#spindle-speed[Spindle Speed], and the feeds.
+
+An xref:reference/glossary.adoc#operation[Operation] uses a Tool Controller, not a Tool Bit.
+The Operation gets the dimensions of the tool from the Tool Bit of the Tool Controller.
+It gets the feeds from the Tool Controller.
+
+== Shapes and tool bits
+
+A Tool Shape is a FreeCAD document (`.fcstd`) with a parametric body.
+FreeCAD has built-in shapes.
+xref:reference/tool-shapes.adoc[Tool bit shapes] lists them with their parameters.
+A shape file in the folder `Tools/Shape` of the asset folder replaces the built-in shape that has the same file name.
+
+A Tool Bit file (`.fctb`) contains the name of its shape and the values of the parameters.
+It also contains attributes such as the tool *Material*, the *Spindle Direction*, and the xref:reference/glossary.adoc#preset[Presets] for feeds and speeds.
+Each Tool Bit has a unique ID, which is also its file name.
+
+== Libraries
+
+A library file (`.fctl`) contains tool numbers and the IDs of Tool Bits.
+It does not contain the Tool Bits.
+Thus one Tool Bit can be in more than one library, with a different tool number in each.
+A change to a Tool Bit applies in each library that contains it.
+The tool number belongs to the library, not to the Tool Bit.
+
+The libraries and the Tool Bits are in the asset folder of FreeCAD, outside of all documents.
+Each document can use them.
+When the asset folder has no library, FreeCAD copies the built-in library and Tool Bits into it.
+
+== What a Job keeps
+
+When you add a Tool Bit to a Job, FreeCAD copies the Tool Bit into the document.
+The copy is a child of the new Tool Controller in the tree view.
+The Job keeps the Tool Controller and the copy.
+
+A later change in the library does not change the copy.
+To get the changes, right-click the Job and select *Update Tools from Library*.
+FreeCAD finds the library Tool Bit with the same ID and shows the differences in the _Tool Updates Available_ dialog.
+The update replaces the complete Tool Bit of the Tool Controller.
+FreeCAD can also do this check when it opens a document.
+The preference *Check for tool updates from the library when opening a document* controls it.
+
+A change to the copy in the document does not change the library.
+
+== Tool numbers in a Job
+
+The tool number of a Tool Controller goes into the tool change command of the G-code.
+Two Tool Controllers of one Job can have the same tool number only if they use the same Tool Bit.
+This gives one tool more than one set of feeds and speeds, for example for roughing and finishing.
+
 == Related
+
+* xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries]
+* xref:how-to/create-a-tool-bit.adoc[Make a tool bit]
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job]
+* xref:how-to/import-export-tools.adoc[Import and export tool libraries]
+* xref:explanation/feeds-and-speeds.adoc[Feeds and speeds]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]

@@ -1,13 +1,56 @@
 = CAM and other workbenches
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py
-:description: The reader knows how CAM uses models from Part Design, Part, Sketcher, Draft, and Assembly, and where each topic is documented.
-
-This page is not written yet.
-
-Goal of the page: The reader knows how CAM uses models from Part Design, Part, Sketcher, Draft, and Assembly, and where each topic is documented.
+:description: How the CAM workbench uses the solids and 2D objects of Part Design, Part, Sketcher, Draft, and Assembly, and where each workbench is documented.
 
 == Overview
 
+The CAM workbench does not model. It takes the shape of an object that a different workbench makes, and makes Toolpaths for it.
+A xref:reference/glossary.adoc#job[Job] accepts each object that has a shape, a solid or a 2D object, as a xref:reference/glossary.adoc#model[Model].
+The _New Job_ dialog shows the solids in the `Solids` group and the other shapes in the `2D` group.
+
+The Job keeps a clone of the object. A change of the object in its own workbench goes to the clone, and the Operations calculate their Toolpaths again.
+xref:explanation/job.adoc[The Job, the model, and the stock] tells why the Job uses a clone.
+
+An object inside a container is not a candidate for a Model. Select the container, for example the Body, and not a feature in it.
+The dialog does not show Tool Bits.
+
+== Part Design
+
+A Part Design Body gives a solid. Select the Body in the _New Job_ dialog.
+The faces and edges that you select for an Operation are on the clone of the Body.
+See https://wiki.freecad.org/PartDesign_Workbench[PartDesign Workbench].
+
+== Part
+
+The objects of the Part workbench, for example a box, a cut, or an extrusion, give solids.
+An imported STEP file also gives Part objects.
+See https://wiki.freecad.org/Part_Workbench[Part Workbench].
+
+== Sketcher
+
+A sketch outside a Body is a 2D object. It can be a Model, for example for a profile of a flat part.
+Engrave also accepts a whole sketch as its geometry. The sketch then does not have to be a Model.
+See https://wiki.freecad.org/Sketcher_Workbench[Sketcher Workbench].
+
+== Draft
+
+The Draft workbench gives 2D objects, for example lines, wires, and imported DXF and SVG drawings.
+A Draft ShapeString makes the outlines of a text. Engrave cuts along these outlines, and V-carve carves the faces of the text.
+An Operation can use a ShapeString or a sketch that is not attached to the Model. When the task panel of the Job moves the Model, it also moves that object.
+See https://wiki.freecad.org/Draft_Workbench[Draft Workbench] and https://wiki.freecad.org/Draft_ShapeString[Draft ShapeString].
+
+== Assembly
+
+The parts of an Assembly are inside the Assembly container. For this reason, a part of an Assembly is not a candidate for a Model.
+Select the Assembly, or make a solid copy of the part with https://wiki.freecad.org/Part_SimpleCopy[Part SimpleCopy].
+For several parts on one table, a Job with several Models is an alternative. See xref:how-to/several-models.adoc[Machine several models in one Job].
+See https://wiki.freecad.org/Assembly_Workbench[Assembly Workbench].
+
 == Related
+
+* xref:how-to/create-a-job.adoc[Make a Job for a model]
+* xref:how-to/engrave-and-chamfer.adoc[Engrave text and chamfer edges]
+* xref:tutorials/sign.adoc[Engrave a sign]
+* xref:explanation/cam-workflow.adoc[From a model to G-code]

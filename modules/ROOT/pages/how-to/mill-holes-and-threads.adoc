@@ -1,17 +1,57 @@
 = Mill holes and threads
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Helix.py, Path/Op/ThreadMilling.py
-:description: The reader mills a hole that is larger than the tool with Helix, and cuts a thread with Thread Milling.
-
-This page is not written yet.
-
-Goal of the page: The reader mills a hole that is larger than the tool with Helix, and cuts a thread with Thread Milling.
+:description: Mill a hole that is larger than the tool with Helix, and cut a thread in it with Thread Milling.
 
 == Before you start
 
+* A xref:reference/glossary.adoc#job[Job] with the part as its xref:reference/glossary.adoc#model[Model]. See xref:how-to/create-a-job.adoc[Make a Job for a model].
+* For the hole: a xref:reference/glossary.adoc#tool-controller[Tool Controller] with an end mill that is smaller than the hole.
+* For the thread: a Tool Controller with a xref:reference/glossary.adoc#tool-bit[Tool Bit] of the `ThreadMill` shape, for example `5mm-thread-cutter`. See xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job].
+
 == Steps
+
+=== Mill the hole with Helix
+
+. Select the wall of each hole in the 3D view.
+. Select menu:CAM[Helix].
+. On the _Tool Controller_ tab, select the end mill.
+. On the _Operation_ tab, make sure that *Side* is `Inside`.
+. Set *Step over*, in percent of the Tool Bit diameter.
+. To limit the descent in each turn, set *Max pitch* or *Max ramp angle*.
+. On the _Heights_ tab, set *Step down* to cut the hole in more than one depth pass.
+. Click btn:[OK].
+
+To mill around a boss, set *Side* to `Outside`.
+To leave material for a finishing pass, set *Radial stock to leave (outer)*.
+
+=== Cut the thread with Thread Milling
+
+. Select the wall of each hole in the 3D view.
+. Select menu:CAM[Thread Milling].
+. On the _Tool Controller_ tab, select the thread mill.
+. On the _Operation_ tab, set *Orientation*.
+. Set *Type*, for example `Metric Internal (6H)` for a metric hole.
+. Select the thread in the list, for example the size and pitch of the screw.
+. Set *Passes* to cut the thread in more than one pass.
+. On the _Heights_ tab, set *Start* and *Final* to the top and the bottom of the thread.
+. Click btn:[OK].
+
+For a thread that is not in a standard, set *Type* to `Custom Internal` or `Custom External`.
+Then type the *Major diameter*, the *Minor diameter*, and the *Pitch* or the *TPI*.
+
+WARNING: Make the hole first. Thread Milling does not remove the material in the center of the hole.
 
 == Result
 
+The tree view shows the Helix Operation above the Thread Milling Operation. The Job cuts them in this order.
+The 3D view shows helices in each hole.
+To change the order, see xref:how-to/order-operations.adoc[Change the order of the operations].
+To examine the moves, see xref:how-to/simulate-a-job.adoc[Simulate a Job].
+
 == Related
+
+* xref:reference/commands/helix.adoc[Helix]
+* xref:reference/commands/thread-milling.adoc[Thread Milling]
+* xref:how-to/drill-holes.adoc[Drill holes]: for holes with the diameter of the drill, and for tapped threads.

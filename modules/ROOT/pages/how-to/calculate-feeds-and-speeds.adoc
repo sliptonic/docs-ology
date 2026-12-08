@@ -1,17 +1,58 @@
 = Calculate feeds and speeds
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/FeedsSpeeds
-:description: The reader uses the feeds and speeds calculator to get the spindle speed and the feed rate for a tool and a material.
+:description: Use the Suggest Feeds & Speeds dialog to set the Spindle Speed and the feeds of a Tool Controller for a Tool Bit and a material.
 
-This page is not written yet.
-
-Goal of the page: The reader uses the feeds and speeds calculator to get the spindle speed and the feed rate for a tool and a material.
+The _Suggest Feeds & Speeds_ dialog calculates the xref:reference/glossary.adoc#spindle-speed[Spindle Speed], the xref:reference/glossary.adoc#horizontal-feed[Horizontal Feed], and the xref:reference/glossary.adoc#vertical-feed[Vertical Feed] of a xref:reference/glossary.adoc#tool-controller[Tool Controller].
+It uses a xref:reference/glossary.adoc#preset[Preset] of the xref:reference/glossary.adoc#tool-bit[Tool Bit] and the material of the xref:reference/glossary.adoc#stock[Stock].
+xref:explanation/feeds-and-speeds.adoc[Feeds and speeds] tells how the values relate.
 
 == Before you start
 
+* Get the xref:reference/glossary.adoc#surface-speed[Surface Speed] and the xref:reference/glossary.adoc#chipload[Chipload] for the tool and the material, for example from the catalog of the tool.
+* Make sure that the *Diameter* and the *Flutes* of the Tool Bit are correct.
+
 == Steps
+
+Add a Preset to the Tool Bit in the library:
+
+. Select menu:CAM[Toolbit Library Manager].
+. Double-click the Tool Bit.
+. Open the _Feeds & Speeds_ tab.
+. Click btn:[Add preset].
+. Type the *Name* of the Preset.
+. Click btn:[Browse…] and select the material. For a Preset that applies to all materials, select *Generic (any material)*.
+. In *Op type*, select the type of cut, or `(any)`.
+. Type the *Surface speed* and the *Chipload (per tooth)*. The _Direct feed and speed_ group shows the result.
+. Optional: change the *Vert feed ratio*. The Vertical Feed is the Horizontal Feed multiplied by this ratio.
+. Click btn:[OK], then click btn:[OK] in the _Toolbit Parameter Editor_.
+
+Add the tool to the Job and apply the Preset:
+
+. Add the Tool Bit to the Job. See xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job].
+. In the Job task panel, open the _Setup_ tab and click btn:[Assign Material]. Select the same material as in the Preset.
+. Double-click the Tool Controller in the tree view.
+. Click the *Feeds and Speeds Wizard* button. The _Suggest Feeds & Speeds_ dialog opens.
+. In *Op type*, select the type of cut.
+. Optional: in *Apply preset*, select one Preset. `Auto (use resolver)` selects the Preset that agrees best.
+. Compare the _Current_ and the _Suggested_ values, and read the warnings.
+. Click btn:[Apply].
+. Click btn:[OK] in the task panel.
 
 == Result
 
+The Tool Controller has the suggested Spindle Speed, Horizontal Feed, and Vertical Feed.
+The dialog records where each value came from in the *Feed Speed Provenance* property.
+
+If the dialog shows `No suggestion available`, no Preset agrees with the material and the Op type.
+Add a Preset, or select *Generic (any material)* or `(any)` in the Preset.
+
+WARNING: Examine the suggested values before you cut. A wrong Diameter, Flutes, or Preset value gives a feed that can break the tool.
+
 == Related
+
+* xref:explanation/feeds-and-speeds.adoc[Feeds and speeds]
+* xref:reference/commands/tool-controller.adoc[Tool Controller]
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job]
+* xref:how-to/define-stock.adoc[Define the stock]

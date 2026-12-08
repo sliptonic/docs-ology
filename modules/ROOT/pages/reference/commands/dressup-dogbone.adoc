@@ -1,22 +1,37 @@
 = Dogbone
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_DressupDogbone
-:description: Dogbone.
+:description: The Dogbone dressup adds short moves into the inside corners of a Toolpath so that a square part fits into the cut.
 
 include::partial$generated/commands/dressup-dogbone.adoc[]
 
 == Description
 
-This section is not written yet.
+A round tool leaves a radius in each inside corner of a cut.
+The Dogbone command adds a xref:reference/glossary.adoc#dressup[Dressup] that adds a short move, a bone, into each inside corner of the xref:reference/glossary.adoc#toolpath[Toolpath].
+The bone removes the material in the corner, so that a part with square corners fits.
+The Dressup adds bones only at the corners that turn to the side that *Side* selects.
 
 == Usage
 
-This section is not written yet.
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Dogbone].
+. Double-click the new Dressup in the tree view to open the task panel.
+. Set the values and click btn:[OK].
 
 == Options
 
-This section is not written yet.
+The task panel _Dogbones_ has these controls:
+
+* *Style*: The shape of the bone. `Dogbone` takes the shortest move that cuts the corner. The `T-bone` styles extend in one direction until the corner is cut: `T-bone horizontal`, `T-bone vertical`, `T-bone long edge`, `T-bone short edge`.
+* *Side*: The side of the Toolpath where the Dressup adds bones, `Left` or `Right`. This also sets which corners get a bone.
+* *Incision*: How the Dressup calculates the length of a bone:
+** `adaptive`: The length agrees with the angle of the corner and the tool radius.
+** `fixed`: The length is the tool radius.
+** `custom`: The length is the value of *Length*. If *Length* is zero, the length is the tool radius.
+* *Length*: The length of each bone. Available only for the `custom` incision.
+* The list of bones: One line for each bone location, with the IDs of all bones at that location. Clear the check box of a bone to remove it.
 
 == Properties
 
@@ -24,8 +39,13 @@ include::partial$generated/properties/dressup-dogbone.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The Dressup sets *Side* from the base Operation. The value is `Right`, or `Left` if the *Side* of the Operation is `Inside`. A *Direction* of `CCW` changes the value to the opposite side.
+* If the list of bones is empty, *Side* is probably on the wrong side of the Toolpath.
+* With the `adaptive` incision, a *Custom* value above zero is the maximum length of a bone.
+* *Only Closed Profiles* adds bones only to the outer closed profiles. Use it for an Operation that makes several profiles, for example a pocket with a `ZigZagOffset` pattern.
+* If you add a Dogbone dressup to a Dogbone dressup, the second Dressup does not add the bones that the first one made. The task panel shows these bones in gray.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/square-inside-corners.adoc[Clear inside corners for a square fit]
+* xref:explanation/dressups.adoc[Dressups]

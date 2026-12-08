@@ -1,22 +1,31 @@
 = Fixture
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Fixture
-:description: Fixture.
+:description: The Fixture command adds an object to the operations of a Job that selects one work coordinate system (G54 to G59.9) in the G-code.
 
 include::partial$generated/commands/fixture.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Fixture* command adds a Fixture object to the Operations of the xref:reference/glossary.adoc#job[Job].
+The object writes the code of one xref:reference/glossary.adoc#fixture[Fixture], `G54` to `G59.9`, at its position in the sequence of the Operations.
+A Fixture is a work coordinate system on the control of the machine. It is not a device that holds the part.
+The command is in no menu and in no toolbar.
+To select the Fixtures of a whole Job, use the *Systems* list of the Job. See xref:how-to/set-the-origin.adoc[Set the origin and the fixtures].
 
 == Usage
 
-This section is not written yet.
+. Open the https://wiki.freecad.org/Python_console[Python console].
+. Enter `FreeCADGui.runCommand("CAM_Fixture")`.
+. Select the new object in the tree view.
+. In the property editor, set *Fixture*.
+
+The command is available when the document has a Job.
 
 == Options
 
-This section is not written yet.
+The command has no task panel.
 
 == Properties
 
@@ -24,8 +33,13 @@ include::partial$generated/properties/fixture.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The command sets *Active* to `true`. When *Active* is `false`, the object writes no code.
+* FreeCAD changes the label of the object to `Fixture` and the index of the Fixture in the list, for example `Fixture1` for `G55`.
+* The object does not move the Model and does not change the Toolpath of an Operation.
+* With several Jobs in the document, a dialog asks for the Job.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/set-the-origin.adoc[Set the origin and the fixtures]
+* xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
+* xref:reference/commands/job.adoc[New Job]

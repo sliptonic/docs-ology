@@ -1,31 +1,62 @@
 = Tool Controller
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_ToolController
-:description: Tool Controller.
+:description: Adds a Tool Controller to the active Job through the Toolbit Selector; the page also describes the Tool Controller editor.
 
 include::partial$generated/commands/tool-controller.adoc[]
 
 == Description
 
-This section is not written yet.
+A xref:reference/glossary.adoc#tool-controller[Tool Controller] connects one xref:reference/glossary.adoc#tool-bit[Tool Bit] to a tool number, a xref:reference/glossary.adoc#spindle-speed[Spindle Speed], and the feeds.
+Each xref:reference/glossary.adoc#operation[Operation] uses one Tool Controller.
+The Tool Controllers of a xref:reference/glossary.adoc#job[Job] are in its `Tools` group.
+The *Tool Controller* command opens the xref:reference/commands/tool-bit-dock.adoc[Add Toolbit] dialog for the selected Job.
+The command is available when a Job is selected, or when the document has one Job only.
 
 == Usage
 
-This section is not written yet.
+. Select the Job.
+. Run the command from the Python console: `FreeCADGui.runCommand("CAM_ToolController")`.
+. In the _Toolbit Selector_, select a Tool Bit and click btn:[Add to Job].
+
+To edit a Tool Controller, double-click it in the tree view.
+xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job] gives the usual procedure.
 
 == Options
 
-This section is not written yet.
+The Tool Controller editor has these controls:
+
+* _Controller Name / Tool Number_: the label of the Tool Controller and the tool number in the tool change command.
+* *Horizontal feed*: the xref:reference/glossary.adoc#horizontal-feed[Horizontal Feed].
+* *Vertical feed*: the xref:reference/glossary.adoc#vertical-feed[Vertical Feed].
+* *Lead-in feed* and *Lead-out feed*: the feed of the lead-in and lead-out moves.
+* *Ramp feed*: the feed of ramp and helical entry moves.
+* *No-Engagement feed*: the feed of moves where the Tool Bit does not touch the material and does not retract.
+* *Horizontal rapid* and *Vertical rapid*: the speeds of rapid moves.
+* _Spindle_: the direction (`Forward`, `Reverse`, or `None`) and the Spindle Speed in rpm.
+* *Feeds and Speeds Wizard* (icon button): opens the _Suggest Feeds & Speeds_ dialog. See xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds].
 
 == Properties
 
 include::partial$generated/properties/tool-controller.adoc[]
 
+The first time that you open the _Suggest Feeds & Speeds_ dialog, it adds two properties in the _Feeds & Speeds_ group.
+*Op Type Hint* keeps the operation type of the last suggestion.
+*Feed Speed Provenance* records the xref:reference/glossary.adoc#feed-speed-provenance[Feed/Speed Provenance] of each value that the dialog wrote.
+
 == Notes and limitations
 
-This section is not written yet.
+* A new Tool Controller sets *Lead In Feed*, *Lead Out Feed*, and *Ramp Feed* to the expression `HorizFeed`. A value that you type replaces the expression.
+* In a Job, *Horiz Rapid* and *Vert Rapid* get expressions to the xref:reference/glossary.adoc#setup-sheet[Setup Sheet] of the Job.
+* Two Tool Controllers of a Job can use one tool number only if they use the same Tool Bit. Else the editor shows `Tool Number In Use`.
+* The Toolpath of a Tool Controller is the tool change: `M6 T<number>`, then `M3` or `M4` with the Spindle Speed. The direction comes from the *Spindle Direction* of the Tool Bit. A probe never starts the spindle.
+* When you delete a Tool Controller, FreeCAD also deletes its Tool Bit if no other object uses it.
+* In the task panel of an Operation, the Tool Controller editor cannot change the tool number. A change there applies to each Operation that uses the Tool Controller.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job]
+* xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
+* xref:explanation/feeds-and-speeds.adoc[Feeds and speeds]

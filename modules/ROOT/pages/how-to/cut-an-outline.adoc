@@ -1,17 +1,70 @@
 = Cut the outline of a part
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Profile.py
-:description: The reader cuts around a part or around a hole with Profile, on the correct side and with the correct direction.
-
-This page is not written yet.
-
-Goal of the page: The reader cuts around a part or around a hole with Profile, on the correct side and with the correct direction.
+:description: Cut around a part or around a hole with Profile, on the correct side and in the correct direction.
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#stock[Stock] and a xref:reference/glossary.adoc#tool-controller[Tool Controller].
+See xref:how-to/create-a-job.adoc[Make a Job for a model] and xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job].
+* You know if you want climb or conventional milling.
+See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
+
 == Steps
+
+=== Cut around the full part
+
+. Make sure that nothing is selected in the 3D view.
+. Select menu:CAM[Profile].
+. On the _Heights_ page, check that *Final* is at or below the bottom of the part.
+. On the _Operation_ page, set *Direction*.
+With a `Forward` spindle, `CW` gives climb milling around the outside.
+. Click btn:[OK].
+
+With no xref:reference/glossary.adoc#base-geometry[Base Geometry], Profile cuts around the outside of each solid of the xref:reference/glossary.adoc#model[Model].
+The initial depths go from the top to the bottom of the Stock.
+
+=== Cut around a face or a hole
+
+. In the 3D view, select a horizontal face, for example the top face of the part.
+. Select menu:CAM[Profile].
+. On the _Operation_ page, set the options for the face:
+* *Process Perimeter*: cut around the outer edge of the face.
+* *Process holes*: also cut inside the holes of the face that are not round.
+* *Process circles*: also cut inside the round holes of the face.
+. Set *Cut side* to `Outside` for the outline of a part, or `Inside` for an opening.
+. Set *Direction*.
+. On the _Heights_ page, set *Final* to the bottom of the cut.
+For the top face of the part, the initial Final Depth is the height of the face.
+. Click btn:[OK].
+
+Profile cuts the holes of a face in the direction opposite to *Direction*.
+This gives the holes the same cut mode as the outline.
+
+=== Cut along edges
+
+. Select the edges in the 3D view.
+Each group of connected edges can be a closed loop or an open chain.
+. Select menu:CAM[Profile].
+. Set *Cut side*, *Direction*, and the depths.
+. Click btn:[OK].
+
+=== Leave material for a finishing pass
+
+. Set *Radial stock to leave* to the material that stays on the wall.
+. Optional: set *Finishing passes* to `1` and *Finishing offset* to the material for that pass.
 
 == Result
 
+The xref:reference/glossary.adoc#toolpath[Toolpath] goes around the geometry at a distance of the tool radius, on the side that *Cut side* selects.
+With *Use Compensation* cleared, the center of the tool follows the geometry.
+
+WARNING: Make sure the part stays attached to the Stock. Add tags with xref:how-to/hold-the-part-with-tags.adoc[Hold a part with tags], or the loose part can hit the tool.
+
 == Related
+
+* xref:reference/commands/profile.adoc[Profile]
+* xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights]
+* xref:how-to/enter-and-leave-the-material.adoc[Enter and leave the material smoothly]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]

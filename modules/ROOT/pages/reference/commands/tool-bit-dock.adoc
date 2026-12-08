@@ -1,29 +1,53 @@
 = Add Toolbit
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_ToolBitDock
-:description: Add Toolbit.
+:description: Opens the Toolbit Selector, which adds a Tool Controller to a Job for each selected Tool Bit of a library.
 
 include::partial$generated/commands/tool-bit-dock.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Add Toolbit…* command opens the _Toolbit Selector_ dialog.
+The dialog shows the xref:reference/glossary.adoc#tool-bit[Tool Bits] of a xref:reference/glossary.adoc#tool-library[Tool Library].
+For each Tool Bit that you add, the command makes a xref:reference/glossary.adoc#tool-controller[Tool Controller] in a xref:reference/glossary.adoc#job[Job].
+The Tool Controller gets the label `TC: <Tool Bit label>` and a copy of the Tool Bit.
+The document must contain a Job.
 
 == Usage
 
-This section is not written yet.
+. Select menu:CAM[Add Toolbit…], or click image:CAM_ToolTable.svg[Add Toolbit,16] on the _Tool Commands_ toolbar. The keyboard shortcut is kbd:[P] kbd:[T].
+. Select a library in the first list.
+. Select one or more Tool Bits.
+. Click btn:[Add to Job]. A double-click on a Tool Bit also adds it.
+. Click btn:[Close].
 
 == Options
 
-This section is not written yet.
+* Library list: the library to show. `All Tools` shows each Tool Bit of the asset folder.
+* `All Toolbit Types`: shows only the Tool Bits of one shape.
+* `Search toolbits...`: shows only the Tool Bits that agree with the text.
+* `Sort by Toolbit Number` or `Sort by Label`: sets the sequence of the list. A library only.
+* btn:[Open Library Editor]: opens the xref:reference/commands/tool-bit-library.adoc[Toolbit Library Manager].
+* btn:[Add to Job]: makes one Tool Controller for each selected Tool Bit. The button is available when a Tool Bit is selected and the document has a Job.
+* btn:[Close]: closes the dialog.
 
 == Properties
 
+This command makes Tool Controller objects.
+Their properties are on the xref:reference/commands/tool-controller.adoc[Tool Controller] page.
+
 == Notes and limitations
 
-This section is not written yet.
+* The tool number of the new Tool Controller is the number of the Tool Bit in the selected library.
+* The _Tool Number_ dialog asks for a number in two cases. The first case is a Tool Bit from `All Tools`, which has no number. The second case is a number that a different Tool Bit of the Job uses.
+* The number that the _Tool Number_ dialog proposes is the highest tool number of the Job plus one. btn:[Cancel] skips that Tool Bit.
+* If the document has more than one Job, a dialog asks for the Job.
+* If the document has no Job, the dialog shows `Create a Job first.`
+* The Tool Controller uses a copy of the Tool Bit. A later change in the library does not change the copy. See xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers].
 
 == Related
 
-This section is not written yet.
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job]
+* xref:reference/commands/tool-controller.adoc[Tool Controller]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]

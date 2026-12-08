@@ -1,29 +1,58 @@
 = Array
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Array
-:description: Array.
+:description: The Path Modification command Array adds copies of the Toolpaths of one or more Operations in a linear, polar, or point pattern.
 
 include::partial$generated/commands/array.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Array* command of the _Path Modification_ menu makes an Array object from one or more selected xref:reference/glossary.adoc#toolpath[Toolpaths]. The Array object repeats these Toolpaths in a pattern: linear, two-dimensional grid, polar, or at points of a shape. The Array keeps a link to its base Toolpaths and updates when they change.
+
+This page is about the Path Modification command `CAM_Array`. The xref:reference/commands/dressup-array.adoc[Array dressup] (`CAM_DressupArray`) is a different command: it is a xref:reference/glossary.adoc#dressup[Dressup] of one xref:reference/glossary.adoc#operation[Operation].
 
 == Usage
 
-This section is not written yet.
+. In the tree view, select one or more Operations.
+. Select menu:CAM[Path Modification > Array].
+. Select the Array object in the tree view.
+. In the property editor, set *Type* and the properties of the pattern.
+
+The command is also in the _Path Modification_ submenu of the context menu of an Operation.
 
 == Options
 
-This section is not written yet.
+The command has no task panel. Set the pattern in the property editor.
 
 == Properties
 
+The Array object has these properties:
+
+* *Active*: set to `false` to make no Toolpath.
+* *Base*: the Toolpaths to repeat.
+* *Type*: `Linear1D`, `Linear2D`, `Points`, or `Polar`. The property editor shows only the properties of the selected *Type*.
+* *Copies*: the number of copies in a `Linear1D` or `Polar` pattern.
+* *Offset*: the distance between the copies in a linear pattern.
+* *Copies X*, *Copies Y*: the number of copies in X and in Y in a `Linear2D` pattern.
+* *Swap Direction*: make the copies in X before the copies in Y in a `Linear2D` pattern.
+* *Angle*, *Centre*: the total angle and the center of rotation of a `Polar` pattern.
+* *Points Source*: the shapes or sub-elements that give the locations and angles of a `Points` pattern.
+* *Points Origin*: the shape that gives the base location and angle of a `Points` pattern.
+* *Points Sorting*: `Automatic` makes a short route through the points. `Manual` keeps the sequence of *Points Source*.
+* *Reverse Direction*: start from the farthest copy.
+* *Use Jitter*: move and turn each copy by a random value. *Jitter Magnitude*, *Jitter Angle*, and *Jitter Seed* set the random values.
+* *Cycle Time* (read-only): the estimated time of the Array.
+
 == Notes and limitations
 
-This section is not written yet.
+* All selected Toolpaths must use the same xref:reference/glossary.adoc#tool-controller[Tool Controller]. Their *Coolant Mode* must be `None`. If not, the command is not available.
+* The base Operations stay in the Job and cut the original location. The Array adds only the copies.
+* With *Type* `Polar` and *Angle* `360`, the last copy does not cut on top of the original.
+* With *Type* `Points`, an object with edges and no selected sub-element gives one copy. An object with only vertexes gives one copy at each vertex.
 
 == Related
 
-This section is not written yet.
+* xref:reference/commands/dressup-array.adoc[Array dressup]
+* xref:how-to/repeat-a-toolpath.adoc[Repeat a toolpath]
+* xref:reference/commands/operation-copy.adoc[Copy the Operation]

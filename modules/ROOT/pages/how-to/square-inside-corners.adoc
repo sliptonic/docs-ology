@@ -1,17 +1,37 @@
 = Clear inside corners for a square fit
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Dressup/DogboneII.py
-:description: The reader adds a Dogbone dressup so that a square part fits into a pocket.
+:description: Add a Dogbone dressup so that a part with square corners fits into a pocket or a slot.
 
-This page is not written yet.
-
-Goal of the page: The reader adds a Dogbone dressup so that a square part fits into a pocket.
+A round tool leaves a radius in each inside corner.
+A part with square corners then does not fit into the cut.
+The xref:reference/commands/dressup-dogbone.adoc[Dogbone] xref:reference/glossary.adoc#dressup[Dressup] adds a short move into each inside corner and removes that material.
 
 == Before you start
 
+* You have an xref:reference/glossary.adoc#operation[Operation] that cuts the opening, for example a xref:reference/commands/profile.adoc[Profile] or a xref:reference/commands/pocket-shape.adoc[Pocket Shape].
+
 == Steps
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Dogbone].
+. Double-click the new Dressup in the tree view.
++
+The task panel _Dogbones_ opens. The list shows one line for each corner that gets a bone, and the 3D view shows a marker at each bone.
+. If the list is empty, change *Side* to the other value.
+. Select a *Style*. `Dogbone` takes the shortest move into the corner. A `T-bone` style extends in one direction until it cuts the corner, for example along the longer edge.
+. Keep *Incision* at `adaptive` to make each bone as long as the corner needs.
+. Clear the check box of each corner that must keep its radius.
+. Click btn:[OK].
 
 == Result
 
+The xref:reference/glossary.adoc#toolpath[Toolpath] has a short move into each selected inside corner.
+The cut has a small round relief at each corner, and a part with square corners fits.
+
 == Related
+
+* xref:reference/commands/dressup-dogbone.adoc[Dogbone]
+* xref:how-to/clear-a-pocket.adoc[Clear a pocket]
+* xref:explanation/dressups.adoc[Dressups]

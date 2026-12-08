@@ -1,17 +1,57 @@
 = Import and export tool libraries
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/library, Path/Tool/assets
-:description: The reader moves a tool library between FreeCAD and a different program or a different computer.
+:description: Move a Tool Library and its Tool Bits to a different computer, or export a tool table for LinuxCNC.
 
-This page is not written yet.
-
-Goal of the page: The reader moves a tool library between FreeCAD and a different program or a different computer.
+A xref:reference/glossary.adoc#tool-library[Tool Library] file (`.fctl`) contains the tool numbers and the IDs of its xref:reference/glossary.adoc#tool-bit[Tool Bits].
+It does not contain the Tool Bits.
+Each Tool Bit is a separate `.fctb` file.
+To move a library, move the library file and the Tool Bit files together.
 
 == Before you start
 
+* Find the asset folder of FreeCAD. Its path is in menu:Edit[Preferences > CAM > Assets], in the _Asset Location_ group.
+* The asset folder contains the folder `Tools` with the subfolders `Library`, `Bit`, and `Shape`.
+
 == Steps
+
+To export a library for a different FreeCAD:
+
+. Make a folder for the transfer, for example `transfer`, with the subfolders `Library` and `Bit`.
+. Select menu:CAM[Toolbit Library Manager].
+. Select the library in the left list.
+. Click *Exports the library*.
+. Select the file type `FreeCAD Tool Library` and save the file in `transfer/Library`.
+. Close the _Library Manager_.
+. Copy the files of the folder `Tools/Bit` of the asset folder into `transfer/Bit`. The file names are the IDs of the Tool Bits. Do not change them.
+
+To import the library on the other computer:
+
+. Select menu:CAM[Toolbit Library Manager].
+. Click *Imports a library*.
+. Select the `.fctl` file in `transfer/Library`.
+. If the _Import External Toolbits_ dialog opens, click btn:[Yes]. FreeCAD copies the Tool Bits from `transfer/Bit` into its asset folder.
+
+To export a tool table for LinuxCNC:
+
+. Select the library in the left list.
+. Click *Exports the library*.
+. Select the file type `LinuxCNC Tool Table` and save the file as `.tbl`.
+
+To use one set of tools on more than one computer, you can also copy the complete `Tools` folder.
+Or set the same asset folder in the preferences of each computer.
 
 == Result
 
+The imported library is in the left list of the _Library Manager_, with the tool numbers of the original.
+The `.tbl` file has one line for each Tool Bit: the tool number, the diameter, and the label as a comment.
+
+If a Tool Bit of the library is not in the asset folder and not in the `Bit` folder, FreeCAD does not import the library.
+
 == Related
+
+* xref:reference/commands/tool-bit-library.adoc[Toolbit Library Manager]
+* xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries]
+* xref:reference/files.adoc[Files and folders]
+* xref:reference/preferences.adoc[Preferences]

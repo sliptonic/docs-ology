@@ -1,29 +1,38 @@
 = Start Point
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_SetStartPoint
-:description: Start Point.
+:description: Start Point Selection sets the start point of an Operation to a point that you click in the 3D view.
 
 include::partial$generated/commands/start-point.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Start Point Selection* command sets the start point of one xref:reference/glossary.adoc#operation[Operation]. You click a point in the 3D view. The command writes the X and Y of the point to the *Start Point* property of the Operation. It sets the Z of *Start Point* to the *Clearance Height* of the Operation, and sets *Use Start Point* to `true`.
+
+The command is only in the context menu of the tree view. It is available for an Operation that has a *Start Point* property: xref:reference/commands/profile.adoc[Profile], xref:reference/commands/pocket-shape.adoc[Pocket Shape], xref:reference/commands/pocket-3d.adoc[3D Pocket], xref:reference/commands/slot.adoc[Slot], xref:reference/commands/surface.adoc[3D Surface], and xref:reference/commands/waterline.adoc[Waterline].
 
 == Usage
 
-This section is not written yet.
+. In the tree view, right-click one Operation.
+. Select menu:Start Point Selection[] in the context menu.
+. In the 3D view, click the start point.
 
 == Options
 
-This section is not written yet.
+The command has no task panel. It uses the snap tools of the https://wiki.freecad.org/Draft_Snap[Draft Snap] system to pick the point.
 
 == Properties
 
+This command makes no object. It changes the *Start Point* and *Use Start Point* properties of the Operation.
+
 == Notes and limitations
 
-This section is not written yet.
+* The report view shows the coordinates of the new start point.
+* The task panels of Profile and Pocket Shape also have a *Use start point* checkbox and a btn:[…] button to pick the point.
+* To use the start point no more, set *Use Start Point* to `false`.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/order-operations.adoc[Change the order of the operations]
+* xref:reference/commands/profile.adoc[Profile]

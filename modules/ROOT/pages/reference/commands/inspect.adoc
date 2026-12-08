@@ -1,29 +1,57 @@
 = Inspect
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Inspect
-:description: Inspect.
+:description: The Inspect Toolpath command shows the commands of the Toolpath of one Operation and marks the selected commands in the 3D view.
 
 include::partial$generated/commands/inspect.adoc[]
 
 == Description
 
-This section is not written yet.
+The image:CAM_Inspect.svg[Inspect Toolpath,16] *Inspect Toolpath* command opens the _CAM Inspect_ dialog for one xref:reference/glossary.adoc#operation[Operation] or xref:reference/glossary.adoc#dressup[Dressup].
+The dialog shows the commands of its xref:reference/glossary.adoc#toolpath[Toolpath] with line numbers. You cannot change the commands.
+When you select lines, the 3D view shows their moves in the highlight color.
+The commands are the commands of the Operation, not the G-code of the xref:reference/glossary.adoc#post-processor[Post-Processor].
+The command is available when the selected object has a Toolpath with one or more commands.
 
 == Usage
 
-This section is not written yet.
+. Select one Operation or one Dressup in the https://wiki.freecad.org/Tree_view[Tree view].
+. Select menu:CAM[Inspect Toolpath], or press kbd:[P] then kbd:[I]. The dialog opens.
+. Select one or more lines.
+. Click btn:[Close].
+
+The context menu of one Operation in the Tree view also has the command.
 
 == Options
 
-This section is not written yet.
+* *Raw*: shows the commands as the Operation keeps them. The values are not rounded, the units are millimeters and millimeters per second, and the xref:reference/glossary.adoc#placement[Placement] of the Operation is not applied.
+* *Show tool*: shows the xref:reference/glossary.adoc#tool-bit[Tool Bit] at the end point of the line that has the cursor. The label of the Tool Bit follows the text `Show tool:`.
+* btn:[Close]: closes the dialog.
+
+When *Raw* is clear, the dialog shows the commands in the coordinates of the xref:reference/glossary.adoc#job[Job]. The values are rounded, and feeds are per minute.
+The units come from the output settings of the xref:reference/glossary.adoc#machine[Machine] of the Job. When the Job has no Machine, the units come from the unit schema of FreeCAD.
+The text below the commands gives the current units.
+
+The tooltip of the commands gives data about the Operation. It gives the number of commands, the length of the Toolpath, the cycle time, the xref:reference/glossary.adoc#tool-controller[Tool Controller], and the tool.
+When you select text in 50 lines or less and *Raw* is clear, the tooltip shows the selected commands. Else, it also gives the number of selected lines and the length of their moves.
 
 == Properties
 
+This command makes no object.
+
 == Notes and limitations
 
-This section is not written yet.
+* The command needs exactly one selected object. Else the Report view shows `Select exactly one path object`.
+* A Job has no commands of its own. Inspect its Operations.
+* An inactive Operation has only the command `(inactive operation)`.
+* The *Path highlight color* on the CAM _GUI_ preferences page sets the highlight color.
+* With *Show tool* set, the Tool Bit points along the xref:reference/glossary.adoc#tool-axis[Tool Axis] of the Operation.
+* Above 1000 lines, the dialog shows the commands with no syntax colors. The parameter `MaxHighlighterSize` sets this limit.
+* The dialog keeps its size and its location for the next time.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/inspect-the-g-code.adoc[Inspect the commands of an operation]
+* xref:reference/commands/simulator.adoc[CAM Simulator]
+* xref:reference/g-code.adoc[Path commands and G-code]

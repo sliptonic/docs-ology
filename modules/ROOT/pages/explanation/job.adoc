@@ -1,13 +1,68 @@
 = The Job, the model, and the stock
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py, Path/Main/Stock.py, Roadmap/ADR/ADR-000.md
-:description: The reader knows what a Job holds, why the model in a Job is a clone, and how the stock limits the toolpaths.
-
-This page is not written yet.
-
-Goal of the page: The reader knows what a Job holds, why the model in a Job is a clone, and how the stock limits the toolpaths.
+:description: What a Job holds, why the model in a Job is a clone, and what the stock does and does not do to the toolpaths.
 
 == Overview
 
+A xref:reference/glossary.adoc#job[Job] is the CAM object of one machining project.
+Each CAM object of the project is below the Job in the tree view:
+
+* _Operations_: the xref:reference/glossary.adoc#operation[Operations], in the sequence of the output.
+* _Model_: the xref:reference/glossary.adoc#job-model-group[Job Model Group], with a clone of each xref:reference/glossary.adoc#model[Model].
+* _Stock_: the xref:reference/glossary.adoc#stock[Stock].
+* _SetupSheet_: the xref:reference/glossary.adoc#setup-sheet[Setup Sheet], with the default values for new Operations.
+* _Tools_: the xref:reference/glossary.adoc#tool-controller[Tool Controllers].
+* _Workplanes_: the xref:reference/glossary.adoc#work-plane[Work Planes].
+
+The Job also keeps the output settings: the xref:reference/glossary.adoc#machine[Machine] or the post-processor, the output file, and the xref:reference/glossary.adoc#fixture[Fixtures].
+When you delete the Job, FreeCAD deletes all these objects. The original model stays.
+
+A document can have more than one Job. Each Job is independent, with its own Stock, tools, and output.
+
+== Why the model is a clone
+
+The Job does not use your object directly. It makes a xref:reference/glossary.adoc#resource-clone[Resource Clone] of it, a Draft clone with the label `Model-` and the label of the object.
+The clone has these advantages:
+
+* The Job can move and turn the clone in the Stock. The original object stays where your design puts it.
+* A change of the original design goes to the clone, and the Operations calculate their Toolpaths again.
+* One object can give several clones, for several copies of a part in one Job.
+* Several Jobs can use one object, each Job with the part in a different position.
+
+The Operations and the Work Planes link to the faces and edges of the clone, not of the original.
+When you edit the Job, the 3D view shows the clone and hides the original.
+
+== What the stock does
+
+The Stock is the material before the first cut. It has one of four types:
+
+* An extended bounding box of the Models.
+* A box.
+* A cylinder.
+* A clone of a solid of the document.
+
+The Stock gives the default heights of a new Operation:
+
+* The start depth is the top of the Stock.
+* The safe height is 3 mm above the Stock, and the clearance height is 5 mm above it. The Setup Sheet keeps these offsets.
+
+Some Operations, for example a facing Operation, use the size of the Stock to find the material to remove.
+The CAM Simulator removes material from the Stock.
+
+== What the stock does not do
+
+The Stock is not a limit. FreeCAD does not trim a Toolpath to the Stock, and the tool can move outside it.
+A Stock that is too small does not stop a cut into air or into the fixture.
+To keep a Toolpath inside a region, use the Boundary dressup.
+To find a collision, simulate the Job and run the checks.
+
 == Related
+
+* xref:reference/commands/job.adoc[New Job]
+* xref:how-to/define-stock.adoc[Define the stock]
+* xref:how-to/several-models.adoc[Machine several models in one Job]
+* xref:how-to/limit-a-toolpath.adoc[Limit a toolpath to a region]
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

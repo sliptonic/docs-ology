@@ -1,17 +1,57 @@
 = Probe a surface and correct the height
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Probe.py, Path/Dressup/Gui/ZCorrect.py
-:description: The reader probes an uneven surface with Probe and corrects the Z values of a toolpath with Z Depth Correction.
+:description: Measure an uneven surface with a Probe operation, then correct the Z values of a Toolpath with the Z Depth Correction dressup.
 
-This page is not written yet.
-
-Goal of the page: The reader probes an uneven surface with Probe and corrects the Z values of a toolpath with Z Depth Correction.
+Use this procedure when the top of the xref:reference/glossary.adoc#stock[Stock] is not parallel to the machine table, for example a bent circuit board. A xref:reference/commands/probe.adoc[Probe] xref:reference/glossary.adoc#operation[Operation] measures the surface. The xref:reference/commands/dressup-z-correct.adoc[Z Depth Correction] xref:reference/glossary.adoc#dressup[Dressup] then changes the Z values of a xref:reference/glossary.adoc#toolpath[Toolpath] to follow the surface.
 
 == Before you start
 
+* A xref:reference/glossary.adoc#job[Job] with the Operation to correct. Its xref:reference/glossary.adoc#work-plane[Work Plane] must be parallel to the machine table.
+* A xref:reference/glossary.adoc#tool-controller[Tool Controller] with a xref:reference/glossary.adoc#tool-bit[Tool Bit] of the `Probe` shape. See xref:how-to/add-a-tool-controller.adoc[Add a Tool Controller].
+* A machine controller that supports `G38.2` and can write the probe points to a file.
+
 == Steps
+
+=== Make the probe program
+
+. Select menu:CAM[Supplemental Commands > Probe].
+. In _Probe grid points_, set the number of points in *X* and *Y*.
+. In _Probe_, set *X offset* and *Y offset* if the probe is not on the axis of the spindle.
+. In _Output_, set the *File name* of the probe points.
+. On the _Tool Controller_ page, select the Tool Controller with the probe.
+. On the _Heights_ page, set *Final* below the lowest point of the surface.
+. Click btn:[OK].
+. Post-process the Probe Operation. See xref:how-to/post-process-a-job.adoc[Post-process a Job].
+
+=== Probe the surface
+
+. Set the Z zero of the machine. Use the same Z zero when you cut.
+. Run the probe program on the machine.
+. Copy the probe file to your computer.
+
+The file must have one point on each line. The first three numbers of a line are X, Y, and Z.
+
+=== Correct the Toolpath
+
+. In the tree view, select the Operation to correct.
+. Select menu:CAM[Path Dressup > Z Depth Correction].
+. In *File Name*, select the probe file with the btn:[…] button.
+. Click btn:[OK].
+
+Make the Probe Operation inactive before you post-process the Job for the cut. See xref:reference/commands/toggle-operation.adoc[Toggle Operation].
 
 == Result
 
+The Z Depth Correction Dressup is in the tree view, and the Operation is below it. The Dressup adds the measured Z at each X and Y to the Z of the Toolpath.
+
+If a point of the Toolpath is outside the probed area, the Dressup does not change the Toolpath. The report view shows a warning with that point. Make sure that the probed area covers all of the Toolpath.
+
+WARNING: Look at the corrected Toolpath in the simulator before you cut. A wrong probe file or a different Z zero moves the tool into the part.
+
 == Related
+
+* xref:reference/commands/probe.adoc[Probe]
+* xref:reference/commands/dressup-z-correct.adoc[Z Depth Correction]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]

@@ -1,22 +1,45 @@
 = 3D Surface
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Surface
-:description: 3D Surface.
+:description: 3D Surface moves the tool over the 3D shape of a Model along a pattern of lines or curves, to finish the surface.
 
 include::partial$generated/commands/surface.adoc[]
 
 == Description
 
-This section is not written yet.
+3D Surface makes an xref:reference/glossary.adoc#operation[Operation] that moves the tool over the 3D surface of the xref:reference/glossary.adoc#model[Model].
+The Operation drops the tool onto a triangle mesh of the Model at each sample point of a pattern.
+It is a finishing Operation: rough the part first, for example with xref:reference/commands/adaptive.adoc[Adaptive].
+The Operation can use the full Model or selected faces.
+The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
 
 == Usage
 
-This section is not written yet.
+. Optional: select faces of the Model in the 3D view.
+. Select menu:CAM[3D Surface].
+. Set the options on the _Operation_ page of the task panel.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+The _Operation_ page has these controls:
+
+* *Bounding box*: the boundary of the Operation: `BaseBoundBox` (the Model) or `Stock`.
+* *Scan type*: `Planar` scans the surface from above. `Rotational` scans around a fourth axis.
+* *Layer mode*: `Single-pass` cuts at the surface. `Multi-pass` cuts in layers down to the surface.
+* *Cut pattern*: the pattern of the passes: `Line`, `ZigZag`, `Circular`, `CircularZigZag`, `Offset`, or `Spiral`. `Planar` scan only.
+* *Profile edges*: add a profile around the selection: `None`, `Only`, `First`, or `Last`. `Planar` scan only.
+* *Avoid last X faces*: the number of faces at the end of the Base Geometry list that the tool does not cut. `Planar` scan only.
+* *Bounding box extra offset X, Y*: extra distance added to the boundary. `Rotational` scan only.
+* *Drop cutter direction*: the axis that the scan lines are parallel to. `Rotational` scan only.
+* *Depth offset*: the distance in Z between the Toolpath and the surface.
+* *Step over*: the distance between two passes, in percent of the tool diameter.
+* *Sample interval*: the distance between two sample points. A smaller value gives more accuracy and a longer calculation.
+* *Use start point*: start at the *Start Point*.
+* *Optimize linear paths*: remove the points that are on a straight line from the G-code.
+* *Boundary enforcement*: keep the tool in the boundary of the Model or of the selected faces.
+* *Optimize stepover transitions*: optimize the moves between the passes and the breaks in a pass.
 
 == Properties
 
@@ -24,8 +47,15 @@ include::partial$generated/properties/surface.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The *Scan type* `Rotational` is xref:reference/glossary.adoc#deprecated[deprecated]. Use xref:reference/commands/rotary-surface.adoc[Rotary Surface].
+* OpenCamLib accepts these xref:reference/glossary.adoc#tool-bit[Tool Bit] shapes only: end mill, ball end, bull nose, drill, engraver, and V-bit. With another shape, the Operation stops with an error.
+* The Operation accepts a mesh object as a Model.
+* When the *Geometry Tolerance* of the Job is 0, the Operation sets *Linear Deflection* to 0.001 mm and writes a warning.
+* A large Model or a small *Sample interval* makes a long calculation.
+* xref:reference/commands/planar-surface.adoc[Planar Surface] is a newer Operation that does the work of 3D Surface and of Waterline.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface]
+* xref:tutorials/3d-part.adoc[Machine a 3D shape]
+* xref:reference/commands/waterline.adoc[Waterline]

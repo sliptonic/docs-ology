@@ -1,22 +1,36 @@
 = Deburr
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Deburr
-:description: Deburr.
+:description: Deburr cuts a chamfer of a given width along edges or around faces.
 
 include::partial$generated/commands/deburr.adoc[]
 
 == Description
 
-This section is not written yet.
+Deburr makes an xref:reference/glossary.adoc#operation[Operation] that cuts a chamfer or breaks an edge.
+The xref:reference/glossary.adoc#base-geometry[Base Geometry] is edges, or faces of a xref:reference/glossary.adoc#model[Model].
+For a flat face, the Toolpath goes around all edges of the face. For an angled face, it follows the top edge of the face.
+Deburr calculates the depth and the side from the chamfer width and the xref:reference/glossary.adoc#tool-bit[Tool Bit].
+Use a Tool Bit of the `Chamfer` or `VBit` shape for a chamfer. An end mill cuts a step of width *W* and depth *h*.
 
 == Usage
 
-This section is not written yet.
+. Select the edges or the faces in the 3D view.
+. Select menu:CAM[Deburr].
+. On the _Operation_ tab, set *W =* and *h =*.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+_Operation_ tab:
+
+* *Direction*: `CW` or `CCW`, the direction of the Toolpath.
+* *W =*: the width of the chamfer.
+* *h =*: the extra depth of the tool below the chamfer. It keeps the tip of the tool in the material.
+* The diagram shows *W* and *h* on the chamfer.
+
+The _Heights_ tab has no *Start* and *Final* depths for Deburr.
 
 == Properties
 
@@ -24,8 +38,17 @@ include::partial$generated/properties/deburr.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* With an angled Tool Bit, the depth is *W* divided by the tangent of half the *Cutting Edge Angle*, plus *h*.
+* The distance from the Toolpath to the edge is the radius of the tip (*Tip Diameter*), plus the part of *h* that widens the cut.
+* A Tool Bit without a *Cutting Edge Angle* is used as an end mill. FreeCAD writes a note in the report view.
+* Deburr finds the side of the material for each line. *Side* is a calculated property.
+* Deburr accepts only geometry of the Models of the xref:reference/glossary.adoc#job[Job].
+* *Step Down* is `0` when you make the Operation: one pass. A larger value cuts the chamfer in more passes.
+* *Entry Point* is the number of the segment where the Toolpath starts.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/engrave-and-chamfer.adoc[Engrave text and chamfer edges]
+* xref:tutorials/holes.adoc[Drill holes and chamfer the edges]
+* xref:reference/commands/engrave.adoc[Engrave]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]

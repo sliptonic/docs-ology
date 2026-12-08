@@ -1,17 +1,48 @@
 = Make a tool bit
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/toolbit, Path/Tool/shape
-:description: The reader makes a tool bit from a shape, sets its dimensions, and saves it.
+:description: Make a Tool Bit from a Tool Shape, set its dimensions, and save it in a Tool Library.
 
-This page is not written yet.
-
-Goal of the page: The reader makes a tool bit from a shape, sets its dimensions, and saves it.
+A xref:reference/glossary.adoc#tool-bit[Tool Bit] gets its form from a xref:reference/glossary.adoc#tool-shape[Tool Shape].
+You set the dimensions of the shape for your tool.
+xref:reference/tool-shapes.adoc[Tool bit shapes] lists the shapes and their parameters.
 
 == Before you start
 
+* Make or select the xref:reference/glossary.adoc#tool-library[Tool Library] for the Tool Bit. See xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries].
+* Measure the tool: diameter, cutting edge height, overall length, shank diameter, and number of flutes.
+
 == Steps
+
+. Select menu:CAM[Toolbit Library Manager].
+. In the left list, select the library.
+. Click the *Adds a toolbit* button.
+. In the _Toolbit Shape Selection_ dialog, click the shape of the tool. The _Toolbit Parameter Editor_ opens.
+. On the _Toolbit_ tab, type the *Label*.
+. If the *Toolbit Type* list is available, select the type.
+. Make sure that *Tool Number* is the number for your tool changer.
+. In _Properties_, type the dimensions of the _Shape_ group. Move the pointer on a dimension in the drawing to find its property.
+. In the _Attributes_ group, set *Material*, *Spindle Direction*, and *Units*.
+. Optional: type the *Chipload* of the tool.
+. Optional: on the _Feeds & Speeds_ tab, add a xref:reference/glossary.adoc#preset[Preset]. See xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds].
+. Click btn:[OK].
+
+To change a Tool Bit later, double-click it in the list of the _Library Manager_.
+To copy a Tool Bit and change only some values, right-click it and select *Duplicate*.
 
 == Result
 
+The Tool Bit is in the list of the library with its tool number.
+FreeCAD saves it as a `.fctb` file in the asset folder.
+The Tool Bit is available in the xref:reference/commands/tool-bit-dock.adoc[Add Toolbit] dialog.
+
+If you selected `All Toolbits` in step 2, the Tool Bit is in no library.
+Copy it into a library with kbd:[Ctrl+C] and kbd:[Ctrl+V].
+
 == Related
+
+* xref:reference/tool-shapes.adoc[Tool bit shapes]
+* xref:reference/commands/tool-bit-library.adoc[Toolbit Library Manager]
+* xref:reference/commands/tool-bit-create.adoc[New Toolbit]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]

@@ -1,17 +1,49 @@
 = Check a Job before you cut
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Sanity
-:description: The reader runs Quick Validate and Sanity Check, and reads the report.
+:description: Run Quick Validate and Sanity Check on a Job, read the Squawks, and correct the Job before you cut.
 
-This page is not written yet.
-
-Goal of the page: The reader runs Quick Validate and Sanity Check, and reads the report.
+A xref:reference/glossary.adoc#sanity-check[Sanity Check] examines a xref:reference/glossary.adoc#job[Job] and gives findings, the xref:reference/glossary.adoc#squawk[Squawks].
+xref:reference/commands/quick-validate.adoc[Quick Validate] lists the Squawks in the Report view.
+xref:reference/commands/sanity-check.adoc[Sanity Check] writes a full HTML report.
+The two commands do not change the Job.
 
 == Before you start
 
+* You have a Job with xref:reference/glossary.adoc#tool-controller[Tool Controllers] and xref:reference/glossary.adoc#operation[Operations].
+* Open the https://wiki.freecad.org/Report_view[Report view].
+
 == Steps
+
+. Select the Job in the Tree view.
+. Select menu:CAM[Quick Validate]. The Report view shows the result.
+. Read each Squawk line. The line starts with the type of the Squawk.
+. Correct each `WARNING` and each `CAUTION`. These types are critical.
+. Read each `NOTE` and each `TIP`, and decide if a change is necessary.
+. Select menu:CAM[Quick Validate] again. Do this until the Report view shows `Quick Validate: No issues found.`, or until all the Squawks that stay are acceptable.
+. Select menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
+. Enter a file name and click btn:[Save]. The report opens in the web browser.
+. In the report, read the _Squawks_ section.
+. Read the _Run Summary_ section. Make sure that the lowest Z and the highest Z of each Operation agree with the part and the Stock.
+. Read the _Tool Data_ section. Make sure that each tool number has the correct xref:reference/glossary.adoc#tool-bit[Tool Bit], feed, and spindle speed.
+
+These are frequent Squawks and their corrections:
+
+* `Tool Controller '...' has no feedrate` or `has no spindlespeed`: set the feeds and the spindle speed of the Tool Controller.
+* `Tool Controller '...' is not used`: delete the Tool Controller, or select it in an Operation.
+* `Tool number ... used by multiple tools`: give one of the Tool Controllers a different tool number.
+* `Consider Specifying the Stock Material`: click btn:[Assign Material] on the _Setup_ tab of the Job.
 
 == Result
 
+Quick Validate shows no critical Squawk, and you have an HTML report of the Job.
+Quick Validate also gives the Squawks of the xref:reference/glossary.adoc#post-processor[Post-Processor] and the xref:reference/glossary.adoc#machine[Machine]. The HTML report does not give them.
+
 == Related
+
+* xref:reference/commands/quick-validate.adoc[Quick Validate]
+* xref:reference/commands/sanity-check.adoc[Sanity Check]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:how-to/make-a-setup-sheet.adoc[Make a setup sheet for the operator]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]

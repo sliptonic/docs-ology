@@ -1,17 +1,39 @@
 = Inspect the commands of an operation
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Gui/Inspect.py
-:description: The reader looks at the path commands of an operation and selects a command to see its position in the 3D view.
+:description: Read the path commands of an Operation and select a command to see where its move is in the 3D view.
 
-This page is not written yet.
-
-Goal of the page: The reader looks at the path commands of an operation and selects a command to see its position in the 3D view.
+Use xref:reference/commands/inspect.adoc[Inspect Toolpath] to read the commands of the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation].
+These commands are not the final G-code. The xref:reference/glossary.adoc#post-processor[Post-Processor] makes the G-code from them.
 
 == Before you start
 
+* You have an Operation, or a xref:reference/glossary.adoc#dressup[Dressup], that has a Toolpath.
+
 == Steps
+
+. Select the Operation in the Tree view.
+. Right-click the Operation and select *Inspect Toolpath*. The _CAM Inspect_ dialog opens.
+. Read the text below the commands. It gives the units of the values.
+. Click a line. The 3D view shows the move of that line in the highlight color.
+. Drag across more lines. The 3D view shows all their moves.
+. Put the pointer on the commands. The tooltip shows the selected commands. Above 50 selected lines, it gives their number and the length of their moves.
+. Set *Show tool*. The 3D view shows the xref:reference/glossary.adoc#tool-bit[Tool Bit] at the end point of the line that has the cursor.
+. Move the cursor with the arrow keys. The Tool Bit moves with the cursor.
+. Set *Raw* to see the commands as the Operation keeps them, in millimeters and not rounded.
+. Click btn:[Close].
+
+NOTE: For an Operation on a xref:reference/glossary.adoc#work-plane[Work Plane], *Raw* shows the commands in the coordinates of the Work Plane.
 
 == Result
 
+You know the command, and the line number, of each move that you selected.
+The dialog keeps its size and its location for the next time.
+
 == Related
+
+* xref:reference/commands/inspect.adoc[Inspect]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:reference/g-code.adoc[Path commands and G-code]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]

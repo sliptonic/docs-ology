@@ -1,17 +1,37 @@
 = Cut with a drag knife
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Dressup/Gui/DragKnife.py
-:description: The reader adds the Drag Knife dressup so that the blade turns correctly at each corner.
+:description: Add the Drag Knife dressup so that the blade turns correctly at each corner.
 
-This page is not written yet.
-
-Goal of the page: The reader adds the Drag Knife dressup so that the blade turns correctly at each corner.
+The blade of a drag knife turns freely, and its point trails behind the center of the spindle.
+At a sharp corner, the blade must turn before it cuts in the new direction.
+The xref:reference/commands/dressup-drag-knife.adoc[Drag Knife] xref:reference/glossary.adoc#dressup[Dressup] adds the moves that turn the blade at each corner.
 
 == Before you start
 
+* You have an xref:reference/glossary.adoc#operation[Operation] that cuts the outline at the depth of the cut, for example a xref:reference/commands/profile.adoc[Profile] or an xref:reference/commands/engrave.adoc[Engrave].
+* You know the distance from the center of the knife holder to the point of the blade.
+
 == Steps
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Drag Knife].
+. In the task panel, set *Offset distance* to the distance from the center to the point of the blade.
+. Set *Pivot height*. This is the Z height to which the blade lifts when it turns at a corner.
+. Set *Filter Angle*. Corners with a smaller angle get no turn move.
+. Click btn:[OK].
 
 == Result
 
+At each corner, the xref:reference/glossary.adoc#toolpath[Toolpath] continues past the corner by the *Offset distance*.
+Then the blade lifts to the *Pivot height*, turns with an arc to the new direction, and goes down to the cut depth again.
+At the end of each cut, the Toolpath continues by the *Offset distance*.
+
+NOTE: *Pivot height* is a Z coordinate, not a distance above the cut.
+
 == Related
+
+* xref:reference/commands/dressup-drag-knife.adoc[Drag Knife]
+* xref:how-to/cut-an-outline.adoc[Cut the outline of a part]
+* xref:explanation/dressups.adoc[Dressups]

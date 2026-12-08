@@ -1,22 +1,43 @@
 = Slot
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Slot
-:description: Slot.
+:description: Slot makes a toolpath for a single slot of one tool width, along an edge, between two features, or between two custom points.
 
 include::partial$generated/commands/slot.adoc[]
 
 == Description
 
-This section is not written yet.
+Slot makes an xref:reference/glossary.adoc#operation[Operation] that moves the center of the tool along one straight line or one arc, level by level.
+The width of the slot is the diameter of the xref:reference/glossary.adoc#tool-bit[Tool Bit].
+The line comes from one or two features of one object of the xref:reference/glossary.adoc#base-geometry[Base Geometry]: vertices, edges, or faces.
+With no Base Geometry, the line goes from *Custom Point1* to *Custom Point2*.
 
 == Usage
 
-This section is not written yet.
+. Select one or two features of the xref:reference/glossary.adoc#model[Model] in the 3D view.
+. Select menu:CAM[Slot] or click image:CAM_Slot.svg[Slot,16].
+. If the document has more than one xref:reference/glossary.adoc#job[Job], select the Job.
+. Set the options and the depths.
+. Click btn:[OK].
+
+See xref:how-to/cut-slots.adoc[Cut a slot].
 
 == Options
 
-This section is not written yet.
+The task panel has the _Base Geometry_, _Heights_, _Tool Controller_, and _Operation_ pages.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
+The _Operation_ page has these controls:
+
+* *Start feature reference*: the point on the first feature. With one feature, the label is *Reference* and the values depend on the type of the feature, for example `Long Edge` and `Short Edge` for a face.
+* *End Feature Reference*: the point on the second feature: `Center of Mass`, `Center of Bounding Box`, `Lowest Point`, `Highest Point`, or `Vertex`.
+* *Extend path start*: make the slot longer at its start. A negative value makes it shorter.
+* *Extend Path End*: make the slot longer at its end. A negative value makes it shorter.
+* *Layer mode*: `Bidirectional` cuts each level in the opposite direction. `Directional` goes back to the start at the Safe Height before each level.
+* *Path orientation*: `Start to end` goes from the first feature to the second. `Perpendicular` goes across them. Available only with Base Geometry.
+* *Reverse cut direction*: cut from the end to the start.
+
+With no Base Geometry, the page shows that the Operation uses the custom points of the property editor.
 
 == Properties
 
@@ -24,8 +45,17 @@ include::partial$generated/properties/slot.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* Slot accepts one or two features of one object. A single vertex is not sufficient.
+* One horizontal face must have four edges. For `Start to end`, two edges or two faces must be parallel, or the Report view shows a warning.
+* For an arc or a circle, *Extend Radius* moves the slot to a larger or smaller radius. The tool must be smaller than the arc.
+* The custom points must have the same Z value.
+* The initial Final Depth is the lowest point of the selected features.
+* Slot has no Finish Depth and no _Linking_ group. The tool plunges straight down at each level.
+* For a straight slot, the Report view shows "operation collides with model" when the slot touches the Model.
+* If Slot cannot make the slot, the Toolpath is empty and the Report view tells why.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/cut-slots.adoc[Cut a slot]
+* xref:reference/commands/profile.adoc[Profile]
+* xref:reference/commands/pocket-shape.adoc[Pocket Shape]

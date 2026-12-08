@@ -1,17 +1,45 @@
 = Limit a toolpath to a region
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Dressup/Boundary.py
-:description: The reader keeps a toolpath inside or outside a solid with the Boundary dressup.
+:description: Keep a toolpath inside or outside a solid with the Boundary dressup.
 
-This page is not written yet.
-
-Goal of the page: The reader keeps a toolpath inside or outside a solid with the Boundary dressup.
+The xref:reference/commands/dressup-boundary.adoc[Boundary] xref:reference/glossary.adoc#dressup[Dressup] removes the moves of a xref:reference/glossary.adoc#toolpath[Toolpath] outside a solid, or inside it.
+Use it to machine only one area of a part, or to keep the tool away from a clamp.
+xref:reference/commands/dressup-boundary-2.adoc[Boundary2] does the same with a solid that is already in the document, and has no task panel.
 
 == Before you start
 
+* You have an xref:reference/glossary.adoc#operation[Operation] with a *Clearance Height* and a *Safe Height*, for example a xref:reference/commands/pocket-shape.adoc[Pocket Shape] or a xref:reference/commands/surface.adoc[3D Surface].
+* To use a solid of your own, make it first, for example with the https://wiki.freecad.org/Part_Workbench[Part workbench].
+
 == Steps
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Boundary].
++
+The task panel opens, and the 3D view shows the boundary solid.
+. In the _Boundary Body_ group, select the type of solid:
+** `Extend model's bounding box`: Set the extensions *Ext. X*, *Ext. Y*, and *Ext. Z*. Negative values make the box smaller than the Model.
+** `Create box` or `Create cylinder`: Set the dimensions.
+** `Use existing solid`: Select your solid in the list.
+. To keep the Toolpath inside the solid, select *Constrained to inside*. To keep it outside, clear it.
+. Click btn:[Apply] and look at the Toolpath in the 3D view.
+. Click btn:[OK].
+
+To move a box or a cylinder, change the *Placement* of the `Boundary` object below the Dressup in the tree view.
 
 == Result
 
+The Toolpath stays in the selected region.
+Between the kept parts, the Toolpath has linking moves.
+If two kept parts are near, set *Retract Threshold* to connect them without a retract.
+
+WARNING: The linking moves do not check the Stock or a Fixture. Simulate the Job before you cut.
+
 == Related
+
+* xref:reference/commands/dressup-boundary.adoc[Boundary]
+* xref:reference/commands/dressup-boundary-2.adoc[Boundary2]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:explanation/dressups.adoc[Dressups]

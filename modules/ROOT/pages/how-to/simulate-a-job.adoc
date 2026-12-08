@@ -1,17 +1,47 @@
 = Simulate a Job
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: PathSimulator, Path/Main/Gui/SimulatorGL.py
-:description: The reader plays the toolpaths of a Job in the CAM Simulator and finds a collision or a gouge.
+:description: Play the Toolpaths of a Job in the CAM Simulator and find a collision or a gouge before you cut.
 
-This page is not written yet.
-
-Goal of the page: The reader plays the toolpaths of a Job in the CAM Simulator and finds a collision or a gouge.
+Use the xref:reference/commands/simulator.adoc[CAM Simulator] to see the material that each xref:reference/glossary.adoc#operation[Operation] removes.
+The simulator does not find a collision or a gouge for you. You find them when you look at the cut xref:reference/glossary.adoc#stock[Stock].
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with a Stock and one or more Operations.
+* Each Operation has a xref:reference/glossary.adoc#tool-controller[Tool Controller] with a xref:reference/glossary.adoc#tool-bit[Tool Bit] and feeds.
+
 == Steps
+
+. Select the Job in the Tree view.
+. Select menu:CAM[CAM Simulator]. The task panel opens.
+. Make sure that *Accuracy* is `High`.
+. Clear the Operations that you do not want to see.
+. Click btn:[Play] in the task panel. The simulator view opens.
+. Click *Play simulation* in the simulator view.
+. Click *Increase simulation speed* to make the playback faster.
+. Look at the feed readout. During a rapid move, the readout shows `Rapid` in red.
+. If the Stock loses material during a rapid move, click *Play simulation* to stop the playback. The rapid move cuts the Stock, which is a collision.
+. Click *Single step simulation* to go through the moves one at a time.
+. Read the name of the Operation in the readout.
+. When the playback is at its end, click *Toggle view simulation/model*. The view shows the xref:reference/glossary.adoc#model[Model] only.
+. Click *Toggle view simulation/model* two more times. The view shows the cut Stock only.
+. Compare the cut Stock with the Model. Look for a cut face where the Model has material.
+. If a cut goes into the Model, drag the slider back to that cut. The readout shows the Operation that makes the gouge.
+. Click btn:[Close] in the task panel.
+
+WARNING: Do not use the simulation as the only check. The simulator does not show the holder of the tool, the clamps, or the limits of the machine.
 
 == Result
 
+You know the Operation, and the approximate move, that cuts into the Model or moves through the Stock at the rapid feed.
+To find the command of that move, use xref:how-to/inspect-the-g-code.adoc[Inspect the commands of an operation].
+Then correct the Operation, for example its xref:how-to/set-depths-and-heights.adoc[depths and heights], and simulate again.
+
 == Related
+
+* xref:reference/commands/simulator.adoc[CAM Simulator]
+* xref:explanation/simulation.adoc[Simulation and its limits]
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:reference/commands/simulator-legacy.adoc[Legacy CAM Simulator]

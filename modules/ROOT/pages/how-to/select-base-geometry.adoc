@@ -1,17 +1,70 @@
 = Select the geometry of an operation
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Base.py, Path/Op/FeatureExtension.py, Path/Op/Gui/Base.py
-:description: The reader selects faces, edges, or vertices as the base geometry of an operation, and extends a face to the edge of the stock.
-
-This page is not written yet.
-
-Goal of the page: The reader selects faces, edges, or vertices as the base geometry of an operation, and extends a face to the edge of the stock.
+:description: Select faces, edges, or vertices as the Base Geometry of an operation, and extend a face past its edges, for example to the edge of the stock.
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#model[Model].
+See xref:how-to/create-a-job.adoc[Make a Job for a model].
+* You know which types of geometry the xref:reference/glossary.adoc#operation[Operation] accepts.
+The command page of each Operation gives them.
+
 == Steps
+
+=== Select the geometry when you make the Operation
+
+. In the 3D view, select the faces, edges, or vertices.
+Hold kbd:[Ctrl] to select more than one item.
+. Start the command of the Operation, for example menu:CAM[Profile].
+
+The selected items become the xref:reference/glossary.adoc#base-geometry[Base Geometry].
+FreeCAD ignores the items of a type that the Operation does not accept.
+
+=== Change the geometry of an Operation
+
+. Double-click the Operation in the tree view to open its task panel.
+. Open the _Base Geometry_ page.
+. In the 3D view, select the faces, edges, or vertices to add.
+. Click btn:[Add].
+The button is available only when the Operation accepts the type of the selected item.
+. To remove items, select them in the list and click btn:[Remove].
+. To remove all items, click btn:[Clear].
+. Click btn:[OK].
+
+To use the geometry of a different Operation of the Job, select it in the list at the top of the page and click btn:[Import].
+When you click an item in the list, FreeCAD selects it in the 3D view.
+
+=== Extend a face
+
+xref:reference/commands/pocket-shape.adoc[Pocket Shape] and xref:reference/commands/adaptive.adoc[Adaptive] can clear past the edges of a selected face.
+Use this for an open pocket or a step that reaches the side of the part.
+
+. Open the _Extensions_ page of the task panel.
+. Select *Enable extensions*.
+. In *Default length*, type the distance from the edge of the face to the outer limit of the cut.
+To reach the edge of the xref:reference/glossary.adoc#stock[Stock], use the distance from the face to the edge of the Stock.
+. In the tree, expand the face and select the edges to extend.
+. Click btn:[Enable].
+. To see all edges that you can extend, select *Show All*.
+. Click btn:[OK].
+
+The initial *Default length* is half the diameter of the xref:reference/glossary.adoc#tool-bit[Tool Bit].
+*Extend corners* combines adjacent extended edges, so that the corner between them is also cleared.
 
 == Result
 
+The _Base Geometry_ list shows each item as `Object.Face1`, `Object.Edge3`, or `Object.Vertex2`.
+After btn:[OK], FreeCAD calculates the xref:reference/glossary.adoc#toolpath[Toolpath] from the new geometry.
+
+If you change the Model so that an item no longer exists, the Report view shows "stale base geometry detected".
+The Operation then makes no Toolpath.
+Select the geometry again.
+
 == Related
+
+* xref:explanation/operations.adoc[How an operation makes a toolpath]
+* xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights]
+* xref:how-to/clear-a-pocket.adoc[Clear a pocket]
+* https://wiki.freecad.org/Selection_methods[Selection methods]

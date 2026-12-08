@@ -8875,208 +8875,208 @@
  "post_processors": [
   {
    "name": "KineticNCBeamicon2_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for the KineticNC/Beamicon2 Control Software for up to 4 Axis (3 plus rotary). The CORNER_MAX Values are set for a mill with max travel of 1000mm in X, 600mm in Y and 300mm in Z direction. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "centroid_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a centroid 3 axis mill. This postprocessor, once placed in the appropriate Path/Tool folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "centroid",
-   "legacy": false,
+   "type": "machine",
    "description": "Centroid post processor"
   },
   {
    "name": "dxf",
-   "legacy": false,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output a dxf file. Operations are output to layers. vertical moves are ignore All path moves are flattened to z=0"
   },
   {
    "name": "dynapath_4060_legacy",
-   "legacy": true,
-   "description": "This is a post processor file for the FreeCAD Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a post processor file for the FreeCAD Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for Dynapath Delta 40,50, & 60 Controls. It has been written and tested on FreeCAD Path workbench bundled with FreeCAD v21. This post processor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "dynapath_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a Tree Journyman 325 3 axis mill with Dynapath 20 controller in MM. This is a work in progress and very few of the functions available on the Dynapath have been implemented at this time. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "dynapath",
-   "legacy": false,
+   "type": "machine",
    "description": "Dynapath post processor"
   },
   {
    "name": "estlcam_legacy",
-   "legacy": true,
-   "description": "Generate G-code from a Path that is compatible with the Estlcam CNC controller."
+   "type": "legacy",
+   "description": "Generate G-code from a Path that is compatible with the Estlcam CNC controller. Have a look at https://www.estlcam.de/steuerung_cnc_programme_en.php"
   },
   {
    "name": "estlcam",
-   "legacy": false,
+   "type": "machine",
    "description": "Estlcam post processor"
   },
   {
    "name": "fablin_legacy",
-   "legacy": true,
+   "type": "legacy",
    "description": ""
   },
   {
    "name": "fangling_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for FangLing plasma cutters. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "fanuc_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable should be suitable for most Fanuc controllers. It has only been tested on a 21i-MB controller on a 3 axis mill. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "fanuc",
-   "legacy": false,
+   "type": "machine",
    "description": "Fanuc post processor"
   },
   {
    "name": "generic_multi_axis_industrial",
-   "legacy": false,
+   "type": "machine",
    "description": "Generic multi axis industrial post processor"
   },
   {
    "name": "generic",
-   "legacy": false,
+   "type": "machine",
    "description": "Generic post processor"
   },
   {
    "name": "generic_sheet_cutting",
-   "legacy": false,
+   "type": "machine",
    "description": "Generic Sheet Cutting post processor"
   },
   {
    "name": "grbl_legacy",
-   "legacy": true,
-   "description": "Generate g-code from a Path that is compatible with the grbl controller."
+   "type": "legacy",
+   "description": "Generate g-code from a Path that is compatible with the grbl controller. import grbl_legacy_post grbl_legacy_post.export(object, \"/path/to/file.ncc\")"
   },
   {
    "name": "grbl",
-   "legacy": false,
+   "type": "legacy",
    "description": "Grbl post processor"
   },
   {
    "name": "haas",
-   "legacy": false,
+   "type": "machine",
    "description": "Haas post processor"
   },
   {
    "name": "heidenhain_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-gcode fragment outputted by a Path object, and output real GCode suitable for a heidenhain 3 axis mill. This postprocessor, once placed in the appropriate Path/Tool folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "heidenhain",
-   "legacy": false,
+   "type": "machine",
    "description": "Heidenhain Klartext post processor"
   },
   {
    "name": "jtech_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a jtech photonics laser. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "linuxcnc_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a linuxcnc 3 axis mill. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "linuxcnc",
-   "legacy": false,
+   "type": "machine",
    "description": "LinuxCNC post processor"
   },
   {
    "name": "mach3_mach4_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a mach3_4 3 axis mill. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "mach3_mach4",
-   "legacy": false,
+   "type": "machine",
    "description": "Mach3_Mach4 post processor"
   },
   {
    "name": "marlin_legacy",
-   "legacy": true,
-   "description": "Generate g-code from a Path that is compatible with the Marlin controller."
+   "type": "legacy",
+   "description": "Generate g-code from a Path that is compatible with the Marlin controller. import marlin_post marlin_post.export(object, \"/path/to/file.nc\")"
   },
   {
    "name": "marlin",
-   "legacy": false,
+   "type": "machine",
    "description": "Marlin post processor"
   },
   {
    "name": "masso_g3",
-   "legacy": false,
+   "type": "legacy",
    "description": "Masso G3 post processor"
   },
   {
    "name": "nccad_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to take"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment output by a Path object and output real G-code suitable for the Max Computer GmbH nccad9 Computer Numeric Control."
   },
   {
    "name": "opensbp_legacy",
-   "legacy": true,
-   "description": "This is an postprocessor file for the Path workbench. It will output path data"
+   "type": "legacy",
+   "description": "This is an postprocessor file for the Path workbench. It will output path data in a format suitable for OpenSBP controllers like shopbot. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   },
   {
    "name": "opensbp",
-   "legacy": false,
+   "type": "machine",
    "description": "OpenSBP post processor for ShopBot controllers"
   },
   {
    "name": "philips_legacy",
-   "legacy": true,
+   "type": "legacy",
    "description": "Post processor for Maho M 600E mill"
   },
   {
    "name": "rml_legacy",
-   "legacy": true,
+   "type": "legacy",
    "description": "FreeCAD Path post-processor to output code for the Roland Modela MDX-## machines."
   },
   {
    "name": "rrf_legacy",
-   "legacy": true,
-   "description": "Generate g-code from a Path that is compatible with the Duet controller (RepRapFirmware)."
+   "type": "legacy",
+   "description": "Generate g-code from a Path that is compatible with the Duet controller (RepRapFirmware). import rrf_post rrf_post.export(object, \"/path/to/file.nc\")"
   },
   {
    "name": "smoothie",
-   "legacy": false,
+   "type": "machine",
    "description": "Refactored SmoothieBoard post processor"
   },
   {
    "name": "snapmaker_legacy",
-   "legacy": true,
+   "type": "legacy",
    "description": "Snapmaker post processor"
   },
   {
    "name": "svg",
-   "legacy": false,
+   "type": "legacy",
    "description": "SVG post processor"
   },
   {
    "name": "test",
-   "legacy": false,
+   "type": "legacy",
    "description": "Test post processor"
   },
   {
    "name": "uccnc_legacy",
-   "legacy": true,
+   "type": "legacy",
    "description": "Post processor for UC-CNC."
   },
   {
    "name": "wedm_legacy",
-   "legacy": true,
-   "description": "This is a postprocessor file for the Path workbench. It is used to"
+   "type": "legacy",
+   "description": "This is a postprocessor file for the Path workbench. It is used to take a pseudo-G-code fragment outputted by a Path object, and output real G-code suitable for a Wire EDM CNC. This postprocessor, once placed in the appropriate PathScripts folder, can be used directly from inside FreeCAD, via the GUI importer or via python scripts with:"
   }
  ]
 }

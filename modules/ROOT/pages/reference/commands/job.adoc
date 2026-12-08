@@ -1,22 +1,50 @@
 = New Job
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Job
-:description: New Job.
+:description: The New Job command makes a Job, the CAM object that holds the models, the stock, the tools, the operations, and the output settings.
 
 include::partial$generated/commands/job.adoc[]
 
 == Description
 
-This section is not written yet.
+The *New Job* command makes a xref:reference/glossary.adoc#job[Job] in the active document.
+The Job holds a xref:reference/glossary.adoc#resource-clone[Resource Clone] of each xref:reference/glossary.adoc#model[Model], the xref:reference/glossary.adoc#stock[Stock], the xref:reference/glossary.adoc#tool-controller[Tool Controllers], the xref:reference/glossary.adoc#operation[Operations], the xref:reference/glossary.adoc#work-plane[Work Planes], and a xref:reference/glossary.adoc#setup-sheet[Setup Sheet].
+The command needs an open document with a minimum of one object that has a shape.
+A Job without a xref:reference/glossary.adoc#job-template[Job Template] gets one Tool Controller, `TC: 5mm Endmill`.
+xref:explanation/job.adoc[The Job, the model, and the stock] explains the parts of a Job.
 
 == Usage
 
-This section is not written yet.
+. Optional: select the objects for the Model in the tree view.
+. Select menu:CAM[New Job], or press image:CAM_Job.svg[New Job,16] in the _Project Setup_ toolbar, or press kbd:[P] then kbd:[J].
+. In the _New Job_ dialog, select a template and the Models.
+. Press btn:[OK]. The Job task panel opens on the _Setup_ tab.
+. Set the Stock, the tools, and the output.
+. Press btn:[OK].
+
+The context menu of a selected shape in the tree view also has *New Job*.
+To open the task panel of a Job again, double-click the Job in the tree view.
 
 == Options
 
-This section is not written yet.
+=== New Job dialog
+
+* *Template*: the Job Template for the new Job, or `(none)`. See xref:how-to/job-templates.adoc[Save and use a Job Template].
+* *Model*: a tree of the candidate objects in the groups `Solids`, `2D`, and `Jobs`. Select an object to use it. The *Count* column sets the number of copies. An object of the `Jobs` group gives the Models of that Job, at their positions.
+* *Document Units*: the unit schema that btn:[OK] applies to the document. A green entry gives velocities per minute. A red entry gives velocities per second, which is not safe for G-code feed rates.
+
+=== Job task panel
+
+The task panel has the tabs _Setup_, _General_, _Output_, _Tools_, _Workplan_, and _Advanced_.
+
+* _Setup_ tab, _Layout_ page: the _Stock_ group, the _Selection Target_ group, the _Origin && Alignment_ group, and the _Transform_ group. See xref:how-to/define-stock.adoc[Define the stock] and xref:how-to/set-the-origin.adoc[Set the origin and the fixtures].
+* _Setup_ tab, _Default values_ page: the default values for new Operations. These are the expressions of *Start depth*, *Final depth*, and *Step down*, the *Clearance* and *Safe* heights, and the *Coolant mode*.
+* _General_ tab: *Label*, *Model* (the list of the Models, with btn:[Edit] to add or remove a Model), and *Description*.
+* _Output_ tab: *Machine* (with btn:[New Machine]), *Output file*, *Processor*, *Arguments*, and the _Work Coordinate Systems_ group (*Systems*, *Order by*, *Split Output*). The panel shows *Processor* and *Arguments* only when *Machine* is `(Legacy post-processor)`.
+* _Tools_ tab: the table of the Tool Controllers (name, tool number, horizontal feed *H*, vertical feed *V*, *Spindle*), with btn:[Add], btn:[Edit], and btn:[Remove]. The _Default Values_ page sets the *Horizontal* and *Vertical* rapid speeds for new Tool Controllers.
+* _Workplan_ tab: the Operations in the output sequence, with the up and down buttons and btn:[Delete].
+* _Advanced_ tab, _Operation Defaults_ page: the default values of each type of Operation.
 
 == Properties
 
@@ -24,8 +52,16 @@ include::partial$generated/properties/job.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* Do not press btn:[Cancel] immediately after the command. FreeCAD then deletes the new Job.
+* On btn:[OK], a message shows when the Job has no Model or no Tool Controller. Its btn:[Add] button opens the dialog to add one.
+* btn:[Remove] on the _Tools_ tab does not remove the last Tool Controller or a Tool Controller that an Operation uses.
+* The _Tools_ table refuses a tool number that a different Tool Bit uses. A negative *Spindle* value sets the `Reverse` direction.
+* When you delete a Job, FreeCAD also deletes its Operations, Resource Clones, Stock, Tool Controllers, Setup Sheet, and Work Planes.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/create-a-job.adoc[Make a Job for a model]
+* xref:explanation/job.adoc[The Job, the model, and the stock]
+* xref:reference/commands/export-template.adoc[Export Template]
+* xref:reference/commands/work-plane.adoc[Work Plane]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]

@@ -1,17 +1,47 @@
 = Face the top of the stock
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/MillFacing.py
-:description: The reader makes the top of the stock flat with Mill Facing.
-
-This page is not written yet.
-
-Goal of the page: The reader makes the top of the stock flat with Mill Facing.
+:description: Make the top of the stock flat, down to the top of the model, with Mill Facing.
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#stock[Stock] that is higher than the xref:reference/glossary.adoc#model[Model].
+See xref:how-to/define-stock.adoc[Define the stock].
+* The Job has a xref:reference/glossary.adoc#tool-controller[Tool Controller] for a flat end mill or a face mill.
+
 == Steps
+
+. Select menu:CAM[Mill Facing].
+. On the _Heights_ page, check *Start* and *Final*.
+The initial *Start* is the top of the Stock.
+The initial *Final* is the top of the Model.
+. Set *Step down* to the maximum depth of one level.
+. On the _Operation_ page, set *Clearing Pattern*.
+. Set *Cut Mode* to `Climb` or `Conventional`.
+. Set *Angle* to the direction of the cuts.
+`0` cuts along the X axis.
+. Set *Step over*, as a percentage of the tool diameter.
+. Optional: set *Stock Extension* to cut past the sides of the Stock.
+. Click btn:[OK].
+
+Mill Facing needs no xref:reference/glossary.adoc#base-geometry[Base Geometry].
+It uses the outline of the Stock at the *Final* level.
+
+=== Leave material for a finishing pass
+
+. Make a first Mill Facing Operation with *Axial stock to leave* set to the material for the finish.
+. Make a second Mill Facing Operation with *Axial stock to leave* set to `0`.
 
 == Result
 
+The xref:reference/glossary.adoc#toolpath[Toolpath] covers a rectangle around the Stock outline.
+The top of the Stock is flat at the *Final* level.
+
+NOTE: Mill Facing turns the Stock outline into a rectangle that is aligned with *Angle*. For round Stock, all patterns except `Spiral Circular` cut this full rectangle.
+
 == Related
+
+* xref:reference/commands/mill-facing.adoc[Mill Facing]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

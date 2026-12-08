@@ -1,31 +1,51 @@
 = New Toolbit
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_ToolBitCreate
-:description: New Toolbit.
+:description: Makes an Endmill Tool Bit object in the active document and opens its task panel.
 
 include::partial$generated/commands/tool-bit-create.adoc[]
 
 == Description
 
-This section is not written yet.
+The *New Toolbit* command makes a xref:reference/glossary.adoc#tool-bit[Tool Bit] object in the active document.
+The Tool Bit has the `Endmill` xref:reference/glossary.adoc#tool-shape[Tool Shape].
+The command then opens a task panel, where you set the label and the dimensions.
+The Tool Bit is not in a xref:reference/glossary.adoc#tool-library[Tool Library] and not in a xref:reference/glossary.adoc#job[Job].
+To make a Tool Bit for a library, use xref:how-to/create-a-tool-bit.adoc[Make a tool bit] instead.
 
 == Usage
 
-This section is not written yet.
+. Open a document.
+. Run the command from the Python console: `FreeCADGui.runCommand("CAM_ToolBitCreate")`.
+. In the task panel, set the *Label* and the properties.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+* *Label*: the name of the Tool Bit in the tree view.
+* *Toolbit Type*: the type of the shape. You can change it only when the shape has more than one type.
+* _Properties_: the properties of the _Shape_ and _Attributes_ groups. The drawing next to the list shows each dimension. Move the pointer on a dimension to find its property.
+* btn:[OK]: keeps the Tool Bit.
+* btn:[Cancel]: removes the new Tool Bit from the document.
 
 == Properties
 
 include::partial$generated/properties/tool-bit-create.adoc[]
 
+The _Shape_ group above shows the parameters of the `Endmill` shape.
+Each shape has different parameters.
+xref:reference/tool-shapes.adoc[Tool bit shapes] lists them.
+
 == Notes and limitations
 
-This section is not written yet.
+* The command is not in a menu or a toolbar.
+* The command cannot select a different shape. The xref:reference/commands/tool-bit-library.adoc[Toolbit Library Manager] can.
+* To keep the Tool Bit in a file, right-click it in the tree view and select *Save Tool As…*. Then import the file into a library.
+* A double-click on a Tool Bit in the tree view opens the same task panel. btn:[Cancel] then undoes the changes and keeps the Tool Bit.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/create-a-tool-bit.adoc[Make a tool bit]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]

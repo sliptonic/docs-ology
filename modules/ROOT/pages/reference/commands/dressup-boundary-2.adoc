@@ -1,29 +1,54 @@
 = Boundary2
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_DressupPathBoundary2
-:description: Boundary2.
+:description: The Boundary2 dressup keeps the Toolpath of an Operation inside or outside a solid of the document and links the kept parts around the Model.
 
 include::partial$generated/commands/dressup-boundary-2.adoc[]
 
 == Description
 
-This section is not written yet.
+The Boundary2 command adds a xref:reference/glossary.adoc#dressup[Dressup] that cuts the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation] with a solid.
+It has the same function as xref:reference/commands/dressup-boundary.adoc[Boundary], with these differences:
+
+* Boundary2 does not make a boundary solid. Its *Boundary* property links to a solid that is already in the document.
+* Boundary2 has no task panel. Set all values in the property editor.
+* Boundary2 makes the cutting moves again from the base Toolpath. It makes new linking moves that go around the solids of the xref:reference/glossary.adoc#model[Model].
 
 == Usage
 
-This section is not written yet.
+. Make or select a solid that sets the region.
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Boundary2].
+. Select the new Dressup.
+. In the property editor, set *Boundary* to the solid.
 
 == Options
 
-This section is not written yet.
+This command has no task panel.
 
 == Properties
 
+This command has no generated property list. The Dressup has these properties in the _Path_ group:
+
+* *Base* (Link): The base Toolpath to change.
+* *Boundary* (Link): The shape that limits the Toolpath. It must be a solid.
+* *Side* (Enumeration): `Inside` keeps the Toolpath inside the shape. `Outside` keeps it outside.
+* *Retract Threshold* (Length): If the gap between two kept parts is not longer than this distance, the Dressup connects them with one feed move.
+* *Rest Machining Pass* (Bool): Does not change this Toolpath. A later Operation with rest machining uses this value.
+* *Offset* (Length): Makes the shape larger or smaller. With *Side* `Inside`, a positive value makes the kept area smaller.
+
 == Notes and limitations
 
-This section is not written yet.
+* Until *Boundary* links to a solid, the Toolpath is empty and the report view shows `Boundary model missing`.
+* The command is available only when the base Operation has a *Clearance Height* and a *Safe Height*.
+* The linking moves keep the *Collision Clearance* of the base Operation from the Model. If the base Operation has no *Collision Clearance*, the Dressup uses 0.1 mm.
+* The Toolpath starts and ends at the *Clearance Height* of the base Operation.
+* The Dressup sets the feed rates from the xref:reference/glossary.adoc#tool-controller[Tool Controller] of the base Operation.
+* If the base Operation is not active, the Toolpath is empty.
 
 == Related
 
-This section is not written yet.
+* xref:reference/commands/dressup-boundary.adoc[Boundary]
+* xref:how-to/limit-a-toolpath.adoc[Limit a toolpath to a region]
+* xref:explanation/dressups.adoc[Dressups]

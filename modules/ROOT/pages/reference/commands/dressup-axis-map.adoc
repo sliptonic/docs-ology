@@ -1,22 +1,32 @@
 = Axis Map
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_DressupAxisMap
-:description: Axis Map.
+:description: The Axis Map dressup changes the X or Y moves of a Toolpath into moves of a rotary axis.
 
 include::partial$generated/commands/dressup-axis-map.adoc[]
 
 == Description
 
-This section is not written yet.
+The Axis Map command adds a xref:reference/glossary.adoc#dressup[Dressup] that wraps a flat xref:reference/glossary.adoc#toolpath[Toolpath] around a cylinder.
+The Dressup replaces the X or the Y coordinate of each move with an angle of the A, B, or C axis.
+The angle in degrees is the linear distance divided by *Radius*.
+Use it to cut a flat design on a round part with a fourth axis.
 
 == Usage
 
-This section is not written yet.
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Axis Map].
+. Set the values in the task panel.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+The task panel _AxisMap Dressup_ has these controls:
+
+* *Radius*: The radius of the cylinder. Use the radius of the surface that the tool cuts.
+* *Axis mapping*: The linear axis to replace and the rotary axis that replaces it, for example `Y->A`.
+* *Invert Direction*: Turns the rotary axis in the opposite direction.
 
 == Properties
 
@@ -24,8 +34,13 @@ include::partial$generated/properties/dressup-axis-map.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* When you make the Dressup, it looks for the largest cylindrical face in the xref:reference/glossary.adoc#model[Model] and the xref:reference/glossary.adoc#stock[Stock]. It sets *Centre* and *Radius* from that face. If the axis of that face is the Y axis, it sets *Axis Map* to `X->B`.
+* The Dressup changes arcs into short straight moves. The *Geometry Tolerance* of the xref:reference/glossary.adoc#job[Job] sets the maximum deviation from the arc.
+* For a move that turns only the rotary axis, the Dressup changes the feed rate into an angular feed rate. This is the linear feed rate divided by *Radius*, in degrees.
+* *Centre* changes only the display of the Toolpath in the 3D view. It does not change the G-code.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/machine-with-a-rotary-axis.adoc[Machine with a rotary axis]
+* xref:reference/commands/rotary-surface.adoc[Rotary Surface]
+* xref:explanation/dressups.adoc[Dressups]

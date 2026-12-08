@@ -1,19 +1,109 @@
 = Your first CAM job
 :page-form: tutorial
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py, Path/Op/Profile.py, Path/Op/PocketShape.py, Path/Post/Command.py
-:description: The reader makes a Job for a plate with a pocket, adds a Profile and a Pocket, simulates the Job, and writes the G-code.
-
-This page is not written yet.
-
-Goal of the page: The reader makes a Job for a plate with a pocket, adds a Profile and a Pocket, simulates the Job, and writes the G-code.
+:description: Make a Job for a plate with a pocket, cut the pocket and the outline, simulate the Job, and write the G-code.
 
 == What you make
 
+You make the G-code for a plate with a pocket. The plate is 100 mm × 60 mm × 10 mm. The pocket is 40 mm × 20 mm, and 5 mm deep.
+On the way, you make a xref:reference/glossary.adoc#job[Job], set a xref:reference/glossary.adoc#tool-controller[Tool Controller], add two xref:reference/glossary.adoc#operation[Operations], simulate the cut, and write a G-code file.
+
 == Before you start
+
+* FreeCAD 27.1dev, the development version. The interface of a different version can be different.
+* You know the tree view, the property editor, and the task panel of FreeCAD. See https://wiki.freecad.org/Interface[Interface].
+* The report view and the Python console are open. Select menu:View[Panels > Report view] and menu:View[Panels > Python console].
 
 == Steps
 
+=== 1. Make the plate
+
+. Copy these lines into the Python console and press kbd:[Enter]:
++
+[source,python]
+----
+import FreeCAD, FreeCADGui, Part
+doc = FreeCAD.newDocument("Plate")
+plate = Part.makeBox(100, 60, 10)
+pocket = Part.makeBox(40, 20, 5, FreeCAD.Vector(30, 20, 5))
+obj = doc.addObject("Part::Feature", "Plate")
+obj.Shape = plate.cut(pocket)
+doc.recompute()
+FreeCADGui.SendMsgToActiveView("ViewFit")
+----
+. Make sure that the 3D view shows a plate with a pocket in its top face.
+. Select menu:View[Workbench > CAM]. The CAM menu and the CAM toolbars show.
+
+=== 2. Make the Job
+
+. In the tree view, select `Plate`.
+. Select menu:CAM[New Job]. The _New Job_ dialog opens. `Plate` has a check mark in the *Model* tree.
+. In *Document Units*, select a green entry, for example the metric entry with `mm/min`.
+. Press btn:[OK]. The Job task panel opens on the _Setup_ tab. The 3D view shows a transparent box around the plate: the xref:reference/glossary.adoc#stock[Stock].
+
+The Stock is 1 mm larger than the plate on each side. Keep these values.
+
+=== 3. Set the tool
+
+. In the Job task panel, open the _Tools_ tab. The table shows one Tool Controller, `TC: 5mm Endmill`.
+. Double-click the cell in the *H* column and enter `600`. This is the horizontal feed rate in mm/min.
+. Double-click the cell in the *V* column and enter `200`. This is the vertical feed rate in mm/min.
+. Double-click the cell in the *Spindle* column and enter `10000`. This is the spindle speed in revolutions per minute.
+
+=== 4. Select the post-processor
+
+. Open the _Output_ tab.
+. Make sure that *Machine* shows `(Legacy post-processor)`.
+. In *Processor*, select `linuxcnc_legacy`.
+. Press btn:[OK]. The tree view shows the Job, and the Job holds `Model-Plate`, a clone of the plate.
+
+=== 5. Clear the pocket
+
+. In the 3D view, select the floor of the pocket.
+. Select menu:CAM[Pocket Shape]. The task panel of the Pocket Shape Operation opens. The floor of the pocket is in the list of the _Base Geometry_ page.
+. Press btn:[OK]. The 3D view shows the xref:reference/glossary.adoc#toolpath[Toolpath] in the pocket.
+
+The Operation cuts from the top of the Stock down to the floor of the pocket. Each step down is a maximum of 5 mm, the diameter of the tool.
+
+=== 6. Cut the outline
+
+. Click an empty area of the 3D view to clear the selection.
+. Select menu:CAM[Profile]. The task panel of the Profile Operation opens. Its base geometry list is empty.
+. Press btn:[OK]. The 3D view shows a Toolpath around the outside of the plate.
+
+With no base geometry, a Profile cuts around the whole Model, down to the bottom of the Stock.
+
+WARNING: This Profile cuts the plate free from the Stock. Before you cut a real part, hold it with tags. See xref:how-to/hold-the-part-with-tags.adoc[Hold a part with tags].
+
+=== 7. Simulate the Job
+
+. Select menu:CAM[CAM Simulator]. The simulator task panel opens, with the Job selected.
+. Press btn:[Play]. The 3D view shows the tool, and the tool removes material from the Stock.
+. When the simulation stops, examine the pocket and the outline.
+. Press btn:[Close].
+
+=== 8. Write the G-code
+
+. Save the document with menu:File[Save]. Use the name `Plate.FCStd`.
+. In the tree view, select the Job.
+. Select menu:CAM[Post Process]. A dialog shows the G-code.
+. Press btn:[Save Without Changes]. FreeCAD writes the file, or asks for the file name first.
+. Read the report view. It shows `File written to`, followed by the name of the file.
+
 == Result
 
+You have a G-code file, `Plate.nc`, in the directory of the document.
+The file contains the moves of the pocket and of the outline. It also contains the tool change for tool 1, the spindle speed, and the feed rates.
+The tree view shows the Job with its Model, its Stock, its Tool Controller, and the two Operations in the _Operations_ group.
+
+Do not send this file to a machine before you check it. The Tool Controller and the depths of this lesson are examples only.
+
 == Next steps
+
+* xref:explanation/cam-workflow.adoc[From a model to G-code] explains the sequence of this lesson.
+* xref:how-to/define-stock.adoc[Define the stock] and xref:how-to/set-the-origin.adoc[Set the origin and the fixtures] tell how to prepare a Job for a real machine.
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job] tells how to use your own tools.
+* xref:how-to/hold-the-part-with-tags.adoc[Hold a part with tags] adds tags to the Profile.
+* xref:how-to/check-a-job.adoc[Check a Job before you cut] finds common errors.
+* xref:tutorials/holes.adoc[Drill holes and chamfer the edges] is the next lesson.

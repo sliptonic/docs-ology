@@ -1,29 +1,64 @@
 = Toolbit Library Manager
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_ToolBitLibraryOpen
-:description: Toolbit Library Manager.
+:description: Opens the Library Manager, the dialog that makes and edits Tool Libraries and Tool Bits.
 
 include::partial$generated/commands/tool-bit-library.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Toolbit Library Manager* command opens the _Library Manager_ dialog.
+In this dialog, you make, rename, remove, import, and export each xref:reference/glossary.adoc#tool-library[Tool Library].
+You also make, edit, import, and export each xref:reference/glossary.adoc#tool-bit[Tool Bit], and give it a tool number in a library.
+The command does not need a document or a xref:reference/glossary.adoc#job[Job].
+The dialog saves each change to the files of the asset folder immediately.
 
 == Usage
 
-This section is not written yet.
+. Select menu:CAM[Toolbit Library Manager].
+. In the left list, select a library or `All Toolbits`.
+. Use the buttons and the context menu of the Tool Bit list.
+. Close the dialog.
+
+The btn:[Open Library Editor] button of the xref:reference/commands/tool-bit-dock.adoc[Add Toolbit] dialog opens the same dialog.
 
 == Options
 
-This section is not written yet.
+The buttons above the lists show icons only.
+The labels below are their tooltips.
+
+* *Adds a new library*: opens the _Library Property Editor_. Type the *Name* of the library.
+* *Removes the library*: removes the selected library. The Tool Bits of the library stay in the asset folder. Key: kbd:[Del].
+* *Renames the library*: opens the _Library Property Editor_ for the selected library. Key: kbd:[F2].
+* *Imports a library*: adds a library from a file. See xref:how-to/import-export-tools.adoc[Import and export tool libraries].
+* *Exports the library*: writes the selected library to a file.
+* *Adds a toolbit*: opens the _Toolbit Shape Selection_ dialog, then the _Toolbit Parameter Editor_. See xref:how-to/create-a-tool-bit.adoc[Make a tool bit].
+* *Imports a toolbit*: adds a Tool Bit from a `.fctb` or `.yaml` file to the selected library.
+* *Exports the toolbit*: writes the selected Tool Bit to a file. Select one Tool Bit only.
+* Left list: `All Toolbits` shows each Tool Bit of the asset folder. The other items are the libraries.
+* `All Toolbit Types`: shows only the Tool Bits of one shape.
+* `Search toolbits...`: shows only the Tool Bits that agree with the text.
+* `Sort by Toolbit Number` or `Sort by Label`: sets the sequence of the list. A library only.
+* Context menu of a Tool Bit: *Edit*, *Copy* (kbd:[Ctrl+C]), *Cut* (kbd:[Ctrl+X]), *Paste* (kbd:[Ctrl+V]), *Duplicate* (kbd:[Ctrl+D]), *Remove from Library* (kbd:[Del]), and *Delete from disk* (kbd:[Shift+Del]).
 
 == Properties
 
+This command makes no document object.
+The properties of a Tool Bit are on the xref:reference/commands/tool-bit-create.adoc[New Toolbit] page.
+
 == Notes and limitations
 
-This section is not written yet.
+* A library contains references to Tool Bits, not copies. One Tool Bit can be in more than one library. A change to a Tool Bit applies in each library that contains it.
+* *Remove from Library* is available only when a library is selected. *Delete from disk* is available only in `All Toolbits`.
+* *Imports a toolbit* needs a selected library. Without a library, the dialog shows `Select a library first.`
+* You can drag Tool Bits onto a library in the left list. The Tool Bits move from the current library to that library. From `All Toolbits`, the Tool Bits are added. You cannot drop Tool Bits on `All Toolbits`.
+* A change in the Library Manager does not change a Tool Bit that is already in a Job. See xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers].
+* The dialog has no btn:[Cancel] button. When you close the dialog, FreeCAD does not undo a change.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries]
+* xref:how-to/import-export-tools.adoc[Import and export tool libraries]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]

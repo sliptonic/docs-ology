@@ -1,29 +1,56 @@
 = Property Bag
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_PropertyBag
-:description: Property Bag.
+:description: Property Bag makes an object that holds properties that you define, for use in expressions and in Tool Bit shape files.
 
 include::partial$generated/commands/property-bag.adoc[]
 
 == Description
 
-This section is not written yet.
+Property Bag makes an object that holds custom properties.
+You add each property with a name, a group, and a type.
+Other objects can use the values in https://wiki.freecad.org/Expressions[expressions], for example the depths of an xref:reference/glossary.adoc#operation[Operation].
+A xref:reference/glossary.adoc#tool-shape[Tool Shape] file uses a Property Bag with the label `Attributes` to hold the parameters of the shape.
 
 == Usage
 
-This section is not written yet.
+. Optional: select a PartDesign Body, or an object in a Body.
+. Select menu:CAM[Utils > Property Bag].
+. Double-click the new object in the tree view to open its task panel.
+. Click btn:[Add] to add a property.
+. Click btn:[OK].
+
+If you select a Body or an object in a Body, the command adds the Property Bag to the Body. Its label is then `Attributes`.
 
 == Options
 
-This section is not written yet.
+The _Property Bag_ task panel shows a table with the columns *Property* and *Value*:
+
+* btn:[Add]: open the _Create Property_ dialog.
+* btn:[Modify]: change the selected property.
+* btn:[Remove]: delete the selected property.
+
+The _Create Property_ dialog has these controls:
+
+* *Name*: the name of the property. Use letters, numbers, and underscores only. A name in MixedCase shows as "Mixed Case" in the property editor.
+* *Group*: the group of the property in the property editor. The default group is `User`.
+* *Type*: `Angle`, `Bool`, `Distance`, `Enumeration`, `File`, `Float`, `Integer`, `Length`, `Percent`, or `String`.
+* *Enums*: the values of an `Enumeration`, separated by commas.
+* *ToolTip*: the text that the property editor shows for the property.
+* *Create another*: keep the dialog open to add more properties.
 
 == Properties
 
+This command makes a Property Bag object.
+The custom properties show in their groups in the property editor.
+
 == Notes and limitations
 
-This section is not written yet.
+* The command does not need a Job.
+* A space in a name is removed, and the next letter becomes a capital.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/create-a-tool-bit.adoc[Create a tool bit]
+* xref:reference/tool-shapes.adoc[Tool shapes]

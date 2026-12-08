@@ -1,17 +1,61 @@
 = Cut a slot
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Slot.py
-:description: The reader cuts a slot along an edge or between two points with Slot.
-
-This page is not written yet.
-
-Goal of the page: The reader cuts a slot along an edge or between two points with Slot.
+:description: Cut a slot of one tool width along an edge, between two features, or between two points with Slot.
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#tool-controller[Tool Controller].
+* The diameter of the xref:reference/glossary.adoc#tool-bit[Tool Bit] is the width of the slot.
+Slot moves the center of the tool along one line or one arc.
+
 == Steps
+
+=== Cut a slot along an edge
+
+. In the 3D view, select one horizontal edge of the Model: a straight edge, an arc, or a circle.
+. Select menu:CAM[Slot].
+. On the _Heights_ page, check *Final* and set *Step down*.
+. Optional: on the _Operation_ page, set *Extend path start* and *Extend Path End*.
+A positive value makes the slot longer and a negative value makes it shorter.
+. Click btn:[OK].
+
+For an arc or a circle, the tool follows the edge.
+To move the slot to the inside or the outside of the arc, set the *Extend Radius* property in the property editor.
+
+=== Cut a slot between two features
+
+. Select two features of the same object: two vertices, two parallel edges, or two vertical faces.
+. Select menu:CAM[Slot].
+. On the _Operation_ page, set the reference point of each feature, for example `Center of Mass`.
+. Set *Path orientation*:
+* `Start to end`: the slot goes from the first feature to the second.
+* `Perpendicular`: the slot goes across the line between the two features.
+. Click btn:[OK].
+
+You can also select one horizontal face with four edges.
+The slot then goes along the long edge or the short edge of the face.
+
+=== Cut a slot between two points
+
+. Make sure that nothing is selected in the 3D view.
+. Select menu:CAM[Slot] and click btn:[OK].
+. In the property editor, set *Custom Point1* and *Custom Point2*.
+The two points must have the same Z value.
+. Set *Final Depth*.
 
 == Result
 
+The xref:reference/glossary.adoc#toolpath[Toolpath] cuts the slot level by level.
+With *Layer mode* `Bidirectional`, each level cuts in the opposite direction.
+With `Directional`, the tool goes back to the start at the Safe Height before each level.
+If a straight slot touches the Model, the Report view shows "operation collides with model".
+
+WARNING: Slot plunges straight down at each level. Use a tool that can cut straight down.
+
 == Related
+
+* xref:reference/commands/slot.adoc[Slot]
+* xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights]
+* xref:how-to/select-base-geometry.adoc[Select the geometry of an operation]

@@ -1,13 +1,57 @@
 = Coordinate systems and Work Planes
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py, Path/Main/Workplane.py, Roadmap/ADR/ADR-000.md
-:description: The reader knows the difference between the coordinates of the document, the origin of the Job, the work coordinate systems, and a Work Plane.
-
-This page is not written yet.
-
-Goal of the page: The reader knows the difference between the coordinates of the document, the origin of the Job, the work coordinate systems, and a Work Plane.
+:description: The difference between the coordinates of the document, the origin of the Job, the work coordinate systems of the machine, and a Work Plane.
 
 == Overview
 
+Four frames apply to a CAM project:
+
+* The coordinates of the document, where you make the part.
+* The origin of the xref:reference/glossary.adoc#job[Job], which is the zero of the G-code.
+* The work coordinate systems of the machine, which CAM calls xref:reference/glossary.adoc#fixture[Fixtures].
+* xref:reference/glossary.adoc#work-plane[Work Planes], the frames of single Operations.
+
+== The document and the Job
+
+A Job has no position of its own. The coordinates of the Job are the coordinates of the document, and the origin of the Job is the origin of the document.
+The G-code gives each position in these coordinates. A tilted Work Plane is different: see <<work-planes,Work Planes>>.
+
+The part has its position in the document from its design. That position is frequently not the correct one for the machine.
+For this reason, the Job uses a clone of the part. The Job task panel moves and turns the clone and the Stock, so that the zero point of the part comes to the origin.
+The original part does not move.
+While the Job is visible, the 3D view shows the axes of the origin.
+
+== The work coordinate systems
+
+On the machine, the operator measures the zero point of the part. The operator stores it in a work coordinate system: `G54`, `G55`, and the others to `G59.9`.
+The G-code selects a work coordinate system, and the control measures the positions of the G-code from its zero.
+CAM calls a work coordinate system a Fixture. In CAM, a Fixture is not a device that holds the part.
+
+FreeCAD does not know where a work coordinate system is on the machine. The origin of the Job is the zero of each selected Fixture.
+With more than one Fixture, the Job writes the Operations again for each Fixture, for example for several parts on the table.
+The operator sets each Fixture on its own part. The 3D view shows one part only.
+
+[#work-planes]
+== Work Planes
+
+A Work Plane is a frame for xref:reference/glossary.adoc#operation[Operations]. It has an origin and three axes, and its +Z is the xref:reference/glossary.adoc#tool-axis[Tool Axis].
+An Operation with no Work Plane works in the XY plane of the Job, with the tool along Z.
+An Operation with a Work Plane calculates its Toolpath in the frame of the Work Plane. Its depths and heights are distances from the Work Plane along its +Z.
+
+A Work Plane parallel to the table only moves the zero for the depths or turns the X direction. Any machine can cut it.
+A tilted Work Plane makes the Operation xref:reference/glossary.adoc#indexed[Indexed]. The rotary axes of the machine turn the part or the tool, and then the cut is a three-axis cut in the Work Plane.
+The Toolpath in the document has no rotary positions. The xref:reference/glossary.adoc#post-processor[Post-Processor] calculates them from the Work Plane, in the form of the xref:reference/glossary.adoc#rotation-strategy[Rotation Strategy] of the xref:reference/glossary.adoc#machine[Machine].
+For this reason, a change of the Machine needs a new post-processing, but no new calculation of the Toolpaths.
+
+A Work Plane can name its own Fixture. The Post-Processor selects that Fixture for the Operations of the Work Plane, and then the Fixture of the Job again.
+The Fixtures list of the Job is a different thing: it repeats the whole program.
+
 == Related
+
+* xref:how-to/set-the-origin.adoc[Set the origin and the fixtures]
+* xref:how-to/use-work-planes.adoc[Machine on a tilted Work Plane]
+* xref:reference/commands/work-plane.adoc[Work Plane]
+* xref:explanation/machines.adoc[Machines]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

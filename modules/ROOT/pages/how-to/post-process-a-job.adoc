@@ -1,17 +1,56 @@
 = Write the G-code of a Job
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Post/Command.py, Path/Post/Processor.py
-:description: The reader post-processes a Job or a selection of operations to a G-code file.
-
-This page is not written yet.
-
-Goal of the page: The reader post-processes a Job or a selection of operations to a G-code file.
+:description: Write the G-code file of a Job, or of some of its Operations, with its Post-Processor.
 
 == Before you start
 
+* You have a xref:reference/glossary.adoc#job[Job] with Operations that compute correctly.
+* The Job has a xref:reference/glossary.adoc#machine[Machine], or a legacy xref:reference/glossary.adoc#post-processor[Post-Processor] in its *Post Processor* property. xref:how-to/configure-a-machine.adoc[Configure a machine] makes a Machine.
+* Optional: run xref:reference/commands/sanity-check.adoc[Sanity Check] on the Job.
+
 == Steps
+
+. Optional: set the file name. In the Job task panel, on the _Output_ tab, enter a folder and a name in *Output file*.
+. Select the Job in the tree view. To write only some Operations, select these Operations.
+. Select menu:CAM[Post Process], or menu:CAM[Post Process Selected] for selected Operations.
+. If the Job has a Machine, the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog] opens. Do these steps:
+.. On the _Overview_ tab, make sure that *Machine* shows the correct Machine.
+.. On the _Operations_ tab, clear the Operations that you do not want.
+.. Press btn:[Generate Output].
+.. On the _Output_ tab, examine the G-code. Change *Output folder* or *Filename template* if necessary, then press btn:[Apply].
+.. Press btn:[Save to Disk].
+. If the Job has no Machine, the legacy Post-Processor writes the file. Do these steps:
+.. If the _Post Processor_ dialog opens, double-click a Post-Processor.
+.. If an editor shows the G-code, examine it and press btn:[OK].
+.. If a file dialog opens, select the file name and save.
+
+The file name comes from the *Post Processor Output File* property of the Job. If that property is empty, it comes from the *Default path* preference. If the two are empty, the file gets the document name and goes into the folder of the document. A legacy Post-Processor adds `.nc` to a name with no extension. A Machine adds the *File Extension* of its Post-Processor.
+
+The folder and the file name accept these substitutions:
+
+[cols="1,4",options="header"]
+|===
+|Text |Value
+|`%D` |The folder of the document. Folder only.
+|`%M` |The user macro folder. Folder only.
+|`%d` |The document label
+|`%j` |The Job label
+|`%S` |A sequence number. File name only.
+|`%T`, `%t`, `%W`, `%O` |The tool number, the Tool Controller, the Fixture, or the Operation of one file of a split output. File name only.
+|===
+
+With *Split Output* set to `true`, the Job writes one file for each Fixture, Tool, or Operation, as *Order Output By* sets. If the file name has no `%T`, `%t`, `%W`, or `%O`, each file name gets a hyphen and the name of its part.
 
 == Result
 
+The https://wiki.freecad.org/Report_view[Report view] shows `File written to` and the name of each file. Before you cut, examine the Toolpaths with xref:how-to/simulate-a-job.adoc[Simulate a Job] or xref:how-to/inspect-the-g-code.adoc[Inspect the commands of an operation].
+
 == Related
+
+* xref:reference/commands/post-process.adoc[Post Process]
+* xref:reference/commands/post-process-selected.adoc[Post Process Selected]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]
+* xref:how-to/customize-a-post-processor.adoc[Customize a post-processor]
+* xref:reference/preferences.adoc[Preferences]

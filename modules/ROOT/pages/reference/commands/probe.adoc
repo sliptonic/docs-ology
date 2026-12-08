@@ -1,22 +1,33 @@
 = Probe
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Probe
-:description: Probe.
+:description: Probe makes a grid of G38.2 probe moves over the Stock, to measure the height of the surface.
 
 include::partial$generated/commands/probe.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Probe* command adds a Probe xref:reference/glossary.adoc#operation[Operation] to the xref:reference/glossary.adoc#job[Job]. The Operation makes a rectangular grid of probe moves over the xref:reference/glossary.adoc#stock[Stock]. At each point, the probe moves down with `G38.2` until it touches the surface. The machine controller records the probe points in a file. The xref:reference/commands/dressup-z-correct.adoc[Z Depth Correction] Dressup uses this file.
+
+The Operation needs a xref:reference/glossary.adoc#tool-controller[Tool Controller] with a xref:reference/glossary.adoc#tool-bit[Tool Bit] of the `Probe` xref:reference/tool-shapes.adoc[Tool Shape].
 
 == Usage
 
-This section is not written yet.
+. Select menu:CAM[Supplemental Commands > Probe].
+. Set the number of points in X and in Y.
+. On the _Tool Controller_ page, select a Tool Controller with a probe Tool Bit.
+. On the _Heights_ page, set *Final* and *Retract*.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+* *X*, *Y* (_Probe grid points_): the number of points in X and in Y, from `3` to `1000`.
+* *X offset*, *Y offset* (_Probe_): the distance from the tool to the probe. The Operation adds it to each point.
+* *File name* and btn:[…] (_Output_): the file for the probe points. The initial value is `ProbePoints.txt`.
+* *Final* (_Heights_ page): the lowest Z that the probe can move to.
+* *Retract* (_Heights_ page): the Z where each probe move starts.
+* *Clearance* (_Heights_ page): the Z of the first rapid move.
 
 == Properties
 
@@ -24,8 +35,14 @@ include::partial$generated/properties/probe.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The grid spans the bounding box of the Stock. If you set *Base Shape* in the property editor, the grid spans the bounding box of that shape. The Operation skips each point that is not inside the shape at *Final Depth*.
+* The probe moves down at the vertical feed of the Tool Controller.
+* The G-code starts with the comment `(Begin Probing <file name>)` and ends with `(PROBECLOSE)`.
+* The machine controller writes the probe file, not FreeCAD. Of the supplied Post-Processors, only `opensbp` adds commands that write the file. For other controllers, read the manual of the controller.
+* If the Tool Bit is not a probe, the Operation makes no Toolpath and the report view shows a warning.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/probe-and-correct-height.adoc[Probe a surface and correct the height]
+* xref:reference/commands/dressup-z-correct.adoc[Z Depth Correction]
+* xref:reference/post-processors.adoc[Post-Processors]

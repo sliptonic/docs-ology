@@ -1,29 +1,55 @@
 = Finish Selecting Loop
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_SelectLoop
-:description: Finish Selecting Loop.
+:description: Finish Selecting Loop adds the edges or faces of a closed loop to the edges or faces that you selected.
 
 include::partial$generated/commands/select-loop.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Finish Selecting Loop* command adds elements to the edges or faces that you selected on a shape. It finds the loop of edges or the set of faces that contains the selected elements, and selects all of them. Use it to select the xref:reference/glossary.adoc#base-geometry[Base Geometry] of an xref:reference/glossary.adoc#operation[Operation] with fewer clicks.
 
 == Usage
 
-This section is not written yet.
+. In the 3D view, select one or two edges, or one or more faces.
+. Select menu:CAM[Finish Selecting Loop], or press kbd:[P] then kbd:[L].
+
+To force one search mode, hold a modifier key when you start the command.
 
 == Options
 
-This section is not written yet.
+The command has no task panel. The result depends on what you select and on the modifier key:
+
+[cols="1,1,2"]
+|===
+|Selected |Key |Result
+
+|One edge |none |The horizontal loop of edges that contains the edge.
+|Two edges |none |The wire of the shape that contains the two edges. If there is no such wire, the chain of tangent edges between them.
+|Two edges |kbd:[Ctrl] |The chain of tangent edges between the two edges.
+|Edges |kbd:[Alt] |The horizontal wires that contain the edges.
+|Faces |none |The inner edges of the first face. If it has none: the wall faces of the loop (vertical faces), or the faces at the same height (horizontal face). If there is no result, all edges of the faces.
+|Faces |kbd:[Ctrl] |The inner edges of the faces.
+|Faces |kbd:[Ctrl]+kbd:[Alt] |The outer edges of the faces.
+|Faces |kbd:[Shift] |The faces at the same height.
+|Faces |kbd:[Alt] |All edges of the faces.
+|An object, no sub-element |none |All edges of the object.
+|An object, no sub-element |kbd:[Alt] |All faces of the object.
+|An object, no sub-element |kbd:[Ctrl] |All vertexes of the object.
+|===
 
 == Properties
 
+This command makes no object. It changes only which elements are selected.
+
 == Notes and limitations
 
-This section is not written yet.
+* The command removes selected vertexes before it starts.
+* If the command cannot find a loop, the report view shows the warning `Closed loop detection failed in model ...`. The selected elements do not change.
+* For selected edges: if no other search finds a loop, the command selects the horizontal wires that contain the selected edges.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/select-base-geometry.adoc[Select the base geometry]
+* https://wiki.freecad.org/Selection_methods[Selection methods]

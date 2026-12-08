@@ -1,17 +1,57 @@
 = Machine several models in one Job
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py
-:description: The reader adds more than one model to a Job and selects the geometry of each model in the operations.
-
-This page is not written yet.
-
-Goal of the page: The reader adds more than one model to a Job and selects the geometry of each model in the operations.
+:description: Add more than one model, or more than one copy of a model, to a Job, place them in the stock, and select the geometry of each model in the operations.
 
 == Before you start
 
+* A xref:reference/glossary.adoc#job[Job], or the objects for a new Job. See xref:how-to/create-a-job.adoc[Make a Job for a model].
+
 == Steps
+
+=== Add the models
+
+. Double-click the Job in the tree view. The Job task panel opens.
+. Open the _General_ tab.
+. Below the *Model* list, press btn:[Edit]. The _Model Selection_ dialog opens.
+. Select each object to machine. In the *Count* column, enter the number of copies of each object.
+. Press btn:[OK]. The *Model* list shows the new xref:reference/glossary.adoc#model[Models].
+
+The _New Job_ dialog has the same *Model* tree. To start with several Models, select them when you make the Job.
+
+=== Place the models
+
+Each copy of an object starts at the position of the object. Move the copies apart:
+
+. Open the _Setup_ tab.
+. In the 3D view, select one Model.
+. In the _Transform_ group, enter the step distance.
+. Press the arrow buttons to move the Model. Press the rotate buttons to turn it.
+. Do the same for each Model.
+. If the Stock is `Extend model's bounding box`, press btn:[Refresh] in the _Stock_ group. The Stock then covers all the Models.
+. Press btn:[OK].
+
+=== Select the geometry in the operations
+
+. In the 3D view, select the faces or edges of one or more Models.
+. Start the operation, for example menu:CAM[Profile]. The operation gets the selected geometry as its xref:reference/glossary.adoc#base-geometry[Base Geometry].
+. On the _Base Geometry_ page of the task panel, press btn:[Add] to add more geometry.
+. Press btn:[OK].
 
 == Result
 
+The _Model_ group of the Job holds one clone for each Model and each copy.
+An operation with no Base Geometry, for example a Profile, works on each Model.
+An operation with Base Geometry works only on the selected faces and edges.
+
+NOTE: Move the Models before you make the operations. When the task panel moves the Models apart, it does not move the start points and the typed heights of the operations. The report view then shows a warning.
+
+To remove a Model, clear it in the _Model Selection_ dialog. When operations or Work Planes use the Model, a message asks for a confirmation. FreeCAD remembers their links, and links them again when you add the Model back to this Job.
+
 == Related
+
+* xref:how-to/select-base-geometry.adoc[Select the geometry of an operation]
+* xref:how-to/repeat-a-toolpath.adoc[Repeat or mirror a toolpath]
+* xref:how-to/set-the-origin.adoc[Set the origin and the fixtures]
+* xref:explanation/job.adoc[The Job, the model, and the stock]

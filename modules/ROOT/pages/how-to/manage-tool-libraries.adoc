@@ -1,17 +1,43 @@
 = Organize tool bits in libraries
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/library, Path/Tool/Gui
-:description: The reader makes a library, adds tool bits to it, and gives each tool bit a tool number.
+:description: Make a Tool Library, add Tool Bits to it, and give each Tool Bit a tool number.
 
-This page is not written yet.
-
-Goal of the page: The reader makes a library, adds tool bits to it, and gives each tool bit a tool number.
+A xref:reference/glossary.adoc#tool-library[Tool Library] is a list of xref:reference/glossary.adoc#tool-bit[Tool Bits] with a tool number for each.
+Use one library for each machine or each tool changer.
 
 == Before you start
 
+* Open the CAM workbench. A document is not necessary.
+
 == Steps
+
+. Select menu:CAM[Toolbit Library Manager].
+. Click the *Adds a new library* button above the left list.
+. In the _Library Property Editor_, type the *Name* of the library.
+. Click btn:[OK]. The new library is selected in the left list.
+. Add the Tool Bits:
+** To add a new Tool Bit, click *Adds a toolbit*. See xref:how-to/create-a-tool-bit.adoc[Make a tool bit].
+** To add a Tool Bit from a different library, select it there and press kbd:[Ctrl+C]. Select the new library and press kbd:[Ctrl+V].
+** To move a Tool Bit, drag it from the list onto the library in the left list.
+** To add a Tool Bit from a file, click *Imports a toolbit*.
+. To change a tool number, double-click the Tool Bit in the list.
+. In the _Toolbit Parameter Editor_, set *Tool Number*.
+. Click btn:[OK].
+. To remove a Tool Bit from the library, select it and press kbd:[Del].
+. Close the _Library Manager_.
 
 == Result
 
+The library is in the left list of the _Library Manager_ and in the library list of the xref:reference/commands/tool-bit-dock.adoc[Add Toolbit] dialog.
+Each Tool Bit shows its tool number in the list.
+A new Tool Bit gets the highest tool number of the library plus one.
+If you give a Tool Bit a number that a different Tool Bit uses, the other Tool Bit gets the next free number.
+
 == Related
+
+* xref:reference/commands/tool-bit-library.adoc[Toolbit Library Manager]
+* xref:how-to/import-export-tools.adoc[Import and export tool libraries]
+* xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]

@@ -1,17 +1,47 @@
 = Machine a 3D surface
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Surface.py, Path/Op/Waterline.py, Path/Op/PocketBase.py
-:description: The reader roughs and finishes a 3D surface with 3D Pocket, 3D Surface, and Waterline, and knows what OpenCamLib adds.
-
-This page is not written yet.
-
-Goal of the page: The reader roughs and finishes a 3D surface with 3D Pocket, 3D Surface, and Waterline, and knows what OpenCamLib adds.
+:description: Rough a 3D surface with 3D Pocket, then finish it with 3D Surface and Waterline.
 
 == Before you start
 
+* Make a xref:reference/glossary.adoc#job[Job] for the xref:reference/glossary.adoc#model[Model], see xref:how-to/create-a-job.adoc[Create a job].
+* Add a xref:reference/glossary.adoc#tool-controller[Tool Controller] for a flat end mill for the roughing, and one for a ball end mill for the finishing.
+* For the finishing Operations, install OpenCamLib and set its preference. See xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+Without OpenCamLib, you can rough with 3D Pocket, but the finishing commands are not available.
+
 == Steps
+
+. Select the 3D faces to machine in the 3D view.
+. Select menu:CAM[3D Pocket].
+. Select the end mill Tool Controller on the _Tool Controller_ page.
+. On the _Operation_ page, set *Radial stock to leave* to the material for the finishing, for example `0.5 mm`.
+. Click btn:[OK]. The xref:reference/commands/pocket-3d.adoc[3D Pocket] Operation clears the material in layers and leaves steps on the surface.
+. Select the same faces again.
+. Select menu:CAM[3D Surface].
+. Select the ball end Tool Controller.
+. On the _Operation_ page, set *Cut pattern* to `ZigZag`.
+. Set a small *Step over*. A smaller value gives a smoother surface and a longer calculation.
+. Click btn:[OK]. The xref:reference/commands/surface.adoc[3D Surface] Operation moves the tool over the surface.
+. If the part has steep walls, select menu:CAM[Waterline].
+. Select the ball end Tool Controller.
+. On the _Operation_ page, set *Layer mode* to `Multi-pass`.
+. On the _Heights_ page, set *Step down* to a small value, for example `0.5 mm`.
+. Click btn:[OK]. The xref:reference/commands/waterline.adoc[Waterline] Operation cuts contours of constant height around the walls.
+. Simulate the Job, see xref:how-to/simulate-a-job.adoc[Simulate a Job].
+
+Alternatives: rough with xref:reference/commands/adaptive.adoc[Adaptive], as the tutorial xref:tutorials/3d-part.adoc[Machine a 3D shape] does.
+Finish with one xref:reference/commands/planar-surface.adoc[Planar Surface] Operation, which has the `Surface Scan` and `Waterline` strategies.
 
 == Result
 
+The Job has a roughing Operation and one or two finishing Operations.
+The simulation shows the surface after the roughing and after the finishing.
+
 == Related
+
+* xref:explanation/clearing.adoc[Clearing]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]
+* xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib]

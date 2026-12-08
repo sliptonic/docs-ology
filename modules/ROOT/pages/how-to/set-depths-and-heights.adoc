@@ -1,17 +1,66 @@
 = Set the depths and the heights
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Base.py, Path/Op/Gui/Base.py
-:description: The reader sets the start depth, the final depth, the step down, the safe height, and the clearance height of an operation.
-
-This page is not written yet.
-
-Goal of the page: The reader sets the start depth, the final depth, the step down, the safe height, and the clearance height of an operation.
+:description: Set the Start Depth, Final Depth, Step Down, Finish Depth, Safe Height, and Clearance Height of an operation in its task panel.
 
 == Before you start
 
+* You have an xref:reference/glossary.adoc#operation[Operation] in a xref:reference/glossary.adoc#job[Job].
+* You know the meaning of each value.
+See xref:explanation/depths-and-heights.adoc[Depths and heights].
+
 == Steps
+
+. Double-click the Operation in the tree view to open its task panel.
+. Open the _Heights_ page.
+. In *Clearance*, type a height above all clamps and above the part.
+. In *Retract*, type the height for rapid moves in the Operation.
+It must not be above *Clearance*.
+. In *Start*, type the top of the material to cut.
+. In *Final*, type the lowest level of the tool tip.
+. In *Step down*, type the maximum depth of one level.
+. Optional: in *Finish step down*, type the depth of the last level.
+It must not be larger than *Step down*.
+. Click btn:[Apply] and look at the xref:reference/glossary.adoc#toolpath[Toolpath] in the 3D view.
+. Click btn:[OK].
+
+The page shows only the fields that the Operation uses.
+
+=== Take a depth from the model
+
+. Select one item in the 3D view: a vertex, a horizontal edge, or a horizontal face.
+. Click the button at the right of *Start* or *Final*.
+
+The field gets the height of the selected item.
+For a face, it is the top of the face.
+
+=== Use an expression
+
+Each field accepts an expression, for example `OpStockZMax + 2 mm`.
+Type `=` in the field to open the expression editor.
+See https://wiki.freecad.org/Expressions[Expressions].
+
+=== Go back to the calculated values
+
+. Click btn:[Reset to defaults].
+. Click btn:[OK].
+
+This removes all typed values and puts back the expressions of the xref:reference/glossary.adoc#setup-sheet[Setup Sheet].
+Do this after you change the Model, the Stock, or the *Work plane* of the Operation, because a typed value does not follow these changes.
 
 == Result
 
+The Toolpath starts at the *Clearance* height, cuts from *Start* down to *Final*, and goes back to *Clearance* at the end.
+If the values are not in the correct sequence, the Report view shows the problem and the Operation makes no Toolpath.
+
+CAUTION: btn:[Reset to defaults] discards all values that you typed on the _Heights_ page.
+
+WARNING: Check *Final* before you cut. A Final Depth below the part cuts into the table or into the support of the part.
+
 == Related
+
+* xref:explanation/depths-and-heights.adoc[Depths and heights]
+* xref:how-to/select-base-geometry.adoc[Select the geometry of an operation]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:how-to/use-work-planes.adoc[Machine on a tilted Work Plane]

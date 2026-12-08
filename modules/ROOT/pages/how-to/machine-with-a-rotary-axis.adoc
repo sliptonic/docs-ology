@@ -1,17 +1,60 @@
 = Machine with a rotary axis
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/RotarySurface.py, Path/Dressup/Gui/AxisMap.py
-:description: The reader makes a toolpath for a fourth axis with Rotary Surface or with the Axis Map dressup.
-
-This page is not written yet.
-
-Goal of the page: The reader makes a toolpath for a fourth axis with Rotary Surface or with the Axis Map dressup.
+:description: Make a Toolpath for a fourth axis with the Rotary Surface Operation or with the Axis Map dressup.
 
 == Before you start
 
+There are two methods:
+
+* xref:reference/commands/rotary-surface.adoc[Rotary Surface] cuts the 3D surface of a part that turns on the rotary axis. It needs OpenCamLib and a Machine with a rotary axis.
+* The xref:reference/commands/dressup-axis-map.adoc[Axis Map] xref:reference/glossary.adoc#dressup[Dressup] wraps a flat Toolpath around a cylinder. It needs no OpenCamLib and no Machine.
+
+For indexed work (3+2), where the rotary axes stay at one angle during the cut, see xref:how-to/use-work-planes.adoc[Use work planes].
+
 == Steps
+
+=== Rotary Surface
+
+. Make a xref:reference/glossary.adoc#machine[Machine] with a rotary axis that turns around the X axis or the Y axis. See xref:how-to/configure-a-machine.adoc[Configure a machine].
+. Set the OpenCamLib preference and restart FreeCAD. See xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+. Place the part so that its center is on the X axis or on the Y axis of the document, the same axis as the rotary axis.
+. Make a xref:reference/glossary.adoc#job[Job] for the part.
+. On the _Output_ tab of the Job task panel, select the Machine in *Machine*.
+. On the _Setup_ tab, in the _Stock_ group, select `Create cylinder`.
+. Set *Axis* to the axis of the rotary axis, and set the radius and the height.
+. Click btn:[OK].
+. Add a xref:reference/glossary.adoc#tool-controller[Tool Controller] for a ball end or bull nose Tool Bit.
+. Select menu:CAM[Rotary Surface].
+. On the _Operation_ page, set *Start X* and *Stop X* to the ends of the area along the axis.
+. Set *Step Over* and *Cut Pattern*.
+. Click btn:[OK].
+
+=== Axis Map dressup
+
+. Make a flat shape of the surface of the cylinder: the length along the cylinder in X, and the circumference in Y.
+. Make an Operation that cuts this shape, for example an xref:reference/commands/engrave.adoc[Engrave] Operation.
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Axis Map].
+. Set *Radius* to the radius of the cylinder.
+. Set *Axis mapping* to `Y->A`.
+. Click btn:[OK].
+
+The dressup changes each Y value to an angle of the A axis: a Y distance equal to the circumference gives 360 degrees.
+The dressup does not change the Z values.
+Set *Invert Direction* to turn the rotary axis in the other direction.
+When the Model or the Stock has cylindrical faces, the dressup takes the *Radius* from the largest of them.
 
 == Result
 
+The Toolpath has rotary moves of the A axis (or of the axis that you selected).
+Post-process the Job for a Machine that has this axis, see xref:how-to/post-process-a-job.adoc[Post-process a job].
+
+WARNING: Examine the angle values in the G-code before you cut. A wrong rotary direction cuts the part at the wrong angle.
+
 == Related
+
+* xref:explanation/machines.adoc[Machines]
+* xref:explanation/coordinates.adoc[Coordinates]
+* xref:how-to/inspect-the-g-code.adoc[Inspect the G-code]

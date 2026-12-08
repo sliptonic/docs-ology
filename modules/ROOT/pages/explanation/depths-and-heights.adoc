@@ -1,13 +1,91 @@
 = Depths and heights
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Base.py, Path/Op/Util.py
-:description: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
-
-This page is not written yet.
-
-Goal of the page: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
+:description: The meaning of each depth and height of an operation, how FreeCAD calculates their initial values, and how the depths divide the cut into levels.
 
 == Overview
 
+Each milling xref:reference/glossary.adoc#operation[Operation] has two heights and two or more depths.
+Together they are the xref:reference/glossary.adoc#depth-profile[Depth profile] of the Operation.
+The heights control the moves above the material.
+The depths control where the tool cuts.
+All values are distances along the xref:reference/glossary.adoc#tool-axis[Tool Axis] of the xref:reference/glossary.adoc#work-plane[Work Plane] of the Operation.
+For an Operation with no Work Plane, they are Z coordinates of the xref:reference/glossary.adoc#job[Job].
+
+== The heights
+
+*Clearance Height*:: The height where the tool moves sideways with no risk to hit a clamp, a vise, the part, or the xref:reference/glossary.adoc#stock[Stock].
+The Operation starts and ends with a rapid move to this height.
+The task panel shows it as *Clearance*.
+*Safe Height*:: The height above which rapid moves are safe in the Operation.
+Below this height, all sideways and downward moves are at the feed of the xref:reference/glossary.adoc#tool-controller[Tool Controller].
+The task panel shows it as *Retract*.
+
+Some Operations have a _Linking_ group on the _Heights_ page.
+Its *Collision Avoidance Strategy* selects the moves between two areas of one Operation.
+`Clearance Height` moves at the Clearance Height, and `Retract Height` moves at the Safe Height.
+`Line of Sight`, `Tool Diameter`, and `Tool Shape` also check the moves against the xref:reference/glossary.adoc#model[Model].
+
+== The depths
+
+*Start Depth*:: The top of the material that the Operation cuts.
+The first cut level is one Step Down below it.
+*Final Depth*:: The lowest level of the tool tip.
+*Step Down*:: The maximum depth of material that the tool removes in one level.
+*Finish Depth*:: The depth of material for the last level, for a better surface.
+The task panel shows it as *Finish step down*.
+The value `0` gives no separate last level.
+
+FreeCAD divides the distance from the Start Depth to the Final Depth into levels.
+All levels have the depth of the Step Down, but the lowest level can be smaller.
+With a Finish Depth, FreeCAD adds one level at the Final Depth plus the Finish Depth.
+The Finish Depth must not be larger than the Step Down.
+
+Not all Operations use all depths.
+For example, xref:reference/commands/mill-facing.adoc[Mill Facing] and xref:reference/commands/slot.adoc[Slot] have no Finish Depth.
+
+== Initial values
+
+The xref:reference/glossary.adoc#setup-sheet[Setup Sheet] of the Job gives each new Operation an expression for each value:
+
+[cols="1,2"]
+|===
+|Property |Initial expression
+
+|Clearance Height |Top of the Stock plus 5 mm: `OpStockZMax` plus the *Clearance Height Offset* of the Setup Sheet
+|Safe Height |Top of the Stock plus 3 mm: `OpStockZMax` plus the *Safe Height Offset* of the Setup Sheet
+|Start Depth |`OpStartDepth`
+|Final Depth |`OpFinalDepth`
+|Step Down |`OpToolDiameter`, the diameter of the xref:reference/glossary.adoc#tool-bit[Tool Bit]
+|===
+
+The Operation calculates the read-only values *Op Start Depth* and *Op Final Depth* from its geometry:
+
+* With xref:reference/glossary.adoc#base-geometry[Base Geometry], *Op Start Depth* is the top of the selected objects.
+*Op Final Depth* is the bottom of the selected face, shelf, or inner wall, or else the bottom of the object.
+* With no Base Geometry, *Op Start Depth* is the top of the Stock and *Op Final Depth* is the top of the Model.
+* Some Operations use their own rules.
+For example, xref:reference/commands/profile.adoc[Profile] with no Base Geometry cuts from the top to the bottom of the Stock.
+
+While an expression is on a property, the value follows changes of the Model, the Stock, and the Work Plane.
+When you type a value, the value replaces the expression and stays fixed.
+The btn:[Reset to defaults] button of the _Heights_ page puts the expressions back.
+To change the expressions for all new Operations, edit the Setup Sheet.
+
+== Checks
+
+Before it makes a xref:reference/glossary.adoc#toolpath[Toolpath], the Operation compares the values:
+
+* The Final Depth must not be above the Start Depth.
+* The Start Depth must not be above the Safe Height.
+* The Safe Height must not be above the Clearance Height.
+
+If one check fails, the Report view shows the problem and the Operation makes no Toolpath.
+
 == Related
+
+* xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights]
+* xref:explanation/operations.adoc[How an operation makes a toolpath]
+* xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
+* xref:explanation/job.adoc[The Job, the model, and the stock]

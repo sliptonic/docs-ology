@@ -284,12 +284,13 @@ def post_processors(source):
         name = os.path.basename(path)[: -len("_post.py")]
         text = open(path, encoding="utf-8").read()
         match = re.search(r'tooltip=translate\(\s*"[^"]*",\s*"([^"]+)"', text) or re.search(
-            r'TOOLTIP\s*=\s*"""\s*(.+?)\n', text, re.S
+            r'TOOLTIP\s*=\s*"""\s*(.+?)(?:\n\s*\n|""")', text, re.S
         )
         rows.append(
             {
                 "name": name,
-                "legacy": name.endswith("_legacy"),
+                # Preferences.classifyPostProcessor: POST_TYPE of the module, else legacy
+                "type": "machine" if re.search(r'^POST_TYPE\s*=\s*["\']machine["\']', text, re.M) else "legacy",
                 "description": " ".join(match.group(1).split()) if match else "",
             }
         )

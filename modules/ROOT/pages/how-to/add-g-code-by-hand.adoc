@@ -1,17 +1,58 @@
 = Add a comment, a stop, or your own G-code
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Custom.py, PathScripts
-:description: The reader adds a Comment, a Stop, or a Custom operation to the sequence of the Job.
+:description: Add a Comment, a Stop, or a Custom operation to the sequence of Operations of a Job.
 
-This page is not written yet.
+Three commands of the menu:CAM[Supplemental Commands] menu add G-code that does not come from a Model:
 
-Goal of the page: The reader adds a Comment, a Stop, or a Custom operation to the sequence of the Job.
+* xref:reference/commands/comment.adoc[Comment] writes a line of text as a G-code comment.
+* xref:reference/commands/stop.adoc[Stop] writes `M1` (optional stop) or `M0` (mandatory stop).
+* xref:reference/commands/custom.adoc[Custom] writes G-code that you type or load from a file.
 
 == Before you start
 
+* A xref:reference/glossary.adoc#job[Job]. See xref:how-to/create-a-job.adoc[Create a Job].
+* For a Custom xref:reference/glossary.adoc#operation[Operation]: a xref:reference/glossary.adoc#tool-controller[Tool Controller] in the Job.
+
 == Steps
+
+=== Add a comment
+
+. Select menu:CAM[Supplemental Commands > Comment].
+. If the document has more than one Job, select the Job in the dialog.
+. Select the new Comment object in the tree view.
+. In the property editor, type the text in *Comment*. Do not type a closing parenthesis.
+
+=== Add a stop
+
+. Select menu:CAM[Supplemental Commands > Stop].
+. If the document has more than one Job, select the Job in the dialog.
+. Select the new Stop object in the tree view.
+. In the property editor, set *Stop* to `Optional` or `Mandatory`.
+
+=== Add your own G-code
+
+. Select menu:CAM[Supplemental Commands > Custom].
+. In *G-code source*, select `Text`.
+. Type the G-code in the editor, one command on each line.
+. On the _Tool Controller_ page, select the *Tool controller*.
+. Click btn:[OK].
+
+To read the G-code from a file, select `File` in *G-code source*. Then select the file with the btn:[…] button.
+
+=== Move the new object
+
+The new object goes to the end of the _Operations_ group. Move it to the correct location in the sequence. See xref:how-to/order-operations.adoc[Change the order of the operations].
 
 == Result
 
+The new object is in the _Operations_ group of the Job. Select it and use xref:reference/commands/inspect.adoc[Inspect Toolpath] to see its G-code.
+
+WARNING: Check each Custom line before you run the program. FreeCAD does not check the G-code against the Model, and a wrong line can move the tool into the part or a Fixture.
+
 == Related
+
+* xref:reference/commands/custom.adoc[Custom]
+* xref:reference/g-code.adoc[G-code]
+* xref:how-to/post-process-a-job.adoc[Post-process a Job]

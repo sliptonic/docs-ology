@@ -1,29 +1,41 @@
 = Post Process Selected
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_PostSelected
-:description: Post Process Selected.
+:description: Post Process Selected writes the G-code of the selected Operations of a Job.
 
 include::partial$generated/commands/post-process-selected.adoc[]
 
 == Description
 
-This section is not written yet.
+Post Process Selected writes the G-code of some xref:reference/glossary.adoc#operation[Operations] of a xref:reference/glossary.adoc#job[Job]. The command uses the same xref:reference/glossary.adoc#post-processor[Post-Processor] as xref:reference/commands/post-process.adoc[Post Process]. Select Operations of one Job. Do not select the Job.
 
 == Usage
 
-This section is not written yet.
+. Select one or more Operations in the tree view.
+. Select menu:CAM[Post Process Selected].
+. If the selected Operations are not all the Operations of the Job, a _Post Process_ dialog asks `What needs to be exported?`. Press btn:[Only selected].
+. Continue as for xref:reference/commands/post-process.adoc[Post Process].
 
 == Options
 
-This section is not written yet.
+* btn:[Only selected]: writes only the selected Operations.
+* btn:[All]: writes all the Operations of the Job. This is the button that kbd:[Enter] presses.
+
+The other options are the options of xref:reference/commands/post-process.adoc[Post Process].
 
 == Properties
 
+This command makes no object. It reads the output properties of the Job, as xref:reference/commands/post-process.adoc[Post Process] does.
+
 == Notes and limitations
 
-This section is not written yet.
+* The command is available only when each selected object has a Toolpath and is not a Job.
+* With a xref:reference/glossary.adoc#machine[Machine], the _Operations_ tab of the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog] shows all active Operations. Only the selected Operations have a check mark. You can change the check marks before you press btn:[Generate Output].
+* An output with some Operations removed can be incomplete. Examine it before you send it to the machine.
 
 == Related
 
-This section is not written yet.
+* image:CAM_Post.svg[Post Process,16] xref:reference/commands/post-process.adoc[Post Process]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]

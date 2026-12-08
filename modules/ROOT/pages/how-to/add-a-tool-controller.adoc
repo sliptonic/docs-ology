@@ -1,17 +1,49 @@
 = Add a tool to a Job
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/Controller.py, Path/Tool/Gui/Controller.py
-:description: The reader adds a Tool Controller from a library to a Job and sets its spindle speed and its feed rates.
+:description: Add a Tool Controller from a Tool Library to a Job, then set its Spindle Speed and its feeds.
 
-This page is not written yet.
-
-Goal of the page: The reader adds a Tool Controller from a library to a Job and sets its spindle speed and its feed rates.
+A xref:reference/glossary.adoc#job[Job] uses a xref:reference/glossary.adoc#tool-controller[Tool Controller] (in a different program: a tool table entry) for each tool.
+The Tool Controller holds a copy of the xref:reference/glossary.adoc#tool-bit[Tool Bit], the tool number, the xref:reference/glossary.adoc#spindle-speed[Spindle Speed], and the feeds.
 
 == Before you start
 
+* Make the Job. See xref:how-to/create-a-job.adoc[Make a Job for a model].
+* Put the Tool Bit in a xref:reference/glossary.adoc#tool-library[Tool Library]. See xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries].
+
 == Steps
+
+. Select menu:CAM[Add Toolbit…]. The _Toolbit Selector_ opens.
+. In the first list, select the library.
+. Select the Tool Bit.
+. Click btn:[Add to Job]. The Tool Controller `TC: <Tool Bit label>` is added to the `Tools` group of the Job.
+. If the _Tool Number_ dialog opens, type a free tool number and click btn:[OK].
+. Click btn:[Close].
+. In the tree view, double-click the new Tool Controller. The Tool Controller editor opens in the task panel.
+. Set the Spindle Speed and the direction in the _Spindle_ group.
+. Type the *Horizontal feed* and the *Vertical feed*.
+. Optional: click the *Feeds and Speeds Wizard* button to get the values from a xref:reference/glossary.adoc#preset[Preset]. See xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds].
+. Click btn:[OK].
+
+Alternatives:
+
+* In the Job task panel, open the _Tools_ tab and click btn:[Add]. A Tool Bit from `All Tools` then gets the next free tool number with no dialog.
+* In the task panel of an Operation, select `New tool controller…` in the Tool Controller list.
 
 == Result
 
+The Tool Controller is in the `Tools` group of the Job.
+The _Tools_ tab of the Job task panel shows its tool number, its feeds, and its Spindle Speed.
+Each Operation that uses the Tool Controller uses these values.
+The *Lead-in feed*, *Lead-out feed*, and *Ramp feed* follow the *Horizontal feed* until you type a different value.
+
+To remove a Tool Controller, select it on the _Tools_ tab and click btn:[Remove].
+The button is not available for a Tool Controller that an Operation uses.
+
 == Related
+
+* xref:reference/commands/tool-bit-dock.adoc[Add Toolbit]
+* xref:reference/commands/tool-controller.adoc[Tool Controller]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
+* xref:explanation/feeds-and-speeds.adoc[Feeds and speeds]

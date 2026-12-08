@@ -1,17 +1,71 @@
 = Make a Job with a Python script
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Main/Job.py, Path/Op/Profile.py, Path/Post/Processor.py
-:description: The reader makes a Job, a Tool Controller, and an operation in a Python script and writes the G-code without the graphical interface.
-
-This page is not written yet.
-
-Goal of the page: The reader makes a Job, a Tool Controller, and an operation in a Python script and writes the G-code without the graphical interface.
+:description: Make a Job, a Tool Controller, and a Profile Operation in a Python script, and write the G-code with no graphical interface.
 
 == Before you start
 
+* You use FreeCAD 27.1dev. The script uses the functions that xref:reference/python-api.adoc[Python API] describes.
+* You know how to run a Python script in FreeCAD. https://wiki.freecad.org/Macros[Macros] tells how.
+
 == Steps
+
+. Make a file `make_job.py` with this script:
++
+[source,python]
+----
+import os
+
+import FreeCAD
+import Path.Main.Job as PathJob
+import Path.Op.Profile as PathProfile
+from Path.Post.Processor import PostProcessorFactory
+
+# A document with a box as the Model
+doc = FreeCAD.newDocument("ScriptJob")
+box = doc.addObject("Part::Box", "Box")
+box.Length = 50
+box.Width = 30
+box.Height = 10
+doc.recompute()
+
+# The Job. With no Job Template, it gets one Tool Controller.
+job = PathJob.Create("Job", [box])
+tc = job.Tools.Group[0]
+tc.HorizFeed = 10.0  # mm/s
+tc.VertFeed = 5.0  # mm/s
+tc.SpindleSpeed = 12000
+
+# A Profile with no Base Geometry cuts around the Model.
+profile = PathProfile.Create("Profile", parentJob=job)
+doc.recompute()
+
+# A legacy Post-Processor, with no editor
+job.PostProcessorArgs = "--no-show-editor"
+post = PostProcessorFactory.get_post_processor(job, "linuxcnc_legacy")
+sections = post.export()
+
+filename = os.path.join(os.path.expanduser("~"), "script_job.ngc")
+with open(filename, "w") as f:
+    for name, gcode in sections:
+        f.write(gcode)
+print("File written to", filename)
+
+doc.saveAs(os.path.join(os.path.expanduser("~"), "script_job.FCStd"))
+----
+. Change the Model, the feeds, and the file names for your part.
+. Run the script with no graphical interface: `FreeCADCmd make_job.py`. The name of the program can be `freecadcmd` on your system.
+
+To use a xref:reference/glossary.adoc#machine[Machine] instead of a legacy xref:reference/glossary.adoc#post-processor[Post-Processor], set `job.Machine` to the name of a saved Machine. Then call `export2()` instead of `export()`, with the Post-Processor of the Machine. xref:reference/python-api.adoc#post-processing[Python API] shows the code.
 
 == Result
 
+The script prints the name of the G-code file. Open `script_job.FCStd` in FreeCAD to examine the xref:reference/glossary.adoc#job[Job], its xref:reference/glossary.adoc#tool-controller[Tool Controller], and the Profile Operation.
+
 == Related
+
+* xref:reference/python-api.adoc[Python API]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]
+* xref:reference/commands/profile.adoc[Profile]

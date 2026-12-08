@@ -1,22 +1,28 @@
 = Stop
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Stop
-:description: Stop.
+:description: Stop adds an optional stop (M1) or a mandatory stop (M0) to the G-code of the Job.
 
 include::partial$generated/commands/stop.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Stop* command adds a Stop object to the _Operations_ group of a xref:reference/glossary.adoc#job[Job]. The Stop object writes one stop command in the G-code:
+
+* `Optional` writes `M1`. The machine stops only if the optional stop switch of the controller is on.
+* `Mandatory` writes `M0`. The machine always stops and waits for the operator.
 
 == Usage
 
-This section is not written yet.
+. Select menu:CAM[Supplemental Commands > Stop].
+. If the document has more than one Job, select the Job in the dialog.
+. Select the Stop object in the tree view.
+. In the property editor, set *Stop* to `Optional` or `Mandatory`.
 
 == Options
 
-This section is not written yet.
+The command has no task panel.
 
 == Properties
 
@@ -24,8 +30,13 @@ include::partial$generated/properties/stop.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* The command is available only when the document contains a Job.
+* The Stop object goes to the end of the _Operations_ group. To move it, see xref:how-to/order-operations.adoc[Change the order of the operations].
+* The machine controller decides what `M0` and `M1` do to the spindle and the coolant. Read the manual of your controller.
+* A Stop object is not an xref:reference/glossary.adoc#operation[Operation]. It has no *Active* property. xref:reference/commands/toggle-operation.adoc[Toggle Operation] does not apply to it.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/add-g-code-by-hand.adoc[Add a comment, a stop, or your own G-code]
+* xref:reference/commands/comment.adoc[Comment]
+* xref:reference/commands/custom.adoc[Custom]

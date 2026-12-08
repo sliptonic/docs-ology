@@ -1,29 +1,52 @@
 = Path from Shape
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_PathShape
-:description: Path from Shape.
+:description: Path from Shape makes a Toolpath that follows the edges of selected shapes, with a Tool Controller of the Job.
 
 include::partial$generated/commands/path-from-shape.adoc[]
 
 == Description
 
-This section is not written yet.
+Path from Shape makes an object in the xref:reference/glossary.adoc#job[Job] whose xref:reference/glossary.adoc#toolpath[Toolpath] follows the edges of selected shapes.
+The center of the tool moves on the edges: the command does not offset the Toolpath by the tool radius.
+The command cuts each shape in layers, from the *Start Depth* down to the lowest point of the shape along the *Retract Axis*.
+It is an experimental command, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+It is available when the document has a Job and the selection has edges.
 
 == Usage
 
-This section is not written yet.
+. Select one or more objects, or edges and faces of objects, in the 3D view.
+. Select menu:CAM[Supplemental Commands > Path from Shape].
+. Change the properties in the property editor.
 
 == Options
 
-This section is not written yet.
+The command has no task panel.
+Change the properties in the https://wiki.freecad.org/Property_editor[Property editor].
 
 == Properties
 
+This command makes a Path from Shape object.
+These are its main properties:
+
+* *Tool Controller*: the xref:reference/glossary.adoc#tool-controller[Tool Controller]. The command uses the Tool Controller of the last Operation of the Job that has one. *Horiz Feed* and *Vert Feed* follow the Tool Controller.
+* *Start Depth*, *Step Depth*, *Safe Height*, *Clearance Height*: the depths and heights. The command sets them from the top of the xref:reference/glossary.adoc#stock[Stock]: *Start Depth* is 1 mm above it, *Safe Height* 10 mm, *Clearance Height* 30 mm. *Step Depth* is half the tool diameter.
+* *Handle Multiple Features*: `Collectively` makes one shape from all wires. `Individually` (default) cuts each wire separately.
+* *Dual Direction*: reverse the direction of an open wire at each step down. `Individually` only.
+* *Retract Axis*: the axis of the retract moves and of the layers: `X`, `Y`, or `Z` (default).
+* *Safety Finish*: add a move to *Clearance Height Out* at the end.
+* *Use Start Point* and *Start Point*: the point where the Toolpath starts.
+* *Arc Plane*, *Orientation*, *Direction*, *Sort Mode*, *Segmentation*: the options of the path calculation. Their tooltips in the property editor describe the values.
+
 == Notes and limitations
 
-This section is not written yet.
+* With no edges selected on an object, the command uses all edges of the object.
+* The Toolpath does not use the tool radius or the tool shape. Draw the shape where the center of the tool must go.
+* Examine the Toolpath in a simulator before you cut.
 
 == Related
 
-This section is not written yet.
+* xref:reference/commands/area.adoc[Area]
+* xref:reference/commands/engrave.adoc[Engrave]
+* xref:reference/commands/custom.adoc[Custom]

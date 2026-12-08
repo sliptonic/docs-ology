@@ -1,17 +1,51 @@
 = Enter and leave the material smoothly
 :page-form: how-to
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Dressup/Gui/LeadInOut.py, Path/Dressup/Gui/RampEntry.py, Path/Dressup/Gui/PlungeMilling.py
-:description: The reader adds a lead-in and a lead-out, a ramp, or a plunge feed so that the tool does not plunge straight into the material.
+:description: Add a lead-in and a lead-out, or a ramp, so that the tool does not plunge straight into the material.
 
-This page is not written yet.
+An xref:reference/glossary.adoc#operation[Operation] often moves the tool vertically down into the material, and vertically out of it at the end of a cut.
+Two xref:reference/glossary.adoc#dressup[Dressups] change these moves:
 
-Goal of the page: The reader adds a lead-in and a lead-out, a ramp, or a plunge feed so that the tool does not plunge straight into the material.
+* xref:reference/commands/dressup-lead-in-out.adoc[Lead In/Out] adds an arc or a line before and after each cut.
+* xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] replaces each vertical plunge with a sloped move along the xref:reference/glossary.adoc#toolpath[Toolpath].
+
+To cut the full Toolpath with vertical plunges, use xref:reference/commands/dressup-plunge-milling.adoc[Plunge Milling].
 
 == Before you start
 
+* You have an Operation with a Toolpath.
+* Set the feed rates in the xref:reference/glossary.adoc#tool-controller[Tool Controller] of the Operation:
+** For Lead In/Out: *Lead In Feed* and *Lead Out Feed*. If they are zero, the Dressup uses the *Vertical Feed* and the *Horizontal Feed*.
+** For Ramp Entry: *Ramp Feed*. The *Ramp Feed*, *Horizontal Feed*, and *Vertical Feed* must be more than zero.
+
 == Steps
+
+=== Add a lead-in and a lead-out
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Lead In/Out].
+. In the _Lead In_ group, select a *Style*, for example `Arc`.
+. Set *Radius* (or *Length* for a line style) and *Angle*.
+. Set the same values in the _Lead Out_ group.
+. To use no lead-out, clear the check box of the _Lead Out_ group.
+. Click btn:[OK].
+
+=== Add a ramp
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Ramp Entry].
+. Select the new Dressup in the tree view.
+. In the property editor, set *Angle*. A smaller angle makes a longer ramp.
+. Set *Method*. Use `Helix` only for a closed Toolpath.
 
 == Result
 
+The 3D view shows the new entry and exit moves of the Toolpath.
+Use xref:how-to/simulate-a-job.adoc[Simulate a Job] to check the moves before you cut.
+
 == Related
+
+* xref:explanation/dressups.adoc[Dressups]
+* xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights]
+* xref:reference/commands/tool-controller.adoc[Tool Controller]

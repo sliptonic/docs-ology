@@ -1,22 +1,30 @@
 = Custom
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Custom
-:description: Custom.
+:description: Custom adds an Operation that outputs G-code that you type or load from a file.
 
 include::partial$generated/commands/custom.adoc[]
 
 == Description
 
-This section is not written yet.
+The *Custom* command adds a Custom xref:reference/glossary.adoc#operation[Operation] to the xref:reference/glossary.adoc#job[Job]. The Operation outputs G-code that you type in the task panel or load from a file. It has a xref:reference/glossary.adoc#tool-controller[Tool Controller] and a *Coolant Mode* like other Operations. Its G-code starts with `(Begin Custom)` and ends with `(End Custom)`.
 
 == Usage
 
-This section is not written yet.
+. Select menu:CAM[Supplemental Commands > Custom].
+. In *G-code source*, select `Text` or `File`.
+. Type the G-code, or select the file.
+. On the _Tool Controller_ page, select the *Tool controller*.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+* *Post Process Output*: when set, the xref:reference/glossary.adoc#post-processor[Post-Processor] reads and formats each line. When cleared, the lines go to the output with no change.
+* *G-code source*: `Text` shows the editor. `File` shows the file name field.
+* Editor (for `Text`): one G-code command on each line. The editor shows line numbers.
+* File name field and btn:[…] (for `File`): the file that contains the G-code.
+* *Tool controller*, *Coolant mode* (_Tool Controller_ page): the Tool Controller and the coolant of the Operation.
 
 == Properties
 
@@ -24,8 +32,15 @@ include::partial$generated/properties/custom.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* With *Post Process Output* set, the Post-Processor can change the sequence of the parameters and the number of decimals. It can also remove parameters that it does not support. It also converts feed rates from the internal units to the units of the output.
+* With *Post Process Output* set, a line that starts with `!` goes to the output with no change. The `!` is removed.
+* With *Post Process Output* set, an https://wiki.freecad.org/Expressions[expression] in double braces gives a value, for example `G0 Z{{VarSet.HeightZ.Value+5}}`. If FreeCAD cannot calculate the expression, the Operation makes no Toolpath and the report view shows the line.
+* With *Post Process Output* set, a line that FreeCAD cannot read as G-code is not in the output. The report view shows the number of each such line.
+* A file name with no folder is found in the folder of the document.
+* If you clear *Post Process Output* for a Job with no xref:reference/glossary.adoc#machine[Machine], the report view shows a warning.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/add-g-code-by-hand.adoc[Add a comment, a stop, or your own G-code]
+* xref:reference/commands/simple-copy.adoc[Simple Copy]
+* xref:reference/g-code.adoc[G-code]

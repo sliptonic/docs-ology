@@ -1,22 +1,35 @@
 = Engrave
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-command: CAM_Engrave
-:description: Engrave.
+:description: Engrave moves the center of the tool along lines, for example the outlines of text.
 
 include::partial$generated/commands/engrave.adoc[]
 
 == Description
 
-This section is not written yet.
+Engrave makes an xref:reference/glossary.adoc#operation[Operation] that moves the center of the tool along the edges of its geometry.
+The Toolpath does not compensate for the tool radius: the groove is centered on the line.
+The geometry can be edges or faces of a xref:reference/glossary.adoc#model[Model], or a full flat object such as a sketch or a https://wiki.freecad.org/Draft_ShapeString[Draft ShapeString].
+With no xref:reference/glossary.adoc#base-geometry[Base Geometry], Engrave uses every Model of the xref:reference/glossary.adoc#job[Job] that has no volume.
+For a cut with a V-shaped Tool Bit that follows the middle of a letter, use xref:reference/commands/vcarve.adoc[V-carve].
 
 == Usage
 
-This section is not written yet.
+. Select the edges, the faces, or the flat object in the 3D view, or select nothing.
+. Select menu:CAM[Engrave].
+. On the _Heights_ tab, set *Final* below *Start*.
+. Click btn:[OK].
 
 == Options
 
-This section is not written yet.
+_Operation_ tab:
+
+* *Cut pattern*: `Bidirectional` cuts an open line in the opposite direction at each new depth. `Directional` cuts each depth in the same direction.
+* *Sorting*: `Automatic` sorts the lines for a short travel. `Manual` uses the order in which you selected the lines.
+* *Start at vertex*: the number of the vertex where the Toolpath starts on each line.
+* *Reverse*: cut the lines in the opposite direction.
+* *Approximation*: change complex curves into arcs and lines. The G-code is shorter.
 
 == Properties
 
@@ -24,8 +37,13 @@ include::partial$generated/properties/engrave.adoc[]
 
 == Notes and limitations
 
-This section is not written yet.
+* Engrave sets *Start Depth* and *Final Depth* to the top of the geometry, or to the top of the xref:reference/glossary.adoc#stock[Stock]. Thus the Toolpath cuts nothing until you lower *Final Depth*.
+* A *Step Down* that is not zero cuts each line again at each depth.
+* The moves between lines follow the *Collision Avoidance Strategy* of the _Heights_ tab.
 
 == Related
 
-This section is not written yet.
+* xref:how-to/engrave-and-chamfer.adoc[Engrave text and chamfer edges]
+* xref:reference/commands/vcarve.adoc[V-carve]
+* xref:reference/commands/deburr.adoc[Deburr]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

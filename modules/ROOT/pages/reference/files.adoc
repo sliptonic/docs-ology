@@ -1,13 +1,88 @@
 = Files and folders
 :page-form: reference
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Tool/assets, Path/Preferences.py, Machine
-:description: The reader finds where CAM keeps tool bits, libraries, shapes, Job Templates, machines, and post-processors, and the format of each file.
-
-This page is not written yet.
-
-Goal of the page: The reader finds where CAM keeps tool bits, libraries, shapes, Job Templates, machines, and post-processors, and the format of each file.
+:description: Where CAM keeps Tool Bits, Tool Libraries, Tool Shapes, Job Templates, Machines, and Post-Processors, and the format of each file.
 
 == Description
 
+CAM keeps its files in the asset folder. The *Default path* preference on the _Assets_ page sets the asset folder. The initial asset folder is `CamAssets` in the FreeCAD user data folder. FreeCAD also has built-in files in its installation folder, `Mod/CAM/Tools`. If a Tool Bit, a Tool Library, or a Tool Shape is not in the asset folder, CAM uses the built-in file.
+
+== Folders
+
+[cols="2,1,3",options="header"]
+|===
+|Folder in the asset folder |Files |Content
+|`Tools/Bit` |`*.fctb` |xref:reference/glossary.adoc#tool-bit[Tool Bits]
+|`Tools/Library` |`*.fctl` |xref:reference/glossary.adoc#tool-library[Tool Libraries]
+|`Tools/Shape` |`*.fcstd`, `*.svg`, `*.png` |xref:reference/glossary.adoc#tool-shape[Tool Shapes] and their pictures
+|`Tools/ToolHolder` |`*.fcholder` |Tool holders
+|`Machines` |`*.fcm` |xref:reference/glossary.adoc#machine[Machines]
+|`Templates` |`job_*.json` |xref:reference/glossary.adoc#job-template[Job Templates]
+|===
+
+== Tool Bit file
+
+A `.fctb` file is a JSON file. It has these keys:
+
+* `version`: the format version, `2`.
+* `name`: the name of the Tool Bit.
+* `shape`: the file of the Tool Shape, for example `endmill.fcstd`.
+* `shape-type`: the type of the shape, for example `Endmill`.
+* `parameter`: the dimensions of the shape, with units, for example `"Diameter": "5.00 mm"`.
+* `attribute`: more values of the Tool Bit.
+
+xref:reference/tool-shapes.adoc[Tool bit shapes] lists the shapes and their parameters. The import and the export of a Tool Bit also accept YAML files (`.yaml`, `.yml`).
+
+== Tool Library file
+
+A `.fctl` file is a JSON file. Its `tools` list has one entry for each Tool Bit. Each entry has `nr`, the tool number, and `path`, the file name of the Tool Bit. One Tool Bit can be in more than one Tool Library. The export of a Tool Library can also write a LinuxCNC tool table (`.tbl`). xref:how-to/import-export-tools.adoc[Import and export tool libraries] tells how.
+
+== Tool Shape file
+
+A Tool Shape is a FreeCAD document (`.fcstd`) with a body and its parameters. An `.svg` or `.png` file with the same name is its picture. xref:how-to/create-a-tool-bit.adoc[Make a tool bit] uses the shapes.
+
+== Machine file
+
+A `.fcm` file is a JSON file. The file name is the Machine name, with an underscore for each space. The Job finds the Machine by the `name` in the file, not by the file name. The top-level keys are:
+
+* `freecad_version`, `version`: the versions that wrote the file.
+* `machine`: `name`, `manufacturer`, `description`, `units`, `kinematics`, `axes`, and `toolheads`.
+* `postprocessor`: `file_name`, the name of the Post-Processor, and `properties`, the changed Post-Processor Properties.
+* `output`: units, header, comments, formatting, precision, and duplicates.
+* `processing`: for example `split_arcs`, `translate_drill_cycles`, and `return_to`.
+
+Installed add-ons can also give Machines. The Machine Editor shows them in its *Template* list. To check `.fcm` files without the interface, run this command:
+
+[source,shell]
+----
+FreeCADCmd <FreeCAD>/Mod/CAM/Machine/models/validate.py --pass <folder or file>
+----
+
+The options are `--strict`, `--json`, `--verbose`, and `--no-postprocessor-check`. The exit code is `0` with no `ERROR` finding, `1` with one or more `ERROR` findings, and `2` when the command finds no `.fcm` file. With `--strict`, a `WARNING` finding also gives `1`.
+
+== Job Template file
+
+A Job Template is a JSON file. CAM finds a template with a name that starts with `job_` and ends with `.json`. CAM looks in the `Templates` folder of the asset folder and in the macro folder. xref:reference/commands/export-template.adoc[Export Template] writes the file.
+
+== Post-Processor file
+
+A Post-Processor is a Python file with a name that ends in `_post.py`. CAM looks for Post-Processors in this sequence:
+
+. The macro folder.
+. The post-processor folders of installed add-ons.
+. The folder `Mod/CAM/Path/Post/scripts` of FreeCAD.
+
+An add-on gives Post-Processors with a `Postprocessor` content item in its `package.xml`. A file `ADDON_DISABLED` in the add-on folder stops this. xref:how-to/customize-a-post-processor.adoc[Customize a post-processor] tells how to write a Post-Processor.
+
+== Output files
+
+The G-code files go to the folder and file name of the *Post Processor Output File* property of the Job. xref:how-to/post-process-a-job.adoc[Write the G-code of a Job] gives the rules.
+
 == Related
+
+* xref:reference/preferences.adoc[Preferences]
+* xref:how-to/manage-tool-libraries.adoc[Organize tool bits in libraries]
+* xref:how-to/job-templates.adoc[Save and use a Job Template]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]
+* xref:reference/post-processors.adoc[Post-processors]
