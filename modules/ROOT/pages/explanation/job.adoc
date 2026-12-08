@@ -1,0 +1,13 @@
+= The Job, the model, and the stock
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Main/Stock.py, Roadmap/ADR/ADR-000.md
+:description: The reader knows what a Job holds, why the model in a Job is a clone, and how the stock limits the toolpaths.
+
+This page is not written yet.
+
+Goal of the page: The reader knows what a Job holds, why the model in a Job is a clone, and how the stock limits the toolpaths.
+
+== Overview
+
+== Related

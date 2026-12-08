@@ -1,0 +1,29 @@
+= Finish Selecting Loop
+:page-form: reference
+:page-status: stub
+:page-command: CAM_SelectLoop
+:description: Finish Selecting Loop.
+
+include::partial$generated/commands/select-loop.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

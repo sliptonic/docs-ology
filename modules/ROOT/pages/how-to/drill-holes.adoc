@@ -1,0 +1,17 @@
+= Drill holes
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Drilling.py, Path/Op/CircularHoleBase.py, Path/Post/DrillCycleExpander.py
+:description: The reader drills, pecks, chip-breaks, or taps a set of holes with Drilling, and selects the strategy.
+
+This page is not written yet.
+
+Goal of the page: The reader drills, pecks, chip-breaks, or taps a set of holes with Drilling, and selects the strategy.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

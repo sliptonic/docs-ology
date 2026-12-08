@@ -1,0 +1,17 @@
+= Configure a machine
+:page-form: how-to
+:page-status: stub
+:page-sources: Machine, Path/Post/Processor.py
+:description: The reader makes a Machine with its axes, its spindle, and its post-processor, and gives it to a Job.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a Machine with its axes, its spindle, and its post-processor, and gives it to a Job.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

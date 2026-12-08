@@ -1,0 +1,13 @@
+= Tool bits, libraries, and Tool Controllers
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Tool/Controller.py, Path/Tool/toolbit, Path/Tool/shape, Path/Tool/library
+:description: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
+
+This page is not written yet.
+
+Goal of the page: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
+
+== Overview
+
+== Related

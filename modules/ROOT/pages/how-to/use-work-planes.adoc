@@ -1,0 +1,17 @@
+= Machine on a tilted Work Plane
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Workplane.py, Path/Post/TiltedWorkPlane.py
+:description: The reader adds a Work Plane to a Job and gives operations a Work Plane, for a machine that tilts the tool or the part.
+
+This page is not written yet.
+
+Goal of the page: The reader adds a Work Plane to a Job and gives operations a Work Plane, for a machine that tilts the tool or the part.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

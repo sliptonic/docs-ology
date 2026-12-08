@@ -1,0 +1,13 @@
+= Dressups
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Dressup/Utils.py
+:description: The reader knows that a dressup changes the toolpath of one operation, how dressups stack, and what they cannot change.
+
+This page is not written yet.
+
+Goal of the page: The reader knows that a dressup changes the toolpath of one operation, how dressups stack, and what they cannot change.
+
+== Overview
+
+== Related

@@ -1,0 +1,17 @@
+= Customize a post-processor
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Post/Processor.py, Path/Post/UtilsArguments.py, Path/Post/scripts
+:description: The reader changes the output of a post-processor with its arguments, or writes a post-processor of their own.
+
+This page is not written yet.
+
+Goal of the page: The reader changes the output of a post-processor with its arguments, or writes a post-processor of their own.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

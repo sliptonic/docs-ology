@@ -1,0 +1,17 @@
+= Enter and leave the material smoothly
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Dressup/Gui/LeadInOut.py, Path/Dressup/Gui/RampEntry.py, Path/Dressup/Gui/PlungeMilling.py
+:description: The reader adds a lead-in and a lead-out, a ramp, or a plunge feed so that the tool does not plunge straight into the material.
+
+This page is not written yet.
+
+Goal of the page: The reader adds a lead-in and a lead-out, a ramp, or a plunge feed so that the tool does not plunge straight into the material.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

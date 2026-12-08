@@ -1,0 +1,17 @@
+= Clear a pocket
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/PocketShape.py, Path/Op/Adaptive.py
+:description: The reader removes the material of a pocket with Pocket Shape or Adaptive, and knows which one to select.
+
+This page is not written yet.
+
+Goal of the page: The reader removes the material of a pocket with Pocket Shape or Adaptive, and knows which one to select.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

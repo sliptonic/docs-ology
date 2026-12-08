@@ -1,0 +1,17 @@
+= Repeat or mirror a toolpath
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Dressup/Array.py, Path/Dressup/Gui/Mirror.py, Path/Main/Gui/SimpleCopy.py
+:description: The reader repeats an operation in a pattern with Array, mirrors it with Mirror, or copies it.
+
+This page is not written yet.
+
+Goal of the page: The reader repeats an operation in a pattern with Array, mirrors it with Mirror, or copies it.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,17 @@
+= Change the order of the operations
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Op/Gui/Base.py
+:description: The reader changes the sequence of the operations, disables an operation, and sets a start point.
+
+This page is not written yet.
+
+Goal of the page: The reader changes the sequence of the operations, disables an operation, and sets a start point.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

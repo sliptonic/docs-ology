@@ -1,0 +1,17 @@
+= Mill holes and threads
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Helix.py, Path/Op/ThreadMilling.py
+:description: The reader mills a hole that is larger than the tool with Helix, and cuts a thread with Thread Milling.
+
+This page is not written yet.
+
+Goal of the page: The reader mills a hole that is larger than the tool with Helix, and cuts a thread with Thread Milling.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

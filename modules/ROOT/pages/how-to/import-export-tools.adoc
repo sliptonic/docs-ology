@@ -1,0 +1,17 @@
+= Import and export tool libraries
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Tool/library, Path/Tool/assets
+:description: The reader moves a tool library between FreeCAD and a different program or a different computer.
+
+This page is not written yet.
+
+Goal of the page: The reader moves a tool library between FreeCAD and a different program or a different computer.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,17 @@
+= Select the geometry of an operation
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Base.py, Path/Op/FeatureExtension.py, Path/Op/Gui/Base.py
+:description: The reader selects faces, edges, or vertices as the base geometry of an operation, and extends a face to the edge of the stock.
+
+This page is not written yet.
+
+Goal of the page: The reader selects faces, edges, or vertices as the base geometry of an operation, and extends a face to the edge of the stock.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,19 @@
+= Drill holes and chamfer the edges
+:page-form: tutorial
+:page-status: stub
+:page-sources: Path/Op/Drilling.py, Path/Op/Deburr.py
+:description: The reader drills the holes of a part with a peck cycle and chamfers the top edges with Deburr.
+
+This page is not written yet.
+
+Goal of the page: The reader drills the holes of a part with a peck cycle and chamfers the top edges with Deburr.
+
+== What you make
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Next steps

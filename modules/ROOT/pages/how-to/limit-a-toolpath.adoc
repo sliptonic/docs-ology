@@ -1,0 +1,17 @@
+= Limit a toolpath to a region
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Dressup/Boundary.py
+:description: The reader keeps a toolpath inside or outside a solid with the Boundary dressup.
+
+This page is not written yet.
+
+Goal of the page: The reader keeps a toolpath inside or outside a solid with the Boundary dressup.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

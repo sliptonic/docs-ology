@@ -1,0 +1,17 @@
+= Face the top of the stock
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/MillFacing.py
+:description: The reader makes the top of the stock flat with Mill Facing.
+
+This page is not written yet.
+
+Goal of the page: The reader makes the top of the stock flat with Mill Facing.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

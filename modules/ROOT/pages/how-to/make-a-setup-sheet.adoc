@@ -1,0 +1,17 @@
+= Make a setup sheet for the operator
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Gui/SetupSheet.py
+:description: The reader makes a document that tells the machine operator the stock, the origin, and the tools of a Job.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a document that tells the machine operator the stock, the origin, and the tools of a Job.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

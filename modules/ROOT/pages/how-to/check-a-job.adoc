@@ -1,0 +1,17 @@
+= Check a Job before you cut
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Sanity
+:description: The reader runs Quick Validate and Sanity Check, and reads the report.
+
+This page is not written yet.
+
+Goal of the page: The reader runs Quick Validate and Sanity Check, and reads the report.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

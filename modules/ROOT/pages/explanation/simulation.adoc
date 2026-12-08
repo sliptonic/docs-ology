@@ -1,0 +1,13 @@
+= Simulation and its limits
+:page-form: explanation
+:page-status: stub
+:page-sources: PathSimulator, Path/Main/Gui/SimulatorGL.py
+:description: The reader knows what the CAM Simulator and the legacy simulator show, and what they do not check.
+
+This page is not written yet.
+
+Goal of the page: The reader knows what the CAM Simulator and the legacy simulator show, and what they do not check.
+
+== Overview
+
+== Related

@@ -2,7 +2,7 @@ name: docs
 
 on:
   push:
-    branches: [main, wiki]
+    branches: [main, '26.3', wiki]
   pull_request:
   workflow_dispatch:
 
@@ -10,8 +10,9 @@ permissions:
   contents: write
   pull-requests: write
 
-# Deploys from different branches write to the same gh-pages branch, so they must not run
-# concurrently; pull-request previews are independent per PR.
+# The published site is assembled by the hub repository sliptonic/doc-testbed. A push here only
+# validates the build and asks the hub to rebuild. Pull-request previews still deploy to the
+# gh-pages branch of this repository (pr-<n>/), independent per PR.
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -28,7 +29,7 @@ jobs:
       # available as a local branch (actions/checkout only creates one).
       - name: Materialize content branches
         run: |
-          for b in wiki main; do
+          for b in wiki 26.3 main; do
             git show-ref --verify --quiet "refs/heads/$b" || git branch "$b" "origin/$b" || true
           done
           git branch -a
@@ -77,8 +78,7 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             npx antora --fetch --stacktrace "${{ steps.playbook.outputs.file }}"
           else
-            python3 -m pip install --quiet pyyaml
-            python3 tools/build_all.py
+            npx antora --fetch --stacktrace antora-playbook.yml
           fi
 
       # Rendered diff: build the base branch too, then mark what the pull request changes in
@@ -102,14 +102,18 @@ jobs:
           name: site
           path: build/site
 
-      - name: Deploy (push to main or wiki)
+      # The hub rebuilds the whole test bed site. HUB_DISPATCH_TOKEN is a fine-grained token with
+      # 'Contents: read and write' on sliptonic/doc-testbed. Without it, the hub rebuilds on its
+      # daily schedule.
+      - name: Ask the hub to rebuild (push)
         if: github.event_name == 'push'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/site
-          keep_files: true          # keep pr-<n>/ previews
-          commit_message: 'deploy: ${{ github.sha }}'
+        env:
+          TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "no HUB_DISPATCH_TOKEN: the hub rebuilds on its schedule"; exit 0; fi
+          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sliptonic/doc-testbed/dispatches \
+            -d '{"event_type":"content-changed","client_payload":{"repo":"${{ github.repository }}","ref":"${{ github.ref_name }}"}}'
 
       - name: Deploy preview (pull request)
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository

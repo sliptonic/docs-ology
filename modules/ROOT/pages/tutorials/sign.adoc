@@ -1,0 +1,19 @@
+= Engrave a sign
+:page-form: tutorial
+:page-status: stub
+:page-sources: Path/Op/Vcarve.py, Path/Op/Engrave.py, Path/Dressup/Tags.py
+:description: The reader carves text with V-carve and cuts the outline of the sign with tags that hold it.
+
+This page is not written yet.
+
+Goal of the page: The reader carves text with V-carve and cuts the outline of the sign with tags that hold it.
+
+== What you make
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Next steps

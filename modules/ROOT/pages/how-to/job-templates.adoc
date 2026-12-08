@@ -1,0 +1,17 @@
+= Save and use a Job Template
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Gui/JobCmd.py, Path/Main/Gui/JobDlg.py
+:description: The reader exports the settings of a Job as a Job Template and starts a new Job from it.
+
+This page is not written yet.
+
+Goal of the page: The reader exports the settings of a Job as a Job Template and starts a new Job from it.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

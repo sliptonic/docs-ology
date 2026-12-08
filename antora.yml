@@ -1,14 +1,14 @@
-# Component descriptor for main: the current CAM documentation, maintained against FreeCAD main
-# (26.3dev). Seeded 2026-10-01 from the audit branch of sliptonic/freecad-cam-docs.
+# Component descriptor for main: the development version of the CAM documentation, against
+# FreeCAD main (27.1dev). A rewrite in the Diataxis form; structure.yml sets the pages.
 name: cam
 title: FreeCAD CAM
-version: DEV
-display_version: DEV (pre-release)
+version: dev
+display_version: Development
 prerelease: true
 start_page: index.adoc
 nav:
   - modules/ROOT/nav.adoc
 asciidoc:
   attributes:
-    freecad-version: 26.3dev
+    freecad-version: 27.1dev
     page-status: ''

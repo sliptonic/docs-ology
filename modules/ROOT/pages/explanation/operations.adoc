@@ -1,0 +1,13 @@
+= How an operation makes a toolpath
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Op/Base.py
+:description: The reader knows the inputs of an operation (base geometry, Tool Controller, depths, heights) and when FreeCAD calculates the toolpath again.
+
+This page is not written yet.
+
+Goal of the page: The reader knows the inputs of an operation (base geometry, Tool Controller, depths, heights) and when FreeCAD calculates the toolpath again.
+
+== Overview
+
+== Related

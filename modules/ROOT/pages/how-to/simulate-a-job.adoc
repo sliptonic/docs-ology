@@ -1,0 +1,17 @@
+= Simulate a Job
+:page-form: how-to
+:page-status: stub
+:page-sources: PathSimulator, Path/Main/Gui/SimulatorGL.py
+:description: The reader plays the toolpaths of a Job in the CAM Simulator and finds a collision or a gouge.
+
+This page is not written yet.
+
+Goal of the page: The reader plays the toolpaths of a Job in the CAM Simulator and finds a collision or a gouge.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

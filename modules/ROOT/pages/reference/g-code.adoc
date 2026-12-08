@@ -1,0 +1,13 @@
+= Path commands and G-code
+:page-form: reference
+:page-status: stub
+:page-sources: GCode-description.md
+:description: The reader finds each path command that CAM makes and its meaning.
+
+This page is not written yet.
+
+Goal of the page: The reader finds each path command that CAM makes and its meaning.
+
+== Description
+
+== Related

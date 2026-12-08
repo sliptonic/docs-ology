@@ -1,0 +1,31 @@
+= Thread Milling
+:page-form: reference
+:page-status: stub
+:page-command: CAM_ThreadMilling
+:description: Thread Milling.
+
+include::partial$generated/commands/thread-milling.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+include::partial$generated/properties/thread-milling.adoc[]
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

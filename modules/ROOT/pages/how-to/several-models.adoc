@@ -1,0 +1,17 @@
+= Machine several models in one Job
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Job.py
+:description: The reader adds more than one model to a Job and selects the geometry of each model in the operations.
+
+This page is not written yet.
+
+Goal of the page: The reader adds more than one model to a Job and selects the geometry of each model in the operations.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

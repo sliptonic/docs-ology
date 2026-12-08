@@ -1,0 +1,31 @@
+= Boundary
+:page-form: reference
+:page-status: stub
+:page-command: CAM_DressupPathBoundary
+:description: Boundary.
+
+include::partial$generated/commands/dressup-boundary.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+include::partial$generated/properties/dressup-boundary.adoc[]
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

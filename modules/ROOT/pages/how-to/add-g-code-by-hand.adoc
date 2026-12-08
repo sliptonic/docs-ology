@@ -1,0 +1,17 @@
+= Add a comment, a stop, or your own G-code
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Custom.py, PathScripts
+:description: The reader adds a Comment, a Stop, or a Custom operation to the sequence of the Job.
+
+This page is not written yet.
+
+Goal of the page: The reader adds a Comment, a Stop, or a Custom operation to the sequence of the Job.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,13 @@
+= Machines
+:page-form: explanation
+:page-status: stub
+:page-sources: Machine, Roadmap/ADR/ADR-000.md
+:description: The reader knows what a Machine holds (axes, limits, spindle, post-processor), and what a Job takes from it.
+
+This page is not written yet.
+
+Goal of the page: The reader knows what a Machine holds (axes, limits, spindle, post-processor), and what a Job takes from it.
+
+== Overview
+
+== Related

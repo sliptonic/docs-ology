@@ -1,0 +1,31 @@
+= Work Plane
+:page-form: reference
+:page-status: stub
+:page-command: CAM_Workplane
+:description: Work Plane.
+
+include::partial$generated/commands/work-plane.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+include::partial$generated/properties/work-plane.adoc[]
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

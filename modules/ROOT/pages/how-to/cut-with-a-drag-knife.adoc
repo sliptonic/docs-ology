@@ -1,0 +1,17 @@
+= Cut with a drag knife
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Dressup/Gui/DragKnife.py
+:description: The reader adds the Drag Knife dressup so that the blade turns correctly at each corner.
+
+This page is not written yet.
+
+Goal of the page: The reader adds the Drag Knife dressup so that the blade turns correctly at each corner.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

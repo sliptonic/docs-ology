@@ -1,0 +1,17 @@
+= Organize tool bits in libraries
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Tool/library, Path/Tool/Gui
+:description: The reader makes a library, adds tool bits to it, and gives each tool bit a tool number.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a library, adds tool bits to it, and gives each tool bit a tool number.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,17 @@
+= Write the G-code of a Job
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Post/Command.py, Path/Post/Processor.py
+:description: The reader post-processes a Job or a selection of operations to a G-code file.
+
+This page is not written yet.
+
+Goal of the page: The reader post-processes a Job or a selection of operations to a G-code file.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

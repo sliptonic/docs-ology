@@ -13,7 +13,7 @@ import sys
 
 import yaml
 
-CONTENT_BRANCHES = ["wiki", "main"]
+CONTENT_BRANCHES = ["wiki", "26.3", "main"]
 
 
 def main():

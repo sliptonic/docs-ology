@@ -1,0 +1,17 @@
+= Machine with a rotary axis
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/RotarySurface.py, Path/Dressup/Gui/AxisMap.py
+:description: The reader makes a toolpath for a fourth axis with Rotary Surface or with the Axis Map dressup.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a toolpath for a fourth axis with Rotary Surface or with the Axis Map dressup.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

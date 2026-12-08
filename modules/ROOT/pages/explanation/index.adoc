@@ -1,0 +1,8 @@
+= Concepts
+:page-form: index
+:page-status: draft
+:description: Background that makes the behavior of the workbench clear. No steps.
+
+Background that makes the behavior of the workbench clear. No steps.
+
+include::partial$generated/list-explanation.adoc[]

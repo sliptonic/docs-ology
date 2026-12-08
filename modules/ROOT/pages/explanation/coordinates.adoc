@@ -1,0 +1,13 @@
+= Coordinate systems and Work Planes
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Main/Workplane.py, Roadmap/ADR/ADR-000.md
+:description: The reader knows the difference between the coordinates of the document, the origin of the Job, the work coordinate systems, and a Work Plane.
+
+This page is not written yet.
+
+Goal of the page: The reader knows the difference between the coordinates of the document, the origin of the Job, the work coordinate systems, and a Work Plane.
+
+== Overview
+
+== Related

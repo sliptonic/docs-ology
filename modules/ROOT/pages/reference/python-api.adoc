@@ -1,0 +1,13 @@
+= Python API
+:page-form: reference
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Op/Base.py, Path/Tool/Controller.py, Path/Post/Processor.py
+:description: The reader makes and changes Jobs, Tool Controllers, and operations in a Python script, and post-processes without the graphical interface.
+
+This page is not written yet.
+
+Goal of the page: The reader makes and changes Jobs, Tool Controllers, and operations in a Python script, and post-processes without the graphical interface.
+
+== Description
+
+== Related

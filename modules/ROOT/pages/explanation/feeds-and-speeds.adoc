@@ -1,0 +1,13 @@
+= Feeds and speeds
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Tool/FeedsSpeeds
+:description: The reader knows how the spindle speed, the feed rate, the chip load, and the material relate.
+
+This page is not written yet.
+
+Goal of the page: The reader knows how the spindle speed, the feed rate, the chip load, and the material relate.
+
+== Overview
+
+== Related

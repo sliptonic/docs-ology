@@ -1,0 +1,13 @@
+= CAM and other workbenches
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Main/Job.py
+:description: The reader knows how CAM uses models from Part Design, Part, Sketcher, Draft, and Assembly, and where each topic is documented.
+
+This page is not written yet.
+
+Goal of the page: The reader knows how CAM uses models from Part Design, Part, Sketcher, Draft, and Assembly, and where each topic is documented.
+
+== Overview
+
+== Related

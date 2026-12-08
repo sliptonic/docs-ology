@@ -1,0 +1,13 @@
+= Depths and heights
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Op/Base.py, Path/Op/Util.py
+:description: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
+
+This page is not written yet.
+
+Goal of the page: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
+
+== Overview
+
+== Related

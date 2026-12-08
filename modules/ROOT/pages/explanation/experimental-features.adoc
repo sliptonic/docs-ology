@@ -1,0 +1,13 @@
+= Experimental features and OpenCamLib
+:page-form: explanation
+:page-status: stub
+:page-sources: InitGui.py, Path/Preferences.py
+:description: The reader knows which commands need the experimental preference or OpenCamLib, and what to expect from them.
+
+This page is not written yet.
+
+Goal of the page: The reader knows which commands need the experimental preference or OpenCamLib, and what to expect from them.
+
+== Overview
+
+== Related

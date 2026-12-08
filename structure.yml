@@ -1,0 +1,415 @@
+# The structure of the CAM documentation, version dev (branch main, FreeCAD main = 27.1dev).
+#
+# A person owns this file. It is the one place that decides which pages exist, where they are
+# in the navigation, and which Diataxis form each page has. The tools do the rest:
+#
+#   tools/generate.py   writes the navigation, the lists on the section pages, a stub for each
+#                       page that has no file, and the generated reference content
+#   tools/lint.py       reports a page that is not in this file, and a page that does not
+#                       follow the skeleton of its form
+#   tools/status.py     reports the state of each page, and the pages whose sources changed
+#
+# The aim of this version is broad completeness, not depth: each command, each task that a user
+# does often, and each concept has a short page. A page links to the reference; it does not
+# repeat it.
+#
+# Fields of a page:
+#   path     file below modules/ROOT/pages
+#   title    navigation label and page title
+#   form     tutorial | how-to | reference | explanation   (Diataxis; set by the section)
+#   command  for a command page: the FreeCAD command name. The tools take the menu text, the
+#            tooltip, and the icon from the workbench.
+#   feature  for a command page: the document object type in facts/cam.json. The tools take
+#            the properties from the workbench.
+#   sources  files below src/Mod/CAM that the page describes. A change in one of them makes the
+#            page a candidate for a revision.
+#   goal     one sentence: what the reader can do or knows after the page. A writer starts here.
+#
+# DRAFT 2026-12-08: the reference groups follow the toolbars of the workbench. The command and
+# feature names are checked against facts/cam.json when `make generate` runs.
+
+component: cam
+title: CAM
+source_root: src/Mod/CAM
+
+# Words of an ADR-000 avoid list that lint does not report. ADR-000 does not permit "step" and
+# "task" as names of an Operation, but a procedure uses them in their ordinary meaning.
+lint_allow: [step, task, action]
+
+sections:
+
+  - id: tutorials
+    title: Tutorials
+    form: tutorial
+    index: tutorials/index.adoc
+    purpose: Lessons that take a new user through a complete part, from a model to G-code.
+    pages:
+      - path: tutorials/first-job.adoc
+        title: Your first CAM job
+        goal: The reader makes a Job for a plate with a pocket, adds a Profile and a Pocket, simulates the Job, and writes the G-code.
+        sources: [Path/Main/Job.py, Path/Op/Profile.py, Path/Op/PocketShape.py, Path/Post/Command.py]
+      - path: tutorials/holes.adoc
+        title: Drill holes and chamfer the edges
+        goal: The reader drills the holes of a part with a peck cycle and chamfers the top edges with Deburr.
+        sources: [Path/Op/Drilling.py, Path/Op/Deburr.py]
+      - path: tutorials/sign.adoc
+        title: Engrave a sign
+        goal: The reader carves text with V-carve and cuts the outline of the sign with tags that hold it.
+        sources: [Path/Op/Vcarve.py, Path/Op/Engrave.py, Path/Dressup/Tags.py]
+      - path: tutorials/3d-part.adoc
+        title: Machine a 3D shape
+        goal: The reader roughs a 3D model with Adaptive and finishes it with 3D Surface or Waterline.
+        sources: [Path/Op/Adaptive.py, Path/Op/Surface.py, Path/Op/Waterline.py]
+
+  - id: how-to
+    title: How-to guides
+    form: how-to
+    index: how-to/index.adoc
+    purpose: Steps for one task, for a user who knows the basics.
+    groups:
+      - title: Set up a job
+        pages:
+          - path: how-to/create-a-job.adoc
+            title: Make a Job for a model
+            goal: The reader makes a Job, selects the models, the stock, and the machine, and sets the orientation of the model.
+            sources: [Path/Main/Job.py, Path/Main/Gui/Job.py, Path/Main/Gui/JobDlg.py]
+          - path: how-to/define-stock.adoc
+            title: Define the stock
+            goal: The reader selects the stock type (box, cylinder, extent of the model, or a solid) and sets its size and its position.
+            sources: [Path/Main/Stock.py, Path/Main/Gui/Job.py]
+          - path: how-to/set-the-origin.adoc
+            title: Set the origin and the fixtures
+            goal: The reader sets where the machine zero is on the stock and selects the work coordinate systems (G54 and the others).
+            sources: [Path/Main/Job.py, Path/Main/Gui/Job.py]
+          - path: how-to/use-work-planes.adoc
+            title: Machine on a tilted Work Plane
+            goal: The reader adds a Work Plane to a Job and gives operations a Work Plane, for a machine that tilts the tool or the part.
+            sources: [Path/Main/Workplane.py, Path/Post/TiltedWorkPlane.py]
+          - path: how-to/several-models.adoc
+            title: Machine several models in one Job
+            goal: The reader adds more than one model to a Job and selects the geometry of each model in the operations.
+            sources: [Path/Main/Job.py]
+          - path: how-to/job-templates.adoc
+            title: Save and use a Job Template
+            goal: The reader exports the settings of a Job as a Job Template and starts a new Job from it.
+            sources: [Path/Main/Gui/JobCmd.py, Path/Main/Gui/JobDlg.py]
+      - title: Tools
+        pages:
+          - path: how-to/manage-tool-libraries.adoc
+            title: Organize tool bits in libraries
+            goal: The reader makes a library, adds tool bits to it, and gives each tool bit a tool number.
+            sources: [Path/Tool/library, Path/Tool/Gui]
+          - path: how-to/create-a-tool-bit.adoc
+            title: Make a tool bit
+            goal: The reader makes a tool bit from a shape, sets its dimensions, and saves it.
+            sources: [Path/Tool/toolbit, Path/Tool/shape]
+          - path: how-to/add-a-tool-controller.adoc
+            title: Add a tool to a Job
+            goal: The reader adds a Tool Controller from a library to a Job and sets its spindle speed and its feed rates.
+            sources: [Path/Tool/Controller.py, Path/Tool/Gui/Controller.py]
+          - path: how-to/calculate-feeds-and-speeds.adoc
+            title: Calculate feeds and speeds
+            goal: The reader uses the feeds and speeds calculator to get the spindle speed and the feed rate for a tool and a material.
+            sources: [Path/Tool/FeedsSpeeds]
+          - path: how-to/import-export-tools.adoc
+            title: Import and export tool libraries
+            goal: The reader moves a tool library between FreeCAD and a different program or a different computer.
+            sources: [Path/Tool/library, Path/Tool/assets]
+      - title: Make toolpaths
+        pages:
+          - path: how-to/select-base-geometry.adoc
+            title: Select the geometry of an operation
+            goal: The reader selects faces, edges, or vertices as the base geometry of an operation, and extends a face to the edge of the stock.
+            sources: [Path/Op/Base.py, Path/Op/FeatureExtension.py, Path/Op/Gui/Base.py]
+          - path: how-to/set-depths-and-heights.adoc
+            title: Set the depths and the heights
+            goal: The reader sets the start depth, the final depth, the step down, the safe height, and the clearance height of an operation.
+            sources: [Path/Op/Base.py, Path/Op/Gui/Base.py]
+          - path: how-to/cut-an-outline.adoc
+            title: Cut the outline of a part
+            goal: The reader cuts around a part or around a hole with Profile, on the correct side and with the correct direction.
+            sources: [Path/Op/Profile.py]
+          - path: how-to/clear-a-pocket.adoc
+            title: Clear a pocket
+            goal: The reader removes the material of a pocket with Pocket Shape or Adaptive, and knows which one to select.
+            sources: [Path/Op/PocketShape.py, Path/Op/Adaptive.py]
+          - path: how-to/face-the-stock.adoc
+            title: Face the top of the stock
+            goal: The reader makes the top of the stock flat with Mill Facing.
+            sources: [Path/Op/MillFacing.py]
+          - path: how-to/drill-holes.adoc
+            title: Drill holes
+            goal: The reader drills, pecks, chip-breaks, or taps a set of holes with Drilling, and selects the strategy.
+            sources: [Path/Op/Drilling.py, Path/Op/CircularHoleBase.py, Path/Post/DrillCycleExpander.py]
+          - path: how-to/mill-holes-and-threads.adoc
+            title: Mill holes and threads
+            goal: The reader mills a hole that is larger than the tool with Helix, and cuts a thread with Thread Milling.
+            sources: [Path/Op/Helix.py, Path/Op/ThreadMilling.py]
+          - path: how-to/cut-slots.adoc
+            title: Cut a slot
+            goal: The reader cuts a slot along an edge or between two points with Slot.
+            sources: [Path/Op/Slot.py]
+          - path: how-to/engrave-and-chamfer.adoc
+            title: Engrave text and chamfer edges
+            goal: The reader engraves text or lines with Engrave or V-carve, and chamfers edges with Deburr.
+            sources: [Path/Op/Engrave.py, Path/Op/Vcarve.py, Path/Op/Deburr.py]
+          - path: how-to/machine-3d-surfaces.adoc
+            title: Machine a 3D surface
+            goal: The reader roughs and finishes a 3D surface with 3D Pocket, 3D Surface, and Waterline, and knows what OpenCamLib adds.
+            sources: [Path/Op/Surface.py, Path/Op/Waterline.py, Path/Op/PocketBase.py]
+          - path: how-to/machine-with-a-rotary-axis.adoc
+            title: Machine with a rotary axis
+            goal: The reader makes a toolpath for a fourth axis with Rotary Surface or with the Axis Map dressup.
+            sources: [Path/Op/RotarySurface.py, Path/Dressup/Gui/AxisMap.py]
+      - title: Change toolpaths
+        pages:
+          - path: how-to/hold-the-part-with-tags.adoc
+            title: Hold a part with tags
+            goal: The reader adds tags to a Profile so that the part stays attached to the stock, and moves or removes a tag.
+            sources: [Path/Dressup/Tags.py, Path/Dressup/Gui/Tags.py]
+          - path: how-to/enter-and-leave-the-material.adoc
+            title: Enter and leave the material smoothly
+            goal: The reader adds a lead-in and a lead-out, a ramp, or a plunge feed so that the tool does not plunge straight into the material.
+            sources: [Path/Dressup/Gui/LeadInOut.py, Path/Dressup/Gui/RampEntry.py, Path/Dressup/Gui/PlungeMilling.py]
+          - path: how-to/square-inside-corners.adoc
+            title: Clear inside corners for a square fit
+            goal: The reader adds a Dogbone dressup so that a square part fits into a pocket.
+            sources: [Path/Dressup/DogboneII.py]
+          - path: how-to/repeat-a-toolpath.adoc
+            title: Repeat or mirror a toolpath
+            goal: The reader repeats an operation in a pattern with Array, mirrors it with Mirror, or copies it.
+            sources: [Path/Dressup/Array.py, Path/Dressup/Gui/Mirror.py, Path/Main/Gui/SimpleCopy.py]
+          - path: how-to/limit-a-toolpath.adoc
+            title: Limit a toolpath to a region
+            goal: The reader keeps a toolpath inside or outside a solid with the Boundary dressup.
+            sources: [Path/Dressup/Boundary.py]
+          - path: how-to/cut-with-a-drag-knife.adoc
+            title: Cut with a drag knife
+            goal: The reader adds the Drag Knife dressup so that the blade turns correctly at each corner.
+            sources: [Path/Dressup/Gui/DragKnife.py]
+          - path: how-to/probe-and-correct-height.adoc
+            title: Probe a surface and correct the height
+            goal: The reader probes an uneven surface with Probe and corrects the Z values of a toolpath with Z Depth Correction.
+            sources: [Path/Op/Probe.py, Path/Dressup/Gui/ZCorrect.py]
+          - path: how-to/order-operations.adoc
+            title: Change the order of the operations
+            goal: The reader changes the sequence of the operations, disables an operation, and sets a start point.
+            sources: [Path/Main/Job.py, Path/Op/Gui/Base.py]
+          - path: how-to/add-g-code-by-hand.adoc
+            title: Add a comment, a stop, or your own G-code
+            goal: The reader adds a Comment, a Stop, or a Custom operation to the sequence of the Job.
+            sources: [Path/Op/Custom.py, PathScripts]
+      - title: Check and output
+        pages:
+          - path: how-to/simulate-a-job.adoc
+            title: Simulate a Job
+            goal: The reader plays the toolpaths of a Job in the CAM Simulator and finds a collision or a gouge.
+            sources: [PathSimulator, Path/Main/Gui/SimulatorGL.py]
+          - path: how-to/inspect-the-g-code.adoc
+            title: Inspect the commands of an operation
+            goal: The reader looks at the path commands of an operation and selects a command to see its position in the 3D view.
+            sources: [Path/Main/Gui/Inspect.py]
+          - path: how-to/check-a-job.adoc
+            title: Check a Job before you cut
+            goal: The reader runs Quick Validate and Sanity Check, and reads the report.
+            sources: [Path/Main/Sanity]
+          - path: how-to/post-process-a-job.adoc
+            title: Write the G-code of a Job
+            goal: The reader post-processes a Job or a selection of operations to a G-code file.
+            sources: [Path/Post/Command.py, Path/Post/Processor.py]
+          - path: how-to/configure-a-machine.adoc
+            title: Configure a machine
+            goal: The reader makes a Machine with its axes, its spindle, and its post-processor, and gives it to a Job.
+            sources: [Machine, Path/Post/Processor.py]
+          - path: how-to/customize-a-post-processor.adoc
+            title: Customize a post-processor
+            goal: The reader changes the output of a post-processor with its arguments, or writes a post-processor of their own.
+            sources: [Path/Post/Processor.py, Path/Post/UtilsArguments.py, Path/Post/scripts]
+          - path: how-to/make-a-setup-sheet.adoc
+            title: Make a setup sheet for the operator
+            goal: The reader makes a document that tells the machine operator the stock, the origin, and the tools of a Job.
+            sources: [Path/Main/Gui/SetupSheet.py]
+      - title: Automate
+        pages:
+          - path: how-to/script-a-job.adoc
+            title: Make a Job with a Python script
+            goal: The reader makes a Job, a Tool Controller, and an operation in a Python script and writes the G-code without the graphical interface.
+            sources: [Path/Main/Job.py, Path/Op/Profile.py, Path/Post/Processor.py]
+
+  - id: explanation
+    title: Concepts
+    form: explanation
+    index: explanation/index.adoc
+    purpose: Background that makes the behavior of the workbench clear. No steps.
+    pages:
+      - path: explanation/cam-workflow.adoc
+        title: From a model to G-code
+        goal: The reader knows the sequence of the CAM work (model, Job, tools, operations, dressups, simulation, post-processing) and the object that each step makes.
+        sources: [Roadmap/ADR/ADR-000.md, Roadmap/Functionality/Job Management.md]
+      - path: explanation/job.adoc
+        title: The Job, the model, and the stock
+        goal: The reader knows what a Job holds, why the model in a Job is a clone, and how the stock limits the toolpaths.
+        sources: [Path/Main/Job.py, Path/Main/Stock.py, Roadmap/ADR/ADR-000.md]
+      - path: explanation/coordinates.adoc
+        title: Coordinate systems and Work Planes
+        goal: The reader knows the difference between the coordinates of the document, the origin of the Job, the work coordinate systems, and a Work Plane.
+        sources: [Path/Main/Job.py, Path/Main/Workplane.py, Roadmap/ADR/ADR-000.md]
+      - path: explanation/tools.adoc
+        title: Tool bits, libraries, and Tool Controllers
+        goal: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
+        sources: [Path/Tool/Controller.py, Path/Tool/toolbit, Path/Tool/shape, Path/Tool/library]
+      - path: explanation/operations.adoc
+        title: How an operation makes a toolpath
+        goal: The reader knows the inputs of an operation (base geometry, Tool Controller, depths, heights) and when FreeCAD calculates the toolpath again.
+        sources: [Path/Op/Base.py]
+      - path: explanation/depths-and-heights.adoc
+        title: Depths and heights
+        goal: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
+        sources: [Path/Op/Base.py, Path/Op/Util.py]
+      - path: explanation/clearing.adoc
+        title: Clearing strategies and cut direction
+        goal: The reader knows the clearing patterns (zigzag, offset, spiral, adaptive), climb and conventional milling, and when to use each.
+        sources: [Path/Op/PocketShape.py, Path/Op/Adaptive.py, Path/Op/Area.py]
+      - path: explanation/dressups.adoc
+        title: Dressups
+        goal: The reader knows that a dressup changes the toolpath of one operation, how dressups stack, and what they cannot change.
+        sources: [Path/Dressup/Utils.py]
+      - path: explanation/post-processing.adoc
+        title: Post-processing and G-code
+        goal: The reader knows how FreeCAD turns path commands into G-code for one controller, and the difference between a legacy and a machine-based post-processor.
+        sources: [Path/Post/Processor.py, Path/Post/scripts, GCode-description.md]
+      - path: explanation/machines.adoc
+        title: Machines
+        goal: The reader knows what a Machine holds (axes, limits, spindle, post-processor), and what a Job takes from it.
+        sources: [Machine, Roadmap/ADR/ADR-000.md]
+      - path: explanation/feeds-and-speeds.adoc
+        title: Feeds and speeds
+        goal: The reader knows how the spindle speed, the feed rate, the chip load, and the material relate.
+        sources: [Path/Tool/FeedsSpeeds]
+      - path: explanation/simulation.adoc
+        title: Simulation and its limits
+        goal: The reader knows what the CAM Simulator and the legacy simulator show, and what they do not check.
+        sources: [PathSimulator, Path/Main/Gui/SimulatorGL.py]
+      - path: explanation/other-workbenches.adoc
+        title: CAM and other workbenches
+        goal: The reader knows how CAM uses models from Part Design, Part, Sketcher, Draft, and Assembly, and where each topic is documented.
+        sources: [Path/Main/Job.py]
+      - path: explanation/experimental-features.adoc
+        title: Experimental features and OpenCamLib
+        goal: The reader knows which commands need the experimental preference or OpenCamLib, and what to expect from them.
+        sources: [InitGui.py, Path/Preferences.py]
+
+  - id: reference
+    title: Reference
+    form: reference
+    index: reference/index.adoc
+    purpose: Facts about each command, property, and file. Most of it comes from the workbench itself.
+    groups:
+      - title: Project
+        pages:
+          - {path: reference/commands/job.adoc, title: New Job, command: CAM_Job, feature: Job}
+          - {path: reference/commands/work-plane.adoc, title: Work Plane, command: CAM_Workplane, feature: Workplane}
+          - {path: reference/commands/export-template.adoc, title: Export Template, command: CAM_ExportTemplate}
+          - {path: reference/commands/fixture.adoc, title: Fixture, command: CAM_Fixture, feature: Fixture}
+          - {path: reference/commands/sanity-check.adoc, title: Sanity Check, command: CAM_Sanity}
+          - {path: reference/commands/quick-validate.adoc, title: Quick Validate, command: CAM_QuickValidate}
+          - {path: reference/commands/post-process.adoc, title: Post Process, command: CAM_Post}
+          - {path: reference/commands/post-process-selected.adoc, title: Post Process Selected, command: CAM_PostSelected}
+      - title: Inspect and simulate
+        pages:
+          - {path: reference/commands/simulator.adoc, title: CAM Simulator, command: CAM_SimulatorGL}
+          - {path: reference/commands/simulator-legacy.adoc, title: Legacy CAM Simulator, command: CAM_Simulator}
+          - {path: reference/commands/inspect.adoc, title: Inspect, command: CAM_Inspect}
+          - {path: reference/commands/select-loop.adoc, title: Finish Selecting Loop, command: CAM_SelectLoop}
+          - {path: reference/commands/toggle-operation.adoc, title: Toggle Operation, command: CAM_OpActiveToggle}
+          - {path: reference/commands/start-point.adoc, title: Start Point, command: CAM_SetStartPoint}
+      - title: Tools
+        pages:
+          - {path: reference/commands/tool-bit-library.adoc, title: Toolbit Library Manager, command: CAM_ToolBitLibraryOpen}
+          - {path: reference/commands/tool-bit-dock.adoc, title: Add Toolbit, command: CAM_ToolBitDock}
+          - {path: reference/commands/tool-bit-create.adoc, title: New Toolbit, command: CAM_ToolBitCreate, feature: ToolBit}
+          - {path: reference/commands/tool-controller.adoc, title: Tool Controller, command: CAM_ToolController, feature: ToolController}
+          - path: reference/tool-shapes.adoc
+            title: Tool bit shapes
+            generated: true
+            sources: [Path/Tool/shape/models]
+      - title: 2.5D operations
+        pages:
+          - {path: reference/commands/profile.adoc, title: Profile, command: CAM_Profile, feature: Profile}
+          - {path: reference/commands/pocket-shape.adoc, title: Pocket Shape, command: CAM_Pocket_Shape, feature: Pocket_Shape}
+          - {path: reference/commands/mill-facing.adoc, title: Mill Facing, command: CAM_MillFacing, feature: MillFacing}
+          - {path: reference/commands/helix.adoc, title: Helix, command: CAM_Helix, feature: Helix}
+          - {path: reference/commands/adaptive.adoc, title: Adaptive, command: CAM_Adaptive, feature: Adaptive}
+          - {path: reference/commands/slot.adoc, title: Slot, command: CAM_Slot, feature: Slot}
+      - title: Drilling, engraving, and 3D operations
+        pages:
+          - {path: reference/commands/drilling.adoc, title: Drilling, command: CAM_Drilling, feature: Drilling}
+          - {path: reference/commands/thread-milling.adoc, title: Thread Milling, command: CAM_ThreadMilling, feature: ThreadMilling}
+          - {path: reference/commands/engrave.adoc, title: Engrave, command: CAM_Engrave, feature: Engrave}
+          - {path: reference/commands/deburr.adoc, title: Deburr, command: CAM_Deburr, feature: Deburr}
+          - {path: reference/commands/vcarve.adoc, title: V-carve, command: CAM_Vcarve, feature: Vcarve}
+          - {path: reference/commands/pocket-3d.adoc, title: 3D Pocket, command: CAM_Pocket3D, feature: Pocket3D}
+          - {path: reference/commands/surface.adoc, title: 3D Surface, command: CAM_Surface, feature: Surface}
+          - {path: reference/commands/waterline.adoc, title: Waterline, command: CAM_Waterline, feature: Waterline}
+          - {path: reference/commands/planar-surface.adoc, title: Planar Surface, command: CAM_PlanarSurface, feature: PlanarSurface}
+          - {path: reference/commands/rotary-surface.adoc, title: Rotary Surface, command: CAM_RotarySurface, feature: RotarySurface}
+      - title: Supplemental commands
+        pages:
+          - {path: reference/commands/comment.adoc, title: Comment, command: CAM_Comment, feature: Comment}
+          - {path: reference/commands/stop.adoc, title: Stop, command: CAM_Stop, feature: Stop}
+          - {path: reference/commands/custom.adoc, title: Custom, command: CAM_Custom, feature: Custom}
+          - {path: reference/commands/probe.adoc, title: Probe, command: CAM_Probe, feature: Probe}
+      - title: Path modification
+        pages:
+          - {path: reference/commands/operation-copy.adoc, title: Copy the Operation, command: CAM_OperationCopy}
+          - {path: reference/commands/array.adoc, title: Array, command: CAM_Array}
+          - {path: reference/commands/simple-copy.adoc, title: Simple Copy, command: CAM_SimpleCopy}
+      - title: Dressups
+        pages:
+          - {path: reference/commands/dressup-array.adoc, title: Array dressup, command: CAM_DressupArray, feature: DressupArray}
+          - {path: reference/commands/dressup-axis-map.adoc, title: Axis Map, command: CAM_DressupAxisMap, feature: DressupAxisMap}
+          - {path: reference/commands/dressup-boundary.adoc, title: Boundary, command: CAM_DressupPathBoundary, feature: DressupPathBoundary}
+          - {path: reference/commands/dressup-boundary-2.adoc, title: Boundary2, command: CAM_DressupPathBoundary2}
+          - {path: reference/commands/dressup-dogbone.adoc, title: Dogbone, command: CAM_DressupDogbone, feature: DressupDogbone}
+          - {path: reference/commands/dressup-drag-knife.adoc, title: Drag Knife, command: CAM_DressupDragKnife, feature: DressupDragKnife}
+          - {path: reference/commands/dressup-lead-in-out.adoc, title: Lead In/Out, command: CAM_DressupLeadInOut, feature: DressupLeadInOut}
+          - {path: reference/commands/dressup-mirror.adoc, title: Mirror, command: CAM_DressupMirror, feature: DressupMirror}
+          - {path: reference/commands/dressup-plunge-milling.adoc, title: Plunge Milling, command: CAM_DressupPlungeMilling, feature: DressupPlungeMilling}
+          - {path: reference/commands/dressup-ramp-entry.adoc, title: Ramp Entry, command: CAM_DressupRampEntry, feature: DressupRampEntry}
+          - {path: reference/commands/dressup-tag.adoc, title: Tag, command: CAM_DressupTag, feature: DressupTag}
+          - {path: reference/commands/dressup-z-correct.adoc, title: Z Depth Correction, command: CAM_DressupZCorrect, feature: DressupZCorrect}
+      - title: Experimental commands
+        pages:
+          - {path: reference/commands/path-from-shape.adoc, title: Path from Shape, command: CAM_PathShape}
+          - {path: reference/commands/flute.adoc, title: Flute, command: CAM_Flute, feature: Flute}
+          - {path: reference/commands/area.adoc, title: Area, command: CAM_Area}
+          - {path: reference/commands/area-workplane.adoc, title: Area Workplane, command: CAM_Area_Workplane}
+          - {path: reference/commands/property-bag.adoc, title: Property Bag, command: CAM_PropertyBag}
+      - title: Data
+        pages:
+          - path: reference/post-processors.adoc
+            title: Post-processors
+            generated: true
+            sources: [Path/Post/scripts]
+          - path: reference/g-code.adoc
+            title: Path commands and G-code
+            goal: The reader finds each path command that CAM makes and its meaning.
+            sources: [GCode-description.md]
+          - path: reference/preferences.adoc
+            title: Preferences
+            goal: The reader finds each CAM preference, its default value, and its effect.
+            sources: [Path/Preferences.py, Gui/Resources/preferences]
+          - path: reference/files.adoc
+            title: Files and folders
+            goal: The reader finds where CAM keeps tool bits, libraries, shapes, Job Templates, machines, and post-processors, and the format of each file.
+            sources: [Path/Tool/assets, Path/Preferences.py, Machine]
+          - path: reference/glossary.adoc
+            title: Glossary
+            generated: true
+            sources: [Roadmap/ADR/ADR-000.md]
+      - title: Scripting
+        pages:
+          - path: reference/python-api.adoc
+            title: Python API
+            goal: The reader makes and changes Jobs, Tool Controllers, and operations in a Python script, and post-processes without the graphical interface.
+            sources: [Path/Main/Job.py, Path/Op/Base.py, Path/Tool/Controller.py, Path/Post/Processor.py]

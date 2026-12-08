@@ -1,367 +1,246 @@
 # CAM documentation style guide
 
-Draft 0.1, 2026-10-01. Baseline derived from the 76 pages on the `audit` branch, the page
-conventions in the Antora experiment plan (§8.4), and `src/Mod/CAM/Roadmap/ADR/ADR-000.md`.
-This document is the style target for every page written or revised from now on, by a person
-or by gypsy. Where the existing pages and this guide disagree, the guide wins and the page is
-brought into line when it is next touched.
+Draft 0.2, 2026-12-08, for the development version (branch `main`). It is the style guide of the
+Sheet Design documentation, with the examples of CAM. The organization (section 5) follows
+Diátaxis. The language (sections 2 to 4) follows ASD-STE100 Simplified Technical English and
+ADR-000 of the workbench.
 
-Normative words: *must*, *must not*, *should*. A *must* is checked at review; a *should* is a
-default that a page may depart from with a reason in the pull request.
+Normative words: *must*, *must not*, *should*. `tools/lint.py` checks each *must* that a tool can
+check. A *should* is a default. A page can depart from it with a reason.
 
-## 1. Purpose and audience
+## 1. Purpose and reader
 
-The documentation describes what the CAM workbench on FreeCAD `main` does today. It is reference
-material first: a reader who has a part open and a question about one command, property or dialog
-finds the answer on one page. Explanation lives in concept pages; procedure lives in tutorials.
-A page does not try to be all three.
+The documentation describes what the CAM workbench does. It is for an end user: a person who
+makes toolpaths and G-code for a CNC machine from a 3D model.
 
-The reader is assumed to know FreeCAD's interface (tree view, property view, task panel, report
-view) and basic machining terms (feed, spindle, stock, work offset). The page does not teach
-either. It links to the FreeCAD wiki for interface topics (§9) and to the glossary for CAM terms.
+The reader knows the FreeCAD interface (tree view, property editor, task panel, Sketcher). The
+reader does not need to know the code. A page links to the FreeCAD wiki for interface topics.
 
-## 2. Voice and register
+## 2. Language
 
-- Technical over accessible. State what the software does. Do not persuade, reassure or warn
-  about difficulty.
-- No analogies, no metaphors, no humour.
-- Second person for procedures: "Select the faces. Press **OK**." Declarative present tense for
-  description: "The operation cuts along the selected edges." Do not write "the user", "users"
-  or "we".
-- Active voice. The subject is the operation, the dialog, the property or the reader.
-- No history. Do not write "in previous versions", "formerly", "this replaced the X tool". The
-  version selector carries the history; a page describes one version. The one exception is a
-  deprecation notice (§7).
-- No hedging and no filler: "simply", "just", "please", "note that", "it should be noted",
-  "as desired", "it is suggested that".
-- No forward promises: "will be added", "is planned", "a future version".
-- No capitalised emphasis and no exclamation marks. A hazard is a `WARNING:` admonition (§6.5).
+Write in Simplified Technical English.
+
+- Use one word for one thing. The glossary gives the word (section 4).
+- A sentence in a procedure has a maximum of 20 words. A sentence in a description has a maximum
+  of 25 words. `tools/lint.py` gives a warning above 25.
+- One instruction in one sentence. Write the instructions in the sequence that the reader does
+  them.
+- Use the imperative for an instruction: "Select the edge." Use the active voice.
+- Use the simple present, the simple past, or the simple future.
+- Do not use the "-ing" form of a verb, but a technical name can have it.
+- No analogies, no metaphors, no idioms, no humor.
+- No history ("in earlier versions") and no promises ("a later version will").
+- Do not write "simply", "just", "please", "note that", "easy", "the user", "users".
+- Address the reader as "you" in a tutorial and a how-to guide.
 
 ## 3. Sentences and paragraphs
 
-Each sentence becomes one translation unit. Write so that a sentence can be translated alone.
-
-- One idea per sentence. About 20 words; 30 is the ceiling.
-- A sentence must not depend on the sentence before it for its subject ("It also…", "This…").
-  Name the subject again.
-- Paragraphs of one to four sentences. A list beats a paragraph that enumerates.
-- Numbered list for a sequence of actions. Bulleted list for alternatives or properties.
-- Spell out a term the first time it is used on a page, then use the short form if ADR-000 gives
-  one (Operation / Op, Tool Controller / TC, Post-Processor / Post).
+- One topic in one paragraph. A paragraph has a maximum of six sentences.
+- Use a numbered list for a sequence of steps. Use a bulleted list for a set of items.
+- Start a warning with a short command. Then give the risk.
+- A sentence must be clear with no help from the sentence before it. Name the subject again.
 
 ## 4. Vocabulary
 
-ADR-000 is the normative glossary. Its terms are used exactly, with the capitalisation it gives
-(**Job**, **Stock**, **Tool Bit**, **Tool Controller**, **Base Geometry**, **Work Plane**,
-**Toolpath**, **Post-Processor**, **Machine**, **Sanity Check**). Its `_Avoid_` lists are
-prohibited words in prose. A term's first use on a page links to its glossary entry
-(`xref:reference/glossary.adoc#tool-controller[Tool Controller]`).
+ADR-000 of the workbench (`src/Mod/CAM/Roadmap/ADR/ADR-000.md`) is the glossary.
+`reference/glossary.adoc` is generated from it. To change a term, change ADR-000.
 
-Rules the current pages break most often, in order of frequency:
+- Use each term as ADR-000 writes it, with its capitals: **Job**, **Model**, **Stock**,
+  **Operation**, **Tool Controller**, **Tool Bit**, **Dressup**, **Post-Processor**, **Work Plane**. A menu text
+  keeps the spelling of the interface ("New Toolbit").
+- Do not use a word from an `_Avoid_` list. `tools/lint.py` gives a warning.
+- An **Operation** makes a **Toolpath**. A **Dressup** changes the **Toolpath** of one
+  **Operation**. Do not call an Operation a "step" or a "task".
+- The first use of a term on a page should link to its glossary entry:
+  `xref:reference/glossary.adoc#tool-controller[Tool Controller]`.
+- Quote a text of the interface as the interface writes it, and mark it (section 6.3).
+- Write a property name as the property editor shows it ("Final Depth"). Use the code name
+  (`FinalDepth`) only in an expression or a script.
+- Where a shop word differs from the term, use the term and give the shop word one time:
+  "a Tool Controller (in a different program: a tool table entry)".
 
-| Write | Not | Reason |
+## 5. Page forms
+
+Each page has one of the four Diátaxis forms. `structure.yml` gives the form. The form decides
+the headings. Do not mix forms on one page: move the content to a page of the correct form and
+link to it.
+
+| Form | The reader | The page |
 |---|---|---|
-| Tool Bit, Tool Controller, Tool Library, Tool Shape | tool, toolbit, ToolBit, cutter, bit, end mill | "Tool" alone is not a domain term. The corpus has about 900 bare uses and three spellings of Tool Bit. |
-| Toolpath | path, Path, the path | "Path" is a code namespace only. |
-| Base Geometry | base, selection, target, input geometry | |
-| Operation, Op | step, task, action | |
-| Stock | blank, billet, raw material, workpiece | |
-| Model | part, workpiece | The thing being machined. |
-| Fixture | WCS, work offset, work coordinate system | A Fixture is a G54–G59.9 selection, not clamping. Say so on first use because the industry meaning differs. |
-| Work Plane | plane, tilted plane, local coordinate system, indexed frame | |
-| Step Down, Step Over | axial stepover, radial stepdown | |
-| Horizontal Feed, Vertical Feed, Spindle Speed | feedrate, F-word, rpm (as a name), plunge rate | "Plunge rate" and "cutting speed" are tolerated in prose when the Tool Controller property is named alongside. |
-| Post-Processor, Post | post processor, postprocessor, G-code generator, exporter | Hyphenated. The UI label "Post Processor" is quoted as the UI spells it (§4.1). |
-| Post-Processing Dialog | post dialog, export dialog | |
-| Machine, Machine Template | machine config, machine profile, CNC, controller | |
-| Deprecated | legacy, obsolete, retired, old | Only when a Deprecation Notice exists in the code (§7). |
-| Strategy | mode, kind, type, pattern | For the choice of algorithm. "Pattern" is reserved for a geometric pattern. |
-| Dressup | post-modifier, path filter | |
-| Tag | tab | Holding tags. |
-| Sanity Check, Squawk | linter, validator, pre-flight check, warning (as the category) | |
-| Setup Sheet | defaults, config | Say on first use that it is the Job's defaults container, not the shop document. |
+| Tutorial | wants to learn | A lesson with a result. Each step works. No choices, no theory. |
+| How-to guide | has a task | The steps for the task. Assumes the basics. Names the alternatives in one line. |
+| Reference | needs a fact | Complete and dry. The structure follows the workbench. No steps, no opinions. |
+| Explanation | wants to understand | Background and reasons. No steps. Can compare and give context. |
 
-### 4.1 UI strings
+### 5.1 Tutorial
 
-A string that appears in the interface is quoted as the interface spells it, even when it
-violates ADR-000. "Toolbit Library Manager", "Post Processor", "Operations" and property names
-such as `HorizFeed` are UI facts, not prose. Mark them as UI (§6.3) so the reader and the
-translator know the spelling is fixed.
+```
+= Your first CAM job
+:page-form: tutorial
+:page-status: draft
+:description: One sentence: what the reader makes.
 
-Property names are written as the property editor shows them (space-separated, "Final Depth"),
-not as the Python attribute ("FinalDepth"), except in the Scripting section and in expressions.
+== What you make
+== Before you start
+== Steps
+=== 1. Make the Job            (one level-three heading for each stage)
+== Result
+== Next steps
+```
 
-### 4.2 Version words
+- Each step gives one action and what the reader sees after it.
+- A tutorial names its FreeCAD version in *Before you start*.
+- A tutorial is made again, not corrected in parts, when the interface changes.
 
-FreeCAD releases are "1.0", "1.1", "26.3". Development `main` is "26.3dev". Do not write
-"v1.1", "FreeCAD 1.1 and later", or a `VersionPlus` range; the selector and the `[.since]`
-marker (§6.6) carry version scope.
+### 5.2 How-to guide
 
-## 5. Page types and skeletons
+```
+= Hold a part with tags
+:page-form: how-to
 
-Every page is one of four types. The type decides the headings. Headings are level-two (`==`)
-in the order given; omit a heading that would be empty, do not add others, and do not rename.
+== Before you start        (what the reader must have; optional)
+== Steps
+== Result                  (how the reader knows that it worked; optional)
+== Related
+```
 
-### 5.1 Command page
+The title starts with a verb and names the task.
 
-One page per command in the CAM menu or toolbar: operations, dressups, tool commands, Job
-commands, inspect and output commands. Title is the command's menu label without the "CAM "
-prefix the wiki used ("Profile", "Dogbone", "Post Process").
+### 5.3 Explanation
+
+```
+= Depths and heights
+:page-form: explanation
+
+== Overview
+(free level-two headings)
+== Related
+```
+
+An explanation names the commands that use the idea and links to them. It does not list their
+options.
+
+### 5.4 Reference: a command page
+
+One page for each command of the menu. The tools make the infobox and the property list.
 
 ```
 = Profile
+:page-form: reference
 :page-command: CAM_Profile
-:page-icon: CAM_Profile.svg
-:page-menu: CAM → Profile
-:page-toolbar: Basic Operations
-:page-shortcut: P, P
-:page-since: 0.19
-:description: Contour cut along the selected faces or edges, or around the whole Model.
 
-[.fcinfobox]
---
-[.fcTitle]
-image:CAM_Profile.svg[Profile,32] *Profile*
-
-Menu location:: menu:CAM[Profile]
-Workbenches:: xref:index.adoc[CAM]
-Default shortcut:: kbd:[P,P]
-Introduced in version:: 0.19
-See also:: xref:operations/pocket.adoc[Pocket], xref:dressups/tag.adoc[Tags]
---
+include::partial$generated/commands/profile.adoc[]
 
 == Description
 == Usage
 == Options
 == Properties
-== Strategies
+include::partial$generated/properties/profile.adoc[]
 == Notes and limitations
-== Scripting
 == Related
 ```
 
-- **Description**: two to six sentences. What the command produces, what it acts on, what it
-  requires (OCL, a Machine with a rotary axis). One figure of a representative result.
-- **Usage**: numbered steps from invocation to **OK**. Invocation is one step with the toolbar
-  button, menu item and shortcut as sub-bullets. Base Geometry selection and task-panel tabs
-  are separate steps.
-- **Options**: the task panel, one level-three heading per tab, in the tab order. Each control
-  is a bullet: `*Label*: what it does. Values a, b, c. Default: x.`
-- **Properties**: one block-titled bullet list per property group, in the property editor's
-  order (`.Base`, `.Depth`, `.Heights`, `.Operation`, …). Each property is
-  `*Name*: description. Values. Default.` Read-only and expression-driven properties say so.
-  Properties already explained under Options are listed with a one-line description and no
-  repetition. When a generated partial exists, `include::partial$props/<op>.adoc[]` replaces
-  the hand-written list.
-- **Strategies**: only when the operation has a `Strategy` property. One level-three heading
-  per value.
-- **Notes and limitations**: behaviour that is correct but surprising, geometry that is not
-  supported, interactions with other commands. Not a FAQ.
-- **Scripting**: a runnable example of creating and configuring the object through
-  `Path.Op.<Name>.Create`, as on the current Drilling page. Omit for commands with no object.
-- **Related**: xrefs to pages the reader is likely to need next. No external links.
+- **Description**: two to six sentences. What the command makes, what it needs.
+- **Usage**: the minimum steps from the selection to **OK**. A longer task is a how-to guide.
+- **Options**: the task panel, one bullet for each control: `*Label*: what it does.`
+- **Properties**: the generated list. Text that a person adds goes below the include.
+- **Notes and limitations**: behavior that is correct but not expected, and what is not possible.
 
-### 5.2 Concept page
+### 5.5 Reference: other pages
 
-Explains one idea that several commands share: depths and heights, Work Planes, Tool
-Controllers versus Tool Bits, Fixtures, the output pipeline. Headings are free but the first
-is `== Overview` and the last is `== Related`. A concept page names the commands that use the
-concept and links to them; it does not duplicate their option lists.
-
-### 5.3 Reference page
-
-Preferences, file formats (`.fctb`, `.fcm`, Job Template XML), the Post-Processor catalogue,
-the glossary, the experimental-features list. Tabular where the content is tabular. No
-procedures.
-
-### 5.4 Tutorial
-
-A complete task from an empty document to posted G-code, with the result shown. Numbered steps
-throughout, one screenshot per state change the reader has to recognise. A tutorial names the
-FreeCAD version it was recorded against in `:page-since:` and is re-recorded, not patched, when
-the interface changes.
+Tables and lists of facts. A page with `generated: true` in `structure.yml` comes from the tools
+in full. Do not edit it.
 
 ## 6. AsciiDoc mechanics
 
 ### 6.1 Page attributes
 
-Required on every page: title, `:description:` (one sentence, used by search and link previews).
-Required on command pages: `:page-command:`, `:page-icon:`, `:page-menu:`, `:page-toolbar:`,
-`:page-since:`. Optional: `:page-shortcut:`, `:page-aliases:` (old wiki file names),
-`:page-status:` (§8).
-
-Provenance attributes written by tooling, never by hand: `:page-origin:`,
-`:page-origin-revision:`, `:page-imported:`, `:page-audit:`, `:page-source-pr:`.
+Necessary on each page: the title, `:page-form:`, `:page-status:`, and `:description:` (one
+sentence, for the search and for link previews). A command page also has `:page-command:`.
+`:page-sources:` lists the source files that the page describes. The tools write it into a stub.
 
 ### 6.2 Cross-references
 
-Always `xref:` with explicit link text; never a bare `<<anchor>>` to another page, never a URL
-to the published site. Link text is the page title or the term, not "here" or "this page".
-Within a page, `<<section-id,Section title>>`.
+Use `xref:` with a link text. The link text is the page title or the term, not "here". In a
+page, use `<<section-id,Section title>>`.
 
 ### 6.3 Interface elements
 
 | Element | Markup | Example |
 |---|---|---|
-| Menu path | `menu:` | `menu:CAM[Profile]`, `menu:Edit[Preferences > CAM > Assets]` |
-| Button | `btn:` | `btn:[OK]`, `btn:[Add Toolbit…]` |
-| Key | `kbd:` | `kbd:[Ctrl+Shift+N]`, `kbd:[P,P]` |
+| Menu path | `menu:` | `menu:CAM[Profile]` |
+| Button | `btn:` | `btn:[OK]` |
+| Key | `kbd:` | `kbd:[Ctrl+Z]` |
 | Property, checkbox, field label | bold | `*Final Depth*` |
-| Dialog, tab, panel, group box name | italic | `_Base Geometry_ tab`, `_Suggest Feeds & Speeds_ dialog` |
-| Enumeration value, file name, code identifier, expression | monospace | `` `Tapping` ``, `` `.fcm` ``, `` `OpToolDiameter*0.75` `` |
-| Toolbar icon inline | `image:` 16 px | `image:CAM_Profile.svg[Profile,16]` |
+| Dialog, tab, panel, group box name | italic | `_Depths_ group` |
+| Value of a list, file name, code name, expression | monospace | `` `Climb` ``, `` `.nc` `` |
+| Toolbar icon in a sentence | `image:` 16 px | `image:CAM_Profile.svg[Profile,16]` |
 
 ### 6.4 Lists
 
-Numbered (`.`) for steps. Bulleted (`*`) for everything else. Property groups use a block title
-(`.Depth`) over the list. Nest at most two levels. Do not use description lists (`term::`)
-outside the infobox.
+Numbered (`.`) for steps. Bulleted (`*`) for all other lists. A maximum of two levels.
 
 ### 6.5 Admonitions
 
-`NOTE:`, `WARNING:` and `CAUTION:` in the one-line form, at most one of each per section.
-`WARNING:` is for damage to the part, the Tool Bit or the Machine. `CAUTION:` is for loss of
-work in the document. No `TIP:`, no `IMPORTANT:`, and no imitation admonitions
-(`*_Note_*:`, `*NOTE*:`, `Note:` as a plain paragraph).
+`NOTE:`, `WARNING:`, and `CAUTION:` in the form of one line. `WARNING:` is for damage to a part
+or a tool or a machine, for example a toolpath that cuts into a fixture. `CAUTION:` is for
+loss of work in the document. No `TIP:` and no `IMPORTANT:`.
 
-### 6.6 Version markers
+### 6.6 Tables
 
-Version-dependent facts carry an inline marker in one fixed form:
+Pipe tables (`|===`) with a header row, for data that has columns. Not for layout.
 
-```
-[.since]#introduced in 26.3#
-```
+### 6.7 Code
 
-The marker precedes the sentence or the list item it scopes and is followed by a colon when it
-scopes a sentence. The current pages use eleven variants of this marker; only this one is valid.
-Do not mark anything older than the previous release: the selector exists so that a page
-describes one version.
+`[source,python]` for scripts. Each code block runs as the page shows it.
 
-### 6.7 Tables
+## 7. Status
 
-Pipe tables (`|===`) with a header row, for data that has columns: property name, type, default;
-post name, controller family, status. Not for layout, and not for a list that has one column.
+`:page-status:` has one of these values:
 
-### 6.8 Code
-
-`[source,python]` for scripts, `[source,gcode]` for G-code, `[source,json]` for `.fcm` and
-`.fctb` content. Every code block runs or parses as shown. No `...` elisions inside a block.
-
-## 7. Deprecated and experimental
-
-An Operation or configuration is documented as deprecated only when the code carries a
-Deprecation Notice (`opDeprecationNotice`). The page keeps its full content, moves to
-Reference → Obsolete in the navigation, and opens with:
-
-```
-WARNING: Deprecated. Superseded by xref:operations/drilling.adoc[Drilling] with
-*Strategy* `Tapping`. The command is no longer in the menus; existing objects still load,
-recompute and post.
-```
-
-An experimental command (listed in Preferences → CAM → Advanced) opens with a `NOTE:` saying
-so and linking to `reference/experimental.adoc`. Nothing else on the page changes.
-
-## 8. Stubs and status
-
-A page that exists in the navigation but has not been written to this guide is a stub:
-
-```
-= Slot
-:page-status: stub
-
-This page has not been written yet. The imported wiki page is at
-xref:wiki-2026-08@cam::operations/slot.adoc[Slot (wiki)].
-```
-
-`:page-status:` values: `stub`, `draft` (written, not yet reviewed against a running FreeCAD),
-`generated` (produced by tooling), empty (reviewed). The build counts them.
-
-## 9. Links outside the component
-
-- FreeCAD interface and core concepts link to the wiki with the canonical page name:
-  `https://wiki.freecad.org/Tree_view`, `Property_editor`, `Report_view`, `Task_panel`,
-  `Expressions`, `Std_Base`. Spelling is the wiki's; the current pages use both `Tree_View`
-  and `Tree_view`.
-- Other workbenches link to the wiki page of the workbench.
-- External tools (OpenCamLib, CAMotics) link to the project site once, on the page that
-  introduces them.
-- No links to forum threads, videos, issues or pull requests in page text. Provenance goes in
-  the pull request and in `:page-source-pr:`.
-
-## 10. Images
-
-### 10.1 Naming and placement
-
-`modules/ROOT/images/<page>/<what>.png`, lower-case, hyphenated:
-`operations/profile/task-panel-operation.png`, `operations/profile/result-contour.png`. Icons
-stay in `images/` by their source name (`CAM_Profile.svg`). The wiki-era names
-(`Path_profile_example.jpg`) are replaced when the page is rewritten.
-
-### 10.2 What a figure shows
-
-- One figure per concept. A figure is referred to by the sentence before it.
-- Alt text is required and describes the content, not the file: `Profile task panel, Operation
-  tab, with Side set to Outside`.
-- Width: 600 for a 3D view or a full task panel, 400 for a dialog, natural size for an icon.
-  Set with `[alt text,600]`, no `width=` attribute.
-- Captions are optional and use the `.Caption` block title form.
-
-### 10.3 Capture rules
-
-These rules exist so that captures are reproducible by a script and comparable across versions.
-
-- FreeCAD `main` at the commit named in the pull request, default preferences except as listed,
-  light theme, English UI, metric document units.
-- 3D view: axis cross off, navigation cube hidden, white background gradient off (plain
-  background), isometric view unless the figure is about a plane, fit to the Job's Stock.
-- Task panels and dialogs are captured whole, at their default size, with the window frame
-  excluded.
-- The sample part is one of the documented test models (`models/`), named in the figure's
-  manifest entry. A figure that needs geometry the models do not have adds a model; it does not
-  use an ad-hoc part.
-- PNG, no scaling after capture, no annotation drawn onto the image. Call-outs go in the text.
-- Every capture has an entry in `images/manifest.yml`: file, page, model, FreeCAD commit, the
-  script or recipe that produced it, and the date. A figure without an entry is replaced when
-  its page is next revised.
-
-## 11. Pull requests from gypsy
-
-A gypsy pull request is reviewed like any other. It must:
-
-- change the pages that one upstream pull request affects, and nothing else;
-- name the upstream PR in the title and body, and in `:page-source-pr:` on each page it touches;
-- state in the body what it changed and what it could not verify, in that order;
-- set `:page-status: draft` on a page whose behaviour it described without running it;
-- include regenerated figures, with manifest entries, for any control or result it describes
-  that it also captured.
-
-## Appendix A. Where the current pages depart from this guide
-
-Measured on `audit`, 2026-10-01. These are the clean-ups a rewrite of each page carries out.
-
-| Departure | Extent |
+| Value | Meaning |
 |---|---|
-| Bare "tool" for Tool Bit or Tool Controller | about 900 occurrences |
-| "toolbit" / "ToolBit" in prose for Tool Bit | about 200 |
-| Eleven spellings of the `[.since]` marker | 360 markers |
-| Imitation admonitions (`*_Note_*:`, `*NOTE*:`) | most imported operation pages |
-| Titles with the "CAM " prefix and CamelCase (`CAM DressupLeadInOut`) | 70 of 76 titles |
-| History and comparison with earlier versions in Description | most imported pages |
-| "the user" / "we" | about 60 |
-| Images named by wiki convention, no alt text, `width=` attribute | all 42 raster figures |
-| Wiki links with inconsistent casing (`Tree_View` / `Tree_view`) | 26 |
-| `== Tasks Window Editor Layout`, `== See also`, `== Resources` instead of the skeleton headings | 14 pages |
-| Scripting section present but example not runnable | not measured |
+| `stub` | The page is in the navigation. Its text is not written. |
+| `draft` | Written, but not compared with a FreeCAD that runs. |
+| `generated` | Made by the tools. |
+| (empty) | A person compared the page with a FreeCAD that runs. |
 
-## Appendix B. Review checklist
+`tools/status.py` counts them.
 
-- [ ] Page type and headings match §5.
-- [ ] Every ADR-000 term is spelled as ADR-000 spells it; no word from an `_Avoid_` list.
-- [ ] UI strings quoted as the UI spells them and marked per §6.3.
-- [ ] No sentence over 30 words; no sentence that needs its predecessor.
-- [ ] No history, hedging, promises, analogies.
-- [ ] `[.since]` markers in the single valid form, none older than the previous release.
-- [ ] Every figure: named per §10.1, alt text, manifest entry, captured per §10.3.
-- [ ] Every xref resolves; the build has no warnings.
-- [ ] Scripting example runs on the FreeCAD commit named in the PR.
+## 8. Links outside the documentation
+
+- FreeCAD interface topics link to the wiki with the page name of the wiki, for example
+  `https://wiki.freecad.org/Property_editor`.
+- No links to forum topics, videos, issues, or pull requests in the text of a page.
+
+## 9. Images
+
+- `modules/ROOT/images/<page>/<what>.png`, with small letters and hyphens. The icons of the
+  workbench are in `images/` with their source names. The tools copy them.
+- One figure for one idea. The sentence before the figure refers to it.
+- Alternative text is necessary. It describes the content, not the file.
+- Capture rules: the default preferences, the light theme, the English interface, and metric
+  units. A task panel is captured complete. No marks drawn on an image: the text has them.
+- A figure comes from a script, when that is possible, so that a tool can make it again.
+
+## 10. What a tool writes and what a person writes
+
+| Content | Owner |
+|---|---|
+| `structure.yml`: the pages, their sequence, their form, their goal | A person |
+| The text of a tutorial, a how-to guide, and an explanation | A person, or a writer agent with a review by a person |
+| On a command page: Description, Usage, Options, Notes | A person or a writer agent |
+| The infobox and the property list of a command page | `tools/generate.py`, from the workbench |
+| The navigation and the lists on the section pages | `tools/generate.py`, from `structure.yml` |
+| The glossary, the tool bit shapes page, the post-processors page | `tools/generate.py` |
+
+A person does not edit a generated file. A tool does not change a page after it made the stub.
+
+## Appendix: review list
+
+- [ ] The page is in `structure.yml`, and its form agrees.
+- [ ] The headings agree with section 5.
+- [ ] Each ADR-000 term is as ADR-000 writes it. No word from an avoid list.
+- [ ] No sentence above 25 words. No sentence that needs the sentence before it.
+- [ ] Interface texts are as the interface writes them, with the markup of section 6.3.
+- [ ] `tools/lint.py` gives no error. The site builds with no warning.

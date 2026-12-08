@@ -1,0 +1,13 @@
+= From a model to G-code
+:page-form: explanation
+:page-status: stub
+:page-sources: Roadmap/ADR/ADR-000.md, Roadmap/Functionality/Job Management.md
+:description: The reader knows the sequence of the CAM work (model, Job, tools, operations, dressups, simulation, post-processing) and the object that each step makes.
+
+This page is not written yet.
+
+Goal of the page: The reader knows the sequence of the CAM work (model, Job, tools, operations, dressups, simulation, post-processing) and the object that each step makes.
+
+== Overview
+
+== Related

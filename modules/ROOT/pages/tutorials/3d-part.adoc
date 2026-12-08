@@ -1,0 +1,19 @@
+= Machine a 3D shape
+:page-form: tutorial
+:page-status: stub
+:page-sources: Path/Op/Adaptive.py, Path/Op/Surface.py, Path/Op/Waterline.py
+:description: The reader roughs a 3D model with Adaptive and finishes it with 3D Surface or Waterline.
+
+This page is not written yet.
+
+Goal of the page: The reader roughs a 3D model with Adaptive and finishes it with 3D Surface or Waterline.
+
+== What you make
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Next steps

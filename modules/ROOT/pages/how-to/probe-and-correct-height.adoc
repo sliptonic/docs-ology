@@ -1,0 +1,17 @@
+= Probe a surface and correct the height
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Probe.py, Path/Dressup/Gui/ZCorrect.py
+:description: The reader probes an uneven surface with Probe and corrects the Z values of a toolpath with Z Depth Correction.
+
+This page is not written yet.
+
+Goal of the page: The reader probes an uneven surface with Probe and corrects the Z values of a toolpath with Z Depth Correction.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

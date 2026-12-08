@@ -1,0 +1,146 @@
+{
+ "Stock": [
+  "blank",
+  "billet",
+  "raw"
+ ],
+ "Setup Sheet": [
+  "defaults file"
+ ],
+ "Fixture": [
+  "work offset"
+ ],
+ "Operation": [
+  "step",
+  "task"
+ ],
+ "Strategy": [
+  "kind"
+ ],
+ "Base Geometry": [
+  "target",
+  "selection",
+  "input geometry"
+ ],
+ "Drillable": [
+  "drill candidate"
+ ],
+ "Deprecated": [
+  "obsolete",
+  "retired"
+ ],
+ "Deprecation Stage": [
+  "sunset"
+ ],
+ "Depth profile": [
+  "axial stepover"
+ ],
+ "Tool Controller": [
+  "tool slot"
+ ],
+ "Tool Bit": [
+  "cutter",
+  "bit"
+ ],
+ "Feed": [
+  "feedrate"
+ ],
+ "Preset": [
+  "default",
+  "recipe"
+ ],
+ "Provider": [
+  "source",
+  "lookup"
+ ],
+ "Resolver": [
+  "calculator",
+  "suggester",
+  "engine"
+ ],
+ "Feed/Speed Provenance": [
+  "origin"
+ ],
+ "Toolpath": [
+  "trajectory",
+  "motion plan"
+ ],
+ "Generator": [
+  "planner"
+ ],
+ "Work Plane": [
+  "indexed frame",
+  "bare \"plane",
+  "tilted plane"
+ ],
+ "Placement": [
+  "position",
+  "offset"
+ ],
+ "Tool Axis": [
+  "tool vector",
+  "spindle axis",
+  "approach direction",
+  "up"
+ ],
+ "Dressup": [
+  "post-modifier",
+  "path filter",
+  "decorator"
+ ],
+ "Post-Processor": [
+  "exporter"
+ ],
+ "Toolhead": [
+  "head",
+  "tool holder"
+ ],
+ "Axis Velocity": [
+  "max feed",
+  "feed limit",
+  "rapid rate"
+ ],
+ "Rotation Strategy": [
+  "output mode",
+  "rotation mode"
+ ],
+ "Plane Command": [
+  "plane mode"
+ ],
+ "Feature Origin": [
+  "part zero",
+  "local zero",
+  "datum",
+  "work offset"
+ ],
+ "Machine Template": [
+  "machine config",
+  "machine profile",
+  "bare \"template"
+ ],
+ "Post-Processing Dialog": [
+  "export dialog",
+  "output dialog",
+  "post dialog"
+ ],
+ "Post-Processor Property": [
+  "post argument",
+  "post option"
+ ],
+ "Property Scope": [
+  "per-run flag",
+  "override level"
+ ],
+ "Sanity Check": [
+  "linter",
+  "validator",
+  "pre-flight check",
+  "job report"
+ ],
+ "Squawk": [
+  "message",
+  "issue",
+  "error",
+  "violation"
+ ]
+}

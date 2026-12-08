@@ -1,0 +1,17 @@
+= Calculate feeds and speeds
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Tool/FeedsSpeeds
+:description: The reader uses the feeds and speeds calculator to get the spindle speed and the feed rate for a tool and a material.
+
+This page is not written yet.
+
+Goal of the page: The reader uses the feeds and speeds calculator to get the spindle speed and the feed rate for a tool and a material.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

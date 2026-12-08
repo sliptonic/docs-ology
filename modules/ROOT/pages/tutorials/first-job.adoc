@@ -1,0 +1,19 @@
+= Your first CAM job
+:page-form: tutorial
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Op/Profile.py, Path/Op/PocketShape.py, Path/Post/Command.py
+:description: The reader makes a Job for a plate with a pocket, adds a Profile and a Pocket, simulates the Job, and writes the G-code.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a Job for a plate with a pocket, adds a Profile and a Pocket, simulates the Job, and writes the G-code.
+
+== What you make
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Next steps

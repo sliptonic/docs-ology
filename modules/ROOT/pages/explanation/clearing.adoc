@@ -1,0 +1,13 @@
+= Clearing strategies and cut direction
+:page-form: explanation
+:page-status: stub
+:page-sources: Path/Op/PocketShape.py, Path/Op/Adaptive.py, Path/Op/Area.py
+:description: The reader knows the clearing patterns (zigzag, offset, spiral, adaptive), climb and conventional milling, and when to use each.
+
+This page is not written yet.
+
+Goal of the page: The reader knows the clearing patterns (zigzag, offset, spiral, adaptive), climb and conventional milling, and when to use each.
+
+== Overview
+
+== Related

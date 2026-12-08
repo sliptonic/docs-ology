@@ -1,0 +1,17 @@
+= Clear inside corners for a square fit
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Dressup/DogboneII.py
+:description: The reader adds a Dogbone dressup so that a square part fits into a pocket.
+
+This page is not written yet.
+
+Goal of the page: The reader adds a Dogbone dressup so that a square part fits into a pocket.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

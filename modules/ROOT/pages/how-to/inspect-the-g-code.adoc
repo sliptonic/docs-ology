@@ -1,0 +1,17 @@
+= Inspect the commands of an operation
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Gui/Inspect.py
+:description: The reader looks at the path commands of an operation and selects a command to see its position in the 3D view.
+
+This page is not written yet.
+
+Goal of the page: The reader looks at the path commands of an operation and selects a command to see its position in the 3D view.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

@@ -1,0 +1,31 @@
+= Drag Knife
+:page-form: reference
+:page-status: stub
+:page-command: CAM_DressupDragKnife
+:description: Drag Knife.
+
+include::partial$generated/commands/dressup-drag-knife.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+include::partial$generated/properties/dressup-drag-knife.adoc[]
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

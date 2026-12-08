@@ -1,0 +1,17 @@
+= Make a Job for a model
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Job.py, Path/Main/Gui/Job.py, Path/Main/Gui/JobDlg.py
+:description: The reader makes a Job, selects the models, the stock, and the machine, and sets the orientation of the model.
+
+This page is not written yet.
+
+Goal of the page: The reader makes a Job, selects the models, the stock, and the machine, and sets the orientation of the model.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

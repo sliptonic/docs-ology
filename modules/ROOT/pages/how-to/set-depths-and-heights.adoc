@@ -1,0 +1,17 @@
+= Set the depths and the heights
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Op/Base.py, Path/Op/Gui/Base.py
+:description: The reader sets the start depth, the final depth, the step down, the safe height, and the clearance height of an operation.
+
+This page is not written yet.
+
+Goal of the page: The reader sets the start depth, the final depth, the step down, the safe height, and the clearance height of an operation.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related

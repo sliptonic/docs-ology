@@ -1,0 +1,29 @@
+= Legacy CAM Simulator
+:page-form: reference
+:page-status: stub
+:page-command: CAM_Simulator
+:description: Legacy CAM Simulator.
+
+include::partial$generated/commands/simulator-legacy.adoc[]
+
+== Description
+
+This section is not written yet.
+
+== Usage
+
+This section is not written yet.
+
+== Options
+
+This section is not written yet.
+
+== Properties
+
+== Notes and limitations
+
+This section is not written yet.
+
+== Related
+
+This section is not written yet.

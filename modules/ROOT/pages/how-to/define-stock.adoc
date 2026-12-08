@@ -1,0 +1,17 @@
+= Define the stock
+:page-form: how-to
+:page-status: stub
+:page-sources: Path/Main/Stock.py, Path/Main/Gui/Job.py
+:description: The reader selects the stock type (box, cylinder, extent of the model, or a solid) and sets its size and its position.
+
+This page is not written yet.
+
+Goal of the page: The reader selects the stock type (box, cylinder, extent of the model, or a solid) and sets its size and its position.
+
+== Before you start
+
+== Steps
+
+== Result
+
+== Related
