@@ -4,7 +4,7 @@ This repository is a personal experiment by one FreeCAD contributor. It is **not
 FreeCAD project and does not replace the [FreeCAD wiki](https://wiki.freecad.org/CAM_Workbench).
 
 It holds the CAM workbench documentation as a versioned set of branches. The published site is
-"Sliptonic's Documentation Test Bed" (repository `sliptonic/doc-testbed`), which also has the
+"Sliptonic's Documentation Test Bed" (repository `sliptonic/docs-ology`), which also has the
 Sheet Design documentation.
 
 - branch `main` — version `dev`: a rewrite in the Diátaxis form, against FreeCAD `main` (27.1dev);
