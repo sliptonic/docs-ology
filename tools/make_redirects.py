@@ -41,7 +41,7 @@ def main():
     parser.add_argument("--repo", required=True, help="clone of the content repository")
     parser.add_argument("--ref", default="origin/gh-pages")
     parser.add_argument("--out", required=True)
-    parser.add_argument("--base", default="https://sliptonic.github.io/doc-testbed/")
+    parser.add_argument("--base", default="https://sliptonic.github.io/docs-ology/")
     parser.add_argument("--map", action="append", default=[], help="OLD=NEW path prefix")
     parser.add_argument("--keep", action="append", default=[], help="path prefix without a redirect")
     args = parser.parse_args()

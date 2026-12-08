@@ -11,7 +11,7 @@
 # snapshot.
 site:
   title: "Sliptonic's Documentation Test Bed"
-  url: https://sliptonic.github.io/doc-testbed
+  url: https://sliptonic.github.io/docs-ology
   start_page: ROOT::index.adoc
 
 content:
@@ -19,11 +19,11 @@ content:
     - url: .
       branches: HEAD
       start_paths: [home, cam, sheetdesign]
-      edit_url: 'https://github.com/sliptonic/doc-testbed/edit/main/{path}'
+      edit_url: 'https://github.com/sliptonic/docs-ology/edit/main/{path}'
     - url: .
       branches: ['26.3', wiki]
       start_path: cam
-      edit_url: 'https://github.com/sliptonic/doc-testbed/edit/{refname}/{path}'
+      edit_url: 'https://github.com/sliptonic/docs-ology/edit/{refname}/{path}'
 
 ui:
   bundle:

@@ -59,7 +59,7 @@ jobs:
       - name: Build preview and rendered diff (pull request)
         if: github.event_name == 'pull_request'
         run: |
-          url="https://sliptonic.github.io/doc-testbed/pr-${{ github.event.number }}"
+          url="https://sliptonic.github.io/docs-ology/pr-${{ github.event.number }}"
           python3 tools/build.py --langs "" --pr-base "${{ github.base_ref }}" --base-url "$url"
           python3 tools/build.py --langs "" --pr-base "${{ github.base_ref }}" --only-base --out build/base
           python3 tools/render_diff.py --base build/base --head build/site --against "${{ github.base_ref }}" \
@@ -95,7 +95,7 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const url = `https://sliptonic.github.io/doc-testbed/pr-${context.issue.number}/`;
+            const url = `https://sliptonic.github.io/docs-ology/pr-${context.issue.number}/`;
             const marker = '<!-- docs-preview -->';
             const fs = require('fs');
             const read = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';

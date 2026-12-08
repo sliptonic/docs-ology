@@ -1,10 +1,10 @@
-# doc-testbed: Sliptonic's Documentation Test Bed
+# docs-ology: Sliptonic's Documentation Test Bed
 
 A personal test bed for FreeCAD workbench documentation. It is **not** official FreeCAD
 documentation, and the FreeCAD project does not maintain it. For the official documentation, use
 the [FreeCAD wiki](https://wiki.freecad.org/).
 
-Site: https://sliptonic.github.io/doc-testbed/
+Site: https://sliptonic.github.io/docs-ology/
 
 This one repository has the whole experiment: the site, the documentation sets, and the tools.
 See [PROPOSAL.md](PROPOSAL.md) for what the experiment tries to show and why.
@@ -100,7 +100,7 @@ This loop is the interface for a later writer and reviewer agent (a new gypsy).
 ## CI and publish
 
 A push to `main`, `26.3`, or `wiki` builds the whole site and deploys it to
-`gh-pages`. A pull request gets a preview at `https://sliptonic.github.io/doc-testbed/pr-<n>/`,
+`gh-pages`. A pull request gets a preview at `https://sliptonic.github.io/docs-ology/pr-<n>/`,
 with a rendered diff (`changes.html`) and the lint result in a comment.
 
 ## Old URLs

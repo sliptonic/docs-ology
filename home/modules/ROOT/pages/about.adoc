@@ -14,7 +14,7 @@ An audit of the CAM wiki pages against FreeCAD `main` in August 2026 found 1,125
 
 == The method
 
-* The pages are AsciiDoc files in one git repository, https://github.com/sliptonic/doc-testbed[doc-testbed].
+* The pages are AsciiDoc files in one git repository, https://github.com/sliptonic/docs-ology[docs-ology].
 * https://antora.org/[Antora] assembles the site. Each documentation version is one git branch.
 * A pull request gets a preview of the rendered site. A broken cross-reference stops the build.
 * The Sheet Design documentation and the development version of the CAM documentation use the https://diataxis.fr/[Diátaxis] forms: tutorials, how-to guides, concepts, and reference.
