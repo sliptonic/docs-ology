@@ -4,6 +4,9 @@
 :page-sources: Path/Main/Stock.py, Path/Main/Gui/Job.py
 :description: Select the type of the stock (an extended bounding box, a box, a cylinder, or a solid), and set its size and its position.
 
+.The Stock (yellow, transparent) is larger than the model on all sides
+image::how-to/define-stock/stock.png[A plate with a pocket and four holes inside a transparent yellow box that is larger than the plate.,560]
+
 == Before you start
 
 * A xref:reference/glossary.adoc#job[Job]. See xref:how-to/create-a-job.adoc[Make a Job for a model].

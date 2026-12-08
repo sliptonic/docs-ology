@@ -4,6 +4,9 @@
 :page-sources: Path/Op/PocketShape.py, Path/Op/Adaptive.py
 :description: Remove the material of a pocket with Pocket Shape or Adaptive, and select the correct one of the two.
 
+.A Pocket Shape with the Offset pattern
+image::how-to/clear-a-pocket/result.png[A plate with a rectangular pocket. In the pocket, green loops go from the center to the walls.,560]
+
 == Before you start
 
 * You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#tool-controller[Tool Controller].

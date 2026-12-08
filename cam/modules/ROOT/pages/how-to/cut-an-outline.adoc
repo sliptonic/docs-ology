@@ -4,6 +4,9 @@
 :page-sources: Path/Op/Profile.py
 :description: Cut around a part or around a hole with Profile, on the correct side and in the correct direction.
 
+.A Profile around the outside of a part
+image::how-to/cut-an-outline/result.png[A plate with rounded corners. Green loops go around the outside of the plate at three levels.,560]
+
 == Before you start
 
 * You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#stock[Stock] and a xref:reference/glossary.adoc#tool-controller[Tool Controller].

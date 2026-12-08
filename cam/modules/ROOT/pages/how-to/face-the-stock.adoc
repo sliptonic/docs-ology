@@ -4,6 +4,9 @@
 :page-sources: Path/Op/MillFacing.py
 :description: Make the top of the stock flat, down to the top of the model, with Mill Facing.
 
+.A Mill Facing over the top of the Stock
+image::how-to/face-the-stock/result.png[A plate in a transparent stock that is higher than the plate. Green back and forth cuts cover the top of the stock and go past its edges.,560]
+
 == Before you start
 
 * You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#stock[Stock] that is higher than the xref:reference/glossary.adoc#model[Model].

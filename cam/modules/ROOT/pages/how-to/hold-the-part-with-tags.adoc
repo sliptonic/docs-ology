@@ -8,6 +8,9 @@ When a xref:reference/commands/profile.adoc[Profile] cuts through the xref:refer
 xref:reference/glossary.adoc#tag[Tags] are small bridges of material that keep the part attached.
 You add them with the xref:reference/commands/dressup-tag.adoc[Tag] xref:reference/glossary.adoc#dressup[Dressup].
 
+.A Profile with Tags: the toolpath goes up over each tag
+image::how-to/hold-the-part-with-tags/result.png[A plate with rounded corners. The green loops around the plate go up and down over two small bridges, one on each long side.,560]
+
 == Before you start
 
 * You have a xref:reference/glossary.adoc#job[Job] with a Profile xref:reference/glossary.adoc#operation[Operation] that cuts through the Stock.

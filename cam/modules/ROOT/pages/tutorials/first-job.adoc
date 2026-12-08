@@ -9,6 +9,9 @@
 You make the G-code for a plate with a pocket. The plate is 100 mm × 60 mm × 10 mm. The pocket is 40 mm × 20 mm, and 5 mm deep.
 On the way, you make a xref:reference/glossary.adoc#job[Job], set a xref:reference/glossary.adoc#tool-controller[Tool Controller], add two xref:reference/glossary.adoc#operation[Operations], simulate the cut, and write a G-code file.
 
+.The result: the toolpaths of the pocket and of the outline
+image::tutorials/first-job/result.png[The plate with its pocket in the transparent stock. Green loops clear the pocket. Two green loops go around the outside of the plate. Red lines are the rapid moves.,560]
+
 == Before you start
 
 * FreeCAD 27.1dev, the development version. The interface of a different version can be different.

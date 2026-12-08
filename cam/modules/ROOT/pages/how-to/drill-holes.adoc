@@ -4,6 +4,9 @@
 :page-sources: Path/Op/Drilling.py, Path/Op/CircularHoleBase.py, Path/Post/DrillCycleExpander.py
 :description: Drill, peck, chip-break, or tap a set of holes with the Drilling Operation.
 
+.A Drilling operation at four holes (the part is transparent)
+image::how-to/drill-holes/result.png[A transparent plate with four holes. A green line goes down into each hole. Red rapid moves connect the holes above the plate.,560]
+
 == Before you start
 
 * A xref:reference/glossary.adoc#job[Job] with the part as its xref:reference/glossary.adoc#model[Model]. See xref:how-to/create-a-job.adoc[Make a Job for a model].
