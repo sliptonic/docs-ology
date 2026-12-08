@@ -1,0 +1,53 @@
+name: site
+
+# Build and publish Sliptonic's Documentation Test Bed. The content repositories ask for a
+# rebuild with a repository_dispatch (event type content-changed) after a push. The daily
+# schedule catches a push without a dispatch.
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [content-changed]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build site (English, and the languages of the CAM wiki snapshot)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/build.py --fetch
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/site
+
+      - name: Deploy
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/site
+          commit_message: 'deploy: ${{ github.sha }} (${{ github.event_name }})'
