@@ -139,6 +139,8 @@ def property_list(feature):
                 text += " Values: " + ", ".join(f"`{value}`" for value in row["values"]) + "."
             if row["default"] and not (row["output"] or row["read_only"]):
                 text += f" Default: `{row['default']}`."
+            if row.get("conditional"):
+                text += " Shown only for some settings of the other properties."
             lines.append(f"* *{split_name(row['name'])}* ({row['type']}): {text}".rstrip())
     return "\n".join(lines)
 
