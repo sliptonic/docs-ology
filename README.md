@@ -3,18 +3,20 @@
 This repository is a personal experiment by one FreeCAD contributor. It is **not** an official
 FreeCAD project and does not replace the [FreeCAD wiki](https://wiki.freecad.org/CAM_Workbench).
 
-It publishes the CAM workbench documentation as a versioned site built from git:
+It holds the CAM workbench documentation as a versioned set of branches. The published site is
+"Sliptonic's Documentation Test Bed" (repository `sliptonic/doc-testbed`), which also has the
+Sheet Design documentation.
 
-- branch `main` — the current documentation, maintained against FreeCAD `main` (26.3dev) and
-  published as `DEV`. Seeded 2026-10-01 from the `audit` branch of `sliptonic/freecad-cam-docs`
-  (the wiki pages with the 2026-08-22 audit applied);
-- branch `wiki` — the wiki's CAM pages, imported mechanically from MediaWiki markup and labelled
-  by import date, with the de/fr/pl translations.
+- branch `main` — version `dev`: a rewrite in the Diátaxis form, against FreeCAD `main` (27.1dev);
+- branch `26.3` (this branch) — version `26.3`: the documentation for the FreeCAD 26.3 release.
+  It is the former `main` (version `DEV`), frozen on 2026-12-08. It was seeded 2026-10-01 from
+  the `audit` branch of `sliptonic/freecad-cam-docs` and then maintained by gypsy. Corrections
+  only;
+- branch `wiki` — version `wiki-2026-08`: the wiki's CAM pages, imported mechanically from
+  MediaWiki markup and labelled by import date, with the de/fr/pl translations.
 
-`gypsy/` holds the bot that keeps `main` current: it triages every merged `Mod: CAM` pull
-request in FreeCAD, drafts the documentation changes to [STYLE.md](STYLE.md), captures figures
-from the running application, and opens a pull request here for a person to merge. See
-`gypsy/README.md`.
+`gypsy/` on this branch is the first version of the bot that maintained the former `main`. It is
+kept for the record and does not run. See `gypsy/README.md`.
 
 See [PROPOSAL.md](PROPOSAL.md) for what the experiment is trying to show and why.
 

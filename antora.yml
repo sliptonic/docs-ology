@@ -1,14 +1,14 @@
-# Component descriptor for main: the current CAM documentation, maintained against FreeCAD main
-# (26.3dev). Seeded 2026-10-01 from the audit branch of sliptonic/freecad-cam-docs.
+# Component descriptor for branch 26.3: the CAM documentation for the FreeCAD 26.3 release.
+# Frozen from main on 2026-12-08 (main was seeded 2026-10-01 from the audit branch of
+# sliptonic/freecad-cam-docs, then maintained by gypsy). Corrections only; new work goes to main.
 name: cam
 title: FreeCAD CAM
-version: DEV
-display_version: DEV (pre-release)
-prerelease: true
+version: '26.3'
+display_version: '26.3'
 start_page: index.adoc
 nav:
   - modules/ROOT/nav.adoc
 asciidoc:
   attributes:
-    freecad-version: 26.3dev
+    freecad-version: '26.3'
     page-status: ''

@@ -1,7 +1,8 @@
-# Site assembly. Each listed branch of this repository becomes one documentation version,
-# identified by the `version` key in that branch's antora.yml.
+# CAM-only site assembly, for pull-request previews and local checks. Each listed branch becomes
+# one documentation version (the `version` key of its antora.yml). The published site is the
+# test bed hub, sliptonic/doc-testbed, which reads the same branches.
 site:
-  title: FreeCAD CAM documentation (experiment)
+  title: "Sliptonic's Documentation Test Bed: CAM (not official FreeCAD documentation)"
   url: https://sliptonic.github.io/CAM_DOC
   start_page: cam::index.adoc
   keys:
@@ -12,6 +13,7 @@ content:
     - url: .
       branches:
         - wiki
+        - '26.3'
         - main
       edit_url: 'https://github.com/sliptonic/CAM_DOC/edit/{refname}/{path}'
 
