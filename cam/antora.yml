@@ -1,7 +1,7 @@
 # Component descriptor for the wiki branch: the FreeCAD wiki CAM pages, imported mechanically.
 name: cam
 title: FreeCAD CAM
-version: wiki-2026-08
+version: wiki
 display_version: Wiki (Aug 2026)
 start_page: index.adoc
 nav:

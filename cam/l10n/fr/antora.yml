@@ -1,6 +1,6 @@
 name: cam
 title: FreeCAD CAM
-version: wiki-2026-08
+version: wiki
 display_version: Wiki (Aug 2026)
 start_page: index.adoc
 nav:
@@ -8,5 +8,5 @@ nav:
 asciidoc:
   attributes:
     page-has-l10n: 'y'
-    site-en-url: https://sliptonic.github.io/CAM_DOC
-    page-component-version: wiki-2026-08
+    site-en-url: https://sliptonic.github.io/doc-testbed
+    page-component-version: wiki
