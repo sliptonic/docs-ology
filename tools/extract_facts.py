@@ -62,7 +62,7 @@ def properties(obj):
         group = obj.getGroupOfProperty(name)
         status = obj.getPropertyStatus(name)
         kinds = obj.getTypeOfProperty(name)
-        if "Hidden" in kinds or "Hidden" in status:
+        if "Hidden" in kinds:
             continue
         row = {
             "name": name,
@@ -73,6 +73,10 @@ def properties(obj):
             "read_only": "ReadOnly" in kinds or "ReadOnly" in status,
             "output": "Output" in kinds or "Output" in status,
         }
+        if "Hidden" in status:
+            # The editor mode hides it now. Operations show and hide properties when a
+            # different property (a pattern, a strategy) changes.
+            row["conditional"] = True
         try:
             values = obj.getEnumerationsOfProperty(name)
             if values:
@@ -116,11 +120,20 @@ def menu_paths():
 
 
 def commands():
+    from PySide import QtGui
+
     workbench = FreeCADGui.activeWorkbench()
     on_toolbar = {}
     for toolbar, items in workbench.getToolbarItems().items():
         for item in items:
             on_toolbar.setdefault(item, toolbar)
+    # A command in a drop-down group of a toolbar: the group button has a menu with its actions.
+    for bar in FreeCADGui.getMainWindow().findChildren(QtGui.QToolBar):
+        for action in bar.actions():
+            menu = action.menu()
+            for sub in (menu.actions() if menu else []):
+                if sub.objectName().startswith("CAM_"):
+                    on_toolbar.setdefault(sub.objectName(), bar.windowTitle() or bar.objectName())
     paths = menu_paths()
     rows = []
     for name in sorted(FreeCADGui.listCommands()):
