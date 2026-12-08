@@ -1,0 +1,18 @@
+name: rebuild
+
+# GitHub runs a push workflow from the file on the pushed branch. The site workflow is on main.
+# A push to this version branch starts it there; it builds all the versions and deploys.
+on:
+  push:
+
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the site workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --ref main -R "${{ github.repository }}"
