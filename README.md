@@ -40,7 +40,9 @@ version.
 When FreeCAD 27.1 is released: make a branch `27.1` from `main` without `home/` and `tools/`,
 remove `prerelease` and "(development)" from its `antora.yml` files, set the next development
 version on `main`, and add the branch to `antora-playbook.yml`, to the `order` of the
-default-version extension, and to the workflow.
+default-version extension, and to the workflow. Copy `.github/workflows/rebuild.yml` from `26.3`
+to the new branch: GitHub runs a push workflow from the pushed branch, and this file starts the
+site workflow on `main`.
 
 `26.3` keeps the first version of gypsy, the bot that maintained it, for the record. The wiki
 importer is on `wiki`.

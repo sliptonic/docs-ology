@@ -1,11 +1,12 @@
 name: site
 
-# Build and publish Sliptonic's Documentation Test Bed. A push to a version branch (main = 27.1,
-# 26.3, wiki) deploys the whole site. A pull request gets a preview at pr-<n>/, with
+# Build and publish Sliptonic's Documentation Test Bed. A push to main (27.1), or to 26.3 or
+# wiki (their rebuild.yml starts this workflow), deploys the whole site. A pull request gets a
+# preview at pr-<n>/, with
 # a rendered diff and the lint result of the changed pages.
 on:
   push:
-    branches: [main, '26.3', wiki]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
