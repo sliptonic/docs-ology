@@ -1,0 +1,52 @@
+= Sheet rules and materials
+:page-form: explanation
+:page-status: draft
+:page-sources: App/Features.cpp, Roadmap/ADR/ADR-000.md
+:description: How a part finds its Sheet Rule, and what the material of the Body adds.
+
+== Overview
+
+Two objects give a part its sheet values. The xref:reference/commands/sheet-rule.adoc[Sheet Rule] gives the thickness and the bend radius. The material of the Body can give the bend data.
+
+== How a part finds its Sheet Rule
+
+A Sheet Rule is an object in the tree view. A part does not have a fixed link to it. At each recompute, the part looks for the nearest rule:
+
+. In its Body.
+. In the container of the Body: a part container or a group.
+. In the container of that container, and so on.
+. At the top of the document.
+
+.Sheet rules on three levels of a document
+image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.,640]
+
+The position of a rule in the tree thus says which parts use it. A rule in a Body is for that part. A rule in a group is for all parts in the group. A rule in a Body overrides a rule of the group.
+
+A container has one Sheet Rule.
+
+If you move a Body to a different group, the part uses the rule of the new group at the next recompute.
+
+== What the material adds
+
+The material of a part is the material of its Body. A material card can hold sheet values: a K-factor, a K-factor table, and a bend table for each thickness.
+
+The Sheet Rule decides if the part uses them. Its property *Prefer Material* is the switch:
+
+* `true`: the K-factor and the bend table come from the material, if the material has them.
+* `false`: all values come from the Sheet Rule.
+
+The thickness and the bend radius always come from the Sheet Rule.
+
+== Why two objects
+
+The thickness is a decision for a design: a box and its cover usually have the same board. The bend data belongs to a material and to the machine of a shop. Two parts with one Sheet Rule can have different materials.
+
+== A document does not hold the material
+
+A FreeCAD document holds the name of a material, not its values. If the material card is not on the computer, the part uses the values of the Sheet Rule. The report view then shows a warning.
+
+== Related
+
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+* xref:how-to/assign-a-material.adoc[Take bend data from a material]
+* xref:reference/material-models.adoc[Material models]

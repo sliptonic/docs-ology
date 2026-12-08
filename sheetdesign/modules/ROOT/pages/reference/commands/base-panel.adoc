@@ -1,0 +1,47 @@
+= Base Panel
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Base
+:description: Base Panel.
+
+include::partial$generated/commands/base-panel.adoc[]
+
+== Description
+
+A Base Panel is the first feature of a part that you build: one flat xref:reference/glossary.adoc#panel[Panel] with the outline of a sketch.
+
+An open sketch of straight lines gives a different result. The sketch is the section of the part, and each corner of the sketch becomes a bend.
+
+== Usage
+
+. Select a closed sketch.
+. Select image:SheetDesign_Base.svg[Base Panel,16] menu:Sheet Design[Base Panel].
+
+For a part from its section:
+
+. Select an open sketch of straight lines.
+. Select image:SheetDesign_Base.svg[Base Panel,16] menu:Sheet Design[Base Panel].
+. Set the *Width* of the part in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Width*: for an open sketch, the size of the part at 90 degrees to the sketch.
+* *Symmetric*: the part is on the two sides of the sketch plane.
+* *Refine shape*: merges faces of the solid that are on the same surface.
+
+== Properties
+
+include::partial$generated/properties/base-panel.adoc[]
+
+== Notes and limitations
+
+* The outline can have holes: closed shapes in the outline.
+* An open sketch must have only straight segments.
+* The thickness comes from the xref:reference/commands/sheet-rule.adoc[Sheet Rule].
+
+== Related
+
+* xref:reference/commands/base-shape.adoc[Base Shape] makes a usual shape from sizes, with no sketch.
+* xref:reference/commands/flange.adoc[Flange]
+* xref:tutorials/first-bracket.adoc[Your first sheet metal part]

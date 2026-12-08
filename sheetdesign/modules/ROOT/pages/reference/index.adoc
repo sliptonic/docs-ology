@@ -1,0 +1,8 @@
+= Reference
+:page-form: index
+:page-status: draft
+:description: Facts about each command, property, and file. Most of it comes from the workbench itself.
+
+Facts about each command, property, and file. Most of it comes from the workbench itself.
+
+include::partial$generated/list-reference.adoc[]

@@ -1,0 +1,53 @@
+= Fold, bend, and score
+:page-form: explanation
+:page-status: draft
+:page-sources: Roadmap/ADR/ADR-000.md, SheetDesignExport.py
+:description: The words of the workbench for the places where a sheet bends, and why a Score is not a Bend.
+
+== Overview
+
+The workbench uses "bend" and "fold" for different things. It also counts bends in two ways. This page gives the rule.
+
+== Bend is a thing, fold is an action
+
+A xref:reference/glossary.adoc#bend[Bend] is a thing in the model: the curved region between two Panels. Names of things use this word: Bend Line, Bend Radius, Sketched Bend.
+
+"Fold" is an action or a state. Names of actions use this word: Fold Blank, Unfold, Fold State, Fold Check.
+
+A command that makes a feature "adds a bend". A command that changes the state of the full part "folds" it.
+
+== A Score is one line, a Bend is one joint
+
+A straight line on a blank can cross more than one Panel. The model cuts that line into one Bend for each pair of Panels.
+
+.One Score with three Bends
+image::explanation/fold-and-bend/score.svg[A blank with one main panel and three flaps. One straight line goes across the three flaps. The model has one bend for each flap on that line.,640]
+
+A person at a press brake, or a designer of a box, sees one line and one action. The workbench calls that a xref:reference/glossary.adoc#score[Score].
+
+The lists that you see count Scores:
+
+* the table of the _Flat Pattern_ panel
+* the bend sequence
+* the labels of an export
+* the bend table of a drawing
+
+The model counts Bends.
+
+== Words of the two domains
+
+Sheet metal and packaging have different words for the same thing. The workbench uses one canonical word.
+
+[cols="1,1,1",options="header"]
+|===
+|Workbench |Sheet metal |Packaging
+|Bend |bend |score, crease
+|Flange |flange |flap
+|Flat Pattern |flat pattern |blank, die drawing
+|Thickness |gauge, thickness |caliper
+|===
+
+== Related
+
+* xref:reference/glossary.adoc[Glossary]
+* xref:explanation/sheet-metal-and-packaging.adoc[Sheet metal and packaging]

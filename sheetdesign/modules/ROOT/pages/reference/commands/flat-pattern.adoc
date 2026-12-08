@@ -1,0 +1,44 @@
+= Flat Pattern
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_FlatPattern
+:description: Flat Pattern.
+
+include::partial$generated/commands/flat-pattern.adoc[]
+
+== Description
+
+A Flat Pattern is the flat shape of a part: the outline to cut, and one line for each bend. It is a second view of the xref:reference/glossary.adoc#sheet-model[Sheet Model], thus it follows each change of the part.
+
+The Flat Pattern goes into the container of the Body, beside the Body. It gets the material of the Body.
+
+.The Flat Pattern panel
+image::reference/commands/flat-pattern/panel.png[The Flat Pattern panel with a table of two bends. The columns are Sequence, Direction, Angle, Radius, Allowance, and Data. Below the table is the Fold State slider.,480]
+
+== Usage
+
+. Select the last feature of the part.
+. Select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+
+To open the panel, double-click the Flat Pattern in the tree view.
+
+== Options
+
+* *Bend lines*: shows the center line of each bend.
+* The table has one row for each xref:reference/glossary.adoc#score[Score]. The columns are the number in the bend sequence, the direction, the angle, the radius, the bend allowance, and the source of the bend data.
+* To change the bend sequence, change a number in the first column.
+* *Fold State*: the slider shows the part between flat and folded. xref:how-to/check-the-fold.adoc[Check how a part folds] has the steps.
+
+== Properties
+
+include::partial$generated/properties/flat-pattern.adoc[]
+
+== Notes and limitations
+
+* When you add a feature to the part, the Flat Pattern follows the new feature.
+* The command is in the menu and the toolbar. xref:reference/commands/flat-pattern-drawing.adoc[Flat Pattern Drawing] and xref:reference/commands/export-flat-pattern.adoc[Export Flat Pattern] are in the menu only.
+
+== Related
+
+* xref:explanation/sheet-model.adoc[The sheet model]
+* xref:explanation/bend-data.adoc[K-factor, bend allowance, and bend deduction]

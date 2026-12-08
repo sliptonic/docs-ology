@@ -1,0 +1,41 @@
+= Hem
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Hem
+:description: Hem.
+
+include::partial$generated/commands/hem.adoc[]
+
+== Description
+
+A Hem folds the edge of the sheet back on the sheet. It makes an edge safe and stiff.
+
+.The four hem types, from the side: Flat, Open, Teardrop, and Rolled
+image::reference/commands/hem/types.png[Four sheet edges from the side. The first is folded flat on the sheet. The second is folded back with a gap. The third comes back to the sheet at its end. The fourth is a curl.,640]
+
+== Usage
+
+. Select one straight edge on a sheet part.
+. Select image:SheetDesign_Hem.svg[Hem,16] menu:Sheet Design[Hem].
+. Select the *Type* and set the *Length* in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Type*: `Flat`, `Open`, `Teardrop`, or `Rolled`.
+* *Length*: the length of the flat part of the hem.
+* *Gap*: the distance between the sheet and the hem at the bend. For a rolled hem, the inner diameter.
+* *Bend to the opposite side*: the hem goes to the other side of the sheet.
+
+== Properties
+
+include::partial$generated/properties/hem.adoc[]
+
+== Notes and limitations
+
+* A hem is a bend of 180 degrees or more. A table of bend deductions does not apply to it. xref:explanation/bend-data.adoc[K-factor, bend allowance, and bend deduction] tells you why.
+* A flat hem has the radius zero.
+
+== Related
+
+* xref:reference/commands/flange.adoc[Flange]

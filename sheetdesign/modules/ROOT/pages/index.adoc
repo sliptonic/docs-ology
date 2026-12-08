@@ -1,0 +1,45 @@
+= Sheet Design
+:page-form: index
+:page-status: draft
+:description: The Sheet Design workbench of FreeCAD makes folded parts of sheet material and their flat patterns.
+
+The Sheet Design workbench is for parts that you make from a flat sheet with bends: sheet metal parts, and boxes of board.
+
+You design the folded part. The workbench gives you its xref:reference/glossary.adoc#flat-pattern[Flat Pattern]: the outline to cut, with the position of each bend. The folded part and the flat pattern are two views of one model, thus they always agree.
+
+.A folded part (blue) and its flat pattern (yellow). The slot was cut in the flat pattern, and it crosses a bend in the folded part.
+image::index/hero.png[A sheet metal tray with hems, a dimple, a louver, and a slot. Below it is the flat pattern of the tray with its bend lines.,720]
+
+== See a part fold
+
+The workbench can show a part at each state between the flat sheet and the folded part. You see the sequence of the bends, and you see if material collides on the way.
+
+.A blank of board folds to a tray with a cover, one score after the other
+image::index/fold.gif[An animation. A flat blank of board folds in steps: first the walls of the tray, then its rolled ends, then the cover with its flaps.,720]
+
+xref:how-to/check-the-fold.adoc[Check how a part folds] has the steps.
+
+== What you can do
+
+* Build a part from a panel and flanges, fold a flat blank, or read a solid from a different tool.
+* Add hems, cuts, corner reliefs, formed regions, and perforations.
+* See the volume of material that collides in the folded part.
+* Step through the fold of a part, also when some bends must move together.
+* Use the bend data of your shop or of a material.
+* Make a drawing of the flat pattern, and export it to DXF or SVG.
+
+The workbench serves two domains: sheet metal and packaging. xref:explanation/sheet-metal-and-packaging.adoc[Sheet metal and packaging] tells you the differences.
+
+Sheet Design works together with the other parts of FreeCAD. xref:explanation/other-workbenches.adoc[Sheet Design and other workbenches] tells you how.
+
+== Where to go
+
+include::partial$generated/sections.adoc[]
+
+If you are new, start with xref:tutorials/first-bracket.adoc[Your first sheet metal part].
+
+If you look for one command, go to the xref:reference/index.adoc[Reference].
+
+== State of this documentation
+
+The workbench is a prototype, and this documentation is a first version. A page with the status "stub" is in the navigation, but its text is not written.

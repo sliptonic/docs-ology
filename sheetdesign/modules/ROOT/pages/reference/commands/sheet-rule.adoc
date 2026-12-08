@@ -1,0 +1,60 @@
+= Sheet Rule
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Rule
+:description: Sheet Rule.
+
+include::partial$generated/commands/sheet-rule.adoc[]
+
+== Description
+
+A Sheet Rule holds the values that apply to a full sheet part: the thickness, the bend radius, and the bend data. It is a https://wiki.freecad.org/Std_VarSet[variable set], thus each value accepts an expression.
+
+A part does not have a fixed link to a Sheet Rule. It uses the nearest rule in the tree view: the rule in its Body, or the rule in a container above the Body. xref:explanation/rules-and-materials.adoc[Sheet rules and materials] gives the search.
+
+.Sheet rules on three levels of a document
+image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.,640]
+
+You do not have to make the first Sheet Rule. A command that starts a part makes one in the Body, if the part finds none.
+
+== Usage
+
+. Select the container that gets the rule: a Body, a part container, or a group. With no selection, the rule goes to the top of the document.
+. Select image:SheetDesign_Rule.svg[Sheet Rule,16] menu:Sheet Design[Sheet Rule].
+. Select the new Sheet Rule in the tree view.
+. Set *Thickness* and *Bend Radius* in the property editor.
+
+A container has one Sheet Rule. If the container has a rule, the command does not make a second one, and the report view says so.
+
+== Options
+
+The command has no task panel. Set the values in the property editor.
+
+The properties are in three groups:
+
+* _Sheet_: the thickness, the bend radius, the K-factor and its table, the relief, and the switch for the material.
+* _Bend Allowance Table_: the measured bend data of a shop. xref:how-to/use-shop-bend-data.adoc[Use the bend data of your shop] has the steps.
+
+The values of the property *K Factor Standard*:
+
+* `ANSI`: the K-factor is from the inner side of the bend, from 0 to 1.
+* `DIN`: the K-factor is two times the ANSI value.
+
+== Properties
+
+include::partial$generated/properties/sheet-rule.adoc[]
+
+== Notes and limitations
+
+* A change of a Sheet Rule changes each part that uses it.
+* If you move a Body to a different group, the part uses the rule of that group at the next recompute.
+* *Prefer Material* gives the K-factor and the bend data to the material of the Body. The thickness and the bend radius always come from the rule.
+* A feature can have its own value where it has a property for it: the *Radius* of a Flange and the *Gap* of a Hem.
+* The *Rule* property of the first feature of a part is an override. If it has a value, the part does not search.
+
+== Related
+
+* xref:reference/glossary.adoc#sheet-rule[Sheet Rule] in the glossary
+* xref:explanation/rules-and-materials.adoc[Sheet rules and materials]
+* xref:explanation/bend-data.adoc[K-factor, bend allowance, and bend deduction]
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]

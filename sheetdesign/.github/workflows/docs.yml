@@ -1,0 +1,57 @@
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # The mechanical checks of STYLE.md and of structure.yml. The facts, the generated content,
+      # and the figures are in the repository: they need a FreeCAD that runs, and this job has none.
+      - name: Lint
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/lint.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - run: npm ci
+
+      - name: Build site
+        run: npx antora --fetch --stacktrace antora-playbook.yml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/site
+
+      # The hub repository sliptonic/doc-testbed assembles and publishes the site. A push asks
+      # the hub to rebuild. HUB_DISPATCH_TOKEN is a fine-grained token with 'Contents: read and
+      # write' on sliptonic/doc-testbed. Without it, the hub rebuilds on its daily schedule.
+      - name: Ask the hub to rebuild (push to main)
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "no HUB_DISPATCH_TOKEN: the hub rebuilds on its schedule"; exit 0; fi
+          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sliptonic/doc-testbed/dispatches \
+            -d '{"event_type":"content-changed","client_payload":{"repo":"${{ github.repository }}","ref":"${{ github.ref_name }}"}}'

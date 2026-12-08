@@ -1,0 +1,39 @@
+= Base Shape
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_BaseShape
+:description: Base Shape.
+
+include::partial$generated/commands/base-shape.adoc[]
+
+== Description
+
+A Base Shape is a complete part of a usual form, made from sizes. It needs no sketch.
+
+The forms are a plate, an angle, a channel, a tub, a hat, and a box.
+
+== Usage
+
+. Select image:SheetDesign_BaseShape.svg[Base Shape,16] menu:Sheet Design[Base Shape].
+. Select the *Type* in the panel.
+. Set the sizes.
+. Press btn:[OK].
+
+== Options
+
+* *Type*: `Plate`, `Angle`, `Channel`, `Tub`, `Hat`, or `Box`.
+* *Length*, *Width*, *Height*: the inner sizes of the part.
+* *Flange Width*: the width of the outer flanges of a hat and a box.
+
+== Properties
+
+include::partial$generated/properties/base-shape.adoc[]
+
+== Notes and limitations
+
+* A Base Shape is a start. All features can follow it.
+* The thickness and the bend radius come from the xref:reference/commands/sheet-rule.adoc[Sheet Rule].
+
+== Related
+
+* xref:reference/commands/base-panel.adoc[Base Panel]

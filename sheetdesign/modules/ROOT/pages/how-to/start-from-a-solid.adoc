@@ -1,0 +1,40 @@
+= Make a sheet part from a solid
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, SheetDesignCommands.py
+:description: Select Unfold or Convert for a solid from a different tool, and get a part with a flat pattern.
+
+A solid from Part Design, from a STEP file, or from a different tool has no flat pattern. Two commands give it one. The correct command depends on the solid.
+
+[cols="2,1,2",options="header"]
+|===
+|The solid |Command |What you select
+|Has the thickness of a sheet, with bends |image:SheetDesign_Unfold.svg[Unfold,16] menu:Sheet Design[Unfold] |One flat face
+|Is a block or a shell with no sheet thickness |image:SheetDesign_Convert.svg[Convert,16] menu:Sheet Design[Convert] |The flat faces that become Panels
+|===
+
+== Steps
+
+=== A solid with a sheet thickness
+
+. Select one flat face of the solid. That face stays in its position.
+. Select image:SheetDesign_Unfold.svg[Unfold,16] menu:Sheet Design[Unfold].
+
+The command reads the thickness and the radius of each bend from the solid. It makes the part and its Flat Pattern.
+
+=== A block
+
+. Select the flat faces that become Panels. The first face stays in its position.
+. Select image:SheetDesign_Convert.svg[Convert,16] menu:Sheet Design[Convert].
+. Set *Inside* if the sheet must be on the inner side of the faces.
+. Press btn:[OK].
+. Select the new feature and select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+
+== Result
+
+The part has a xref:reference/glossary.adoc#sheet-model[Sheet Model]. You can add flanges, hems, and cuts to it, and the Flat Pattern follows.
+
+== Related
+
+* xref:reference/commands/unfold.adoc[Unfold] and xref:reference/commands/convert.adoc[Convert] have the limits of each command.
+* xref:explanation/entries.adoc[Three ways to start a part]

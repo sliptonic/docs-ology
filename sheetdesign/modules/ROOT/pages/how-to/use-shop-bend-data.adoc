@@ -1,0 +1,44 @@
+= Use the bend data of your shop
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, SheetDesignCommands.py
+:description: Enter a table of bend allowances or bend deductions in the Sheet Rule, and see which bends use it.
+
+A K-factor is an estimate. A shop that measured its press brake has better data: a bend allowance or a bend deduction for each angle and radius. This procedure puts that data in the xref:reference/glossary.adoc#sheet-rule[Sheet Rule].
+
+== Before you start
+
+You need the measured values for the thickness of your part. Each value belongs to one bend angle and one inner bend radius.
+
+You must know which kind your values are. xref:explanation/bend-data.adoc[K-factor, bend allowance, and bend deduction] gives the difference.
+
+== Steps
+
+. Select the Sheet Rule of the part in the tree view.
+. In the property editor, find the group _Bend Allowance Table_.
+. Set *Allowance Kind* to `Bend allowance` or to `Bend deduction`.
+. In *Allowance Angles*, enter the angle of each row in degrees.
+. In *Allowance Radii*, enter the inner bend radius of each row.
+. In *Allowance Values*, enter the value of each row.
+. Recompute the document.
+
+The three lists must have the same number of rows.
+
+== Result
+
+. Double-click the Flat Pattern of the part.
+. Look at the table in the _Flat Pattern_ panel.
+
+The column *Allowance* shows the bend allowance of each bend. The column *Data* shows its source:
+
+* `Table`: the value comes from your table.
+* `K-factor`: the table has no row for this bend.
+
+A bend uses the table if the table has rows for its radius and its angle is in the range of those rows. Between two angles, the workbench interpolates. For a different radius, it uses the K-factor.
+
+WARNING: Look at the *Data* column before you cut a part. A bend with the source `K-factor` does not use the data of your shop.
+
+== Related
+
+* xref:how-to/assign-a-material.adoc[Take bend data from a material] keeps the data in a library, for all your documents.
+* xref:reference/commands/sheet-rule.adoc[Sheet Rule]

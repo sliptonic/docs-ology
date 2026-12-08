@@ -1,0 +1,40 @@
+= Unfold
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Unfold
+:description: Unfold.
+
+include::partial$generated/commands/unfold.adoc[]
+
+== Description
+
+Unfold reads a folded solid and gives it a xref:reference/glossary.adoc#sheet-model[Sheet Model]. The solid can come from a different workbench or from a STEP file.
+
+The command finds the thickness and the radius of each bend in the solid. The K-factor comes from the xref:reference/commands/sheet-rule.adoc[Sheet Rule].
+
+== Usage
+
+. Select one flat face of the solid. That face stays in its position.
+. Select image:SheetDesign_Unfold.svg[Unfold,16] menu:Sheet Design[Unfold].
+
+The command makes the Unfold feature and a Flat Pattern.
+
+== Options
+
+The _Unfold_ panel shows the face, the Sheet Rule, the thickness that the command found, and the number of bends.
+
+== Properties
+
+include::partial$generated/properties/unfold.adoc[]
+
+== Notes and limitations
+
+* The solid must have one thickness.
+* A corner with no radius is a xref:reference/glossary.adoc#sharp-bend[Sharp Bend]. The command gives it the bend radius of the Sheet Rule.
+* A bend that is not straight, for example a cone, is not possible.
+* The result is a start. All features can follow it.
+
+== Related
+
+* xref:reference/commands/convert.adoc[Convert] makes a sheet part from a solid block.
+* xref:how-to/start-from-a-solid.adoc[Make a sheet part from a solid]

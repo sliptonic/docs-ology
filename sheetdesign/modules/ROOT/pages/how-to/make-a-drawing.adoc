@@ -1,0 +1,39 @@
+= Make a drawing of a flat pattern
+:page-form: how-to
+:page-status: draft
+:page-sources: SheetDesignDrawing.py
+:description: Make a TechDraw page with the outline of a flat pattern, its bend notes, and its bend table.
+
+== Steps
+
+. Select the Flat Pattern of the part.
+. Select menu:Sheet Design[Flat Pattern Drawing]. The command is in the menu only.
+
+The page opens with three items:
+
+* The view of the outline.
+* The xref:reference/glossary.adoc#bend-notes[Bend Notes]: each bend line, with the number of its Score in a circle.
+* The xref:reference/glossary.adoc#bend-table[Bend Table]: the direction, the angle, and the radius of each Score.
+
+== Set the bend sequence
+
+The numbers follow the bend sequence of the Flat Pattern.
+
+. Double-click the Flat Pattern.
+. In the table, change the number in the column *Sequence*.
+. Press btn:[OK].
+
+The notes and the table on the page follow.
+
+== Add dimensions
+
+The view of the outline is a normal TechDraw view. Go to the https://wiki.freecad.org/TechDraw_Workbench[TechDraw workbench] and add dimensions with its tools.
+
+== Result
+
+The page shows what the press brake operator needs: the outline, the bends in their sequence, and the flat size.
+
+== Related
+
+* xref:reference/commands/flat-pattern-drawing.adoc[Flat Pattern Drawing]
+* xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]

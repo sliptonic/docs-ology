@@ -1,0 +1,33 @@
+= Export Flat Pattern
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_ExportDxf
+:description: Export Flat Pattern.
+
+include::partial$generated/commands/export-flat-pattern.adoc[]
+
+== Description
+
+Export Flat Pattern writes a Flat Pattern to a DXF file or an SVG file. The outline, the openings, the bend lines, and the labels are on different layers.
+
+== Usage
+
+. Select a Flat Pattern.
+. Select image:SheetDesign_ExportDxf.svg[Export Flat Pattern…,16] menu:Sheet Design[Export Flat Pattern…].
+. Give the file a name that ends with `.dxf` or `.svg`.
+
+== Options
+
+The file name gives the format. The command has no other options.
+
+== Properties
+
+== Notes and limitations
+
+* The DXF file has the format R12, which most programs for cutting machines read.
+* The file is in millimeters, at full size.
+* xref:reference/export-layers.adoc[Export layers] lists the layers.
+
+== Related
+
+* xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]

@@ -1,0 +1,220 @@
+= Python API
+:page-form: reference
+:page-status: draft
+:page-sources: App/AppSheetDesign.cpp, App/Features.h, SheetDesignCommands.py, SheetDesignExport.py, SheetDesignDrawing.py, SheetDesignFold.py, SheetDesignBoxStyles.py
+:description: The Python modules, the document object types, and the functions that a script uses to make a sheet part and to get its outputs.
+
+A Python script can do all that the commands do. The script makes the same document objects as the commands, thus the result is the same part. Most of the API also operates in `FreeCADCmd`, without the graphical interface (`FreeCADGui`).
+
+== Modules
+
+[cols="2,1,4",options="header"]
+|===
+|Module |Needs `FreeCADGui` |Content
+|`SheetDesign` |Not necessary |The document object types and the functions of the sheet model. Import it before you add a Sheet Design object.
+|`SheetDesignExport` |Not necessary |The DXF and SVG export of a Flat Pattern, and the scores of a Flat Pattern.
+|`SheetDesignFold` |Not necessary |The solid of a part between flat and folded, and the Fold Check.
+|`SheetDesignDrawing` |Not necessary |The TechDraw page of a Flat Pattern, with the Bend Notes and the Bend Table.
+|`SheetDesignBoxStyles` |Not necessary |The blanks of the xref:reference/box-styles.adoc[Box Style Catalog].
+|`SheetDesignCommands` |Necessary |The commands. Also the Sheet Rule functions that the commands use.
+|===
+
+The other modules (`SheetDesignTaskPanels`, `SheetDesignViewProviders`) are for the graphical interface only. Do not use them in a script.
+
+== Example
+
+This script makes a bracket from a sketch, adds a Flange and a Cut by Solid, and exports the Flat Pattern. It operates in `FreeCADCmd`.
+
+[source,python]
+----
+import FreeCAD
+import Part
+import Sketcher
+import SheetDesign
+import SheetDesignExport
+
+V = FreeCAD.Vector
+doc = FreeCAD.newDocument("Bracket")
+
+# The Sheet Rule: a variable set with Thickness, BendRadius, and KFactor.
+rule = doc.addObject("App::VarSet", "SheetRule")
+rule.addProperty("App::PropertyLength", "Thickness", "Sheet")
+rule.addProperty("App::PropertyLength", "BendRadius", "Sheet")
+rule.addProperty("App::PropertyFloat", "KFactor", "Sheet")
+rule.Thickness = 2.0
+rule.BendRadius = 1.0
+rule.KFactor = 0.44
+
+# The outline of the Base Panel: a closed sketch in a Body.
+body = doc.addObject("PartDesign::Body", "Body")
+sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+corners = [(0, 0), (100, 0), (100, 50), (0, 50)]
+for i in range(4):
+    sketch.addGeometry(Part.LineSegment(V(*corners[i], 0), V(*corners[(i + 1) % 4], 0)))
+for i in range(4):
+    sketch.addConstraint(Sketcher.Constraint("Coincident", i, 2, (i + 1) % 4, 1))
+
+base = body.newObject("SheetDesign::BasePanel", "Base")
+base.Profile = sketch  # No Rule: the part finds the rule at the top of the document.
+doc.recompute()
+
+# A Flange on the top edge at x = 100.
+edge = next(
+    f"Edge{i + 1}"
+    for i, e in enumerate(base.Shape.Edges)
+    if e.BoundBox.XMin > 99.9 and e.BoundBox.ZMin > 1.9 and e.Length > 49
+)
+flange = body.newObject("SheetDesign::Flange", "Flange")
+flange.Edge = (base, [edge])
+flange.Length = 30.0
+doc.recompute()
+
+# A hole with the shape of a ball, 1 mm larger than the ball.
+ball = doc.addObject("Part::Sphere", "Ball")
+ball.Radius = 8
+ball.Placement.Base = V(40, 25, 1)
+hole = body.newObject("SheetDesign::CutBySolid", "Hole")
+hole.Source = flange
+hole.Tool = ball
+hole.Clearance = 1.0
+doc.recompute()
+
+flat = doc.addObject("SheetDesign::FlatPattern", "FlatPattern")
+flat.Source = hole
+doc.recompute()
+
+print(flat.BendAngles, flat.BendAllowances)  # [90.0] [2.953...]
+SheetDesignExport.export(flat, "/tmp/bracket.dxf")
+----
+
+== Document object types
+
+Add an object with `doc.addObject(type, name)`, or with `body.newObject(type, name)` to put it in a Body. Then set its properties and recompute the document. Each type has a reference page with its properties.
+
+[cols="2,3",options="header"]
+|===
+|Type |Reference
+|`SheetDesign::BasePanel` |xref:reference/commands/base-panel.adoc[Base Panel]
+|`SheetDesign::BaseShape` |xref:reference/commands/base-shape.adoc[Base Shape]
+|`SheetDesign::FoldBlank` |xref:reference/commands/fold-blank.adoc[Fold Blank]
+|`SheetDesign::Unfold` |xref:reference/commands/unfold.adoc[Unfold]
+|`SheetDesign::Convert` |xref:reference/commands/convert.adoc[Convert]
+|`SheetDesign::Flange` |xref:reference/commands/flange.adoc[Flange]
+|`SheetDesign::Hem` |xref:reference/commands/hem.adoc[Hem]
+|`SheetDesign::Extend` |xref:reference/commands/extend.adoc[Extend]
+|`SheetDesign::SketchedBend` |xref:reference/commands/sketched-bend.adoc[Sketched Bend]
+|`SheetDesign::Cut` |xref:reference/commands/cut.adoc[Cut]
+|`SheetDesign::CutBySolid` |xref:reference/commands/cut-by-solid.adoc[Cut by Solid]
+|`SheetDesign::CornerRelief` |xref:reference/commands/corner-relief.adoc[Corner Relief]
+|`SheetDesign::Form` |xref:reference/commands/form.adoc[Form]
+|`SheetDesign::Perforation` |xref:reference/commands/perforation.adoc[Perforation]
+|`SheetDesign::FlatPattern` |xref:reference/commands/flat-pattern.adoc[Flat Pattern]
+|===
+
+All types but `FlatPattern` are derived from `SheetDesign::Feature`. To find a sheet part, use `obj.isDerivedFrom("SheetDesign::Feature")`.
+
+Each feature has these properties in addition to the properties of its reference page:
+
+* `Refine` (bool): merges faces that are on the same surface.
+* `Overlap` (volume, output): the volume of material that two panels have in the same space. See xref:explanation/overlap.adoc[Overlap].
+* `RuleUsed` (link, output): the Sheet Rule that the last recompute used. Only an Entry sets it.
+* `MaterialUsed` (string, output): the material that gave bend data to the last recompute. Only an Entry sets it.
+
+A Flat Pattern has these outputs. Each list has one value for each bend line, in the sequence of the bend lines of its shape.
+
+* `BendAngles`: the angle in degrees. A positive angle is a bend to the top side of the root panel.
+* `BendRadii`: the inner radius.
+* `BendAllowances`: the bend allowance.
+* `BendSources`: the source of the bend allowance, for example the bend table of the rule or the K-factor.
+
+`BendOrder` is an input: the number of each bend in the bend sequence. If it is empty, the sequence of the model applies.
+
+== Sheet Rule
+
+A xref:reference/glossary.adoc#sheet-rule[Sheet Rule] is an `App::VarSet`. A variable set is a Sheet Rule if it has the three properties `Thickness`, `BendRadius`, and `KFactor`. The other properties of the rule are optional. xref:reference/commands/sheet-rule.adoc[Sheet Rule] lists them.
+
+An Entry (`BasePanel`, `BaseShape`, `FoldBlank`, `Unfold`, `Convert`) has the property `Rule`. If `Rule` is empty, the part finds the nearest rule on the path of its containers. See xref:explanation/rules-and-materials.adoc[Sheet rules and materials].
+
+`SheetDesignCommands` imports `FreeCADGui`. Thus these functions operate only in the graphical interface:
+
+`make_rule(doc, container=None)`:: Adds a Sheet Rule with all properties and the default values. `container` is the Body, the part container, or the group that gets the rule. `None` puts it at the top of the document. Returns the rule.
+`find_rule(obj)`:: Returns the rule that an object finds, as a feature does at a recompute. `None` if there is no rule.
+`new_flat_pattern(source)`:: Adds a Flat Pattern of a feature, beside the Body of the feature. The Flat Pattern gets the material of the Body. Returns the Flat Pattern.
+
+== Module SheetDesign
+
+These functions read the xref:reference/glossary.adoc#sheet-model[Sheet Model] of a feature. They do not change the document. A `feature` that is not a Sheet Design feature gives a `TypeError`. A failure of the geometry gives a `RuntimeError`.
+
+`bendCount(feature)`:: Returns the number of bends.
+
+`modelInfo(feature)`:: Returns a dict with the structure of the model:
++
+--
+* `Thickness`: the thickness of the sheet.
+* `Panels`: the number of panels.
+* `Root`: the index of the root panel.
+* `Bends`: a list with one dict for each bend. The keys are `Parent` and `Child` (panel indexes), `Start`, `End`, and `Normal` (points in the Flat Space), `Angle` (radians), `Up`, `Radius`, `Allowance`, and `Closing`.
+--
+
+`foldedShape(feature, fractions, fuse=False)`:: Returns `(shape, overlap)`: the solid in a state between flat and folded. `fractions` has one value for each bend, in the sequence of the bend lines of the Flat Pattern: 0 is flat, 1 is folded. With `fuse`, the result is one solid and `overlap` is the volume of material in the same space. Without `fuse`, `overlap` is 0.
+
+`foldPath(feature, scores, order, steps=12)`:: Returns the motion of a part with coupled folds, between the flat state and the folded state. `scores` has the bend indexes of each score. `order` has the number of each score in the sequence. The dict has the keys `States` (the bend angles in radians at each step), `Drivers`, `Mismatch` (mm), `EndError` (radians), `Complete`, `Notes`, and `Loops`. `SheetDesignFold.motion` calls this function with the scores of a Flat Pattern.
+
+`edgeInfo(feature, element)`:: Returns a dict if a Flange is possible on an edge or a side face, for example `edgeInfo(base, "Edge7")`. The keys are `Panel` (the name of the panel), `Top` (the edge is on the top side), and `Length`. If a Flange is not possible, the result is `None`.
+
+== Module SheetDesignExport
+
+`export(flat, path, labels=True)`:: Writes the Flat Pattern to a file. The extension of `path` selects the format: `.dxf` or `.svg`. Another extension gives a `ValueError`. With `labels`, the file has the bend labels.
+`dxf_text(flat, labels=True)`:: Returns the DXF file as text.
+`svg_text(flat, labels=True)`:: Returns the SVG file as text. The unit is the millimeter.
+`scores_of(flat, count=None)`:: Returns `(groups, numbers)`. `groups` has the bend indexes of each xref:reference/glossary.adoc#score[Score]. `numbers` has the number of each score in the bend sequence.
+`bend_numbers(flat, count=None)`:: Returns the number of the score of each bend.
+`thickness_of(flat)`:: Returns the thickness from the property `Rule` of the Entry of the part. `None` if `Rule` is empty, also if the part found its rule in a container.
+`LAYERS`:: The names of the layers. xref:reference/export-layers.adoc[Export layers] gives the content of each layer.
+
+== Module SheetDesignFold
+
+The functions use the Flat Pattern, because its `BendOrder` gives the sequence. `state` is a value from 0 (flat) to 1 (folded).
+
+`shape(flat, state, in_sequence=True, fuse=False)`:: Returns `(shape, overlap)` of the source of the Flat Pattern in a fold state. With `in_sequence`, the scores fold one after the other, in the bend sequence. Without it, all bends fold together.
+`fractions(flat, state, in_sequence=True)`:: Returns the fraction of each bend for a state. The result is the `fractions` argument of `SheetDesign.foldedShape`.
+`worst_overlap(flat, steps=20, in_sequence=True)`:: Examines the fold in steps. Returns `(overlap, state)`: the largest overlap and the state where it occurs. This is the Fold Check.
+`motion(flat)`:: Returns the motion of a part with coupled folds, or `None` if the part has no loop of panels.
+`message(flat)`:: Returns a text about the fold of a part with coupled folds. Empty for other parts.
+
+xref:how-to/check-the-fold.adoc[Check how a part folds] tells you about the Fold State and the Fold Check.
+
+== Module SheetDesignDrawing
+
+`make_drawing(flat, template=None)`:: Adds a TechDraw page for the Flat Pattern. Returns `(page, view, notes, table)`. `template` is the path of an SVG template. `None` uses the default template.
+`table_rows(flat)`:: Returns `(rows, layout)`. Each row of the Bend Table is `(number, direction, angle, radius, data)`, one row for each score.
+
+== Module SheetDesignBoxStyles
+
+`STYLES`:: A dict. The key is the code and the name of the style, for example `"0201 Regular Slotted Container"`. The value is a style function.
+`style_<code>(t, L, W, D)`:: A style function. `t` is the thickness. `L`, `W`, and `D` are the length, the width, and the depth of the box. Returns a list of pieces. Each piece has `name`, `face` (the outline), `lines` (the bend lines), and `angles`.
+`fold(doc, rule, piece, name="Folded")`:: Adds the objects of one piece and returns the feature. A piece with bend lines gets a Fold Blank, with its outline and its bend lines. A piece with no bend line gets a Base Panel.
+
+This script adds a box of style 0201 to the document of the example:
+
+[source,python]
+----
+import SheetDesignBoxStyles
+
+make = SheetDesignBoxStyles.STYLES["0201 Regular Slotted Container"]
+for index, piece in enumerate(make(3.0, 300.0, 200.0, 150.0)):
+    box = SheetDesignBoxStyles.fold(doc, rule, piece, f"Box{index}")
+doc.recompute()
+----
+
+== Notes
+
+* Recompute the document after you change a property. A feature that has an error has a status text: use `obj.isValid()` and `obj.getStatusString()`.
+* The lengths are in millimeters. The angles of the properties are in degrees. The angles of `modelInfo` and `foldPath` are in radians.
+* `edgeInfo` and the `Edge` property of a Flange use the element names of the shape, for example `Edge7`. A change of an earlier feature can change these names. A script that finds the edge by its position, as the example does, is more stable.
+
+== Related
+
+* xref:explanation/sheet-model.adoc[The sheet model]
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+* https://wiki.freecad.org/Scripting_and_macros[Scripting and macros] in the FreeCAD wiki

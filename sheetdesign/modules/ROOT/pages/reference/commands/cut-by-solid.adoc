@@ -1,0 +1,74 @@
+= Cut by Solid
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_CutBySolid
+:description: Cut a sheet part with the shape of a different solid, for example a product in a box insert.
+
+include::partial$generated/commands/cut-by-solid.adoc[]
+
+== Description
+
+Cut by Solid cuts a sheet part with the shape of a different solid. The solid is usually the product that a box insert holds. Each xref:reference/glossary.adoc#panel[Panel] that the solid touches gets a cut. The other Panels do not change.
+
+The cut goes straight through the sheet, at 90 degrees to the Panel. Its outline is the projection of the solid on the Panel, made larger by the xref:reference/glossary.adoc#clearance[Clearance]. Thus the opening is large enough for the solid on the two sides of the sheet.
+
+The xref:reference/glossary.adoc#insertion-direction[Insertion Direction] tells the command how the solid goes into the part. With a direction, the cut also opens a path for the solid.
+
+The Flat Pattern shows each cut. If you move or change the solid, the cuts and the Flat Pattern update.
+
+.Four partition cards with a cradle for the product. The product goes in from the top.
+image::how-to/hold-a-product/insert.png[A product above four partition cards that interlock. Each card has a cut that opens to its top edge and follows the outline of the product.,600]
+
+== Usage
+
+. Put the solid in its position in the design.
+. Select the last feature of the sheet part.
+. Hold kbd:[Ctrl] and select the solid.
+. Select image:SheetDesign_CutBySolid.svg[Cut by Solid,16] menu:Sheet Design[Cut by Solid].
+. Set the *Clearance* and the *Insertion* in the task panel.
+. Press btn:[OK].
+
+The command keeps the solid visible. It hides the feature before the cut.
+
+== Options
+
+.The task panel of Cut by Solid
+image::reference/commands/cut-by-solid/panel.png[The task panel with the name of the solid, the clearance, the insertion list, and the check box Refine shape.,420]
+
+* *Solid*: the name of the solid. To use a different solid, change the property *Tool*.
+* *Clearance*: the gap between the solid and the edge of the cut.
+* *Insertion*: the side from which the solid goes into the part:
+** `None`: the cut is a closed opening. Use it if you assemble the part around the solid.
+** `From the top (+Z)`, `From the bottom (-Z)`, `From +X`, `From -X`, `From +Y`, `From -Y`: the solid comes from that side. The directions are in the coordinates of the solid.
+** `Other`: the property *Insertion Direction* has a different direction. The list shows it, but you cannot select it.
+* *Refine shape*: merges faces of the solid that are on the same surface.
+
+The effect of the Insertion Direction is different for each Panel:
+
+[cols="1,3",options="header"]
+|===
+|The direction and the Panel |The cut
+|No direction |The projection of the solid in the sheet. A closed opening.
+|Parallel to the Panel |The projection, continued to the edge of the Panel against the direction. The solid can slide in.
+|At 90 degrees to the Panel |The projection of all of the solid that goes through the Panel. Thus the widest part of the solid can pass.
+|At a different angle |An error.
+|===
+
+== Properties
+
+include::partial$generated/properties/cut-by-solid.adoc[]
+
+== Notes and limitations
+
+* Only a Panel that the solid touches gets a cut. A cover above the solid stays closed, although the solid went through its place before the cover was closed.
+* A solid that touches a bend gives an error. Move the solid away from the bend, or cut the opening across the bend with a xref:reference/commands/cut.adoc[Cut] in the Flat Pattern.
+* A cut that removes a full Panel, or that divides a Panel into two parts, gives an error.
+* The Insertion Direction is in the coordinates of the solid. Thus "From the top" stays the top of the product when the part container of a card turns the card.
+* The outline of a free-form surface is calculated at levels in the sheet. Between two levels, the cut can be smaller than the solid by a small distance. Set a Clearance that is larger than this distance.
+* The solid can be in a different part container, in an Assembly, or the target of a Link. The command uses the global position of the solid.
+
+== Related
+
+* xref:how-to/hold-a-product.adoc[Make an insert that holds a product]
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+* xref:reference/commands/cut.adoc[Cut]

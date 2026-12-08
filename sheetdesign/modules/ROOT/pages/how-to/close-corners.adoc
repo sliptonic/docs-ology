@@ -1,0 +1,45 @@
+= Close the corners of a tray
+:page-form: how-to
+:page-status: draft
+:page-sources: App/SheetModel.cpp
+:description: Add flanges on adjacent edges with a closed corner, and add a corner relief.
+
+Flanges on adjacent edges leave an open corner. One Flange feature with more than one edge can close the corner.
+
+.Open corners (left) and closed corners (right)
+image::how-to/close-corners/types.png[Two trays. The walls of the first tray have a gap at each corner. The walls of the second tray meet at each corner.,640]
+
+== Steps
+
+. Select the top edges of the base on all sides that get a wall. Hold kbd:[Ctrl] to select more than one edge.
+. Select image:SheetDesign_Flange.svg[Flange,16] menu:Sheet Design[Flange].
+. Set the *Length* of the walls.
+. In the group _Corners_, select the *Corner type*.
+. Set the *Corner gap*, if the corner needs a gap for a weld or for the tool.
+. Press btn:[OK].
+
+The corner types:
+
+* `Open`: no change. Each wall ends at its bend.
+* `Butt`: the two walls meet at their inner edges.
+* `Overlap`: the first wall covers the end of the second.
+* `Underlap`: the second wall covers the end of the first.
+
+== Add a corner relief
+
+The material at a corner where two bends meet cannot bend cleanly. A relief removes it.
+
+. Select the part.
+. Select image:SheetDesign_CornerRelief.svg[Corner Relief,16] menu:Sheet Design[Corner Relief].
+. Select the *Type* and set the *Size*.
+. Press btn:[OK].
+
+== Result
+
+The walls meet at the corners. The *Overlap* property of the Flange is zero.
+
+== Related
+
+* The corner types are for bends of 90 degrees.
+* xref:reference/commands/flange.adoc[Flange]
+* xref:explanation/overlap.adoc[Overlap]

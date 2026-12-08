@@ -1,0 +1,44 @@
+= Extend
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Extend
+:description: Extend.
+
+include::partial$generated/commands/extend.adoc[]
+
+== Description
+
+Extend makes a Panel larger or smaller. It moves a straight edge of the Panel, or it adds the outline of a sketch to the Panel.
+
+== Usage
+
+To move an edge:
+
+. Select one straight edge of a Panel that has no bend.
+. Select image:SheetDesign_Extend.svg[Extend,16] menu:Sheet Design[Extend].
+. Set the *Length*. A negative value moves the edge in.
+. Press btn:[OK].
+
+To add an outline:
+
+. Draw a closed sketch on the Panel. The sketch must touch the Panel.
+. Select the part and the sketch.
+. Select image:SheetDesign_Extend.svg[Extend,16] menu:Sheet Design[Extend].
+
+== Options
+
+* *Length*: the distance that the edge moves.
+* *Gap at start*, *Gap at end*: the new region is shorter than the edge at its two ends.
+
+== Properties
+
+include::partial$generated/properties/extend.adoc[]
+
+== Notes and limitations
+
+* The edge cannot have a bend.
+* The Flat Pattern changes with the Panel.
+
+== Related
+
+* xref:reference/commands/cut.adoc[Cut] removes material.

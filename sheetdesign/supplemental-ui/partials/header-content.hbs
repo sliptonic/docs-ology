@@ -1,0 +1,59 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="{{{or site.url siteRootPath}}}">{{site.title}}</a>
+      {{#if env.SITE_SEARCH_PROVIDER}}
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs"{{#if page.home}} autofocus{{/if}}>
+        </div>
+      </div>
+      {{/if}}
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        {{#if page.component}}
+        {{#if page.attributes.has-l10n}}
+        <div class="navbar-item fc-version fc-language">
+          <label class="fc-version-label" for="fc-language-select">Language</label>
+          <select id="fc-language-select" class="fc-version-select" aria-label="Language" onchange="if (this.value) window.location.href = this.value">
+            {{#if env.SITE_LANG}}
+            <option value="{{{siteRootPath}}}/..{{{page.url}}}">English</option>
+            <option value="{{{siteRootPath}}}/../de{{{page.url}}}"{{#if (eq env.SITE_LANG 'de')}} selected{{/if}}>Deutsch</option>
+            <option value="{{{siteRootPath}}}/../fr{{{page.url}}}"{{#if (eq env.SITE_LANG 'fr')}} selected{{/if}}>Français</option>
+            <option value="{{{siteRootPath}}}/../pl{{{page.url}}}"{{#if (eq env.SITE_LANG 'pl')}} selected{{/if}}>Polski</option>
+            {{else}}
+            <option value="" selected>English</option>
+            <option value="{{{siteRootPath}}}/de{{{page.url}}}">Deutsch</option>
+            <option value="{{{siteRootPath}}}/fr{{{page.url}}}">Français</option>
+            <option value="{{{siteRootPath}}}/pl{{{page.url}}}">Polski</option>
+            {{/if}}
+          </select>
+        </div>
+        {{/if}}
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="Documentation version" onchange="if (this.value) window.location.href = this.value">
+            {{#if page.versions}}
+            {{#each page.versions}}
+            <option value="{{{relativize ./url}}}"{{#if (eq ./version @root.page.version)}} selected{{/if}}>{{./displayVersion}}{{#if ./missing}} (page not in this version){{/if}}</option>
+            {{/each}}
+            {{else}}
+            {{#each page.component.versions}}
+            <option value="{{{relativize ./url}}}"{{#if (eq this @root.page.componentVersion)}} selected{{/if}}>{{./displayVersion}}</option>
+            {{/each}}
+            {{/if}}
+          </select>
+        </div>
+        {{/if}}
+        <a class="navbar-item" href="https://github.com/sliptonic/SheetDesign_DOC">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,199 @@
+# The structure of the Sheet Design documentation.
+#
+# A person owns this file. It is the one place that decides which pages exist, where they are
+# in the navigation, and which Diataxis form each page has. The tools do the rest:
+#
+#   tools/generate.py   writes the navigation, the lists on the section pages, a stub for each
+#                       page that has no file, and the generated reference content
+#   tools/lint.py       reports a page that is not in this file, and a page that does not
+#                       follow the skeleton of its form
+#   tools/status.py     reports the state of each page
+#
+# To add a page: add an entry here, run `make generate`, then write the page (or let a writer
+# agent write it). To move a page: change its path here and move the file.
+#
+# Fields of a page:
+#   path     file below modules/ROOT/pages
+#   title    navigation label and page title
+#   form     tutorial | how-to | reference | explanation   (Diataxis; set by the section)
+#   command  for a command page: the FreeCAD command name. The tools take the menu text, the
+#            tooltip, and the icon from the workbench.
+#   feature  for a command page: the document object type. The tools take the properties from
+#            the workbench.
+#   sources  files of the FreeCAD source tree that the page describes. A change in one of them
+#            makes the page a candidate for a revision.
+#   goal     one sentence: what the reader can do or knows after the page. A writer starts here.
+
+component: sheetdesign
+title: Sheet Design
+source_root: src/Mod/SheetDesign
+
+sections:
+
+  - id: tutorials
+    title: Tutorials
+    form: tutorial
+    index: tutorials/index.adoc
+    purpose: Lessons that take a new user through a complete part, from an empty document to a result.
+    pages:
+      - path: tutorials/first-bracket.adoc
+        title: Your first sheet metal part
+        goal: The reader makes a bracket from a Base Panel and two Flanges and gets its flat pattern.
+        sources: [SheetDesignCommands.py, App/Features.cpp]
+      - path: tutorials/first-box.adoc
+        title: Your first folded box
+        goal: The reader draws one blank sketch with scores, folds it to a tray, and exports the die drawing.
+        sources: [SheetDesignCommands.py, SheetDesignExport.py]
+
+  - id: how-to
+    title: How-to guides
+    form: how-to
+    index: how-to/index.adoc
+    purpose: Steps for one task, for a user who knows the basics.
+    groups:
+      - title: Start a part
+        pages:
+          - path: how-to/start-from-a-solid.adoc
+            title: Make a sheet part from a solid
+            goal: The reader selects Unfold or Convert for a solid from a different tool and gets a Sheet Model.
+            sources: [App/Features.cpp, SheetDesignCommands.py]
+          - path: how-to/fold-a-blank.adoc
+            title: Fold a flat blank
+            goal: The reader makes a part from one sketch with construction lines as bend lines.
+            sources: [App/Features.cpp, SheetDesignCommands.py]
+      - title: Shape a part
+        pages:
+          - path: how-to/close-corners.adoc
+            title: Close the corners of a tray
+            goal: The reader adds flanges on adjacent edges with a closed corner and a corner relief.
+            sources: [App/SheetModel.cpp]
+          - path: how-to/cut-across-a-bend.adoc
+            title: Cut an opening across a bend
+            goal: The reader cuts a sketch in the flat pattern so that the opening crosses a bend.
+            sources: [App/SheetModel.cpp]
+      - title: Bend data and materials
+        pages:
+          - path: how-to/use-shop-bend-data.adoc
+            title: Use the bend data of your shop
+            goal: The reader enters a bend allowance or bend deduction table and sees which bends use it.
+            sources: [App/Features.cpp, SheetDesignCommands.py]
+          - path: how-to/assign-a-material.adoc
+            title: Take bend data from a material
+            goal: The reader gives a Body a material with sheet values and lets the Sheet Rule use it.
+            sources: [App/Features.cpp, ../Material/Resources/Models/Sheet/SheetForming.yml, ../Material/Resources/Models/Sheet/SheetBendData.yml]
+      - title: Organize and output
+        pages:
+          - path: how-to/organize-several-pieces.adoc
+            title: Organize a design with several pieces
+            goal: The reader puts each piece in a part container, places the containers, shares one Sheet Rule, and knows that the design does not need the Assembly workbench.
+            sources: [App/Features.cpp, SheetDesignCommands.py]
+          - path: how-to/hold-a-product.adoc
+            title: Make an insert that holds a product
+            goal: The reader puts a product, an outer box, and partition cards in their part containers, and cuts each card to the shape of the product with Cut by Solid.
+            sources: [App/SheetModel.cpp, App/Features.cpp, SheetDesignCommands.py, SheetDesignBoxStyles.py]
+          - path: how-to/make-a-drawing.adoc
+            title: Make a drawing of a flat pattern
+            goal: The reader makes a TechDraw page with bend notes and a bend table.
+            sources: [SheetDesignDrawing.py]
+          - path: how-to/export-a-flat-pattern.adoc
+            title: Export a flat pattern to DXF or SVG
+            goal: The reader exports a flat pattern and knows the layers of the file.
+            sources: [SheetDesignExport.py]
+          - path: how-to/check-the-fold.adoc
+            title: Check how a part folds
+            goal: The reader uses the Fold State and the Fold Check and sets the bend sequence.
+            sources: [SheetDesignFold.py, App/FoldSolver.cpp]
+
+  - id: explanation
+    title: Concepts
+    form: explanation
+    index: explanation/index.adoc
+    purpose: Background that makes the behavior of the workbench clear. No steps.
+    pages:
+      - path: explanation/sheet-model.adoc
+        title: The sheet model
+        goal: The reader knows why the folded solid and the flat pattern always agree.
+        sources: [App/SheetModel.h, Roadmap/ADR/ADR-000.md]
+      - path: explanation/entries.adoc
+        title: Three ways to start a part
+        goal: The reader knows the difference between a part that is built, folded from a blank, and read from a solid.
+        sources: [App/Features.h, Roadmap/ADR/ADR-000.md]
+      - path: explanation/other-workbenches.adoc
+        title: Sheet Design and other workbenches
+        goal: The reader knows how Sheet Design works with Sketcher, Part Design, the Material system, and TechDraw, and where each topic is documented.
+        sources: [App/Features.h, SheetDesignDrawing.py, SheetDesignCommands.py]
+      - path: explanation/fold-and-bend.adoc
+        title: Fold, bend, and score
+        goal: The reader knows the words of the workbench and why a Score is not a Bend.
+        sources: [Roadmap/ADR/ADR-000.md, SheetDesignExport.py]
+      - path: explanation/bend-data.adoc
+        title: K-factor, bend allowance, and bend deduction
+        goal: The reader knows how the flat length comes from the bend data, and which value is used when.
+        sources: [App/SheetModel.cpp, App/Features.cpp]
+      - path: explanation/rules-and-materials.adoc
+        title: Sheet rules and materials
+        goal: The reader knows how a part finds its Sheet Rule and what the material of the Body adds.
+        sources: [App/Features.cpp, Roadmap/ADR/ADR-000.md]
+      - path: explanation/overlap.adoc
+        title: Overlap
+        goal: The reader knows what the Overlap value measures and when it is not zero on purpose.
+        sources: [App/SheetModel.cpp]
+      - path: explanation/sheet-metal-and-packaging.adoc
+        title: Sheet metal and packaging
+        goal: The reader knows which parts of the workbench serve each domain and where the terms differ.
+        sources: [Roadmap/ADR/ADR-000.md, SheetDesignBoxStyles.py]
+
+  - id: reference
+    title: Reference
+    form: reference
+    index: reference/index.adoc
+    purpose: Facts about each command, property, and file. Most of it comes from the workbench itself.
+    groups:
+      - title: Start a part
+        pages:
+          - {path: reference/commands/sheet-rule.adoc, title: Sheet Rule, command: SheetDesign_Rule, feature: SheetRule}
+          - {path: reference/commands/base-panel.adoc, title: Base Panel, command: SheetDesign_Base, feature: "SheetDesign::BasePanel"}
+          - {path: reference/commands/base-shape.adoc, title: Base Shape, command: SheetDesign_BaseShape, feature: "SheetDesign::BaseShape"}
+          - {path: reference/commands/fold-blank.adoc, title: Fold Blank, command: SheetDesign_FoldBlank, feature: "SheetDesign::FoldBlank"}
+          - {path: reference/commands/unfold.adoc, title: Unfold, command: SheetDesign_Unfold, feature: "SheetDesign::Unfold"}
+          - {path: reference/commands/convert.adoc, title: Convert, command: SheetDesign_Convert, feature: "SheetDesign::Convert"}
+      - title: Features
+        pages:
+          - {path: reference/commands/flange.adoc, title: Flange, command: SheetDesign_Flange, feature: "SheetDesign::Flange"}
+          - {path: reference/commands/hem.adoc, title: Hem, command: SheetDesign_Hem, feature: "SheetDesign::Hem"}
+          - {path: reference/commands/extend.adoc, title: Extend, command: SheetDesign_Extend, feature: "SheetDesign::Extend"}
+          - {path: reference/commands/sketched-bend.adoc, title: Sketched Bend, command: SheetDesign_SketchedBend, feature: "SheetDesign::SketchedBend"}
+          - {path: reference/commands/cut.adoc, title: Cut, command: SheetDesign_Cut, feature: "SheetDesign::Cut"}
+          - {path: reference/commands/cut-by-solid.adoc, title: Cut by Solid, command: SheetDesign_CutBySolid, feature: "SheetDesign::CutBySolid"}
+          - {path: reference/commands/corner-relief.adoc, title: Corner Relief, command: SheetDesign_CornerRelief, feature: "SheetDesign::CornerRelief"}
+          - {path: reference/commands/form.adoc, title: Form, command: SheetDesign_Form, feature: "SheetDesign::Form"}
+          - {path: reference/commands/perforation.adoc, title: Perforation, command: SheetDesign_Perforation, feature: "SheetDesign::Perforation"}
+      - title: Output
+        pages:
+          - {path: reference/commands/flat-pattern.adoc, title: Flat Pattern, command: SheetDesign_FlatPattern, feature: "SheetDesign::FlatPattern"}
+          - {path: reference/commands/flat-pattern-drawing.adoc, title: Flat Pattern Drawing, command: SheetDesign_Drawing}
+          - {path: reference/commands/export-flat-pattern.adoc, title: Export Flat Pattern, command: SheetDesign_ExportDxf}
+      - title: Data
+        pages:
+          - path: reference/material-models.adoc
+            title: Material models
+            generated: true
+            sources: [../Material/Resources/Models/Sheet/SheetForming.yml, ../Material/Resources/Models/Sheet/SheetBendData.yml]
+          - path: reference/export-layers.adoc
+            title: Export layers
+            goal: The reader finds the name and the content of each layer of a DXF or SVG export.
+            sources: [SheetDesignExport.py]
+          - path: reference/box-styles.adoc
+            title: Box Style Catalog
+            generated: true
+            sources: [SheetDesignBoxStyles.py]
+          - path: reference/glossary.adoc
+            title: Glossary
+            generated: true
+            sources: [Roadmap/ADR/ADR-000.md]
+      - title: Scripting
+        pages:
+          - path: reference/python-api.adoc
+            title: Python API
+            goal: The reader makes and changes a sheet part in a Python script, reads its sheet model, and gets its outputs without the graphical interface.
+            sources: [App/AppSheetDesign.cpp, App/Features.h, SheetDesignCommands.py, SheetDesignExport.py, SheetDesignDrawing.py, SheetDesignFold.py, SheetDesignBoxStyles.py]

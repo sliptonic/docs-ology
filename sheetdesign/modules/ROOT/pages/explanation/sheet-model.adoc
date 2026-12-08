@@ -1,0 +1,48 @@
+= The sheet model
+:page-form: explanation
+:page-status: draft
+:page-sources: App/SheetModel.h, Roadmap/ADR/ADR-000.md
+:description: Why the folded part and the flat pattern of a Sheet Design part always agree.
+
+== Overview
+
+Many tools make a sheet part in two steps. First you model a solid. Then a command unfolds the solid to a flat shape. The flat shape is a second object, and it can fail or go out of date.
+
+Sheet Design does not unfold. Each part has a xref:reference/glossary.adoc#sheet-model[Sheet Model], and the folded part and the flat pattern are two outputs of that model.
+
+== What the model holds
+
+The model describes the sheet in its flat state:
+
+* xref:reference/glossary.adoc#panel[Panels]: the flat regions of the sheet.
+* xref:reference/glossary.adoc#bend[Bends]: each Bend joins two Panels, with an angle and a radius.
+
+Each feature changes the model. A Flange adds a Bend and a Panel. A Cut removes material from the Panels and the Bends that it touches.
+
+== Two outputs
+
+The xref:reference/glossary.adoc#folded-solid[Folded Solid] is the model with each Bend at its angle. It is the shape that you see in the 3D view.
+
+The xref:reference/glossary.adoc#flat-pattern[Flat Pattern] is the model with each Bend at zero. It is the shape that you cut.
+
+.The two outputs of one model
+image::index/hero.png[A folded tray and, below it, its flat pattern with bend lines.,560]
+
+A change of the model changes the two outputs at the same recompute. There is no unfold step that can fail later.
+
+== What this makes possible
+
+* A cut can be in the flat pattern. Its sketch is on the flat shape, and the opening shows in the folded part, also across a bend.
+* A part can start from a flat blank. xref:reference/commands/fold-blank.adoc[Fold Blank] makes the model from an outline and bend lines.
+* The workbench can measure xref:explanation/overlap.adoc[Overlap], because it knows each Panel and each Bend.
+
+== What it does not do
+
+A feature of a different workbench, for example a PartDesign Pocket, changes the solid and not the model. The part after it has no Sheet Model. Use xref:reference/commands/unfold.adoc[Unfold] on that solid to continue.
+
+A bend that is not straight, for example a cone, is not in the model.
+
+== Related
+
+* xref:explanation/entries.adoc[Three ways to start a part]
+* xref:explanation/fold-and-bend.adoc[Fold, bend, and score]

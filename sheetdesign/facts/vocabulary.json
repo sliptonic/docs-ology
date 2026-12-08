@@ -1,0 +1,47 @@
+{
+ "Sheet": [
+  "plate",
+  "board"
+ ],
+ "Sheet Rule": [
+  "gauge table",
+  "material sheet",
+  "defaults"
+ ],
+ "Bend": [
+  "crease"
+ ],
+ "Overlap": [
+  "collision count"
+ ],
+ "Flat Pattern": [
+  "unfolded shape",
+  "development",
+  "net"
+ ],
+ "Closed Corner": [
+  "corner seam"
+ ],
+ "Relief": [
+  "notch"
+ ],
+ "Flange Profile": [
+  "sketch wall",
+  "multi-bend"
+ ],
+ "Insertion Direction": [
+  "insert direction",
+  "approach vector"
+ ],
+ "Unfold": [
+  "flatten",
+  "from solid"
+ ],
+ "Fold Blank": [
+  "from flat",
+  "fold up"
+ ],
+ "Body": [
+  "sheet body"
+ ]
+}

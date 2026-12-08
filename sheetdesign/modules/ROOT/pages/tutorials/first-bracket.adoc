@@ -1,0 +1,90 @@
+= Your first sheet metal part
+:page-form: tutorial
+:page-status: draft
+:page-sources: SheetDesignCommands.py, App/Features.cpp
+:description: Make a bracket from a Base Panel and two Flanges, and get its flat pattern.
+
+== What you make
+
+You make a small bracket: one flat panel with a flange at each end. Then you make its flat pattern.
+
+.The bracket and its flat pattern
+image::tutorials/first-bracket/result.png[A channel of sheet metal with two flanges. Below it is its flat pattern: a rectangle with two bend lines.,560]
+
+At the end you know the basic sequence of the workbench: a sketch, a panel, flanges, and a flat pattern.
+
+== Before you start
+
+* You need FreeCAD {freecad-version} with the Sheet Design workbench.
+* You must know how to draw a rectangle in the Sketcher workbench.
+* The tutorial uses a sheet of 2 mm.
+
+== Steps
+
+=== 1. Draw the outline
+
+. Make a new document.
+. Go to the Sheet Design workbench.
+. Make a sketch on the XY plane.
+. Draw a rectangle of 100 mm by 60 mm.
+. Close the sketch.
+
+The tree view shows the sketch.
+
+=== 2. Make the Base Panel
+
+. Select the sketch in the tree view.
+. Select image:SheetDesign_Base.svg[Base Panel,16] menu:Sheet Design[Base Panel].
+
+The workbench makes a Body with a flat panel. The Body also has a new xref:reference/glossary.adoc#sheet-rule[Sheet Rule]. The Sheet Rule holds the thickness and the bend radius of the part.
+
+=== 3. Set the thickness
+
+. Select the Sheet Rule in the tree view.
+. In the property editor, set *Thickness* to `2 mm`.
+. Set *Bend Radius* to `2 mm`.
+
+The panel becomes 2 mm thick.
+
+=== 4. Add the first Flange
+
+. In the 3D view, select the top edge at one short end of the panel.
+. Select image:SheetDesign_Flange.svg[Flange,16] menu:Sheet Design[Flange].
+. In the _Flange_ panel, set *Length* to `25 mm`.
+. Press btn:[OK].
+
+The part has a flange at 90 degrees, with a bend between the panel and the flange.
+
+=== 5. Add the second Flange
+
+. Select the top edge at the opposite short end of the panel.
+. Select image:SheetDesign_Flange.svg[Flange,16] menu:Sheet Design[Flange].
+. Set *Length* to `25 mm`.
+. Press btn:[OK].
+
+The part is a channel with two flanges.
+
+=== 6. Make the Flat Pattern
+
+. Select the last Flange in the tree view.
+. Select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+
+The flat pattern shows beside the part. It has the outline of the sheet and one line for each bend.
+
+=== 7. Change the part
+
+. Double-click the first Flange in the tree view.
+. Set *Length* to `40 mm`.
+. Press btn:[OK].
+
+The folded part and the flat pattern change together. You did not unfold the part again.
+
+== Result
+
+You have a folded bracket and its flat pattern in one document. The flat pattern follows each change of the part.
+
+== Next steps
+
+* xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]
+* xref:how-to/use-shop-bend-data.adoc[Use the bend data of your shop]
+* xref:explanation/sheet-model.adoc[The sheet model] tells you why the two shapes always agree.

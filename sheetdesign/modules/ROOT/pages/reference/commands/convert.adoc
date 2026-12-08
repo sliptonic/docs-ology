@@ -1,0 +1,39 @@
+= Convert
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Convert
+:description: Convert.
+
+include::partial$generated/commands/convert.adoc[]
+
+== Description
+
+Convert makes a sheet part from flat faces of a solid. The solid is a block or a shell: it does not have the thickness of a sheet.
+
+Each selected face becomes a Panel. An edge between two selected faces becomes a bend. An edge that cannot be a bend becomes a xref:reference/glossary.adoc#rip[Rip].
+
+== Usage
+
+. Select the flat faces of the solid that become Panels. The first face stays in its position.
+. Select image:SheetDesign_Convert.svg[Convert,16] menu:Sheet Design[Convert].
+. Set the options in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Inside*: the sheet is on the inner side of the faces. If not set, it is on the outer side.
+* *Rip Gap*: the gap at each rip.
+
+== Properties
+
+include::partial$generated/properties/convert.adoc[]
+
+== Notes and limitations
+
+* The faces must be flat and must make one connected set.
+* The thickness and the bend radius come from the xref:reference/commands/sheet-rule.adoc[Sheet Rule].
+
+== Related
+
+* xref:reference/commands/unfold.adoc[Unfold] reads a solid that has the thickness of a sheet.
+* xref:how-to/start-from-a-solid.adoc[Make a sheet part from a solid]

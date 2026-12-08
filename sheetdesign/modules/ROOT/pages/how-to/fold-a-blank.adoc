@@ -1,0 +1,38 @@
+= Fold a flat blank
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, SheetDesignCommands.py
+:description: Make a part from one sketch: the outline of the blank, with construction lines as the bend lines.
+
+Use this procedure when you have the flat outline of a part and you know where it bends. A die drawing of a box is an example.
+
+== Before you start
+
+You need a sketch with these contents:
+
+* The outline of the blank, as a closed shape of normal geometry.
+* One straight construction line for each xref:reference/glossary.adoc#bend-line[Bend Line]. A construction line shows in a different color in the Sketcher workbench.
+
+A Bend Line is the center line of its bend. It can end on the outline or in the blank.
+
+== Steps
+
+. Select the sketch in the tree view.
+. Select image:SheetDesign_FoldBlank.svg[Fold Blank,16] menu:Sheet Design[Fold Blank].
+. In the _Fold Blank_ panel, set the angle of each line in the table.
+. To bend a line to the opposite side, give its angle a negative value.
+. To keep a line flat, set its angle to `0`.
+. Press btn:[OK].
+
+== Result
+
+The part is folded on each line. The *Overlap* property of the feature is zero if no material collides.
+
+If the panel reports an error, a Bend Line is not on the blank, or the angles do not close a loop of panels.
+
+== Related
+
+* An outline and a second sketch with the bend lines are also possible. Select the two objects before the command.
+* xref:reference/commands/fold-blank.adoc[Fold Blank] has the properties.
+* xref:how-to/check-the-fold.adoc[Check how a part folds]
+* xref:reference/box-styles.adoc[Box Style Catalog]

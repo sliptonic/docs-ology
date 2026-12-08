@@ -1,0 +1,39 @@
+= Three ways to start a part
+:page-form: explanation
+:page-status: draft
+:page-sources: App/Features.h, Roadmap/ADR/ADR-000.md
+:description: The difference between a part that you build, a part that you fold from a blank, and a part that you read from a solid.
+
+== Overview
+
+Each sheet part starts with one feature that makes its xref:reference/glossary.adoc#sheet-model[Sheet Model]. The workbench calls that feature an xref:reference/glossary.adoc#entry[Entry]. There are three kinds. After the Entry, the same features are available for all parts.
+
+[cols="1,2,2",options="header"]
+|===
+|You have |Use |The workbench gives you
+|An idea of the folded part |image:SheetDesign_Base.svg[Base Panel,16] xref:reference/commands/base-panel.adoc[Base Panel] or image:SheetDesign_BaseShape.svg[Base Shape,16] xref:reference/commands/base-shape.adoc[Base Shape], then flanges |The flat pattern
+|The flat outline and its bend lines |image:SheetDesign_FoldBlank.svg[Fold Blank,16] xref:reference/commands/fold-blank.adoc[Fold Blank] |The folded part
+|A solid from a different tool |image:SheetDesign_Unfold.svg[Unfold,16] xref:reference/commands/unfold.adoc[Unfold] or image:SheetDesign_Convert.svg[Convert,16] xref:reference/commands/convert.adoc[Convert] |The model, and thus the flat pattern
+|===
+
+== Build
+
+You start with one flat Panel and add a Flange for each bend. This is the usual way for a sheet metal part: you think in the folded shape, and the flat pattern is the result.
+
+== Fold a blank
+
+You start with the flat shape. This is the usual way for a box: a designer draws the blank with its scores, and the folded shape is the result. It is also the way for a flat pattern that comes from a DXF file.
+
+== Read a solid
+
+You start with a solid that a different tool made. Unfold reads a solid that already has the thickness of a sheet. Convert makes a sheet from the faces of a block.
+
+== Why the difference does not last
+
+The three kinds make the same model. A part from a blank can get a Flange. A part from a solid can get a cut in its flat pattern. You select the Entry by what you have, not by what you want to do later.
+
+== Related
+
+* xref:explanation/sheet-model.adoc[The sheet model]
+* xref:how-to/fold-a-blank.adoc[Fold a flat blank]
+* xref:how-to/start-from-a-solid.adoc[Make a sheet part from a solid]

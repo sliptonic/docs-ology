@@ -1,0 +1,84 @@
+= Your first folded box
+:page-form: tutorial
+:page-status: draft
+:page-sources: SheetDesignCommands.py, SheetDesignExport.py
+:description: Draw one blank sketch with scores, fold it to a tray of board, and export the drawing for the die.
+
+== What you make
+
+You make a small open tray of corrugated board. You draw its blank as one sketch, fold it, look at the fold, and export the blank.
+
+.A blank, the tray half folded, and the folded tray. This tutorial makes a tray with fewer flaps.
+image::tutorials/first-box/states.png[A flat blank of board with many flaps, the same blank half folded, and the finished tray with a cover.,720]
+
+At the end you know the sequence for a part that starts from its flat shape.
+
+== Before you start
+
+* You need FreeCAD {freecad-version} with the Sheet Design workbench.
+* You must know how to draw lines in the Sketcher workbench, and how to make a line a construction line.
+* The tutorial uses board of 3 mm.
+
+== Steps
+
+=== 1. Draw the blank
+
+. Make a new document and go to the Sheet Design workbench.
+. Make a sketch on the XY plane.
+. Draw the outline of a cross: a base of 200 mm by 120 mm, with a flap of 40 mm on each of its four sides.
+. Draw a line on each of the four sides of the base, between the base and its flap.
+. Select the four lines and make them construction lines.
+. Close the sketch.
+
+The outline is the cut. The four construction lines are the scores.
+
+=== 2. Fold the blank
+
+. Select the sketch.
+. Select image:SheetDesign_FoldBlank.svg[Fold Blank,16] menu:Sheet Design[Fold Blank].
+. Keep the angle of each line at 90 degrees.
+. Press btn:[OK].
+
+The workbench makes a Body with the folded tray and a Sheet Rule.
+
+=== 3. Set the board
+
+. Select the Sheet Rule in the tree view.
+. Set *Thickness* to `3 mm`.
+. Set *Bend Radius* to `0 mm`. A score in board has no radius.
+
+The tray becomes 3 mm thick, with sharp corners.
+
+=== 4. Make the Flat Pattern
+
+. Select the Fold Blank feature in the tree view.
+. Select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+
+The flat pattern has the same outline as your sketch, and four bend lines.
+
+=== 5. Look at the fold
+
+. Double-click the Flat Pattern.
+. Move the *Fold State* slider from the right to the left.
+
+The preview shows the tray between flat and folded. With *Fold in the bend sequence*, the scores fold one after the other.
+
+. Press btn:[OK].
+
+=== 6. Export the blank
+
+. Select the Flat Pattern.
+. Select menu:Sheet Design[Export Flat Pattern…].
+. Give the file the name `tray.dxf`.
+
+The file has the outline and the scores on different layers.
+
+== Result
+
+You have a folded tray, its flat pattern, and a DXF file of the blank.
+
+== Next steps
+
+* xref:reference/box-styles.adoc[Box Style Catalog] lists the standard box styles that the workbench has as blanks.
+* xref:how-to/check-the-fold.adoc[Check how a part folds]
+* xref:explanation/sheet-metal-and-packaging.adoc[Sheet metal and packaging]

@@ -1,0 +1,8 @@
+= Tutorials
+:page-form: index
+:page-status: draft
+:description: Lessons that take a new user through a complete part, from an empty document to a result.
+
+Lessons that take a new user through a complete part, from an empty document to a result.
+
+include::partial$generated/list-tutorials.adoc[]

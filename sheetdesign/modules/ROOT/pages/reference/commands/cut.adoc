@@ -1,0 +1,47 @@
+= Cut
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Cut
+:description: Cut.
+
+include::partial$generated/commands/cut.adoc[]
+
+== Description
+
+A Cut removes the area of a sketch from the sheet, through the full thickness.
+
+The sketch can be on a folded Panel or on the Flat Pattern. A cut in the Flat Pattern can cross a bend.
+
+.A slot that was cut in the flat pattern. It crosses the bend in the folded part.
+image::how-to/cut-across-a-bend/result.png[A folded part with a slot that goes from the base through the bend into the wall. Below it is the flat pattern with the slot as a rectangle across the bend line.,560]
+
+== Usage
+
+. Draw a closed sketch on a Panel of the part, or on its Flat Pattern.
+. Select the part and the sketch.
+. Select image:SheetDesign_Cut.svg[Cut,16] menu:Sheet Design[Cut].
+. Select the *Space* in the panel.
+. Press btn:[OK].
+
+== Options
+
+*Space* says where the sketch is:
+
+* `Folded`: the sketch is on a Panel of the folded part. The cut is in that Panel.
+* `Flat`: the sketch is on the Flat Pattern. The cut goes into each Panel and each bend that the sketch covers.
+* `Wrapped`: the sketch is on a Panel of the folded part, and the cut continues into the bends and Panels beside it.
+
+== Properties
+
+include::partial$generated/properties/cut.adoc[]
+
+== Notes and limitations
+
+* The cut is at 90 degrees to the sheet in each Panel.
+* A cut that removes a full bend, so that the part is in two pieces, gives an error.
+* A Part Design Pocket also cuts the solid, but the part after it has no flat pattern. Use this command.
+
+== Related
+
+* xref:how-to/cut-across-a-bend.adoc[Cut an opening across a bend]
+* xref:reference/commands/corner-relief.adoc[Corner Relief]

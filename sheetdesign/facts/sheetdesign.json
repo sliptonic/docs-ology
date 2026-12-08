@@ -1,0 +1,1979 @@
+{
+ "freecad": "27.1.0",
+ "source_commit": "7f1ee71701f 2026-11-28",
+ "commands": [
+  {
+   "name": "SheetDesign_Rule",
+   "menu": "Sheet Rule",
+   "tooltip": "Adds a sheet rule to the selected Body, part container, or group: the thickness, the bend radius, and the bend data. A part uses the nearest rule",
+   "icon": "SheetDesign_Rule.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Base",
+   "menu": "Base Panel",
+   "tooltip": "Makes the first panel from the selected closed sketch, or a part from an open sketch of its section",
+   "icon": "SheetDesign_Base.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_BaseShape",
+   "menu": "Base Shape",
+   "tooltip": "Makes a plate, an angle, a channel, a tub, a hat, or a box from sizes",
+   "icon": "SheetDesign_BaseShape.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_FoldBlank",
+   "menu": "Fold Blank",
+   "tooltip": "Makes a new part from a flat blank. Select one sketch: its construction lines are the bend lines. Or select an outline and a sketch of bend lines",
+   "icon": "SheetDesign_FoldBlank.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Unfold",
+   "menu": "Unfold",
+   "tooltip": "Reads a folded solid and adds its flat pattern. Select one flat face of the solid",
+   "icon": "SheetDesign_Unfold.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Convert",
+   "menu": "Convert",
+   "tooltip": "Makes a sheet part from the selected flat faces of a solid. The first face stays in its position",
+   "icon": "SheetDesign_Convert.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Flange",
+   "menu": "Flange",
+   "tooltip": "Adds a bend and a panel on each selected straight edge. Adjacent edges can get a closed corner",
+   "icon": "SheetDesign_Flange.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Hem",
+   "menu": "Hem",
+   "tooltip": "Folds the selected straight edge back on the sheet",
+   "icon": "SheetDesign_Hem.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Extend",
+   "menu": "Extend",
+   "tooltip": "Moves the selected straight edge out, or adds the selected closed sketch to the panel that it touches",
+   "icon": "SheetDesign_Extend.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_SketchedBend",
+   "menu": "Sketched Bend",
+   "tooltip": "Adds a bend on each line of the selected sketch. The lines are on panels of the selected feature",
+   "icon": "SheetDesign_SketchedBend.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Cut",
+   "menu": "Cut",
+   "tooltip": "Cuts the selected sketch through the selected feature: on a folded panel, in the flat pattern, or wrapped",
+   "icon": "SheetDesign_Cut.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_CutBySolid",
+   "menu": "Cut by Solid",
+   "tooltip": "Cuts the selected sheet design feature with the shape of the selected solid, for example a product in a box insert. Each panel that the solid touches gets a cut",
+   "icon": "SheetDesign_CutBySolid.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_CornerRelief",
+   "menu": "Corner Relief",
+   "tooltip": "Cuts an opening at each corner where two bends of one panel meet",
+   "icon": "SheetDesign_CornerRelief.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Form",
+   "menu": "Form",
+   "tooltip": "Presses a tool solid into the selected sheet design feature. Select the feature, then the base face of the tool. More faces of the tool give openings",
+   "icon": "SheetDesign_Form.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Perforation",
+   "menu": "Perforation",
+   "tooltip": "Cuts slots along the bends of the selected feature. Select edges on bends to cut only those bends",
+   "icon": "SheetDesign_Perforation.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_FlatPattern",
+   "menu": "Flat Pattern",
+   "tooltip": "Adds the flat pattern of the selected sheet design feature",
+   "icon": "SheetDesign_FlatPattern.svg",
+   "toolbar": true
+  },
+  {
+   "name": "SheetDesign_Drawing",
+   "menu": "Flat Pattern Drawing",
+   "tooltip": "Makes a drawing page with the selected flat pattern, its bend notes, and its bend table",
+   "icon": "SheetDesign_Drawing.svg",
+   "toolbar": false
+  },
+  {
+   "name": "SheetDesign_ExportDxf",
+   "menu": "Export Flat Pattern…",
+   "tooltip": "Exports the selected flat pattern to a DXF or an SVG file with layers",
+   "icon": "SheetDesign_ExportDxf.svg",
+   "toolbar": false
+  }
+ ],
+ "features": {
+  "SheetDesign::BasePanel": {
+   "icon": "SheetDesign_Base.svg",
+   "properties": [
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Profile",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Closed planar profile",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Rule",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Sheet rule of the part. Empty: the rule in the Body, or in the nearest container of the Body",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Symmetric",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "For an open profile: the plane of the profile is in the middle of the width",
+     "default": "False",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Width",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "For an open profile: the size of the part at 90 degrees to the plane of the profile",
+     "default": "50.00 mm",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::BaseShape": {
+   "icon": "SheetDesign_BaseShape.svg",
+   "properties": [
+    {
+     "name": "FlangeWidth",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Flat length of each flange of a hat",
+     "default": "15.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Height",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Flat length of each wall",
+     "default": "30.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Length",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Length of the bottom panel",
+     "default": "100.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Rule",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Sheet rule of the part. Empty: the rule in the Body, or in the nearest container of the Body",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Type",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "Plate: one panel. Angle: one wall. Channel: two walls. Tub: four walls. Hat: a channel with a flange on each wall. Box: a tub with a cover",
+     "default": "Plate",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Plate",
+      "Angle",
+      "Channel",
+      "Tub",
+      "Hat",
+      "Box"
+     ]
+    },
+    {
+     "name": "Width",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Width of the bottom panel",
+     "default": "60.00 mm",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Convert": {
+   "icon": "SheetDesign_Convert.svg",
+   "properties": [
+    {
+     "name": "Faces",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Flat faces of a solid that become panels. The first face stays in its position",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Inside",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "The sheet is in the solid, thus the part has the outer sizes of the solid",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "RipGap",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Distance between two panels on an edge that has no bend",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Rule",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Sheet rule of the part. Empty: the rule in the Body, or in the nearest container of the Body",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::CornerRelief": {
+   "icon": "SheetDesign_CornerRelief.svg",
+   "properties": [
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Size",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Diameter of the circle or side of the square. A corner gets a relief if the two bends end not farther than this from the point where their bend lines meet",
+     "default": "4.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to cut",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Type",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "Shape of the relief",
+     "default": "Circle",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Circle",
+      "Square"
+     ]
+    }
+   ]
+  },
+  "SheetDesign::Cut": {
+   "icon": "SheetDesign_Cut.svg",
+   "properties": [
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Profile",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Closed planar profile",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to cut",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Space",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "Folded: the profile is on a panel. Flat: the profile is on the flat pattern. Wrapped: the profile is on a panel and goes on into the bends and panels beside it",
+     "default": "Folded",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Folded",
+      "Flat",
+      "Wrapped"
+     ]
+    }
+   ]
+  },
+  "SheetDesign::CutBySolid": {
+   "icon": "SheetDesign_CutBySolid.svg",
+   "properties": [
+    {
+     "name": "Clearance",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap between the solid and the edge of the cut",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "InsertionDirection",
+     "type": "Vector",
+     "group": "Sheet Design",
+     "doc": "Direction in which the solid moves when it goes into the part, in the coordinates of the solid. Zero: the cut is a closed opening. Parallel to a panel: the cut goes on to the edge of the panel. At 90 degrees to a panel: the cut lets all of the solid go through",
+     "default": "Vector (0.0, 0.0, 0.0)",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to cut",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Tool",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Solid that gives the shape of the cut, for example the product in a box insert",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Extend": {
+   "icon": "SheetDesign_Extend.svg",
+   "properties": [
+    {
+     "name": "Edge",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Straight edge of a panel",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Gap1",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap at the start of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Gap2",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap at the end of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Length",
+     "type": "Distance",
+     "group": "Sheet Design",
+     "doc": "Distance that the edge moves out. A negative value moves it in",
+     "default": "10.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Profile",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Optional closed outline in the plane of a panel. It is added to the panel that it touches",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Flange": {
+   "icon": "SheetDesign_Flange.svg",
+   "properties": [
+    {
+     "name": "Angle",
+     "type": "Angle",
+     "group": "Sheet Design",
+     "doc": "Bend angle",
+     "default": "90.00°",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "AutoMiter",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Cut this flange and a flange on an adjacent edge on the line between them, if the two overlap in the flat pattern",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "CornerGap",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap between the two flanges of a closed corner",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "CornerType",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "The corner between two flanges of this feature on adjacent edges, for bends of 90 degrees. Open: no change. Butt: the two flanges meet at their inner edges. Overlap: the first flange covers the end of the second. Underlap: the second covers the first",
+     "default": "Open",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Open",
+      "Butt",
+      "Overlap",
+      "Underlap"
+     ]
+    },
+    {
+     "name": "Edge",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Straight edge for the bend",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Extend1",
+     "type": "Distance",
+     "group": "Sheet Design",
+     "doc": "Makes the panel of the flange wider than its bend at the start of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Extend2",
+     "type": "Distance",
+     "group": "Sheet Design",
+     "doc": "Makes the panel of the flange wider than its bend at the end of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Gap1",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap at the start of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Gap2",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Gap at the end of the edge",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Length",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Length of the flat flange",
+     "default": "10.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "LengthType",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "How Length is measured. Leg: the flat part of the flange. Outer Sharp, Inner Sharp: from the point where the outer or the inner faces of the two panels meet. Tangential: from the plane that touches the outer side of the bend",
+     "default": "Leg",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Leg",
+      "Outer Sharp",
+      "Inner Sharp",
+      "Tangential"
+     ]
+    },
+    {
+     "name": "Miter1",
+     "type": "Angle",
+     "group": "Sheet Design",
+     "doc": "Angle of the side of the flange at the start of the edge. A positive value makes the flange narrower to its far end",
+     "default": "0.00°",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Miter2",
+     "type": "Angle",
+     "group": "Sheet Design",
+     "doc": "Angle of the side of the flange at the end of the edge",
+     "default": "0.00°",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "MiterGap",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Distance between two flanges after an automatic miter",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Offset",
+     "type": "Distance",
+     "group": "Sheet Design",
+     "doc": "Moves the bend line out of the panel before the bend. Use one thickness for a flap that folds across a second flap",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Position",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "Where the flange is against the selected edge. Material Outside: the bend starts at the edge. Material Inside: the outer face of the flange is at the edge. Thickness Outside: the inner face of the flange is at the edge",
+     "default": "Material Outside",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Material Outside",
+      "Material Inside",
+      "Thickness Outside"
+     ]
+    },
+    {
+     "name": "Profile",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Optional sketch. A closed outline in the plane of the panel, with one side on the edge, gives the shape of the flange. An open line of segments in a plane at 90 degrees to the edge gives one bend and one panel for each segment",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Radius",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Bend radius of this flange, if the rule radius is not used",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "ReliefDepth",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Depth of the relief, from the bend line into the panel",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "ReliefType",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "A cut into the panel at each end of the bend that has a gap. It prevents a tear. Rule: the relief of the sheet rule",
+     "default": "Rule",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Rule",
+      "None",
+      "Rectangle",
+      "Round"
+     ]
+    },
+    {
+     "name": "ReliefWidth",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Width of the relief along the edge. It is not larger than the gap",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Reversed",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Bend to the opposite side",
+     "default": "False",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "UseRuleRadius",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Use the bend radius of the sheet rule",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::FlatPattern": {
+   "icon": "SheetDesign_FlatPattern.svg",
+   "properties": [
+    {
+     "name": "BendAllowances",
+     "type": "FloatList",
+     "group": "Sheet Design",
+     "doc": "Bend allowance of each bend: the width of its bend zone in the flat pattern",
+     "default": "",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "BendAngles",
+     "type": "FloatList",
+     "group": "Sheet Design",
+     "doc": "Angle of each bend in degrees, in the sequence of the bend lines. Positive: the bend goes up. Negative: it goes down",
+     "default": "",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "BendLines",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Add the bend center lines",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "BendOrder",
+     "type": "IntegerList",
+     "group": "Sheet Design",
+     "doc": "Number of each bend in the bend sequence, in the sequence of the bend lines. Empty: the numbers 1, 2, 3",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "BendRadii",
+     "type": "FloatList",
+     "group": "Sheet Design",
+     "doc": "Inner radius of each bend",
+     "default": "",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "BendSources",
+     "type": "StringList",
+     "group": "Sheet Design",
+     "doc": "Source of each bend allowance: the bend table of the rule, or the K-factor",
+     "default": "",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Sheet design feature",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::FoldBlank": {
+   "icon": "SheetDesign_FoldBlank.svg",
+   "properties": [
+    {
+     "name": "Angles",
+     "type": "FloatList",
+     "group": "Sheet Design",
+     "doc": "Bend angle of each line in degrees. A negative value bends to the opposite side. A line without a value uses the last value",
+     "default": "90.0",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "BendLines",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Straight lines in the plane of the profile: the center lines of the bends. Empty: the construction lines of the sketch of the profile",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Profile",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Outline of the flat pattern",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Rule",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Sheet rule of the part. Empty: the rule in the Body, or in the nearest container of the Body",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Form": {
+   "icon": "SheetDesign_Form.svg",
+   "properties": [
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to form",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Tool",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Solid of the forming tool. The first face is the base face on the sheet. More faces give openings in the formed sheet",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Hem": {
+   "icon": "SheetDesign_Hem.svg",
+   "properties": [
+    {
+     "name": "Edge",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Straight edge of a panel",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Gap",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Distance between the sheet and the hem at the bend. For a rolled hem, the inner diameter",
+     "default": "2.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Length",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Length of the flat part of the hem",
+     "default": "8.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Reversed",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Fold to the opposite side",
+     "default": "False",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Type",
+     "type": "Enumeration",
+     "group": "Sheet Design",
+     "doc": "Flat: the hem is on the sheet. Open: the hem is parallel to the sheet with a gap. Teardrop: the end of the hem comes back to the sheet. Rolled: a curl with no flat part",
+     "default": "Flat",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Flat",
+      "Open",
+      "Teardrop",
+      "Rolled"
+     ]
+    }
+   ]
+  },
+  "SheetDesign::Perforation": {
+   "icon": "SheetDesign_Perforation.svg",
+   "properties": [
+    {
+     "name": "CutLength",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Length of each cut along the bend line",
+     "default": "10.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Edges",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Feature to cut, with edges on the bends to cut. With no edge, all bends are cut",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "TabLength",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Length of the material between two cuts",
+     "default": "3.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Width",
+     "type": "Length",
+     "group": "Sheet Design",
+     "doc": "Size of each cut across the bend. Zero: the width of the bend zone",
+     "default": "0.00 mm",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::SketchedBend": {
+   "icon": "SheetDesign_SketchedBend.svg",
+   "properties": [
+    {
+     "name": "Angle",
+     "type": "Angle",
+     "group": "Sheet Design",
+     "doc": "Bend angle",
+     "default": "90.00°",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "BendLines",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Straight lines on panels. Each line is the center line of a bend",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Reversed",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Bend to the bottom side",
+     "default": "False",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Source",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Feature to fold",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetDesign::Unfold": {
+   "icon": "SheetDesign_Unfold.svg",
+   "properties": [
+    {
+     "name": "Face",
+     "type": "LinkSub",
+     "group": "Sheet Design",
+     "doc": "Flat face of the folded solid",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Overlap",
+     "type": "Volume",
+     "group": "Sheet Design",
+     "doc": "Volume of material that two or more panels have in the same space. Zero for a part that can exist",
+     "default": "0.00 mm^3",
+     "read_only": true,
+     "output": true
+    },
+    {
+     "name": "Refine",
+     "type": "Bool",
+     "group": "Sheet Design",
+     "doc": "Merge the faces of the folded solid that are on the same surface",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Rule",
+     "type": "Link",
+     "group": "Sheet Design",
+     "doc": "Object with the properties Thickness, BendRadius, and KFactor. The thickness comes from the solid",
+     "default": "",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  },
+  "SheetRule": {
+   "icon": "SheetDesign_Rule.svg",
+   "properties": [
+    {
+     "name": "AllowanceAngles",
+     "type": "FloatList",
+     "group": "Bend Allowance Table",
+     "doc": "Optional bend table of the shop: the bend angle of each row in degrees",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "AllowanceKind",
+     "type": "Enumeration",
+     "group": "Bend Allowance Table",
+     "doc": "What a value of the bend table is. A bend deduction is measured from the virtual sharp",
+     "default": "Bend allowance",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "Bend allowance",
+      "Bend deduction"
+     ]
+    },
+    {
+     "name": "AllowanceRadii",
+     "type": "FloatList",
+     "group": "Bend Allowance Table",
+     "doc": "Optional bend table of the shop: the inner bend radius of each row",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "AllowanceValues",
+     "type": "FloatList",
+     "group": "Bend Allowance Table",
+     "doc": "Optional bend table of the shop: the bend allowance or the bend deduction of each row. A bend with no row for its radius and its angle uses the K-factor",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "BendRadius",
+     "type": "Length",
+     "group": "Sheet",
+     "doc": "Inner radius of the bends",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "KFactor",
+     "type": "Float",
+     "group": "Sheet",
+     "doc": "Position of the neutral axis as a fraction of the thickness, from the inner surface",
+     "default": "0.5",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "KFactorRatios",
+     "type": "FloatList",
+     "group": "Sheet",
+     "doc": "Optional K-factor table: the ratios of bend radius to thickness. A bend uses the first ratio that is not smaller than its own ratio",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "KFactorStandard",
+     "type": "Enumeration",
+     "group": "Sheet",
+     "doc": "Convention of the K-factor. A DIN value is two times the ANSI value",
+     "default": "ANSI",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "ANSI",
+      "DIN"
+     ]
+    },
+    {
+     "name": "KFactorValues",
+     "type": "FloatList",
+     "group": "Sheet",
+     "doc": "Optional K-factor table: the K-factor for each ratio",
+     "default": "",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Label",
+     "type": "String",
+     "group": "Base",
+     "doc": "User name of the object (UTF8)",
+     "default": "SheetRule",
+     "read_only": false,
+     "output": true
+    },
+    {
+     "name": "PreferMaterial",
+     "type": "Bool",
+     "group": "Sheet",
+     "doc": "Uses the K-factor and the bend data of the material of the Body, if the material has them. If not set, the values of this rule are used",
+     "default": "True",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "ReliefDepth",
+     "type": "Length",
+     "group": "Sheet",
+     "doc": "Depth of the relief, from the bend line into the panel",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "ReliefType",
+     "type": "Enumeration",
+     "group": "Sheet",
+     "doc": "Relief for a flange that is narrower than its edge",
+     "default": "None",
+     "read_only": false,
+     "output": false,
+     "values": [
+      "None",
+      "Rectangle",
+      "Round"
+     ]
+    },
+    {
+     "name": "ReliefWidth",
+     "type": "Length",
+     "group": "Sheet",
+     "doc": "Width of the relief",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    },
+    {
+     "name": "Thickness",
+     "type": "Length",
+     "group": "Sheet",
+     "doc": "Thickness of the sheet",
+     "default": "1.00 mm",
+     "read_only": false,
+     "output": false
+    }
+   ]
+  }
+ },
+ "box_styles": [
+  {
+   "code": "0200",
+   "name": "Half Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 8
+  },
+  {
+   "code": "0201",
+   "name": "Regular Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0202",
+   "name": "Overlap Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0203",
+   "name": "Full Overlap Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0204",
+   "name": "Center Special Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0205",
+   "name": "Center Special Overlap Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0206",
+   "name": "Center Special Full Overlap Slotted Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0215",
+   "name": "Snap Bottom Container with Tuck Top",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0216",
+   "name": "Snap Bottom Container with RSC Top",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0225",
+   "name": "Full Bottom File Box",
+   "pieces": [
+    "box"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0226",
+   "name": "Bellows Style Top and Bottom Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 32
+  },
+  {
+   "code": "0228",
+   "name": "Integral Divider Container",
+   "pieces": [
+    "box"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0301",
+   "name": "Trays, Design Style",
+   "pieces": [
+    "tray, side slotted",
+    "tray, end slotted"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0301",
+   "name": "Full Telescope Design Style Container",
+   "pieces": [
+    "body",
+    "cover"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0306",
+   "name": "Design Style Container with Cover",
+   "pieces": [
+    "body",
+    "cover"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0310",
+   "name": "Double Cover Container",
+   "pieces": [
+    "tube",
+    "cover 1",
+    "cover 2"
+   ],
+   "scores": 20
+  },
+  {
+   "code": "0320",
+   "name": "Full Telescope Half Slotted Container",
+   "pieces": [
+    "inner",
+    "outer"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0325",
+   "name": "Interlocking Double Cover Container",
+   "pieces": [
+    "tube",
+    "cover 1",
+    "cover 2"
+   ],
+   "scores": 28
+  },
+  {
+   "code": "0351",
+   "name": "Octagonal Double Cover Container",
+   "pieces": [
+    "tube",
+    "cover 1",
+    "cover 2"
+   ],
+   "scores": 24
+  },
+  {
+   "code": "0401",
+   "name": "One Piece Folder",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 8
+  },
+  {
+   "code": "0403",
+   "name": "One Piece Folder with End Buffers",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0406",
+   "name": "Wrap Around Blank",
+   "pieces": [
+    "wrap"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0410",
+   "name": "Five Panel Folder",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0411",
+   "name": "Center Seam Five Panel Folder",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 14
+  },
+  {
+   "code": "0415",
+   "name": "One Piece Folder with Dust Flaps",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0416",
+   "name": "One Piece Folder, Die Cut",
+   "pieces": [
+    "folder"
+   ],
+   "scores": 14
+  },
+  {
+   "code": "0422",
+   "name": "Roll End Tray",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0427",
+   "name": "Roll End Tray with Locking Cover",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 18
+  },
+  {
+   "code": "0457",
+   "name": "Self Locking Tray",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 8
+  },
+  {
+   "code": "0460",
+   "name": "Display Tray",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 8
+  },
+  {
+   "code": "0470",
+   "name": "Roll End Tray with Tuck Top",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 14
+  },
+  {
+   "code": "0601A",
+   "name": "Bliss Style Container with End Flaps",
+   "pieces": [
+    "body",
+    "end 1",
+    "end 2"
+   ],
+   "scores": 12
+  },
+  {
+   "code": "0601B",
+   "name": "Bliss Style Container with End Flaps and Legs",
+   "pieces": [
+    "body",
+    "end 1",
+    "end 2"
+   ],
+   "scores": 16
+  },
+  {
+   "code": "0606A",
+   "name": "Bliss Style Container",
+   "pieces": [
+    "body",
+    "end 1",
+    "end 2"
+   ],
+   "scores": 14
+  },
+  {
+   "code": "0606B",
+   "name": "Bliss Style Container with End Panel Legs",
+   "pieces": [
+    "body",
+    "end 1",
+    "end 2"
+   ],
+   "scores": 18
+  },
+  {
+   "code": "0711",
+   "name": "Pre-glued Auto Bottom with RSC Top Flaps",
+   "pieces": [
+    "box"
+   ],
+   "scores": 14
+  },
+  {
+   "code": "0760",
+   "name": "Self-Erecting Six Corner Tray",
+   "pieces": [
+    "tray"
+   ],
+   "scores": 20
+  },
+  {
+   "code": "0900",
+   "name": "Pads",
+   "pieces": [
+    "pad"
+   ],
+   "scores": 0
+  },
+  {
+   "code": "0904",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 3
+  },
+  {
+   "code": "0905",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 3
+  },
+  {
+   "code": "0906",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 3
+  },
+  {
+   "code": "0907",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0908",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0909",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0910",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0914",
+   "name": "Tube",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0920",
+   "name": "Partition",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 6
+  },
+  {
+   "code": "0921",
+   "name": "Partition",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 6
+  },
+  {
+   "code": "0930",
+   "name": "Partition",
+   "pieces": [
+    "card 1",
+    "card 2"
+   ],
+   "scores": 0
+  },
+  {
+   "code": "0931",
+   "name": "Partition",
+   "pieces": [
+    "card 1",
+    "card 2",
+    "card 3",
+    "card 4"
+   ],
+   "scores": 0
+  },
+  {
+   "code": "0933",
+   "name": "Partition",
+   "pieces": [
+    "long card 1",
+    "long card 2",
+    "short card 1",
+    "short card 2",
+    "short card 3"
+   ],
+   "scores": 0
+  },
+  {
+   "code": "0935",
+   "name": "Partition",
+   "pieces": [
+    "long card 1",
+    "long card 2",
+    "short card 1",
+    "short card 2",
+    "high card"
+   ],
+   "scores": 0
+  },
+  {
+   "code": "0965",
+   "name": "Inner Packing Piece",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0966",
+   "name": "Inner Packing Piece",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 4
+  },
+  {
+   "code": "0967",
+   "name": "Inner Packing Piece",
+   "pieces": [
+    "tube"
+   ],
+   "scores": 7
+  },
+  {
+   "code": "Die-Cut",
+   "name": "Support Pad",
+   "pieces": [
+    "pad"
+   ],
+   "scores": 0
+  }
+ ],
+ "material_models": [
+  {
+   "name": "SheetForming",
+   "uuid": "55919102-64f9-48b3-8872-e8f9a2d57db1",
+   "doc": "Model for the forming of sheet material: the position of the neutral axis in a bend, and the limits of a bend.",
+   "properties": [
+    {
+     "name": "KFactor",
+     "display": "K-Factor",
+     "type": "Float",
+     "units": "None",
+     "doc": "Position of the neutral axis in a bend as a fraction of the thickness, from the inner surface (ANSI convention, 0 to 1). The value for a bend with no row in KFactorTable."
+    },
+    {
+     "name": "KFactorTable",
+     "display": "K-Factor Table",
+     "type": "2DArray",
+     "units": "",
+     "doc": "K-factor by the ratio of bend radius to thickness. A bend uses the first row with a ratio that is not smaller than its own ratio.",
+     "columns": [
+      {
+       "name": "Radius / Thickness",
+       "type": "Float",
+       "units": "None",
+       "doc": "Ratio of the inner bend radius to the thickness"
+      },
+      {
+       "name": "K-Factor",
+       "type": "Float",
+       "units": "None",
+       "doc": "K-factor (ANSI) for a bend with this ratio or a smaller ratio"
+      }
+     ]
+    },
+    {
+     "name": "MinimumBendRadiusRatio",
+     "display": "Minimum Bend Radius / Thickness",
+     "type": "Float",
+     "units": "None",
+     "doc": "Smallest inner bend radius as a multiple of the thickness, for a bend line across the grain direction."
+    },
+    {
+     "name": "MinimumBendRadiusRatioWithGrain",
+     "display": "Minimum Bend Radius / Thickness, with the Grain",
+     "type": "Float",
+     "units": "None",
+     "doc": "Smallest inner bend radius as a multiple of the thickness, for a bend line parallel to the grain direction."
+    }
+   ]
+  },
+  {
+   "name": "SheetBendData",
+   "uuid": "6b241ab5-59e0-4fb6-a361-d15edb44f202",
+   "doc": "Model for the bend data of a shop: the stock thicknesses, the bend radius that the tools give, and measured bend allowances or bend deductions.",
+   "properties": [
+    {
+     "name": "BendTable",
+     "display": "Bend Table",
+     "type": "3DArray",
+     "units": "",
+     "doc": "Measured bend data. A bend with no row for its thickness, radius, and angle uses the K-factor of the SheetForming model.",
+     "columns": [
+      {
+       "name": "Thickness",
+       "type": "Quantity",
+       "units": "mm",
+       "doc": "Thickness of the sheet. One table for each thickness"
+      },
+      {
+       "name": "Angle",
+       "type": "Quantity",
+       "units": "deg",
+       "doc": "Bend angle. 0 is a flat sheet"
+      },
+      {
+       "name": "Radius",
+       "type": "Quantity",
+       "units": "mm",
+       "doc": "Inner bend radius"
+      },
+      {
+       "name": "Value",
+       "type": "Quantity",
+       "units": "mm",
+       "doc": "Bend allowance or bend deduction, as BendTableKind says"
+      }
+     ]
+    },
+    {
+     "name": "BendTableKind",
+     "display": "Bend Table Kind",
+     "type": "String",
+     "units": "None",
+     "doc": "What a value of BendTable is: 'Bend allowance' (the length of the neutral line of the bend) or 'Bend deduction' (measured from the virtual sharp: 2 x outside setback - bend allowance)."
+    },
+    {
+     "name": "StockThicknesses",
+     "display": "Stock Thicknesses",
+     "type": "2DArray",
+     "units": "",
+     "doc": "The sheets that the shop holds, with the usual bend radius of each",
+     "columns": [
+      {
+       "name": "Thickness",
+       "type": "Quantity",
+       "units": "mm",
+       "doc": "Thickness of a sheet that the shop holds"
+      },
+      {
+       "name": "Bend Radius",
+       "type": "Quantity",
+       "units": "mm",
+       "doc": "Inner bend radius that the usual tool gives for this thickness"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

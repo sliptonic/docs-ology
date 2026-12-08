@@ -1,0 +1,73 @@
+= Make an insert that holds a product
+:page-form: how-to
+:page-status: draft
+:page-sources: App/SheetModel.cpp, App/Features.cpp, SheetDesignCommands.py, SheetDesignBoxStyles.py
+:description: Put a product, an outer box, and partition cards in their part containers, and cut each card to the shape of the product.
+
+A shipping box often has an insert: partition cards that hold the product away from the walls. Each card needs a cradle with the shape of the product. xref:reference/commands/cut-by-solid.adoc[Cut by Solid] makes these cradles from the product itself.
+
+.The product in four cards. Each card is a separate piece with its own Flat Pattern.
+image::how-to/hold-a-product/insert.png[A product above four partition cards that interlock. Each card has a cut that opens to its top edge and follows the outline of the product.,600]
+
+== Before you start
+
+* The product must be a solid in the document, for example a Body or an imported STEP file.
+* A xref:reference/glossary.adoc#sheet-rule[Sheet Rule] for the packaging material must be at the top of the document. Set its *Bend Radius* to 0.
+* Read xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]. Each card is a xref:reference/glossary.adoc#piece-container[Piece].
+
+== Steps
+
+=== Put the product and the box in position
+
+. Make a part container for the product, and move the product into it.
+. Set the *Placement* of the container. The product is then where it is in the box.
+. Make a part container for the outer box.
+. Make the box in its container, for example with xref:how-to/fold-a-blank.adoc[Fold a flat blank].
+. Set the *Placement* of the box container so that the product is inside the box.
+
+=== Make each partition card
+
+. Make a part container for the card, with a Body in it.
+. Make a sketch in the Body, on the XY plane.
+. Draw the outline of the card as a rectangle.
+. Draw the cross-lap slots: a slot of half the card height at each place where two cards cross.
+. Select the sketch and select image:SheetDesign_Base.svg[Base Panel,16] menu:Sheet Design[Base Panel].
+. Set the *Placement* of the card container. The card then stands in its plane in the box.
+
+Give the slots of the cards in one direction the open side at the top. Give the slots of the cards in the other direction the open side at the bottom. The cards then interlock.
+
+=== Cut the cradle
+
+. Select the Base Panel of a card.
+. Hold kbd:[Ctrl] and select the product.
+. Select image:SheetDesign_CutBySolid.svg[Cut by Solid,16] menu:Sheet Design[Cut by Solid].
+. Set *Clearance* to the gap that you want around the product, for example `1.5 mm`.
+. Set *Insertion* to `From the top (+Z)`.
+. Press btn:[OK].
+. Do these steps for each card.
+
+The insertion direction is in the coordinates of the product. Thus "From the top" is correct for each card, also for a card that its container turns.
+
+=== Make the outputs
+
+. Select the last feature of each card and select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+. Export each Flat Pattern. See xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG].
+
+== Result
+
+Each card has a cradle that opens to its top edge. The product goes into the cradles from the top and does not touch the box.
+
+If you move the product container, or change the product, the cradles and the Flat Patterns update.
+
+[WARNING]
+====
+Do a check of the cards against each other and against the box. The xref:reference/glossary.adoc#overlap[Overlap] value of a feature measures only one piece. It does not find a collision between two pieces.
+====
+
+The cross-lap slots do not follow a change of the card positions. If you move a card, change the slot positions in the sketches of the other cards.
+
+== Related
+
+* xref:reference/commands/cut-by-solid.adoc[Cut by Solid]
+* xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+* xref:reference/box-styles.adoc[Box Style Catalog]: the partition styles 0930 to 0935

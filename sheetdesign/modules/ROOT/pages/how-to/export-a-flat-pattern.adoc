@@ -1,0 +1,26 @@
+= Export a flat pattern to DXF or SVG
+:page-form: how-to
+:page-status: draft
+:page-sources: SheetDesignExport.py
+:description: Export a flat pattern for a cutting machine, and know the layers of the file.
+
+== Steps
+
+. Select the Flat Pattern of the part.
+. Select menu:Sheet Design[Export Flat Pattern…]. The command is in the menu only.
+. Give the file a name.
+. End the name with `.dxf` for a DXF file, or with `.svg` for an SVG file.
+
+== Result
+
+The file has the flat pattern at full size, in millimeters. The outline, the openings, the bend lines, and the labels are on different layers.
+
+In the program of your machine, set the layers `OUTLINE` and `CUTOUT` to cut. Set the bend layers to mark, or turn them off.
+
+xref:reference/export-layers.adoc[Export layers] lists each layer.
+
+== Related
+
+* Each Score has one label with its number, the direction, the angle, and the radius.
+* xref:reference/commands/export-flat-pattern.adoc[Export Flat Pattern]
+* xref:how-to/make-a-drawing.adoc[Make a drawing of a flat pattern]

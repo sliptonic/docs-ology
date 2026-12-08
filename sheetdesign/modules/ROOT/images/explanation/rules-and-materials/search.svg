@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="40.0" y="40.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1a2028" text-anchor="start" font-weight="normal">Document</text>
+<line x1="54.0" y1="65.0" x2="70.0" y2="65.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="54.0" y1="40.0" x2="54.0" y2="65.0" stroke="#6b7785" stroke-width="1"/>
+<text x="76.0" y="70.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1b8a3a" text-anchor="start" font-weight="bold">Sheet Rule (1 mm)</text>
+<line x1="54.0" y1="95.0" x2="70.0" y2="95.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="54.0" y1="70.0" x2="54.0" y2="95.0" stroke="#6b7785" stroke-width="1"/>
+<text x="76.0" y="100.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1a2028" text-anchor="start" font-weight="normal">Group: Brackets</text>
+<line x1="90.0" y1="125.0" x2="106.0" y2="125.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="90.0" y1="100.0" x2="90.0" y2="125.0" stroke="#6b7785" stroke-width="1"/>
+<text x="112.0" y="130.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1f5fbf" text-anchor="start" font-weight="bold">Sheet Rule (3 mm)</text>
+<line x1="90.0" y1="155.0" x2="106.0" y2="155.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="90.0" y1="130.0" x2="90.0" y2="155.0" stroke="#6b7785" stroke-width="1"/>
+<text x="112.0" y="160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1f5fbf" text-anchor="start" font-weight="normal">Bracket A</text>
+<text x="330.0" y="160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1f5fbf" text-anchor="start" font-weight="normal">uses the rule of the group: 3 mm</text>
+<line x1="90.0" y1="185.0" x2="106.0" y2="185.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="90.0" y1="160.0" x2="90.0" y2="185.0" stroke="#6b7785" stroke-width="1"/>
+<text x="112.0" y="190.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1f5fbf" text-anchor="start" font-weight="normal">Bracket B</text>
+<text x="330.0" y="190.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1f5fbf" text-anchor="start" font-weight="normal">uses the rule of the group: 3 mm</text>
+<line x1="90.0" y1="215.0" x2="106.0" y2="215.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="90.0" y1="190.0" x2="90.0" y2="215.0" stroke="#6b7785" stroke-width="1"/>
+<text x="112.0" y="220.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1a2028" text-anchor="start" font-weight="normal">Bracket C</text>
+<line x1="126.0" y1="245.0" x2="142.0" y2="245.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="126.0" y1="220.0" x2="126.0" y2="245.0" stroke="#6b7785" stroke-width="1"/>
+<text x="148.0" y="250.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#c0392b" text-anchor="start" font-weight="bold">Sheet Rule (5 mm)</text>
+<line x1="126.0" y1="275.0" x2="142.0" y2="275.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="126.0" y1="250.0" x2="126.0" y2="275.0" stroke="#6b7785" stroke-width="1"/>
+<text x="148.0" y="280.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#c0392b" text-anchor="start" font-weight="normal">Body</text>
+<text x="330.0" y="280.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="normal">uses its own rule: 5 mm</text>
+<line x1="54.0" y1="305.0" x2="70.0" y2="305.0" stroke="#6b7785" stroke-width="1"/>
+<line x1="54.0" y1="280.0" x2="54.0" y2="305.0" stroke="#6b7785" stroke-width="1"/>
+<text x="76.0" y="310.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1b8a3a" text-anchor="start" font-weight="normal">Loose part</text>
+<text x="330.0" y="310.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1b8a3a" text-anchor="start" font-weight="normal">uses the rule of the document: 1 mm</text>
+</svg>

@@ -1,0 +1,39 @@
+= Form
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Form
+:description: Form.
+
+include::partial$generated/commands/form.adoc[]
+
+== Description
+
+A Form presses the shape of a tool solid into a Panel: a dimple, a louver, an embossed mark.
+
+The xref:reference/glossary.adoc#form[formed region] is not flat. The Flat Pattern shows its outline as a mark, not as a cut.
+
+== Usage
+
+. Model the tool as a solid. Its base face is on the surface of the Panel.
+. Select the part.
+. Select the base face of the tool.
+. To make an opening, also select the faces of the tool that cut through the sheet.
+. Select image:SheetDesign_Form.svg[Form,16] menu:Sheet Design[Form].
+
+== Options
+
+The _Form_ panel shows the part and the faces of the tool.
+
+== Properties
+
+include::partial$generated/properties/form.adoc[]
+
+== Notes and limitations
+
+* A formed region must be on one Panel. It cannot cross a bend.
+* The flat pattern does not include the stretch of the material in the formed region.
+* An export has the outline on the layer `FORM`. xref:reference/export-layers.adoc[Export layers] lists the layers.
+
+== Related
+
+* xref:reference/commands/cut.adoc[Cut]

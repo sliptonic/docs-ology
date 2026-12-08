@@ -1,0 +1,36 @@
+= Perforation
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Perforation
+:description: Perforation.
+
+include::partial$generated/commands/perforation.adoc[]
+
+== Description
+
+A Perforation cuts a row of slots along a bend. The material between the slots holds the part together, and the part bends by hand.
+
+== Usage
+
+. Select the part. To cut only some bends, select an edge on each of those bends.
+. Select image:SheetDesign_Perforation.svg[Perforation,16] menu:Sheet Design[Perforation].
+. Set the sizes in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Cut Length*: the length of each slot.
+* *Tab Length*: the length of the material between two slots.
+* *Width*: the width of each slot.
+
+== Properties
+
+include::partial$generated/properties/perforation.adoc[]
+
+== Notes and limitations
+
+* With no selected edge, all bends of the part get a perforation.
+
+== Related
+
+* xref:reference/commands/sketched-bend.adoc[Sketched Bend]

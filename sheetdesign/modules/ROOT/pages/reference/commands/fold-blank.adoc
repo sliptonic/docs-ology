@@ -1,0 +1,46 @@
+= Fold Blank
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_FoldBlank
+:description: Fold Blank.
+
+include::partial$generated/commands/fold-blank.adoc[]
+
+== Description
+
+Fold Blank makes a new sheet part from a flat outline and its bend lines. It is one of the three ways to start a part.
+
+The input is one xref:reference/glossary.adoc#blank-sketch[Blank Sketch], or an outline and a second object with the bend lines.
+
+== Usage
+
+. Select a sketch that has a closed outline and one construction line for each bend.
+. Select menu:Sheet Design[Fold Blank].
+. Set the angle of each line in the _Fold Blank_ panel.
+. Press btn:[OK].
+
+xref:how-to/fold-a-blank.adoc[Fold a flat blank] has the full procedure.
+
+== Options
+
+.The Fold Blank panel
+image::reference/commands/fold-blank/panel.png[The Fold Blank panel with the outline, the bend lines, and a table with one angle for each line.,400]
+
+* *Angles*: one row for each bend line. A negative angle bends to the opposite side. The angle `0` keeps the line flat.
+* *Refine shape*: merges faces of the solid that are on the same surface.
+
+== Properties
+
+include::partial$generated/properties/fold-blank.adoc[]
+
+== Notes and limitations
+
+* A bend line must be straight and in the plane of the outline.
+* Where two bend lines cross, the workbench makes a small xref:reference/glossary.adoc#relief-opening[Relief Opening].
+* Each construction line of the sketch is a bend line. A reference line that must stay flat gets the angle `0`.
+* If the lines make a closed loop of Panels, the angles must agree, or the feature reports an error.
+
+== Related
+
+* xref:reference/commands/sketched-bend.adoc[Sketched Bend] adds a bend to a part that exists.
+* xref:reference/box-styles.adoc[Box Style Catalog]

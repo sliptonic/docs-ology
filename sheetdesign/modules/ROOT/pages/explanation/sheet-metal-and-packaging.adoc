@@ -1,0 +1,49 @@
+= Sheet metal and packaging
+:page-form: explanation
+:page-status: draft
+:page-sources: Roadmap/ADR/ADR-000.md, SheetDesignBoxStyles.py
+:description: Which parts of the workbench serve sheet metal and which serve packaging, and where the terms differ.
+
+== Overview
+
+A steel bracket and a box of corrugated board are the same kind of object: a flat sheet with straight bends. The workbench has one model for the two. This page says what is common and what is different.
+
+== What is common
+
+* The model: Panels and Bends. xref:explanation/sheet-model.adoc[The sheet model] has the details.
+* The Flat Pattern, the drawing, and the export.
+* The measure of xref:explanation/overlap.adoc[Overlap].
+* The Sheet Rule and the material.
+
+== What is different
+
+[cols="1,2,2",options="header"]
+|===
+| |Sheet metal |Packaging
+|Usual start |Build: a panel and flanges |Fold a blank
+|Bend radius |From the tool, about one thickness |Zero: a score has no radius
+|Bend data |Measured tables of a shop |The middle of the board
+|Number of bends |Few |Many, and some fold together
+|Layers of material |One |Flaps on flaps, glued
+|Features |Hems, corner reliefs, forms |Scores, slots, tabs
+|===
+
+== The words
+
+The workbench uses one word for one thing, and the glossary gives the word of each domain. xref:explanation/fold-and-bend.adoc[Fold, bend, and score] has the table.
+
+== What packaging adds
+
+* A blank is one sketch: the outline is the cut, and the construction lines are the scores. xref:how-to/fold-a-blank.adoc[Fold a flat blank] has the steps.
+* The xref:reference/box-styles.adoc[Box Style Catalog] has the standard box styles as blanks.
+* A design usually has more than one piece. xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces] has the structure.
+* Some scores fold together. The xref:reference/glossary.adoc#fold-solver[Fold Solver] finds how they move.
+
+== What is not there
+
+The workbench has no line types for a die (cut, crease, perforation as different lines), and no export to the formats of the packaging industry. An export has the scores on the bend layers.
+
+== Related
+
+* xref:tutorials/first-box.adoc[Your first folded box]
+* xref:reference/glossary.adoc#domain[Domain] in the glossary

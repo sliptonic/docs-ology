@@ -1,0 +1,60 @@
+= Organize a design with several pieces
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, SheetDesignCommands.py
+:description: Put each piece in its own part container, place the containers, and share one Sheet Rule between the pieces.
+
+A design can have more than one xref:reference/glossary.adoc#piece-container[Piece]. Examples are a box and its cover, or an outer box with an insert and a product. This procedure keeps the tree view clear and puts each piece in its position.
+
+.A design with an outer box, four partition cards, and a product. Each piece is in its own part container.
+image::how-to/organize-several-pieces/tree.png[The tree view with a Sheet Rule at the top, then one part container for the product, one for the outer box, and one for each card. Each card container holds a Body and a Flat Pattern.,360]
+
+== Steps
+
+. For each piece, make a part container with the command *Create part* of the FreeCAD _Structure_ toolbar.
+. Give each part container the name of its piece.
+. Make the Body of each piece in its part container.
+. Make the part in the Body.
+. Select the last feature of the part and select menu:Sheet Design[Flat Pattern].
+
+The Flat Pattern goes into the part container, beside the Body.
+
+== Put the pieces in position
+
+The *Placement* of a part container gives the position of its piece in the design. Each piece keeps its own coordinates in its container.
+
+* Draw each piece in the position that is best for its sketch, for example a partition card flat on the XY plane.
+* Then set the *Placement* of its part container. The container moves and turns the piece into its position.
+* Put a product or a part from a different tool in its own part container too.
+
+A Sheet Design feature that uses an object of a different container reads the global position of that object. Thus xref:reference/commands/cut-by-solid.adoc[Cut by Solid] cuts a card at the correct place, also if the card and the product are in different containers.
+
+== Share one Sheet Rule
+
+.Each part uses the nearest Sheet Rule
+image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body.,600]
+
+A part looks for a xref:reference/glossary.adoc#sheet-rule[Sheet Rule] in its Body. If the Body has none, the part looks in the container of the Body, and then up to the top of the document.
+
+* For one rule for all pieces, put the Sheet Rule at the top of the document. Delete the rules in the Bodies.
+* For one rule for some pieces, put their part containers in a group. Select the group and select menu:Sheet Design[Sheet Rule].
+* For a different rule for one piece, select its Body and select menu:Sheet Design[Sheet Rule].
+
+== Result
+
+The tree view has one part container for each piece. Each part container holds a Body and a Flat Pattern.
+
+To see which rule a part uses, double-click its first feature. The panel shows the rule and where the part found it.
+
+== Assembly
+
+The design does not need the https://wiki.freecad.org/Assembly_Workbench[Assembly workbench]. Part containers and their placements are sufficient. You can also put the part containers in an Assembly, or use a Link to a piece. The Sheet Design features use the global positions, thus they follow a move of the Assembly or of the Link.
+
+The design has no check of the pieces against each other. The xref:reference/glossary.adoc#overlap[Overlap] value of a feature measures only one piece.
+
+== Related
+
+* You can move Flat Patterns and drawing pages into a group of your own.
+* xref:how-to/hold-a-product.adoc[Make an insert that holds a product]
+* xref:explanation/rules-and-materials.adoc[Sheet rules and materials]
+* xref:explanation/other-workbenches.adoc[Sheet Design and other workbenches]

@@ -1,0 +1,34 @@
+= Cut an opening across a bend
+:page-form: how-to
+:page-status: draft
+:page-sources: App/SheetModel.cpp
+:description: Cut a sketch in the flat pattern, so that the opening crosses a bend in the folded part.
+
+An opening that goes through a bend is hard to model on the folded part. In the flat pattern it is a simple outline.
+
+.A slot across a bend
+image::how-to/cut-across-a-bend/result.png[A folded part with a slot that goes from the base through the bend into the wall. Below it is the flat pattern with the slot as a rectangle across the bend line.,560]
+
+== Before you start
+
+The part must have a Flat Pattern. Select the last feature and select image:SheetDesign_FlatPattern.svg[Flat Pattern,16] menu:Sheet Design[Flat Pattern].
+
+== Steps
+
+. Make a sketch on the face of the Flat Pattern.
+. Draw the closed outline of the opening. It can cross a bend line.
+. Close the sketch.
+. Select the last feature of the part, and the sketch.
+. Select image:SheetDesign_Cut.svg[Cut,16] menu:Sheet Design[Cut].
+. Set *Space* to `Flat`.
+. Press btn:[OK].
+
+== Result
+
+The folded part has the opening, with the correct shape in the bend. The Flat Pattern shows the same opening.
+
+== Related
+
+* To draw on the folded part and let the cut continue through the bends beside it, set *Space* to `Wrapped`.
+* xref:reference/commands/cut.adoc[Cut]
+* xref:explanation/sheet-model.adoc[The sheet model]

@@ -1,0 +1,24 @@
+= Export layers
+:page-form: reference
+:page-status: draft
+:page-sources: SheetDesignExport.py
+:description: The name and the content of each layer of a DXF or SVG export of a flat pattern.
+
+xref:reference/commands/export-flat-pattern.adoc[Export Flat Pattern] writes a DXF file (R12) or an SVG file. The content is on these layers.
+
+[cols="1,3,1",options="header"]
+|===
+|Layer |Content |Line type
+|`OUTLINE` |The outer contour of the part. |Continuous
+|`CUTOUT` |The openings in the part. |Continuous
+|`BEND_UP` |The center line of each bend to the top side. |Dashed
+|`BEND_DOWN` |The center line of each bend to the bottom side. |Dashed
+|`BEND_TEXT` |One label for each Score: its number, the direction, the angle, and the radius. |Text
+|`FORM` |The outline of each formed region. It is a mark, not a cut. |Continuous
+|===
+
+The export has one label for each xref:reference/glossary.adoc#score[Score], not for each Bend.
+
+== Related
+
+* xref:how-to/export-a-flat-pattern.adoc[Export a flat pattern to DXF or SVG]

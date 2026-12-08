@@ -1,0 +1,35 @@
+= Take bend data from a material
+:page-form: how-to
+:page-status: draft
+:page-sources: App/Features.cpp, ../Material/Resources/Models/Sheet/SheetForming.yml, ../Material/Resources/Models/Sheet/SheetBendData.yml
+:description: Give the Body of a part a material that has sheet values, and let the Sheet Rule use it.
+
+A material card can hold the K-factor and a bend table for each thickness. A part can take these values from the material of its Body.
+
+== Before you start
+
+You need a material card with the models of xref:reference/material-models.adoc[Material models]. FreeCAD has no such card. A shop makes its own cards in the material editor, or gets them from a material library.
+
+== Steps
+
+. Select the Body of the part in the tree view.
+. Give the Body the material with the command *Material* of FreeCAD.
+. Select the Sheet Rule of the part.
+. Make sure that *Prefer Material* is `true`.
+. Set *Thickness* to a thickness that the material has a bend table for.
+. Recompute the document.
+
+== Result
+
+Double-click the first feature of the part. The panel shows the Sheet Rule, and the material that gave the bend data.
+
+The thickness and the bend radius always come from the Sheet Rule. The K-factor and the bend table come from the material.
+
+If the material has no bend table for the thickness of the rule, the part uses the K-factor of the material.
+
+CAUTION: A document holds only the name of a material, not its values. If you open the document on a computer that does not have the material card, the part uses the values of the Sheet Rule. The report view shows a warning at the next recompute.
+
+== Related
+
+* To use the values of the Sheet Rule for one part, set *Prefer Material* to `false`.
+* xref:explanation/rules-and-materials.adoc[Sheet rules and materials]

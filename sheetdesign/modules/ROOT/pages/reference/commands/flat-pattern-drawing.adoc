@@ -1,0 +1,36 @@
+= Flat Pattern Drawing
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Drawing
+:description: Flat Pattern Drawing.
+
+include::partial$generated/commands/flat-pattern-drawing.adoc[]
+
+== Description
+
+Flat Pattern Drawing makes a https://wiki.freecad.org/TechDraw_Workbench[TechDraw] page for a Flat Pattern. The page has a view of the outline, the xref:reference/glossary.adoc#bend-notes[Bend Notes], and the xref:reference/glossary.adoc#bend-table[Bend Table].
+
+== Usage
+
+. Select a Flat Pattern.
+. Select image:SheetDesign_Drawing.svg[Flat Pattern Drawing,16] menu:Sheet Design[Flat Pattern Drawing].
+
+The page opens. The command selects a scale that fits the page.
+
+== Options
+
+The command has no task panel. Change the scale and the position of the view with the TechDraw tools.
+
+== Properties
+
+== Notes and limitations
+
+* The Bend Notes show each bend line and the number of its Score. Lines to the top side and to the bottom side have different colors.
+* The Bend Table has the direction, the angle, and the radius of each Score, in the bend sequence. It also shows the flat size and the thickness.
+* The view is a normal TechDraw view. You can add dimensions to it.
+* The notes and the table follow a change of the part.
+
+== Related
+
+* xref:how-to/make-a-drawing.adoc[Make a drawing of a flat pattern]
+* xref:explanation/other-workbenches.adoc#techdraw[Sheet Design and TechDraw]

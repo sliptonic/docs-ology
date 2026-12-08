@@ -1,0 +1,40 @@
+= Overlap
+:page-form: explanation
+:page-status: draft
+:page-sources: App/SheetModel.cpp
+:description: What the Overlap value of a feature measures, and when it is not zero on purpose.
+
+== Overview
+
+A flat pattern can be correct, and the part can still be impossible: two flanges can fold into the same space. Each Sheet Design feature measures this. Its property *Overlap* is the volume of material that two Panels or bends have in the same space.
+
+.Two flanges that collide at a corner (red), and the same corner with miters
+image::explanation/overlap/miter.png[Two parts with a wall on two sides and a flange on each wall. In the first part the two flanges go through each other at the corner. In the second part each flange has a cut at 45 degrees, and they meet.,640]
+
+== What the value tells you
+
+* `0`: the part can exist.
+* More than zero: material collides. The report view shows a warning with the volume.
+
+The value is a volume, not a count. A small value shows a corner that touches. A large value shows a wrong angle or a wrong length.
+
+== What to do
+
+* Give colliding flanges a miter, a gap, or a shorter length.
+* Use a closed corner type for walls on adjacent edges.
+* Look at the fold with the xref:reference/glossary.adoc#fold-state[Fold State], if the collision is on the way and not at the end.
+
+== When it is not zero on purpose
+
+Some box styles have two layers of board glued in the same zone, and the blank is drawn with no offset for the second layer. The workbench reports the overlap. It is correct to accept it there.
+
+== What it does not measure
+
+The value is for the folded part. A collision on the way to the folded state is a different question. xref:how-to/check-the-fold.adoc[Check how a part folds] has the tool for it.
+
+A collision with a different part of the document is not measured.
+
+== Related
+
+* xref:how-to/close-corners.adoc[Close the corners of a tray]
+* xref:reference/glossary.adoc#overlap[Overlap] in the glossary

@@ -1,0 +1,54 @@
+= Flange
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_Flange
+:description: Flange.
+
+include::partial$generated/commands/flange.adoc[]
+
+== Description
+
+A Flange adds a xref:reference/glossary.adoc#bend[Bend] and a new Panel on a straight edge of a Panel. One Flange feature can have more than one edge.
+
+The Flange needs a sheet part: a part that starts with a Base Panel, a Base Shape, a Fold Blank, an Unfold, or a Convert.
+
+== Usage
+
+. Select one straight edge or more on a sheet part. An edge is on the top side or the bottom side of a Panel.
+. Select menu:Sheet Design[Flange].
+. Set the *Length* and the *Angle* in the _Flange_ panel.
+. Press btn:[OK].
+
+The side of the selected edge gives the direction of the bend.
+
+== Options
+
+.The Flange panel
+image::reference/commands/flange/panel.png[The Flange panel with the groups Edge, Size, Position, Ends, Corners, and Relief.,300]
+
+The panel has these groups:
+
+* _Edge_: the selected edges, the side of the bend, and an optional profile sketch.
+* _Size_: the length, how the length is measured, the angle, and the radius.
+* _Position_: where the flange is in relation to the edge.
+* _Ends_: gaps, miters, and extensions at the two ends of the flange.
+* _Corners_: the corner between two flanges of this feature.
+* _Relief_: the cuts beside a flange that is narrower than its edge.
+
+The properties below give each value.
+
+== Properties
+
+include::partial$generated/properties/flange.adoc[]
+
+== Notes and limitations
+
+* The edge must be straight.
+* Adjacent edges in one Flange can get a xref:reference/glossary.adoc#closed-corner[Closed Corner]. Set *Corner Type*.
+* If two flanges collide, the *Overlap* property is not zero. Use a miter or a different length.
+
+== Related
+
+* xref:reference/commands/hem.adoc[Hem]
+* xref:reference/commands/corner-relief.adoc[Corner Relief]
+* xref:how-to/close-corners.adoc[Close the corners of a tray]

@@ -1,0 +1,84 @@
+= Sheet Design and other workbenches
+:page-form: explanation
+:page-status: draft
+:page-sources: App/Features.h, SheetDesignDrawing.py, SheetDesignCommands.py
+:description: How Sheet Design works with Sketcher, Part Design, the Material system, and TechDraw, and where each topic is documented.
+
+== Overview
+
+Sheet Design does not replace the other parts of FreeCAD. It uses them:
+
+* sketches for its input
+* the Body of Part Design as the container of a part
+* the Material system for bend data
+* TechDraw for drawings
+
+This page says where the borders are. For the details, it links to the page that has them.
+
+[cols="1,2,2",options="header"]
+|===
+|Part of FreeCAD |What Sheet Design uses it for |Read more
+|https://wiki.freecad.org/Sketcher_Workbench[Sketcher] |The outline of a panel, a blank, a cut, and bend lines. |xref:how-to/fold-a-blank.adoc[Fold a flat blank]
+|https://wiki.freecad.org/PartDesign_Workbench[Part Design] |The Body holds the features of one part. |<<part-design,Part Design>>
+|https://wiki.freecad.org/Std_Part[Part containers] and https://wiki.freecad.org/Std_Group[groups] |One container for each piece, and its position. The position of a Sheet Rule in the tree. |xref:how-to/organize-several-pieces.adoc[Organize a design with several pieces]
+|https://wiki.freecad.org/Assembly_Workbench[Assembly] |Not necessary. A design with several pieces can be in an Assembly, and the features follow its placements. |xref:how-to/organize-several-pieces.adoc#assembly[Assembly]
+|https://wiki.freecad.org/Material[Material system] |The bend data of a material, and its appearance. |<<materials,Materials>>
+|https://wiki.freecad.org/TechDraw_Workbench[TechDraw] |The drawing of a flat pattern. |<<techdraw,TechDraw>>
+|===
+
+== Sketcher
+
+A sketch is the input of most commands. The Sheet Design commands read the shape of the sketch. They do not change the sketch.
+
+Fold Blank also reads the construction lines of a sketch: each one is a bend line. xref:reference/glossary.adoc#blank-sketch[Blank Sketch] has the rule.
+
+[#part-design]
+== Part Design
+
+Each Sheet Design feature is a Part Design feature. Thus the two workbenches share the Body:
+
+* A sheet part is in a https://wiki.freecad.org/PartDesign_Body[Body], and each feature continues the feature before it.
+* The commands put a new part in a Body. If the document has no active Body, the command makes one.
+* A sketch of the part can be in the same Body.
+
+A Part Design feature can follow a Sheet Design feature, for example a Pocket or a Hole. It changes the solid, but the part after it has no xref:reference/glossary.adoc#sheet-model[Sheet Model] and thus no flat pattern. xref:explanation/sheet-model.adoc[The sheet model] tells you why, and xref:reference/commands/unfold.adoc[Unfold] gives the model back.
+
+A solid that starts in Part Design, or in a different tool, can become a sheet part. xref:how-to/start-from-a-solid.adoc[Make a sheet part from a solid] has the two ways.
+
+The xref:reference/glossary.adoc#sheet-rule[Sheet Rule] is a https://wiki.freecad.org/Std_VarSet[variable set]. Its properties accept https://wiki.freecad.org/Expressions[expressions], and an expression of a different object can use them.
+
+[#materials]
+== Materials
+
+The material of a sheet part is the material of its Body. It is the same property that other workbenches use, and you set it with the Material command of FreeCAD.
+
+The material does two things:
+
+* It can give the bend data of the part. xref:explanation/rules-and-materials.adoc[Sheet rules and materials] tells you when a part uses it.
+* It gives the part its appearance. A new Flat Pattern gets the material of the Body, thus the two look the same.
+
+Where to read more:
+
+* xref:how-to/assign-a-material.adoc[Take bend data from a material]: the steps.
+* xref:reference/material-models.adoc[Material models]: the properties that a material card can have for a sheet part.
+* https://wiki.freecad.org/Material[Material] in the FreeCAD wiki: the material system, its libraries, and its editor.
+
+[#techdraw]
+== TechDraw
+
+The command xref:reference/commands/flat-pattern-drawing.adoc[Flat Pattern Drawing] makes a TechDraw page. The outline on the page is a normal TechDraw view, thus you can add dimensions with the TechDraw tools.
+
+Sheet Design adds two things to the page that TechDraw does not have: the xref:reference/glossary.adoc#bend-notes[Bend Notes] and the xref:reference/glossary.adoc#bend-table[Bend Table]. They follow a change of the part.
+
+xref:how-to/make-a-drawing.adoc[Make a drawing of a flat pattern] has the steps.
+
+== Other workbenches
+
+A Flat Pattern is a normal shape object. A workbench that uses shapes can use it.
+
+For a machine that cuts the sheet, xref:how-to/export-a-flat-pattern.adoc[export the flat pattern] to DXF or SVG. xref:reference/export-layers.adoc[Export layers] lists the content of the file.
+
+== Related
+
+* xref:explanation/entries.adoc[Three ways to start a part]
+* xref:explanation/sheet-metal-and-packaging.adoc[Sheet metal and packaging]

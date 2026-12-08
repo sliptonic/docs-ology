@@ -1,0 +1,55 @@
+= K-factor, bend allowance, and bend deduction
+:page-form: explanation
+:page-status: draft
+:page-sources: App/SheetModel.cpp, App/Features.cpp
+:description: How the flat length of a part comes from the bend data, and which value the workbench uses.
+
+== Overview
+
+The material in a bend stretches on the outer side and compresses on the inner side. The flat length of a part thus depends on a value for each bend. There are three usual forms of that value. The workbench accepts all three.
+
+.The section of a bend, with the two ways to measure it
+image::explanation/bend-data/section.svg[The side view of a bend of 90 degrees. The legs are measured to the lines where the bend starts. The outer sizes are measured to the virtual sharp, where the outer faces meet. The bend allowance is the length of the line in the middle of the bend.,640]
+
+== Bend allowance
+
+The xref:reference/glossary.adoc#bend-allowance[Bend Allowance] is the length of the bend in the flat pattern.
+
+Flat length = leg 1 + leg 2 + bend allowance. The legs are measured to the lines where the bend starts.
+
+This is the value that the model holds for each Bend.
+
+== K-factor
+
+The xref:reference/glossary.adoc#k-factor[K-Factor] gives the bend allowance from a formula. It is the position of the line that does not change its length, as a fraction of the thickness from the inner side.
+
+Bend allowance = (bend radius + K-factor × thickness) × angle, with the angle in radians.
+
+A K-factor is an estimate. It is the same for all angles.
+
+== Bend deduction
+
+The xref:reference/glossary.adoc#bend-deduction[Bend Deduction] is the form that many shops use. An operator measures the outer sizes of a bent part.
+
+Flat length = outer size 1 + outer size 2 − bend deduction.
+
+The outer sizes are measured to the xref:reference/glossary.adoc#virtual-sharp[Virtual Sharp]: the point where the two outer faces meet. This is the same convention as SolidWorks. The workbench converts a bend deduction to a bend allowance.
+
+For a large angle the Virtual Sharp is far from the part, and at 180 degrees it does not exist. The workbench does not accept a bend deduction above 170 degrees. Use bend allowances for a hem.
+
+== Which value a bend uses
+
+For each bend, the workbench looks in this sequence:
+
+. A table of bend allowances or bend deductions, if it has rows for the radius of the bend and the angle is in their range.
+. The K-factor table, by the ratio of bend radius to thickness.
+. The single K-factor.
+
+The table and the K-factor come from the xref:reference/glossary.adoc#sheet-rule[Sheet Rule], or from the material of the Body. xref:explanation/rules-and-materials.adoc[Sheet rules and materials] gives that rule.
+
+The _Flat Pattern_ panel shows the bend allowance of each bend and its source.
+
+== Related
+
+* xref:how-to/use-shop-bend-data.adoc[Use the bend data of your shop]
+* xref:reference/commands/sheet-rule.adoc[Sheet Rule]

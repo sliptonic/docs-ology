@@ -1,0 +1,37 @@
+= Corner Relief
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_CornerRelief
+:description: Corner Relief.
+
+include::partial$generated/commands/corner-relief.adoc[]
+
+== Description
+
+A Corner Relief cuts a small opening at each corner where two bends of one Panel meet. The opening gives the material space to bend.
+
+== Usage
+
+. Select the part.
+. Select image:SheetDesign_CornerRelief.svg[Corner Relief,16] menu:Sheet Design[Corner Relief].
+. Select the *Type* and set the *Size* in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Type*: `Circle` or `Square`.
+* *Size*: the diameter of the circle, or the side of the square.
+
+== Properties
+
+include::partial$generated/properties/corner-relief.adoc[]
+
+== Notes and limitations
+
+* The relief applies to all corners of the part that the size reaches.
+* If no corner is in the reach of the relief, the feature gives an error. The error gives the size that reaches the nearest corner.
+
+== Related
+
+* xref:how-to/close-corners.adoc[Close the corners of a tray]
+* xref:reference/glossary.adoc#relief[Relief]: the relief of a Flange that is narrower than its edge.

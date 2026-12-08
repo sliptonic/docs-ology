@@ -1,0 +1,41 @@
+= Sketched Bend
+:page-form: reference
+:page-status: draft
+:page-command: SheetDesign_SketchedBend
+:description: Sketched Bend.
+
+include::partial$generated/commands/sketched-bend.adoc[]
+
+== Description
+
+A Sketched Bend adds a xref:reference/glossary.adoc#bend[Bend] on a line across a Panel of a part that exists.
+
+The line is the center line of the bend, thus the Flat Pattern does not change.
+
+== Usage
+
+. Draw a sketch with one straight line or more on a Panel of the part. Each line goes across its Panel.
+. Select the part and the sketch.
+. Select image:SheetDesign_SketchedBend.svg[Sketched Bend,16] menu:Sheet Design[Sketched Bend].
+. Set the *Angle* in the panel.
+. Press btn:[OK].
+
+== Options
+
+* *Angle*: the bend angle of all lines of the feature.
+* *Bend to the bottom side*: the bend goes to the other side.
+
+== Properties
+
+include::partial$generated/properties/sketched-bend.adoc[]
+
+== Notes and limitations
+
+* The part of the Panel that has the bend to its parent stays in its position. For the first Panel, the larger part stays.
+* All lines of one feature have the same angle. Use one feature for each angle.
+* To make a new part from a flat outline, use xref:reference/commands/fold-blank.adoc[Fold Blank].
+
+== Related
+
+* xref:reference/commands/fold-blank.adoc[Fold Blank]
+* xref:explanation/fold-and-bend.adoc[Fold, bend, and score]
