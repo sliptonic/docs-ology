@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Planar Surface :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="prev" href="waterline.html">
+    <link rel="next" href="rotary-surface.html">
+    <meta name="description" content="Planar Surface finishes the 3D shape of a Model with one of three strategies: a surface scan, waterline contours, or Z-level contours.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../../_/css/site.css">
+<link rel="stylesheet" href="../../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="planar-surface.html" selected>27.1 (development)</option>
+            <option value="../../../26.3/index.html">26.3 (page not in this version)</option>
+            <option value="../../../wiki/index.html">Wiki (Aug 2026) (page not in this version)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cam" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../../index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/first-job.html">Your first CAM job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/holes.html">Drill holes and chamfer the edges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/sign.html">Engrave a sign</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/3d-part.html">Machine a 3D shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../how-to/index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Set up a job</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/create-a-job.html">Make a Job for a model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/define-stock.html">Define the stock</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/set-the-origin.html">Set the origin and the fixtures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/use-work-planes.html">Machine on a tilted Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/several-models.html">Machine several models in one Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/job-templates.html">Save and use a Job Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tools</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/manage-tool-libraries.html">Organize tool bits in libraries</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/create-a-tool-bit.html">Make a tool bit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/add-a-tool-controller.html">Add a tool to a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/calculate-feeds-and-speeds.html">Calculate feeds and speeds</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/import-export-tools.html">Import and export tool libraries</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Make toolpaths</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/select-base-geometry.html">Select the geometry of an operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/set-depths-and-heights.html">Set the depths and the heights</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/cut-an-outline.html">Cut the outline of a part</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/clear-a-pocket.html">Clear a pocket</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/face-the-stock.html">Face the top of the stock</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/drill-holes.html">Drill holes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/mill-holes-and-threads.html">Mill holes and threads</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/cut-slots.html">Cut a slot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/engrave-and-chamfer.html">Engrave text and chamfer edges</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/machine-3d-surfaces.html">Machine a 3D surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/machine-with-a-rotary-axis.html">Machine with a rotary axis</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Change toolpaths</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/hold-the-part-with-tags.html">Hold a part with tags</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/enter-and-leave-the-material.html">Enter and leave the material smoothly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/square-inside-corners.html">Clear inside corners for a square fit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/repeat-a-toolpath.html">Repeat or mirror a toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/limit-a-toolpath.html">Limit a toolpath to a region</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/cut-with-a-drag-knife.html">Cut with a drag knife</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/probe-and-correct-height.html">Probe a surface and correct the height</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/order-operations.html">Change the order of the operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/add-g-code-by-hand.html">Add a comment, a stop, or your own G-code</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Check and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/simulate-a-job.html">Simulate a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/inspect-the-g-code.html">Inspect the commands of an operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/check-a-job.html">Check a Job before you cut</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/post-process-a-job.html">Write the G-code of a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/configure-a-machine.html">Configure a machine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/customize-a-post-processor.html">Customize a post-processor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/make-a-setup-sheet.html">Make a setup sheet for the operator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Automate</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../how-to/script-a-job.html">Make a Job with a Python script</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/cam-workflow.html">From a model to G-code</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/job.html">The Job, the model, and the stock</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/coordinates.html">Coordinate systems and Work Planes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/tools.html">Tool bits, libraries, and Tool Controllers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/operations.html">How an operation makes a toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/depths-and-heights.html">Depths and heights</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/clearing.html">Clearing strategies and cut direction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/dressups.html">Dressups</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/post-processing.html">Post-processing and G-code</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/machines.html">Machines</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/feeds-and-speeds.html">Feeds and speeds</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/simulation.html">Simulation and its limits</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/other-workbenches.html">CAM and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../explanation/experimental-features.html">Experimental features and OpenCamLib</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="export-template.html">Export Template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="fixture.html">Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="post-process-selected.html">Post Process Selected</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Inspect and simulate</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="inspect.html">Inspect</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="toggle-operation.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="start-point.html">Start Point</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tools</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tool-bit-library.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tool-bit-dock.html">Add Toolbit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tool-bit-create.html">New Toolbit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../tool-shapes.html">Tool bit shapes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">2.5D operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="pocket-shape.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="slot.html">Slot</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Drilling, engraving, and 3D operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="vcarve.html">V-carve</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="planar-surface.html">Planar Surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="probe.html">Probe</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="operation-copy.html">Copy the Operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Dressups</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-array.html">Array dressup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-boundary-2.html">Boundary2</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-plunge-milling.html">Plunge Milling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="dressup-z-correct.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Experimental commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="path-from-shape.html">Path from Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="flute.html">Flute</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../post-processors.html">Post-processors</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../g-code.html">Path commands and G-code</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../files.html">Files and folders</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../python-api.html">Python API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+    <ul class="nav-list tb-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../../../../sheetdesign/27.1/index.html">Sheet Design</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../../sheetdesign/27.1/tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/tutorials/first-bracket.html">Your first sheet metal part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/tutorials/first-box.html">Your first folded box</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/start-from-a-solid.html">Make a sheet part from a solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/fold-a-blank.html">Fold a flat blank</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Shape a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/close-corners.html">Close the corners of a tray</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/cut-across-a-bend.html">Cut an opening across a bend</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bend data and materials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/use-shop-bend-data.html">Use the bend data of your shop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/assign-a-material.html">Take bend data from a material</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Organize and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/organize-several-pieces.html">Organize a design with several pieces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/make-a-drawing.html">Make a drawing of a flat pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/export-a-flat-pattern.html">Export a flat pattern to DXF or SVG</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/how-to/check-the-fold.html">Check how a part folds</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/sheet-model.html">The sheet model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/entries.html">Three ways to start a part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/other-workbenches.html">Sheet Design and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/fold-and-bend.html">Fold, bend, and score</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/bend-data.html">K-factor, bend allowance, and bend deduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/rules-and-materials.html">Sheet rules and materials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/overlap.html">Overlap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/explanation/sheet-metal-and-packaging.html">Sheet metal and packaging</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/sheet-rule.html">Sheet Rule</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/base-panel.html">Base Panel</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/base-shape.html">Base Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/fold-blank.html">Fold Blank</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/unfold.html">Unfold</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/convert.html">Convert</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/flange.html">Flange</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/hem.html">Hem</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/extend.html">Extend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/sketched-bend.html">Sketched Bend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/cut.html">Cut</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/corner-relief.html">Corner Relief</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/perforation.html">Perforation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/flat-pattern.html">Flat Pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/flat-pattern-drawing.html">Flat Pattern Drawing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/commands/export-flat-pattern.html">Export Flat Pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/material-models.html">Material models</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/export-layers.html">Export layers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/box-styles.html">Box Style Catalog</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../../sheetdesign/27.1/reference/python-api.html">Python API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">FreeCAD CAM</a></li>
+    <li><a href="../index.html">Reference</a></li>
+    <li>Drilling, engraving, and 3D operations</li>
+    <li><a href="planar-surface.html">Planar Surface</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/main/cam/modules/ROOT/pages/reference/commands/planar-surface.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Planar Surface</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="openblock fcinfobox">
+<div class="content">
+<div class="paragraph fcTitle">
+<p><span class="image"><img src="../../_images/CAM_PlanarSurface.svg" alt="Planar Surface" width="32"></span> <strong>Planar Surface</strong></p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Menu location</dt>
+<dd>
+<p><span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Planar Surface</b></span></p>
+</dd>
+<dt class="hdlist1">Workbenches</dt>
+<dd>
+<p><a href="../../index.html" class="xref page">CAM</a></p>
+</dd>
+<dt class="hdlist1">Available in</dt>
+<dd>
+<p>menu and toolbar</p>
+</dd>
+<dt class="hdlist1">Command name</dt>
+<dd>
+<p><code>CAM_PlanarSurface</code></p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p><em>Creates a Planar Surface operation from a model.</em></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="description"><a class="anchor" href="#description"></a>Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Planar Surface makes a 3D finishing <a href="../glossary.html#operation" class="xref page">Operation</a> that unites the work of <a href="surface.html" class="xref page">3D Surface</a> and <a href="waterline.html" class="xref page">Waterline</a>.
+The <strong>Strategy</strong> selects the method:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Surface Scan</code>: the tool follows a pattern that the Operation projects onto the <a href="../glossary.html#model" class="xref page">Model</a>.</p>
+</li>
+<li>
+<p><code>Waterline</code>: the tool follows contours of constant height. OpenCamLib calculates the contours.</p>
+</li>
+<li>
+<p><code>Z-Level Hybrid</code>: the tool follows contours of constant height that the Operation gets from slices of the shape, without OpenCamLib.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The command needs OpenCamLib and the OpenCamLib preference, see <a href="../../explanation/experimental-features.html" class="xref page">Experimental features and OpenCamLib</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="usage"><a class="anchor" href="#usage"></a>Usage</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Optional: select faces of the Model in the 3D view.</p>
+</li>
+<li>
+<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Planar Surface</b></span>.</p>
+</li>
+<li>
+<p>Select the <strong>Strategy</strong> on the <em>Operation</em> page of the task panel.</p>
+</li>
+<li>
+<p>Set the other options.</p>
+</li>
+<li>
+<p>Click <b class="button">OK</b>.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="options"><a class="anchor" href="#options"></a>Options</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <em>Operation</em> page shows the controls that the selected <strong>Strategy</strong> uses.</p>
+</div>
+<div class="paragraph">
+<p><em>Strategy</em> group:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Strategy</strong>: <code>Surface Scan</code>, <code>Waterline</code>, or <code>Z-Level Hybrid</code>.</p>
+</li>
+<li>
+<p><strong>Cut pattern</strong>: <code>Line</code>, <code>ZigZag</code>, <code>Circular</code>, <code>CircularZigZag</code>, <code>Spiral</code>, or <code>Offset</code>. <code>Surface Scan</code> only.</p>
+</li>
+<li>
+<p><strong>Cut pattern Z-Level</strong>: the clearing pattern of each level: <code>None</code>, <code>Line</code>, <code>ZigZag</code>, <code>Offset</code>, <code>Adaptive</code>, or <code>Grid</code>. <code>Z-Level Hybrid</code> only.</p>
+</li>
+<li>
+<p><strong>Layer mode</strong>: <code>Single-pass</code> or <code>Multi-pass</code>. <code>Surface Scan</code> only.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Performance and Accuracy</em> group (not for <code>Z-Level Hybrid</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Accuracy</strong>: a slider from 1 (Fastest) to 7 (Ultra). It sets the sample intervals and the mesh settings together.</p>
+</li>
+<li>
+<p><strong>Sample interval</strong>: the distance between two sample points.</p>
+</li>
+<li>
+<p><strong>Adaptive sampling</strong>: add samples where the surface curves much. Available when <strong>Sample interval</strong> is 0.30 mm or more.</p>
+</li>
+<li>
+<p><strong>Min sample interval</strong>: the smallest sample distance for <strong>Adaptive sampling</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Boundary Control</em> group (not for <code>Waterline</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Boundary box</strong>: <code>BaseBoundBox</code> (the Model) or <code>Stock</code>.</p>
+</li>
+<li>
+<p><strong>Boundary adjustment</strong>: a positive value moves the tool toward or across the boundary, a negative value moves it away.</p>
+</li>
+<li>
+<p><strong>Stock to leave (XY)</strong>: the material to leave on the part in the XY plane. <code>Z-Level Hybrid</code> only.</p>
+</li>
+<li>
+<p><strong>Depth offset (Z)</strong>: the distance in Z between the Toolpath and the surface.</p>
+</li>
+<li>
+<p><strong>Avoid last X faces</strong>: the number of faces at the end of the Base Geometry list that the tool does not cut.</p>
+</li>
+<li>
+<p><strong>Avoid faces overlap</strong>: the distance that the tool can go into the avoided faces. <code>Surface Scan</code> only.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Clearing Options</em> group (not for <code>Waterline</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Step over</strong>: the distance between two passes, in percent of the tool diameter.</p>
+</li>
+<li>
+<p><strong>Profile edges</strong>: add a profile around the selection: <code>None</code>, <code>First</code>, <code>Last</code>, or <code>Only</code>. Not for <code>Z-Level Hybrid</code>.</p>
+</li>
+<li>
+<p><strong>Pattern angle</strong>: the angle of the <code>Line</code>, <code>ZigZag</code>, and <code>Grid</code> patterns.</p>
+</li>
+<li>
+<p><strong>Reverse cut pattern</strong>: reverse the sequence of the passes.</p>
+</li>
+<li>
+<p><strong>Clear planar only</strong>: clear only the horizontal floors. <code>Z-Level Hybrid</code> only.</p>
+</li>
+<li>
+<p><strong>Ignore Outer</strong>: do not cut the outer contours. <code>Z-Level Hybrid</code> only.</p>
+</li>
+<li>
+<p><strong>Fill selected holes</strong>: close the selected vertical faces of the Base Geometry. <code>Z-Level Hybrid</code> only.</p>
+</li>
+<li>
+<p><strong>Use start point</strong>: start at the <strong>Start Point</strong>. <code>Z-Level Hybrid</code> only.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Optimization</em> group (not for <code>Z-Level Hybrid</code>):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Keep tool down</strong>: keep the tool down for short moves between passes. <code>Surface Scan</code> only.</p>
+</li>
+<li>
+<p><strong>Optimize linear paths</strong>: remove the points that are on a straight line from the G-code.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><em>Adaptive Pattern Settings</em> group (<code>Z-Level Hybrid</code> with the <code>Adaptive</code> pattern only):</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Accuracy</strong>: the balance of calculation speed against stability and accuracy.</p>
+</li>
+<li>
+<p><strong>Lift distance</strong>: the lift of the tool for linking moves.</p>
+</li>
+<li>
+<p><strong>Keep tool down threshold</strong>: the maximum length of a linking move with the tool down.</p>
+</li>
+<li>
+<p><strong>Helix max ramp angle</strong> and <strong>Helix max diameter</strong>: the limits of the helix entry.</p>
+</li>
+<li>
+<p><strong>Force inside-out</strong>: start inside the material and clear toward the edges.</p>
+</li>
+<li>
+<p><strong>Finishing profile</strong>: add a finishing profile at the end.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="properties"><a class="anchor" href="#properties"></a>Properties</h2>
+<div class="sectionbody">
+<div class="ulist">
+<div class="title">Path</div>
+<ul>
+<li>
+<p><strong>Active</strong> (Bool): Make False, to prevent operation from generating code. Default: <code>True</code>.</p>
+</li>
+<li>
+<p><strong>Base</strong> (LinkSubListGlobal): The base geometry for this operation.</p>
+</li>
+<li>
+<p><strong>Block Delete</strong> (Bool): Enable post processor to add block delete commands. Default: <code>False</code>.</p>
+</li>
+<li>
+<p><strong>Comment</strong> (String): An optional comment for this Operation.</p>
+</li>
+<li>
+<p><strong>Coolant Mode</strong> (Enumeration): Coolant mode for this operation. Values: <code>None</code>, <code>Flood</code>, <code>Mist</code>. Default: <code>None</code>.</p>
+</li>
+<li>
+<p><strong>Tool Controller</strong> (Link): The tool controller that will be used to calculate the path.</p>
+</li>
+<li>
+<p><strong>User Label</strong> (String): User Assigned Label.</p>
+</li>
+<li>
+<p><strong>Workplane</strong> (Link): The named work plane this operation works in, shared with other operations of the Job. Its local +Z is the tool axis. Empty means the Job&#8217;s own XY, which is ordinary Z-up milling.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">AdaptivePatternSettings</div>
+<ul>
+<li>
+<p><strong>Adaptive Accuracy</strong> (Enumeration): Influences calculation performance vs stability and accuracy. Larger values will calculate faster; Smaller values will result in more accurate toolpaths. Values: <code>0.15</code>, <code>0.1</code>, <code>0.08</code>, <code>0.05</code>, <code>0.02</code>. Default: <code>0.1</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Enforce Geofence</strong> (Bool): WARNING: Disabling this allows the Adaptive2d algorithm to roam outside the stock boundary on open pockets. This can cause erratic plunges, unpredictable toolpaths, and machine crashes! Proceed with extreme caution. Default: <code>True</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Finishing Profile</strong> (Bool): To take a finishing profile path at the end. Default: <code>True</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Force Inside Out</strong> (Bool): Force plunging into material inside and clearing towards the edges. Default: <code>False</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Helix Max Diameter Percent</strong> (Percent): Maximum (and nominal) helix entry diameter, as a percentage of the tool diameter. Default: <code>75</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Helix Max Ramp Angle</strong> (Angle): The maximum allowable helix ramp entry angle (degrees) Set to zero to disable limitation by ramp angle. Default: <code>3.00°</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Keep Tool Down Threshold</strong> (Distance): Max length of a keep-tool-down linking path as a multiple of the direct distance between its end points (e.g. 3.0). Not related to tool diameter. Longer links retract to clearance height. Default: <code>3.00 mm</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Lift Distance</strong> (Distance): Lift distance for rapid moves. Default: <code>50.00 µm</code>. Shown only for some settings of the other properties.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Performance Optimization</div>
+<ul>
+<li>
+<p><strong>Adaptive Sampling</strong> (Bool): Dynamically adjusts sampling density in high-curvature areas. Default: <code>False</code>.</p>
+</li>
+<li>
+<p><strong>Angular Deflection</strong> (Distance): Smaller values yield a finer, more accurate mesh. Smaller values increase processing time a lot. Default: <code>0.20 mm</code>.</p>
+</li>
+<li>
+<p><strong>Linear Deflection</strong> (Distance): Smaller values yield a finer, more accurate mesh. Smaller values do not increase processing time much. Default: <code>25.00 µm</code>.</p>
+</li>
+<li>
+<p><strong>Mesh Simplification</strong> (Integer): Mesh simplification level (1-7): 1=No reduction, 7=Fastest processing. Aggressively reduces triangle count on flat surfaces to speed up calculation, while safely preserving walls, fillets, and sharp edges. (Note: Requires the 'pyvista' Python library to be installed). Default: <code>4</code>.</p>
+</li>
+<li>
+<p><strong>Min Sample Interval</strong> (Distance): Set the minimum sampling resolution for Adaptive Sampling. Default: <code>50.00 µm</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Sample Interval</strong> (Distance): Set the sampling resolution. Smaller values quickly increase processing time. Default: <code>0.25 mm</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Selected Geometry Settings</div>
+<ul>
+<li>
+<p><strong>Avoid Faces Overlap</strong> (Distance): Allows the tool to overlap into the avoided area (For positive values only). Default: <code>0.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Avoid Last X_Faces</strong> (Integer): Avoid cutting the last 'N' faces in the Base Geometry list of selected faces. Default: <code>0</code>.</p>
+</li>
+<li>
+<p><strong>Boundary Adjustment</strong> (Distance): Positive values push the cutter toward, or beyond, the boundary. Negative values retract the cutter away from the boundary. Default: <code>0.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Handle Multiple Features</strong> (Enumeration): Choose how to process multiple Base Geometry features. Values: <code>Collectively</code>, <code>Individually</code>. Default: <code>Collectively</code>.</p>
+</li>
+<li>
+<p><strong>Profile Edges</strong> (Enumeration): Profile the edges of the selection. Values: <code>None</code>, <code>First</code>, <code>Last</code>, <code>Only</code>. Default: <code>None</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Clearing Options</div>
+<ul>
+<li>
+<p><strong>Bound Box</strong> (Enumeration): Select the overall boundary for the operation. Values: <code>BaseBoundBox</code>, <code>Stock</code>. Default: <code>BaseBoundBox</code>.</p>
+</li>
+<li>
+<p><strong>Clear Planar Only</strong> (Bool): Clears only detected horizontal floors. Default: <code>False</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Cut Mode</strong> (Enumeration): Set the direction for the cutting tool to engage the material: Climb (ClockWise) or Conventional (CounterClockWise). Values: <code>Conventional</code>, <code>Climb</code>. Default: <code>Conventional</code>.</p>
+</li>
+<li>
+<p><strong>Cut Pattern</strong> (Enumeration): Set the geometric clearing pattern to use for the operation. Values: <code>Line</code>, <code>ZigZag</code>, <code>Circular</code>, <code>CircularZigZag</code>, <code>Spiral</code>, <code>Offset</code>. Default: <code>Line</code>.</p>
+</li>
+<li>
+<p><strong>Cut Pattern Angle</strong> (Float): The yaw angle used for certain clearing patterns. Default: <code>0</code>.</p>
+</li>
+<li>
+<p><strong>Cut Pattern Reversed</strong> (Bool): Reverse the cut order of the stepover paths. For circular cut patterns, begin at the outside and work toward the center. Default: <code>False</code>.</p>
+</li>
+<li>
+<p><strong>Cut Pattern ZLevel</strong> (Enumeration): Set the geometric clearing pattern to use for the operation. Values: <code>None</code>, <code>Line</code>, <code>ZigZag</code>, <code>Offset</code>, <code>Adaptive</code>, <code>Grid</code>. Default: <code>None</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Depth Offset</strong> (Distance): Set the Z-axis depth offset from the target surface. Default: <code>0.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Fill Selected Holes</strong> (Bool): Selected vertical face(s) in the 'Base Geometry' will be filled/capped. Default: <code>False</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Ignore Outer</strong> (Bool): Ignore outer waterlines. Default: <code>False</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Layer Mode</strong> (Enumeration): Complete the operation in a single pass at depth, or multiple passes to final depth. Values: <code>Single-pass</code>, <code>Multi-pass</code>. Default: <code>Single-pass</code>.</p>
+</li>
+<li>
+<p><strong>Pattern Center At</strong> (Enumeration): Choose the center point for radial patterns. Values: <code>CenterOfBoundary</code>, <code>Custom</code>. Default: <code>CenterOfBoundary</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Pattern Center Custom</strong> (VectorDistance): A custom center point for radial patterns. Default: <code>Vector (0.0, 0.0, 0.0)</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Sampling Accuracy</strong> (Enumeration): Number of sub-slices for 3D tool compensation. Values: <code>4</code>, <code>8</code>, <code>16</code>, <code>32</code>. Default: <code>4</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Step Over</strong> (Float): Set the stepover percentage, based on the tool&#8217;s diameter. Default: <code>50</code>.</p>
+</li>
+<li>
+<p><strong>Stock To Leave</strong> (Distance): Material to leave on the part in the XY plane. Default: <code>0.00 mm</code>. Shown only for some settings of the other properties.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Depth</div>
+<ul>
+<li>
+<p><strong>Clearance Height</strong> (Distance): The height needed to clear clamps and obstructions. Default: <code>5.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Final Depth</strong> (Distance): Final Depth of Tool- lowest value in Z. Default: <code>-1.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Safe Height</strong> (Distance): Rapid Safety Height between locations. Default: <code>3.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Start Depth</strong> (Distance): Starting Depth of Tool- first cut depth in Z. Default: <code>11.00 mm</code>.</p>
+</li>
+<li>
+<p><strong>Step Down</strong> (Distance): Incremental Step Down of Tool. Default: <code>5.00 mm</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Optimization</div>
+<ul>
+<li>
+<p><strong>Keep Tool Down</strong> (Bool): Keep tool down during short transitions instead of retracting to safe height. Default: <code>True</code>.</p>
+</li>
+<li>
+<p><strong>Keep Tool Down Ratio</strong> (Float): Max transition length for keeping the tool down, as a multiple of the tool diameter (e.g. 2.0 = twice the tool diameter). Default: <code>2</code>.</p>
+</li>
+<li>
+<p><strong>Optimize Linear Paths</strong> (Bool): Enable optimization of linear paths (co-linear points). Removes unnecessary co-linear points from G-code output. Default: <code>True</code>.</p>
+</li>
+<li>
+<p><strong>Optimize Mesh Conversion</strong> (Bool): Can drastically decrease processing time from 5% to 150% based on certain criteria.Still in Beta phase - disable if you experience issues. Default: <code>True</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">LeadIn/LeadOut</div>
+<ul>
+<li>
+<p><strong>Lead Feed</strong> (Percent): Lead-in and lead-out feed rate as a percentage of the horizontal feed rate. 100% means full feed rate. Default: <code>75</code>.</p>
+</li>
+<li>
+<p><strong>Lead In Out</strong> (Bool): Enable smart lead-in and lead-out moves for the Surface Scan strategy. Disables Keep Tool Down automatically when is active. Default: <code>False</code>.</p>
+</li>
+<li>
+<p><strong>Lead Lift Distance</strong> (Distance): Vertical lift distance applied to the lead-in / lead-out. Default: <code>1.00 mm</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Start Point</div>
+<ul>
+<li>
+<p><strong>Start Point</strong> (VectorDistance): The custom start point for the path of this operation. Default: <code>Vector (0.0, 0.0, 0.0)</code>. Shown only for some settings of the other properties.</p>
+</li>
+<li>
+<p><strong>Use Start Point</strong> (Bool): Make True, if specifying a Start Point. Default: <code>False</code>. Shown only for some settings of the other properties.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Strategy</div>
+<ul>
+<li>
+<p><strong>Strategy</strong> (Enumeration): Select the 3D surfacing strategy: Surface Scan for projection-based finishing, Waterline for constant-Z contours, or Z-Level Hybrid for non-OCL fallback. Values: <code>SurfaceScan</code>, <code>Waterline</code>, <code>ZLevelHybrid</code>. Default: <code>SurfaceScan</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Volumetric Feed Rate</div>
+<ul>
+<li>
+<p><strong>Volumetric Feed Percent</strong> (Percent): Increases the horizontal feed rate at the top of the cut as a percentage (0% disables the boost). Default: <code>25</code>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Output (read-only)</div>
+<ul>
+<li>
+<p><strong>Cycle Time</strong> (String): Operations Cycle Time Estimation.</p>
+</li>
+<li>
+<p><strong>Op Final Depth</strong> (Distance): Holds the calculated value for the FinalDepth.</p>
+</li>
+<li>
+<p><strong>Op Start Depth</strong> (Distance): Holds the calculated value for the StartDepth.</p>
+</li>
+<li>
+<p><strong>Op Stock ZMax</strong> (Distance): Holds the max Z value of Stock.</p>
+</li>
+<li>
+<p><strong>Op Stock ZMin</strong> (Distance): Holds the min Z value of Stock.</p>
+</li>
+<li>
+<p><strong>Op Tool Diameter</strong> (Distance): Holds the diameter of the tool.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="notes-and-limitations"><a class="anchor" href="#notes-and-limitations"></a>Notes and limitations</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Planar Surface accepts a rotated <a href="../glossary.html#work-plane" class="xref page">Work Plane</a> (3+2). A mesh Model is not accepted with a rotated Work Plane.</p>
+</li>
+<li>
+<p>The Operation unites two or more Models into one shape.</p>
+</li>
+<li>
+<p><strong>Mesh Simplification</strong> needs the Python library <code>pyvista</code>.</p>
+</li>
+<li>
+<p><strong>Lead In Out</strong> works with the <code>Surface Scan</code> strategy only, and it switches off <strong>Keep Tool Down</strong>.</p>
+</li>
+<li>
+<p>OpenCamLib accepts these <a href="../glossary.html#tool-bit" class="xref page">Tool Bit</a> shapes only: end mill, ball end, bull nose, drill, engraver, and V-bit. With another shape, the Operation stops with an error.</p>
+</li>
+<li>
+<p>A high <strong>Accuracy</strong> makes a long calculation.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../../how-to/machine-3d-surfaces.html" class="xref page">Machine a 3D surface</a></p>
+</li>
+<li>
+<p><a href="../../how-to/use-work-planes.html" class="xref page">Use work planes</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="waterline.html">Waterline</a></span>
+  <span class="next"><a href="rotary-surface.html">Rotary Surface</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>

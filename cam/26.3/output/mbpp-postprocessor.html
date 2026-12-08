@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Writing a Machine-Based Post-Processor :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="canonical" href="https://sliptonic.github.io/docs-ology/cam/26.3/output/mbpp-postprocessor.html">
+    <link rel="prev" href="postprocessor-customization.html">
+    <link rel="next" href="posts/fanuc.html">
+    <meta name="description" content="The class contract, property schema, export sequence, hooks and tests of a machine-based Post-Processor.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="../../27.1/index.html">27.1 (development) (page not in this version)</option>
+            <option value="mbpp-postprocessor.html" selected>26.3</option>
+            <option value="../../wiki/index.html">Wiki (Aug 2026) (page not in this version)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cam" data-version="26.3">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CAM Workbench</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="post-process-selected.html">Post Process Selected</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="machine.html">Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="machine-configuration.html">Machine Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/export-template.html">Export Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tool Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/inspect.html">Inspect Toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/camotics.html">CAMotics</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/op-active-toggle.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/set-start-point.html">Start Point Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/library-manager.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/add-toolbit.html">Add Toolbit…</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Basic Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/slot.html">Slot</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/vcarve.html">Vcarve</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">3D Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Dressup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/path-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/zcorrect.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/probe.html">Probe</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/path-from-shape-tc.html">Path from Shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/copy.html">Copy Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Miscellaneous</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ToolBit architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/index.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-shape.html">Tool Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit.html">Tool Bit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit-library.html">Tool Library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/feeds-speeds.html">Feeds and Speeds</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Additional</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/scripting.html">Scripting</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Other pages</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/artwork.html">Artwork CAM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/development-roadmap.html">CAM Development Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/faq.html">CAM FAQ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/fixture.html">CAM Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="postprocessor-customization.html">CAM Postprocessor Customization</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="posts/fanuc.html">Fanuc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="posts/heidenhain.html">Heidenhain Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="posts/genealogy.html">Post-Processor Genealogy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="posts/linuxcnc.html">linuxcnc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/setup-sheet.html">CAM SetupSheet</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/walkthrough-for-the-impatient.html">CAM Walkthrough for the Impatient</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/experimental.html">CAM experimental</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/fourth-axis.html">CAM fourth axis</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-face.html">Face (obsolete)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/opencamlib.html">OpenCamLib</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/tapping.html">Tapping (obsolete)</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">About</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../about/import-report.html">Import report</a>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">FreeCAD CAM</a></li>
+    <li>Other pages</li>
+    <li><a href="mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/26.3/cam/modules/ROOT/pages/output/mbpp-postprocessor.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Writing a Machine-Based Post-Processor</h1>
+<div class="sect1">
+<h2 id="overview"><a class="anchor" href="#overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: A machine-based <a href="../reference/glossary.html#post-processor" class="xref page">Post-Processor</a> (Post) is a Python class that inherits from <code>Path.Post.Processor.PostProcessor</code>. The <code>PostProcessor</code> class runs a fixed export sequence. The <a href="../reference/glossary.html#machine" class="xref page">Machine</a> of the <a href="../job/job.html" class="xref page">Job</a> configures that sequence. A subclass supplies only the behaviour that the Machine cannot express. Many controls need no subclass.</p>
+</div>
+<div class="paragraph">
+<p>This page is the developer reference. It gives the class contract, the property schema, the export sequence and its hooks, and the tests. <a href="machine-configuration.html" class="xref page">Machine Configuration</a> explains how a Machine is edited and stored. <a href="postprocessor-customization.html" class="xref page">Postprocessor Customization</a> covers the script Posts that take arguments.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="architecture"><a class="anchor" href="#architecture"></a>Architecture</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Three layers share the work:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The Machine file (<code>.fcm</code>) holds the physical description, the output format options and the <code>processing</code> options. The file is data only.</p>
+</li>
+<li>
+<p>The Post class holds the behaviour of one G-code dialect: command changes, parameter names, special cycles, and the lines around the file.</p>
+</li>
+<li>
+<p>The <code>PostProcessor</code> class (<code>Processor.py</code>) does the order, the expansion, the modal suppression and the conversion. The first layer configures it. The second layer hooks into it.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Comment style, modal output, line numbers, precision, the preamble and the blocks before and after each item are configuration. A Post declares defaults and replaces a small number of hooks.</p>
+</div>
+<div class="paragraph">
+<p>A file is a machine-based Post only when it sets the module constant <code>POST_TYPE = "machine"</code>. These Posts appear in the Post list of the Machine Editor. Each other Post appears in the <strong>Processor</strong> field of the Job and takes its settings from arguments. A machine-based Post can have a script version with the <code>_legacy_post.py</code> suffix in the same folder.</p>
+</div>
+<div class="paragraph">
+<p>FreeCAD includes these machine-based Posts: <code>centroid</code>, <code>fanuc</code>, <code>generic</code>, <code>generic_sheet_cutting</code>, <code>heidenhain</code>, <code>linuxcnc</code>, <code>mach3_mach4</code>, <code>marlin</code>, <code>opensbp</code>, <code>smoothie</code>. <a href="posts/genealogy.html" class="xref page">Post-Processor Genealogy</a> shows the class of each Post.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="when-a-subclass-is-necessary"><a class="anchor" href="#when-a-subclass-is-necessary"></a>When a subclass is necessary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Compare your control with plain G-code. When each difference is in this list, no code is necessary. Make a <code>.fcm</code> file that uses the <code>generic</code> Post.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Comment output, comment symbol and comment format</p>
+</li>
+<li>
+<p>Modal output and suppression of repeated words</p>
+</li>
+<li>
+<p>Line number format, start and increment</p>
+</li>
+<li>
+<p>Precision for each class of value</p>
+</li>
+<li>
+<p>Preamble, postamble and safety block</p>
+</li>
+<li>
+<p>Blocks before and after each Job, Operation, tool change, Fixture change and rotary move</p>
+</li>
+<li>
+<p>Tool length offset (G43) on or off</p>
+</li>
+<li>
+<p>Arc split, rapid translation and drill cycle expansion</p>
+</li>
+<li>
+<p>Early tool prep, and XY before Z after a tool change</p>
+</li>
+<li>
+<p>File extension, the supported command list and the ignored command list</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A subclass is necessary when the dialect is different:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A command has a different word (<code>G54</code> becomes <code>E01</code>).</p>
+</li>
+<li>
+<p>A parameter has a different letter (<code>Q</code> becomes <code>K</code> in a canned cycle).</p>
+</li>
+<li>
+<p>Arc centres are absolute and not incremental I and J.</p>
+</li>
+<li>
+<p>The output has computed values, for example a dwell that the Spindle Speed scales.</p>
+</li>
+<li>
+<p>The file needs marks at its start or its end.</p>
+</li>
+<li>
+<p>The Post asks for input before the export, or sends the output to a remote endpoint.</p>
+</li>
+<li>
+<p>The control needs its own Sanity Check rules.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="files-and-names"><a class="anchor" href="#files-and-names"></a>Files and names</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The factory finds the code by name. These rules apply:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>File: <code>&lt;name&gt;_post.py</code>, in one of the post search paths. The paths are the <code>Path/Post/scripts/</code> folder of the CAM module, the macro folder, the paths from <span class="menuseq"><b class="menu">Edit</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">Preferences</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Job preferences</b></span>, and the post folder that an add-on declares.</p>
+</li>
+<li>
+<p>Class: the file stem in title case. <code>mymachine_post.py</code> must contain the name <code>Mymachine</code>. Each part between underscores gets a capital: <code>mach3_mach4_post.py</code> gives <code>Mach3_Mach4</code>, and <code>masso_g3_post.py</code> gives <code>Masso_G3</code>.</p>
+</li>
+<li>
+<p>A module-level alias satisfies the class rule. <code>heidenhain_post.py</code> defines <code>HeidenhainPost</code> and the alias <code>Heidenhain = HeidenhainPost</code>.</p>
+</li>
+<li>
+<p>Module constant: <code>POST_TYPE = "machine"</code>.</p>
+</li>
+<li>
+<p>A Machine file refers to the stem: <code>"postprocessor": {"file_name": "mymachine"}</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A <code>_post.py</code> file with no such class loads as a script Post through the <code>WrapperPost</code> class. This is the compatibility route and not an error.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="a-minimal-post"><a class="anchor" href="#a-minimal-post"></a>A minimal post</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">from typing import Any, Dict
+from Path.Post.Processor import PostProcessor
+import FreeCAD
+
+translate = FreeCAD.Qt.translate
+Values = Dict[str, Any]
+
+POST_TYPE = "machine"
+
+
+class Mymachine(PostProcessor):
+
+    @classmethod
+    def get_common_property_schema(cls):
+        props = super().get_common_property_schema()
+        for p in props:
+            if p["name"] == "file_extension":
+                p["default"] = "ngc"
+            elif p["name"] == "preamble":
+                p["default"] = "G17 G54 G40 G49 G80 G90"
+            elif p["name"] == "postamble":
+                p["default"] = "M05\nG17 G90 M2"
+        return props
+
+    @classmethod
+    def get_property_schema(cls):
+        return []          # no post-specific properties yet
+
+    def __init__(self, job):
+        super().__init__(
+            job=job,
+            tooltip=translate("CAM", "My machine post processor"),
+            tooltipargs=[],
+            units="Metric",
+        )
+
+    def init_values(self, values: Values) -&gt; None:
+        super().init_values(values)
+        values["POSTPROCESSOR_FILE_NAME"] = __name__</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This class is a complete Post. <code>generic_post.py</code> is the reference for this shape. <code>linuxcnc_post.py</code> shows a Post with its own properties and hooks.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-property-schema"><a class="anchor" href="#the-property-schema"></a>The property schema</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each setting of a Post is a <a href="../reference/glossary.html#post-processor-property" class="xref page">Post-Processor Property</a>. A property is one schema entry, which is a plain dict. The interface builds its controls from the entries. The defaults come from the entries. The configuration bundle checks override keys against the entries. A new property is one dict in one list, with no interface code.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The internal key. The Machine stores it in <code>postprocessor.properties</code>. The code reads it as <code>values["NAME"]</code>, in upper case.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code>, <code>int</code>, <code>float</code>, <code>string</code>, <code>text</code> (more than one line) or <code>choice</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>label</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The label in the interface. Put it in <code>translate("CAM", &#8230;&#8203;)</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>default</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The value when the Machine file and the overrides set none.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>help</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tooltip text.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scope</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <a href="../reference/glossary.html#property-scope" class="xref page">Property Scope</a>: <code>SCOPE_MACHINE</code> (<code>"machine"</code>), <code>SCOPE_JOB</code> (<code>"job"</code>), <code>SCOPE_RUN</code> (<code>"run"</code>) or <code>SCOPE_INTERNAL</code> (<code>"internal"</code>). An entry without the key has Job scope. See <a href="#property-visibility">Where properties appear</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>min</code>, <code>max</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The range for <code>int</code> and <code>float</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>decimals</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The precision of the control for <code>float</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>choices</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For <code>choice</code>: a list of values, or a list of <code>(label, value)</code> tuples.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The scope constants are in <code>Path.Post.Processor</code>. The key <code>"runtime": True</code> is accepted as an alias for <code>SCOPE_RUN</code>. An entry with an unknown scope value gets Job scope, and the log shows a warning.</p>
+</div>
+<div class="paragraph">
+<p>The types map to controls as follows: <code>bool</code> gives a checkbox, <code>int</code> and <code>float</code> give a spin box, <code>choice</code> gives a list, and <code>text</code> gives an editor with more than one line. Each other type gives a line edit.</p>
+</div>
+<div class="paragraph">
+<p>Three class methods carry the schema:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>get_common_property_schema()</code>: <code>PostProcessor</code> defines the properties that all Posts share. Override the method to change defaults. Edit the entries of the inherited list, as in the minimal example. Do not remove entries, because the export sequence reads them.</p>
+</li>
+<li>
+<p><code>get_property_schema()</code>: the properties of your Post. <code>PostProcessor</code> returns an empty list.</p>
+</li>
+<li>
+<p><code>get_full_property_schema()</code>: the common properties and the properties of your Post. Do not override this method.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Two module functions read the scope:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>property_scope(prop)</code> returns the scope of one entry.</p>
+</li>
+<li>
+<p><code>properties_in_scope(schema, *scopes)</code> returns the entries of a schema that have one of the given scopes, in schema order.</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="common-properties"><a class="anchor" href="#common-properties"></a>Common properties</h3>
+<div class="paragraph">
+<p>Each machine-based Post has these properties.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 27.2727%;">
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 18.1818%;">
+<col style="width: 36.3637%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Scope</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>file_extension</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>nc</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The extension of the output file, without the dot.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>supports_tool_radius_compensation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Post can output G41 and G42.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>supported_commands</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the built-in list</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The commands that this Post accepts, one on each line. See <a href="#command-filtering">Command filter and annotations</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ignored_commands</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The commands that this Post accepts and removes from the output, one on each line.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>drill_cycles_to_translate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>G73</code> <code>G81</code> <code>G82</code> <code>G83</code> <code>G85</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The drill cycles that the drill translation pass expands into G0 and G1 moves, one on each line. Empty when the control runs drill cycles.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>preamble</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands at the start of the program, after the header.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>postamble</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands at the end of the program.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>safetyblock</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands that reset the machine to a known safe condition, for example G40, G49, G80.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_job</code>, <code>post_job</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands before and after each Job.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_fixture_change</code>, <code>post_fixture_change</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands before and after a <a href="../reference/glossary.html#fixture" class="xref page">Fixture</a> change. A Fixture is a G54 to G59.9 selection, not the workholding.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_operation</code>, <code>post_operation</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands before and after each Operation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_tool_change</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands before a tool change.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>post_tool_change</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands immediately after the tool change (M6), before G43 and before the spindle start.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tool_return</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands immediately after the spindle start that follows a tool change.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_rotary_move</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands before the rotary axes move, and before the Post declares a tilted Work Plane when the control positions the axes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>post_rotary_move</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Commands after the rotary axes moved, and after the Post declared and aligned a tilted Work Plane.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>twp_control_positions_rotaries</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The plane command positions the rotary axes. When false, the program commands them with a rotary move before the plane declaration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>twp_declare</code>, <code>twp_align</code>, <code>twp_cancel</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">empty</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The lines that declare, align to and cancel a tilted Work Plane. Empty uses the form of the plane command.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>show_dialog</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">run</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permits interactive dialogs in the export. Set it to false for automation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>parameter_order</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">text</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>XYZABCUVWFSIJKTQRPDHL</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The order of the parameters on one line.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>output_tool_length_offset</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output G43 after M6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tool_change</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">job</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">False suppresses M6.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>axis_precision</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">int</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decimals for axis words.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>feed_precision</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">int</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decimals for the F word.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>spindle_decimals</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">int</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Decimals for the S word.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>f_for_rapid_moves</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Output the F word on G0 lines.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>translate_no_engagement_feed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">G0 moves with the <code>NoEngagementFeed</code> annotation become G1 moves at that feed.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><a href="machine.html" class="xref page">Machine</a> describes each common property as the Machine Editor shows it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="properties-of-your-post"><a class="anchor" href="#properties-of-your-post"></a>Properties of your Post</h3>
+<div class="paragraph">
+<p>Declare the properties in <code>get_property_schema()</code>. This example follows the <code>generic_sheet_cutting</code> Post.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">import FreeCAD
+from Path.Post.Processor import SCOPE_JOB, SCOPE_RUN
+
+translate = FreeCAD.Qt.translate
+
+
+@classmethod
+def get_property_schema(cls):
+    return [
+        {
+            "name": "pierce_delay",
+            "scope": SCOPE_JOB,
+            "type": "int",
+            "label": translate("CAM", "Pierce Delay"),
+            "default": 1000,
+            "min": 0,
+            "max": 10000,
+            "help": translate("CAM", "Milliseconds to wait after the torch "
+                                     "ignites (M3) before moving"),
+        },
+        {
+            "name": "force_rapid_feeds",
+            "scope": SCOPE_RUN,
+            "type": "bool",
+            "label": translate("CAM", "Force Rapid Feeds"),
+            "default": False,
+            "help": translate("CAM", "Dry-run: run every move at rapid feed"),
+        },
+    ]</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The configuration bundle writes each property into <code>self.values</code> with an upper-case key. The code reads <code>self.values["PIERCE_DELAY"]</code> in a hook. <a href="postprocessor-customization.html" class="xref page">Postprocessor Customization</a> lists the properties of each included Post.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="property-visibility"><a class="anchor" href="#property-visibility"></a>Where properties appear</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The scope of a property sets the interface that edits it.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 50%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Scope</th>
+<th class="tableblock halign-left valign-top">Where the property is edited</th>
+<th class="tableblock halign-left valign-top">Where the value is stored</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>machine</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <em>Postprocessor</em> tab of the Machine Editor only. The Post-Processing Dialog does not show the property.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>.fcm</code> file</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>job</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <em>Postprocessor</em> tab of the Machine Editor sets the default. The <em>Postprocessor Properties</em> group on the <em>Options</em> tab of the Post-Processing Dialog overrides the default for one run.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <code>.fcm</code> file; overrides in the Job&#8217;s <code>PostProcessorPropertyOverrides</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>run</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The <em>Overview</em> tab of the Post-Processing Dialog only.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not stored</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>internal</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No interface shows the property.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not stored; the Post derives the value</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Use Machine scope for a fact about the machine or its control: an extension, a command block, a precision. Use Job scope for a default that one export can change: a delay, a blend mode. Use Run scope for a selection that applies to one export: a dry run, an output of marks only. Use Internal scope for an entry that the Post reads from the bundle and that is not a setting.</p>
+</div>
+<div class="paragraph">
+<p>The scope is independent of the method that declares the property. A common property and a property of your Post obey the same rules.</p>
+</div>
+<div class="paragraph">
+<p>Two related switches exist. The common property <code>show_dialog</code> permits the interactive dialogs that a Post shows in the export. The parameter <code>Mod/CAM/EnableMachinePostprocessor</code> (default true) hides the <em>Postprocessor</em> and <em>Options</em> tabs of the Machine Editor when it is false.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how-values-reach-your-code"><a class="anchor" href="#how-values-reach-your-code"></a>How values reach your code</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>At export, <code>PostProcessor</code> builds the configuration bundle. The bundle is one flat dict. <code>PostProcessor</code> merges the bundle from these sources, in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>machine.postprocessor_properties</code> from the <code>.fcm</code> file.</p>
+</li>
+<li>
+<p>The schema default for each key that the file does not set.</p>
+</li>
+<li>
+<p>Values of the Job document (<code>job_author</code>, <code>comment</code>, <code>selected_fixtures</code>).</p>
+</li>
+<li>
+<p>Overrides: the Job&#8217;s <code>PostProcessorPropertyOverrides</code> JSON, or the values of the Post-Processing Dialog when the export starts there.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The export gives a warning for an override key that is not in the bundle, and ignores the key. <code>PostProcessor</code> writes the result to the Machine object and to <code>self.values</code>, with upper-case keys. <code>_merge_machine_config()</code> adds the values of the Machine&#8217;s output options, for example <code>OUTPUT_COMMENTS</code>, <code>COMMENT_SYMBOL</code>, <code>AXIS_PRECISION</code> and <code>OUTPUT_LINE_NUMBERS</code>. An explicit override has priority over the Machine model. Each later stage reads <code>self.values</code>. One export thus has one source of values.</p>
+</div>
+<div class="paragraph">
+<p><code>_merge_machine_config()</code> also calls <code>_merge_toolhead_limits()</code>. That method sets <code>MIN_SPINDLE_SPEED</code> and <code>MAX_SPINDLE_SPEED</code> from the <code>min_rpm</code> and <code>max_rpm</code> of the <a href="../reference/glossary.html#toolhead" class="xref page">Toolhead</a>. Each value is <code>None</code> in these conditions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Machine does not have exactly one Toolhead.</p>
+</li>
+<li>
+<p>The Toolhead is not rotary.</p>
+</li>
+<li>
+<p>The limit in the model is 0, which means not specified.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To force a value that the Machine must not change, override <code>_merge_machine_config()</code>. Call <code>super()._merge_machine_config()</code> first, then set the entries of <code>self.values</code>. The <code>marlin</code> Post sets <code>OUTPUT_TOOL_CHANGE</code> and <code>USE_TLO</code> to false in this method.</p>
+</div>
+<div class="paragraph">
+<p><code>build_configuration_bundle()</code> is a pure function of its inputs, which makes a unit test easy. <code>apply_configuration_bundle()</code> is the version with side effects that the export sequence calls.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-export2-sequence"><a class="anchor" href="#the-export2-sequence"></a>The export2 sequence</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>export2()</code> returns a list of <code>(section_name, gcode)</code> tuples, one for each output file. The sequence has these stages:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Pre-processing dialog. <code>pre_processing_dialog()</code> runs unless the Post-Processing Dialog collected the input before.</p>
+</li>
+<li>
+<p>Postable list. <code>_buildPostList()</code> changes the Job into an ordered list of postables: Fixtures, tool changes and Operations. The list obeys the Job&#8217;s <strong>Order Output By</strong>, <strong>Split Output</strong> and <strong>Fixtures</strong> properties and the <code>early_tool_prep</code> option of the Machine. Then <code>_expand_postprocessor_commands(postables)</code> runs. This hook gets the complete ordered plan before each expansion.</p>
+</li>
+<li>
+<p>Command expansion and block insertion. A fixed sequence of passes changes the postables. A postable holds a list of <code>Path.Command</code> objects, or one block of text with the item type <code>str</code>.</p>
+</li>
+<li>
+<p>Modal suppression and line numbers. These two passes run after all expansions and operate on <code>Path.Command</code> objects.</p>
+</li>
+<li>
+<p>Command conversion. Each <code>Path.Command</code> becomes one G-code line. No stage changes the text after this conversion.</p>
+</li>
+<li>
+<p>Output and remote post.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The expansion passes of stage 3 run in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p><code>_expand_prefix</code>: the header, the preamble and the safety block.</p>
+</li>
+<li>
+<p><code>_expand_pre_item</code>: the blocks before each item.</p>
+</li>
+<li>
+<p><code>_expand_canned_cycles</code>: the retract mode and the end of each group of canned cycles.</p>
+</li>
+<li>
+<p><code>_expand_translate_drill_cycles</code>: the expansion of drill cycles into moves.</p>
+</li>
+<li>
+<p><code>_expand_split_arcs</code></p>
+</li>
+<li>
+<p><code>_expand_spindle_wait</code></p>
+</li>
+<li>
+<p><code>_expand_coolant_delay</code></p>
+</li>
+<li>
+<p><code>_expand_translate_rapids</code></p>
+</li>
+<li>
+<p><code>_expand_xy_before_z</code></p>
+</li>
+<li>
+<p><code>_expand_bcnc_commands</code></p>
+</li>
+<li>
+<p><code>_expand_tool_change</code>: the commands after each M6.</p>
+</li>
+<li>
+<p><code>_suppress_tool_change</code>: removes M6 when <code>TOOL_CHANGE</code> is false.</p>
+</li>
+<li>
+<p><code>_expand_post_item</code>: the blocks after each item.</p>
+</li>
+<li>
+<p><code>_expand_trailing_lines</code>: the <code>post_job</code> block and the postamble.</p>
+</li>
+<li>
+<p><code>_expand_rotary_move</code>: the blocks around rotary moves.</p>
+</li>
+<li>
+<p><code>_expand_bcnc_postamble</code>: always the last expansion.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Each pass reads its switch from <code>self.values</code>. A pass whose switch is off does nothing. The <code>_expand_workplane_frames</code> pass is also an expansion pass. It puts the Toolpath of each Operation into the coordinates that the Machine runs, as <a href="#work-planes">Work Planes and rotary axes</a> describes.</p>
+</div>
+<div class="paragraph">
+<p>Section names come from the structure of the postables. The Post-Processing Dialog changes them into file names through the output template of the Job.</p>
+</div>
+<div class="sect2">
+<h3 id="canned-cycles-and-drill-translation"><a class="anchor" href="#canned-cycles-and-drill-translation"></a>Canned cycles and drill translation</h3>
+<div class="paragraph">
+<p><code>_expand_canned_cycles</code> passes each Toolpath that has drill cycles to <code>PostUtils.cannedCycleTerminator()</code>. The function writes <code>G98</code> or <code>G99</code> before each group of cycles and <code>G80</code> after the group. Tapping cycles (<code>G84</code>, <code>G74</code>) are part of a group. The retract mode comes from the <code>RetractMode</code> annotation of the cycle. A cycle without the annotation uses the last literal <code>G98</code> or <code>G99</code> of the Toolpath, then <code>G98</code>. Each inserted command carries the annotations of its cycle. When <code>M29</code> comes immediately before a tapping cycle, the retract word goes before the <code>M29</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>_expand_translate_drill_cycles</code> runs after this pass, because the expansion needs the retract mode. The pass expands the cycles that <code>drill_cycles_to_translate</code> lists. The expansion needs a known X, Y and Z position and a retract mode before the cycle. If one is absent, the export stops with an error that names the missing parameters.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tool-change"><a class="anchor" href="#tool-change"></a>Tool change</h3>
+<div class="paragraph">
+<p><code>_expand_tool_change</code> inserts these items immediately after each M6, in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>The lines of <code>post_tool_change</code>, without changes.</p>
+</li>
+<li>
+<p><code>G43 H&lt;tool&gt;</code>, when <code>OUTPUT_TOOL_LENGTH_OFFSET</code> is true.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>When <code>OUTPUT_TOOL_LENGTH_OFFSET</code> is false, the pass replaces each G43 of the Toolpath with a comment. <code>_expand_post_item</code> adds the <code>tool_return</code> block after the Tool Controller item. The result has this shape:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gcode hljs" data-lang="gcode">(pretoolchange)
+(TC: 3mm Endmill)
+M6 T2
+(posttoolchange)
+G43 H2
+(toolreturn)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When <code>tool_change</code> is false, the output has no M6 and no <code>post_tool_change</code> block. The <code>tool_return</code> block stays in the output.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="modal-suppression-and-line-numbers"><a class="anchor" href="#modal-suppression-and-line-numbers"></a>Modal suppression and line numbers</h3>
+<div class="paragraph">
+<p><code>_optimize_duplicates_doubles</code> removes repeated words from the <code>Path.Command</code> objects:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When <code>OUTPUT_DUPLICATE_COMMANDS</code> is false, a command with the same name as the command before it gets an empty name.</p>
+</li>
+<li>
+<p>When <code>OUTPUT_DOUBLES</code> is false, the pass removes each X, Y, Z, U, V, W, A, B, C and F parameter whose value did not change.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The comparison stops at a barrier. These items are barriers: the start of a section, a tool change, a <code>str</code> postable, and a command with the <code>modal_barrier</code> annotation. A drill cycle keeps all its parameters and is also a barrier. Comments do not change. A conversion hook must accept a command with an empty name, or the Post must force <code>OUTPUT_DUPLICATE_COMMANDS</code> to true.</p>
+</div>
+<div class="paragraph">
+<p><code>_add_line_numbers</code> runs last, when <code>OUTPUT_LINE_NUMBERS</code> is true. The pass adds an <code>N</code> parameter to each command. The count starts again for each section, from <code>LINE_NUMBER_START</code>, with the step <code>LINE_INCREMENT</code>. Comments get no number. Each line of a <code>str</code> postable advances the count. The number is not the physical line number, because the conversion can add or remove lines.</p>
+</div>
+<div class="paragraph">
+<p><code>_convert_move()</code> writes the <code>N</code> parameter with <code>LINE_NUMBER_PREFIX</code> at the start of the line. A subclass that replaces the conversion must write the <code>N</code> parameter. <code>_convert_move()</code> returns <code>None</code> for a move or a dwell that has no parameter other than <code>N</code>.</p>
+</div>
+<div class="paragraph">
+<p>For an arc, the conversion of <code>PostProcessor</code> reads the arc plane (G17, G18 or G19) from <code>machine_state.Plane</code> and does not write the center word along the plane normal. <a href="postprocessor-customization.html" class="xref page">Postprocessor Customization</a> gives the arc plane rule.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="work-planes"><a class="anchor" href="#work-planes"></a>Work Planes and rotary axes</h3>
+<div class="paragraph">
+<p>An Operation stores its Toolpath in the frame of its <a href="../reference/glossary.html#work-plane" class="xref page">Work Plane</a>. The Post puts the Toolpath into the form that the <a href="../reference/glossary.html#rotation-strategy" class="xref page">Rotation Strategy</a> of the Machine names. Two class attributes declare what a Post can write:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ROTATION_STRATEGIES</code>: the strategies that the Post can emit for an Operation on a tilted Work Plane. Default: <code>("dwo", "twp")</code>.</p>
+</li>
+<li>
+<p><code>PLANE_COMMAND</code>: the <a href="../reference/glossary.html#plane-command" class="xref page">Plane Command</a> family that the Post writes for the <code>twp</code> strategy. Default: <code>TiltedWorkPlane.PlaneCommand.G68_2</code>, from <code>Path.Post.TiltedWorkPlane</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The export stops with a <code>CAMValueError</code> when an Operation is on a tilted Work Plane and one of these conditions is true:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Machine has no rotary axes.</p>
+</li>
+<li>
+<p>The Machine declares no Rotation Strategy.</p>
+</li>
+<li>
+<p>The Machine declares the <code>post_transform</code> strategy.</p>
+</li>
+<li>
+<p>The Machine declares a Rotation Strategy that is not in <code>ROTATION_STRATEGIES</code> of the Post.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>linuxcnc</code> Post sets <code>ROTATION_STRATEGIES</code> to <code>("twp",)</code>. <a href="posts/linuxcnc.html" class="xref page">linuxcnc</a> gives the lines that the <code>linuxcnc</code> Post writes for a tilted Work Plane.</p>
+</div>
+<div class="paragraph">
+<p>The four <code>twp_</code> properties change the lines of the <code>twp</code> strategy for a control with a different form. <code>format_parameter()</code> does not convert A, B and C values between millimetres and inches. <a href="machine.html" class="xref page">Machine</a> lists the conditions that the export examines.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="hooks"><a class="anchor" href="#hooks"></a>Hooks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Override only the hooks that your dialect needs. Call <code>super()</code> for the remainder.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Hook</th>
+<th class="tableblock halign-left valign-top">Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>init_values(values)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set entries in the values dict. Call <code>super().init_values(values)</code> first, then set <code>POSTPROCESSOR_FILE_NAME</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_merge_machine_config()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change how the output options of the Machine go into <code>self.values</code>, or force a value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_expand_postprocessor_commands(postables)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add, remove or change commands after the postable list is complete and before the expansion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code><em>expand_prefix(postables)</code> and the other <code>_expand</em>*</code> passes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change one expansion pass. The <code>linuxcnc</code> Post adds its blend command (G61 or G64) to the preamble in <code>_expand_prefix</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_expand_tool_length_offset_post_command(item, command)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Return the list of <code>Path.Command</code> objects that the Post writes after M6 for the tool length offset. The default returns <code>G43 H&lt;tool&gt;</code> with the <code>tool_length_offset</code> annotation.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_add_line_numbers(postables)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the line number rule. The <code>heidenhain</code> Post disables this pass and numbers the blocks of the finished text.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code><em>convert_move(command)</code> and the other <code>_convert</em>*</code> methods</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the conversion of one class of command into text.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_convert_drill_cycle(command)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the format of canned cycles: parameter names, reference planes, the tapping feed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>_tapping_to_speed(command)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the conversion of the tapping F word. See <a href="#tapping">Tapping feed</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>export2()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Change the finished output, for example to add end-of-file marks. Call <code>super().export2()</code> and change the returned sections.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pre_processing_dialog()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collect interactive input before the export. Return <code>False</code> to cancel. Obey <code>values["SHOW_DIALOG"]</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sanity_check_methods()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add or remove a Sanity Check of the Post. See <a href="#sanity-checks">Sanity checks</a>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tooltip</code> (property)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The description that the Machine Editor shows.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>_edit_command_list(postables, edit_fn, all_postables=False)</code> is a helper for a hook that edits commands. The helper calls <code>edit_fn(section_name, item, command, section_state)</code> for each command. <code>edit_fn</code> returns a flag and a list of commands. The flag <code>-1</code> inserts the list before the command, <code>0</code> replaces the command, <code>1</code> inserts the list after it, and <code>None</code> changes nothing. <code>section_state</code> is a dict that is empty at the start of each section. With <code>all_postables=True</code>, the helper also calls <code>edit_fn</code> one time for each postable that has no Toolpath, with <code>command</code> set to <code>None</code>.</p>
+</div>
+<div class="paragraph">
+<p>A hook reports an error with a class from <code>Path.Post.CAMErrors</code>: <code>CAMError</code>, <code>CAMValueError</code>, <code>CAMAttributeError</code> or <code>CAMNotImplementedError</code>. The keyword arguments <code>job</code>, <code>operation</code>, <code>command</code> and <code>pp</code> give the context of the error.</p>
+</div>
+<div class="sect2">
+<h3 id="machinestate"><a class="anchor" href="#machinestate"></a>MachineState</h3>
+<div class="paragraph">
+<p>A <code>MachineState</code> object (<code>Path.Base.MachineState</code>) follows the abstract machine. It holds the X, Y, Z, A, B and C position, F, S, T, the coolant, the active Fixture, and the drill return mode (G98 or G99). The F of G0 moves is held apart from F, as <code>G0F</code>.</p>
+</div>
+<div class="paragraph">
+<p>A <code>MachineState</code> object also holds the arc plane (G17, G18 or G19) in its <code>Plane</code> attribute. <a href="../reference/scripting.html" class="xref page">Scripting</a> describes the <code>Plane</code> attribute of <code>MachineState</code> and the <code>addGcodeText()</code> method.</p>
+</div>
+<div class="paragraph">
+<p><code>self.machine_state</code> is <code>None</code> unless a <code>with self.use_machine_state():</code> block is active. The conversion stage opens one such block for each output section. The state thus starts new for each section.</p>
+</div>
+<div class="paragraph">
+<p>The conversion calls <code>machine_state.addCommand(cmd)</code> before it calls the conversion hook for <code>cmd</code>. These rules follow:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>machine_state</code> gives the state after the command.</p>
+</li>
+<li>
+<p><code>machine_state.previous</code> is a dict of the state before the command.</p>
+</li>
+<li>
+<p><code>machine_state.X</code> and <code>machine_state["X"]</code> give the same value. A key that is not in <code>MachineState.Tracked</code> raises <code>KeyError</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The state becomes unknown, with each value of <code>MachineState.Tracked</code> set to <code>None</code>, after these events:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A tool change.</p>
+</li>
+<li>
+<p>A <code>str</code> postable, because its text can contain G-code.</p>
+</li>
+<li>
+<p>A command with the <code>as-is</code> annotation.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>Plane</code> attribute of <code>MachineState</code> is not in <code>MachineState.Tracked</code>. <code>setState(None)</code> and <code>updateState(None)</code> do not change <code>Plane</code>. A tool change does not change <code>Plane</code>.</p>
+</div>
+<div class="paragraph">
+<p>After a <code>str</code> postable and after a command with the <code>as-is</code> annotation, the conversion calls <code>machine_state.setState(None)</code>. The conversion then calls <code>machine_state.addGcodeText()</code> with the text of the item. <code>Plane</code> keeps its value, or <code>Plane</code> gets the last G17, G18 or G19 word of the text.</p>
+</div>
+<div class="paragraph">
+<p>An M3 or M4 without an S parameter sets <code>S</code> to <code>None</code>. <code>setState(state)</code> sets the keys of the dict and sets each other key to <code>None</code>. <code>updateState(state)</code> sets the keys of the dict and does not change the other keys. <code>setState(None)</code> sets each key to <code>None</code>. If your hook writes motion that the tracker did not see, update the state, because the next command reads it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="command-filtering"><a class="anchor" href="#command-filtering"></a>Command filter and annotations</h3>
+<div class="paragraph">
+<p>The conversion examines each command in this order:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>A command with the <code>as-is</code> annotation gives the text of the annotation as its output line, without changes.</p>
+</li>
+<li>
+<p>A command whose name is in <code>ignored_commands</code> gives no output.</p>
+</li>
+<li>
+<p>Each other command must be in <code>supported_commands</code>. If it is not, the export stops with an error.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The conversion compares the name of a command with each entry of the two lists as a full command name. <a href="postprocessor-customization.html" class="xref page">Postprocessor Customization</a> gives the rules of the two lists.</p>
+</div>
+<div class="paragraph">
+<p>Three classes of command pass the third step when they are not in the list: a comment, a bare <code>T</code> word with its tool number, and a command with the <code>allow_unsupported</code> annotation. The lists in <code>Constants.py</code> supply the default of <code>supported_commands</code>: moves, drill cycles, probe commands, offsets, and the spindle and coolant M-codes. The default also has the set that Operations must not emit but Posts can: radius compensation, distance mode, units, return mode and cycle cancel.</p>
+</div>
+<div class="paragraph">
+<p>The default of <code>supported_commands</code> also has the arc plane commands G17, G18 and G19. <code>convert_command_to_gcode()</code> sends G17, G18 and G19 to <code>_convert_modal_command()</code>, which writes the command name as one line. Override <code>_convert_modal_command()</code> to change this output.</p>
+</div>
+<div class="paragraph">
+<p>A <code>Path.Command</code> carries annotations. <code>Constants.py</code> defines the keys.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Constant</th>
+<th class="tableblock halign-left valign-top">Key</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_AS_IS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>as-is</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The value is the output line. The Custom Operation sets it for a line that must not change.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_ALLOW_UNSUPPORTED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>allow_unsupported</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The command passes the supported-command check.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_NO_ENGAGEMENT_FEED</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NoEngagementFeed</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A G0 move that can become a G1 move. The value is the feed, as text that converts to a float.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_MODAL_BARRIER</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>modal_barrier</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The modal suppression does not compare later commands with this command or with the commands before it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_NO_COLLAPSE_G0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>no_collapse_g0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The G0 move must stay a separate move. The drill cycle expansion sets it on the retract moves between pecks.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ANNOT_ADDED_TLO</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tool_length_offset</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Post added this G43 because <code>output_tool_length_offset</code> is true.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>_expand_translate_rapids</code> runs when <code>TRANSLATE_RAPID_MOVES</code> or <code>TRANSLATE_NO_ENGAGEMENT_FEED</code> is true. With <code>TRANSLATE_RAPID_MOVES</code>, each G0 becomes G1. With <code>TRANSLATE_NO_ENGAGEMENT_FEED</code>, a command with the <code>NoEngagementFeed</code> annotation becomes G1 with the annotation value as its F parameter. The pass raises <code>CAMAttributeError</code> when the annotation value does not convert to a float.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tapping"><a class="anchor" href="#tapping"></a>Tapping feed</h3>
+<div class="paragraph">
+<p>The F parameter of a tapping cycle from an Operation is the thread pitch. <code>_convert_drill_cycle()</code> calls <code>_tapping_to_speed(command)</code> before it formats the cycle. For a <code>G84</code> or <code>G74</code> command with the annotation <code>operation</code> set to <code>tapping</code>, the method returns a command whose F is the pitch multiplied by S and divided by 60. The method raises <code>CAMAttributeError</code> when the command has no S parameter. The method raises <code>CAMValueError</code> when S is not more than 0.</p>
+</div>
+<div class="paragraph">
+<p>Override <code>_tapping_to_speed()</code> when the control uses a different rule. Override <code>_convert_drill_cycle()</code> when the control writes the pitch into its own cycle, as the <code>linuxcnc</code> and <code>heidenhain</code> Posts do.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sanity-checks"><a class="anchor" href="#sanity-checks"></a>Sanity checks</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>get_sanity_checks(job)</code> returns the <a href="../reference/glossary.html#squawk" class="xref page">Squawks</a> of the Post. They appear on the <em>Warnings</em> tab of the Post-Processing Dialog and in <a href="../job/quick-validate.html" class="xref page">Quick Validate</a>, with the generic checks of the <a href="../reference/glossary.html#sanity-check" class="xref page">Sanity Check</a>.</p>
+</div>
+<div class="paragraph">
+<p><code>get_sanity_checks()</code> calls each method that <code>sanity_check_methods()</code> returns, in report order. Each method takes the Job and returns a list of Squawks. When a method raises an exception, the log shows a warning and the other methods run. The default list has the spindle speed check <code>_sanity_spindle_speed</code> and the Work Plane checks.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To change one check, override that method.</p>
+</li>
+<li>
+<p>To add or remove a check, override <code>sanity_check_methods()</code>.</p>
+</li>
+<li>
+<p>If you override <code>get_sanity_checks()</code>, call <code>super().get_sanity_checks(job)</code>, or the checks of <code>PostProcessor</code> do not run.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Use <code>self._create_squawk(type, note)</code> to make a Squawk. The types are <code>NOTE</code>, <code>TIP</code>, <code>WARNING</code> and <code>CAUTION</code>. <code>WARNING</code> and <code>CAUTION</code> are critical.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">def sanity_check_methods(self):
+    return super().sanity_check_methods() + [self._sanity_pierce_delay]
+
+def _sanity_pierce_delay(self, job):
+    squawks = []
+    if self.values["PIERCE_DELAY"] &lt; 300:
+        squawks.append(self._create_squawk(
+            "WARNING", "Pierce delay may be too short to pierce the material"))
+    return squawks</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>PostProcessor</code> supplies these checks:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <code>WARNING</code> Squawk for each Spindle Speed that an M3 or M4 commands outside <code>MIN_SPINDLE_SPEED</code> to <code>MAX_SPINDLE_SPEED</code>. A speed of 0 is ignored. The check reads the commands of the Tool Controllers and the Operations, not the Tool Controller property.</p>
+</li>
+<li>
+<p>A <code>NOTE</code> Squawk when the Machine has more than one Toolhead, because the speeds were not examined.</p>
+</li>
+<li>
+<p>A <code>WARNING</code> Squawk when the rotary axes move between Operations and <code>pre_rotary_move</code> is empty.</p>
+</li>
+<li>
+<p>A <code>WARNING</code> Squawk when a Work Plane names a Fixture that is not a Fixture word, or that is also in the <strong>Fixtures</strong> list of the Job.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>PostProcessor</code> also compares each Toolpath with the axis limits of the Machine. Write checks only for the rules of your control.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="tests"><a class="anchor" href="#tests"></a>Tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Post tests are in <code>Mod/CAM/CAMTests/</code>. Run all of them with <code>FreeCADCmd -t TestCAMApp</code>, or one module with <code>-t CAMTests.TestLinuxCNCPost</code>. Use the mock pattern. <code>PostTestMocks.create_default_job_with_operation()</code> builds a stand-in for a Job without a document. The test then runs the export sequence directly.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">import Path
+import CAMTests.PathTestUtils as PathTestUtils
+import CAMTests.PostTestMocks as PostTestMocks
+from Path.Post.Processor import PostProcessorFactory
+from Machine.models.machine import Machine
+
+
+class TestMymachinePost(PathTestUtils.PathTestBase):
+    @classmethod
+    def setUpClass(cls):
+        cls.job, cls.op, cls.tc = PostTestMocks.create_default_job_with_operation()
+        cls.post = PostProcessorFactory.get_post_processor(cls.job, "mymachine")
+
+    def setUp(self):
+        self.post.reinitialize()
+        self.post._machine = Machine.create_3axis_config()
+        self.post._machine.output.output_header = False
+        self.post._machine.output.comments.enabled = False
+
+    def test_rapid(self):
+        self.op.Path = Path.Path([Path.Command("G0", {"X": 10.0, "Y": 5.0})])
+        gcode = self.post.export2()[0][1]
+        self.assertIn("G0 X10.000 Y5.000", gcode)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Set the header and the comments to off in <code>setUp</code>. The assertions then compare stable text. Test these items as a minimum:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An empty Toolpath, which gives the preamble and the postamble</p>
+</li>
+<li>
+<p>The file extension</p>
+</li>
+<li>
+<p>The precision</p>
+</li>
+<li>
+<p>The comment format</p>
+</li>
+<li>
+<p>The modal suppression</p>
+</li>
+<li>
+<p>The drill cycles</p>
+</li>
+<li>
+<p>Each dialect difference that your subclass exists for</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Add the module to <code>CAMTests/<em>init</em>.py</code>. The test runner then finds it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="distribution"><a class="anchor" href="#distribution"></a>Distribution</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For your own machine, put the file in the macro folder or in a folder from <span class="menuseq"><b class="menu">Edit</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">Preferences</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Job preferences</b></span>. Make sure that the Post is enabled under <strong>Post processors selection</strong> on that page.</p>
+</div>
+<div class="paragraph">
+<p>An add-on distributes Posts when its <code>package.xml</code> declares them, adjacent to its Machine files. The <strong>FreeCAD/Machines</strong> add-on accepts the two.</p>
+</div>
+<div class="paragraph">
+<p>A Post for FreeCAD itself goes into <code>src/Mod/CAM/Path/Post/scripts/</code>. Add an entry in the <code>CMakeLists.txt</code> of the CAM module and add tests. A <code>.fcm</code> Machine Template for the Post is recommended.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="reference-implementations"><a class="anchor" href="#reference-implementations"></a>Reference implementations</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Post</th>
+<th class="tableblock halign-left valign-top">Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>generic_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The minimal shape: <code>PostProcessor</code> with no overrides.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>linuxcnc_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Changed schema defaults, a <code>choice</code> property with Job scope (blend mode), a <code>string</code> property with Machine scope, and the rigid tapping conversion. The Post narrows <code>ROTATION_STRATEGIES</code> to one strategy and sets <code>PLANE_COMMAND</code>. Its <code>_expand_prefix</code> hook adds the blend command and a conditional line to the preamble.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>generic_sheet_cutting_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A Post with many properties, for plasma, laser and waterjet machines: delays, the <code>cutter_control</code> choice (<code>Z_Control</code>, <code>Spindle_Control</code>, <code>G0_Control</code>), <code>STRIP_Z</code>, <code>STRIP_F</code>, and Run-scope switches. The Post changes the postables in <code>_expand_postprocessor_commands</code> and calls <code>super().get_sanity_checks(job)</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>heidenhain_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A dialect that is not G-code (Klartext). The Post replaces each conversion hook, forces values in <code>_merge_machine_config</code>, reads <code>machine_state.previous</code>, and numbers the blocks of the finished text.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>opensbp_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A dialect that is not G-code (ShopBot OpenSBP), with probe support.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>marlin_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Forced values in <code>_merge_machine_config</code> and a changed dwell conversion.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fanuc_post.py</code>, <code>mach3_mach4_post.py</code>, <code>centroid_post.py</code>, <code>smoothie_post.py</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Posts for G-code controls. Compare each with its <code>_legacy_post.py</code> version.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="machine-configuration.html" class="xref page">Machine Configuration</a></p>
+</li>
+<li>
+<p><span class="image"><img src="../_images/CAM_Machine.svg" alt="Machine" width="16"></span> <a href="machine.html" class="xref page">Machine</a></p>
+</li>
+<li>
+<p><span class="image"><img src="../_images/CAM_Post.svg" alt="Post Process" width="16"></span> <a href="post-process.html" class="xref page">Post Process</a></p>
+</li>
+<li>
+<p><a href="postprocessor-customization.html" class="xref page">Postprocessor Customization</a></p>
+</li>
+<li>
+<p><a href="posts/genealogy.html" class="xref page">Post-Processor Genealogy</a></p>
+</li>
+<li>
+<p><a href="posts/linuxcnc.html" class="xref page">linuxcnc</a></p>
+</li>
+<li>
+<p><a href="../reference/glossary.html" class="xref page">Glossary</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="postprocessor-customization.html">CAM Postprocessor Customization</a></span>
+  <span class="next"><a href="posts/fanuc.html">Fanuc Post-Processor</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

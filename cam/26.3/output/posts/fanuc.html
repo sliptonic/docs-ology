@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Fanuc Post-Processor :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="canonical" href="https://sliptonic.github.io/docs-ology/cam/26.3/output/posts/fanuc.html">
+    <link rel="prev" href="../mbpp-postprocessor.html">
+    <link rel="next" href="heidenhain.html">
+    <meta name="description" content="Reference for the fanuc Post-Processor: its properties, its defaults and the G-code that it writes for Fanuc mill controls.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../../_/css/site.css">
+<link rel="stylesheet" href="../../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="../../../27.1/index.html">27.1 (development) (page not in this version)</option>
+            <option value="fanuc.html" selected>26.3</option>
+            <option value="../../../wiki/index.html">Wiki (Aug 2026) (page not in this version)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cam" data-version="26.3">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../../index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">CAM Workbench</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../post-process-selected.html">Post Process Selected</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../machine.html">Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../machine-configuration.html">Machine Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/export-template.html">Export Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tool Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/inspect.html">Inspect Toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/camotics.html">CAMotics</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/op-active-toggle.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../inspect/set-start-point.html">Start Point Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/library-manager.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/add-toolbit.html">Add Toolbit…</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Basic Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/pocket.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/slot.html">Slot</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/vcarve.html">Vcarve</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">3D Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Dressup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/path-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../dressups/zcorrect.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/probe.html">Probe</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/path-from-shape-tc.html">Path from Shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../modify/copy.html">Copy Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../modify/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../modify/simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Miscellaneous</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../misc/area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../misc/area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../misc/property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ToolBit architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/index.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/tool-shape.html">Tool Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/toolbit.html">Tool Bit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/toolbit-library.html">Tool Library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tools/feeds-speeds.html">Feeds and Speeds</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Additional</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/scripting.html">Scripting</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Other pages</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/artwork.html">Artwork CAM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../contributing/development-roadmap.html">CAM Development Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/faq.html">CAM FAQ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/fixture.html">CAM Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../postprocessor-customization.html">CAM Postprocessor Customization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="fanuc.html">Fanuc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="heidenhain.html">Heidenhain Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="genealogy.html">Post-Processor Genealogy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="linuxcnc.html">linuxcnc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../job/setup-sheet.html">CAM SetupSheet</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../tutorials/walkthrough-for-the-impatient.html">CAM Walkthrough for the Impatient</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/experimental.html">CAM experimental</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/fourth-axis.html">CAM fourth axis</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/mill-face.html">Face (obsolete)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../reference/opencamlib.html">OpenCamLib</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../operations/tapping.html">Tapping (obsolete)</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">About</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../about/import-report.html">Import report</a>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">FreeCAD CAM</a></li>
+    <li>Other pages</li>
+    <li><a href="fanuc.html">Fanuc Post-Processor</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/26.3/cam/modules/ROOT/pages/output/posts/fanuc.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Fanuc Post-Processor</h1>
+<div class="sect1">
+<h2 id="description"><a class="anchor" href="#description"></a>Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: The <code>fanuc</code> <a href="../../reference/glossary.html#post-processor" class="xref page">Post-Processor</a> (Post) writes G-code for Fanuc 0i, 16i, 18i, 21i and 30i mill controls. The Post also applies to controls that read Fanuc-compatible G-code. The <code>fanuc</code> Post is machine-based: a <a href="../../reference/glossary.html#machine" class="xref page">Machine</a> selects the Post and holds its settings. The class is <code>FanucPost</code> in <code>Path/Post/scripts/fanuc_post.py</code>. <a href="genealogy.html" class="xref page">Post-Processor Genealogy</a> shows its parent class.</p>
+</div>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post adds these functions to the output that every machine-based Post writes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>%</code> tape marks and an <code>O</code> program number.</p>
+</li>
+<li>
+<p>Rigid tapping with <code>M29</code>.</p>
+</li>
+<li>
+<p>Native canned cycles, with the full parameter set on each block.</p>
+</li>
+<li>
+<p>Dwell times in milliseconds.</p>
+</li>
+<li>
+<p>An optional parametric tool length offset that reads the <code>#4120</code> system variable.</p>
+</li>
+<li>
+<p>An optional block that parks the spindle with no Tool Bit before the postamble.</p>
+</li>
+<li>
+<p>Upper-case output.</p>
+</li>
+<li>
+<p>Tilted <a href="../../reference/glossary.html#work-plane" class="xref page">Work Planes</a> with <code>G68.2</code>, <code>G53.1</code> and <code>G69</code>, or with the DWO Rotation Strategy.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><a href="../machine.html" class="xref page">Machine</a> describes the properties that are common to every machine-based Post. This page gives only the properties and the defaults that are different for the <code>fanuc</code> Post.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="properties"><a class="anchor" href="#properties"></a>Properties</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each <a href="../../reference/glossary.html#post-processor-property" class="xref page">Post-Processor Property</a> has one <a href="../../reference/glossary.html#property-scope" class="xref page">Property Scope</a>. A Machine-scope property is edited on the <em>Postprocessor</em> tab of the Machine Editor only. A Job-scope property gets its default on that tab. The <em>Options</em> tab of the Post-Processing Dialog overrides a Job-scope property for one export. <a href="../machine-configuration.html" class="xref page">Machine Configuration</a> gives the priority of the value sources.</p>
+</div>
+<div class="sect2">
+<h3 id="properties-of-the-fanuc-post"><a class="anchor" href="#properties-of-the-fanuc-post"></a>Properties of the fanuc Post</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 9.0909%;">
+<col style="width: 9.0909%;">
+<col style="width: 18.1818%;">
+<col style="width: 45.4546%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Scope</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Program Number</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>int</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of the <code>O</code> line, which follows the first <code>%</code> line. The Post writes a minimum of four digits. The value <code>0</code> writes no <code>O</code> line. Minimum <code>0</code>, maximum <code>99999999</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tape Marks (%)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writes <code>%</code> as the first line and as the last line of the output.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Upper-Case Output</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writes the full program in upper case, comments included.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Dwell in Milliseconds</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writes the P word of <code>G4</code>, and of the canned cycles that dwell, as an integer number of milliseconds. Unchecked, the Post writes the P word in seconds with decimals.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Rigid Tapping (M29)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writes <code>M29 S&lt;rpm&gt;</code> immediately before each <code>G84</code> or <code>G74</code> block. Unchecked, the Post writes the tapping cycle for a floating tap holder, without <code>M29</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Parametric Tool Length Offset</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Replaces <code>G43 H&lt;n&gt;</code> after a tool change with the two lines <code>G91 G0 G43 G54 Z-[#[2000#4120]] H#4120+</code> and <code>G90</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Park Empty Spindle at End</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Job</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>bool</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unchecked</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writes <code>M05</code>, the <strong>Empty-Spindle Retract</strong> lines and <code>M6 T0</code> before the postamble.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Empty-Spindle Retract</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>text</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>G28 G91 Z0</code>, <code>G90</code>, one on each line</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The retract lines between <code>M05</code> and <code>M6 T0</code>. The Post uses this property only when <strong>Park Empty Spindle at End</strong> is checked.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The figure shows the eight properties, below the common properties, on the <em>Postprocessor</em> tab of the Machine Editor.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/output/posts/fanuc/editor-postprocessor-tab.png" alt="Machine Editor, Postprocessor tab, moved down to the eight properties of the fanuc Post at their defaults" width="400">
+</div>
+</div>
+<div class="paragraph">
+<p>The next figure shows the two Job-scope properties in the <strong>Postprocessor Properties</strong> group of the Post-Processing Dialog.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../../_images/output/posts/fanuc/dialog-options-postprocessor-properties.png" alt="Post-Processing Dialog, Options tab, Postprocessor Properties group of the fanuc Post, with Program Number and Park Empty Spindle at End" width="400">
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="defaults-of-the-common-properties"><a class="anchor" href="#defaults-of-the-common-properties"></a>Defaults of the common properties</h3>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post changes the defaults of these common properties. Each other common property has the default that <a href="../machine.html" class="xref page">Machine</a> gives.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Property</th>
+<th class="tableblock halign-left valign-top">Default of the <code>fanuc</code> Post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>File Extension</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>nc</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Preamble</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>G17 G54 G40 G49 G80 G90 G94</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Postamble</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M05</code>, <code>G17 G54 G90 G80 G40</code>, <code>M30</code>, one on each line</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Safety Block</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Empty. The preamble sets the safe condition.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Pre-Tool Change</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>M05</code>, <code>G28 G91 Z0</code>, <code>G90</code>, one on each line</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Drill Cycles to Translate</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Empty. The Post writes each drill cycle as a native canned cycle.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Tool Radius Compensation (G41/G42)</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Checked</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Supported G-code Commands</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The common list, with <code>G54.1</code>, <code>M2</code>, <code>M02</code> and <code>M30</code> added</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Spindle-speed precision in output</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>0</code>. The S word is an integer.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post also changes the help text of <strong>Pre-Rotary Move</strong>, <strong>Post-Rotary Move</strong> and <strong>Tilted work plane: align</strong>. <a href="#_work_planes">Work Planes</a> describes the values for a Fanuc control.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="machine-output-options"><a class="anchor" href="#machine-output-options"></a>Machine output options</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The output options on the <em>Options</em> tab of the Machine Editor apply to the <code>fanuc</code> Post, with these exceptions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The comment symbol is always <code>(</code>. The Post ignores the comment symbol of the Machine.</p>
+</li>
+<li>
+<p><strong>Duplicate Commands</strong> and <strong>Duplicate Parameters</strong> do not apply to a canned cycle block. Each canned cycle block has the cycle word and its full parameter set.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="output"><a class="anchor" href="#output"></a>Output</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="program-start-and-end"><a class="anchor" href="#program-start-and-end"></a>Program start and end</h3>
+<div class="paragraph">
+<p>Each section of the output starts with the <code>%</code> line when <strong>Tape Marks (%)</strong> is checked. The <code>O</code> line follows when <strong>Program Number</strong> is more than 0. These two lines come before the header.</p>
+</div>
+<div class="paragraph">
+<p>When comments are enabled, the <code>O</code> line also has the Job label as a comment. The Post removes each parenthesis from the label. With <strong>Program Number</strong> set to <code>12</code> and a Job with the label "Bracket", the output starts with these lines:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gcode hljs" data-lang="gcode">%
+O0012 (BRACKET)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When <strong>Park Empty Spindle at End</strong> is checked, the Post writes the park block before the postamble. With the default <strong>Empty-Spindle Retract</strong>, the park block is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gcode hljs" data-lang="gcode">M05
+G28 G91 Z0
+G90
+M6 T0</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The last <code>%</code> line follows the postamble.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="canned-cycles"><a class="anchor" href="#canned-cycles"></a>Canned cycles</h3>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post writes each drill cycle and each tapping cycle as a native canned cycle. Each block of a sequence of holes has the cycle word and all its parameters. A control that is set to non-modal cycles thus gets a complete block for each hole.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rigid-tapping"><a class="anchor" href="#rigid-tapping"></a>Rigid tapping</h3>
+<div class="paragraph">
+<p>When <strong>Rigid Tapping (M29)</strong> is checked, the Post writes <code>M29 S&lt;rpm&gt;</code> as a separate block before each <code>G84</code> or <code>G74</code> block. The S value is the S word of the tapping cycle. When the cycle has no S word, the S value is the last spindle speed that an <code>M3</code> or <code>M4</code> command gave. The <code>G84</code> or <code>G74</code> block does not have an S word. The Post writes <code>G80</code> after a sequence of tapping blocks.</p>
+</div>
+<div class="paragraph">
+<p>The F word of a tapping cycle is the thread pitch multiplied by the spindle speed. This applies when <strong>Rigid Tapping (M29)</strong> is checked and when it is unchecked.</p>
+</div>
+<div class="paragraph">
+<p>The export stops with an error when <strong>Rigid Tapping (M29)</strong> is checked and no spindle speed is available for a tapping cycle. The message names the Operation and the cycle command.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="../../reference/glossary.html#sanity-check" class="xref page">Sanity Check</a> of the <code>fanuc</code> Post gives a <code>WARNING</code> Squawk for the same condition. The Squawk applies to an active Operation that taps with no S word, when its <a href="../../reference/glossary.html#tool-controller" class="xref page">Tool Controller</a> also has a <strong>Spindle Speed</strong> of 0. The Sanity Check does not do this check when <strong>Rigid Tapping (M29)</strong> is unchecked.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dwell"><a class="anchor" href="#dwell"></a>Dwell</h3>
+<div class="paragraph">
+<p>When <strong>Dwell in Milliseconds</strong> is checked, a dwell of 1.5 seconds is <code>G4 P1500</code>. A dwell of 0.5 seconds in a <code>G82</code> cycle is <code>P500</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tool-length-offset"><a class="anchor" href="#tool-length-offset"></a>Tool length offset</h3>
+<div class="paragraph">
+<p>After a tool change, the <code>fanuc</code> Post writes <code>G43 H&lt;n&gt;</code>, where <code>&lt;n&gt;</code> is the number of the Tool Bit. When <strong>Parametric Tool Length Offset</strong> is checked, the Post writes these two lines as an alternative:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gcode hljs" data-lang="gcode">G91 G0 G43 G54 Z-[#[2000+#4120]] H#4120
+G90</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The system variable <code>#4120</code> is the active T code. The control gets the length of Tool Bit number n from the variable <code>#[2000+n]</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="arcs"><a class="anchor" href="#arcs"></a>Arcs</h3>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post does not change the default of <strong>Generated Parameter Order for GCode</strong>. The common order <code>XYZABCUVWFSIJKTQRPDHL</code> has the K word.</p>
+</div>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post follows the arc plane (G17, G18, G19) of each arc. An arc has the two center words of its arc plane and no center word along the plane normal. A G17 arc has no K word. A G18 arc keeps the K word and has no J word. A G19 arc keeps the K word and has no I word. <a href="../postprocessor-customization.html" class="xref page">Postprocessor Customization</a> gives the arc plane rule.</p>
+</div>
+<div class="paragraph">
+<p>After a <code>G18</code> command, an arc command with the center words <code>I5</code>, <code>J0</code> and <code>K-5</code> gives this line:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-gcode hljs" data-lang="gcode">G2 X10.000 Z-10.000 F600.000 I5.000 K-5.000</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A helical arc gives its pitch through the axis word along the plane normal. In the <code>G17</code> arc plane, that word is the Z word.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="work-planes"><a class="anchor" href="#work-planes"></a>Work Planes</h3>
+<div class="paragraph">
+<p>The <code>fanuc</code> Post can emit the <code>dwo</code> and <code>twp</code> values of the Machine&#8217;s <strong>Rotation Strategy</strong>. <a href="../machine.html" class="xref page">Machine</a> lists the conditions for an Operation on a tilted Work Plane.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With <code>twp</code>, the Post declares each tilted Work Plane with <code>G68.2</code>, aligns the Tool Axis with <code>G53.1</code> and cancels the plane with <code>G69</code>.</p>
+</li>
+<li>
+<p>With <code>dwo</code>, the Post commands the rotary axes and writes the Toolpath rotated into the frame that the Machine reaches.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These common properties have values that are specific to a Fanuc control:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Pre-Rotary Move</strong>: the moves that bring the Tool Bit clear of the Model, in machine coordinates. <code>G53 G0 Z0</code> lifts the Tool Bit to machine Z zero. <code>G91 G28 Z0</code>, then <code>G90</code>, references the Z axis.</p>
+</li>
+<li>
+<p><strong>Post-Rotary Move</strong>: with <code>dwo</code>, the line that selects the dynamic fixture offset of the control, for example <code>G54.2 P1</code>. With <code>twp</code>, this block is usually empty.</p>
+</li>
+<li>
+<p><strong>Tilted work plane: align</strong>: empty gives <code>G53.1</code>. A 30i-class control that has the option accepts <code>G53.6</code>, which keeps the tip of the Tool Bit in position while the rotary axes move.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>A Work Plane can name a <a href="../../reference/glossary.html#fixture" class="xref page">Fixture</a>. A Fixture is a G54 to G59.9 selection, not the workholding. The <code>fanuc</code> Post also accepts <code>G54.1</code> and writes its P word as an integer offset number.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="limitations"><a class="anchor" href="#limitations"></a>Limitations</h2>
+<div class="sectionbody">
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+Examine the output before you run it on a machine. The <code>fanuc</code> Post was not tested on a Fanuc control.
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The <code>fanuc</code> Post is for mill controls.</p>
+</li>
+<li>
+<p>The <code>fanuc</code> Post cannot emit the <code>post_transform</code> value of <strong>Rotation Strategy</strong>.</p>
+</li>
+<li>
+<p>Rigid tapping needs a spindle speed. The export stops when a tapping cycle has no spindle speed.</p>
+</li>
+<li>
+<p><strong>Dwell in Milliseconds</strong> agrees with the Fanuc parameter DWL = 0. Uncheck the property for a control that reads the P word in seconds.</p>
+</li>
+<li>
+<p><strong>Park Empty Spindle at End</strong> writes <code>M6 T0</code>. Some controls do not accept <code>T0</code>.</p>
+</li>
+<li>
+<p><strong>Parametric Tool Length Offset</strong> is for an offset table that keeps the negated length of Tool Bit number n in <code>#[2000+n]</code>.</p>
+</li>
+<li>
+<p>A Fanuc comment always has parentheses. A different comment symbol in the Machine has no effect.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="related"><a class="anchor" href="#related"></a>Related</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><span class="image"><img src="../../_images/CAM_Machine.svg" alt="Machine" width="16"></span> <a href="../machine.html" class="xref page">Machine</a></p>
+</li>
+<li>
+<p><span class="image"><img src="../../_images/CAM_Post.svg" alt="Post Process" width="16"></span> <a href="../post-process.html" class="xref page">Post Process</a></p>
+</li>
+<li>
+<p><a href="../machine-configuration.html" class="xref page">Machine Configuration</a></p>
+</li>
+<li>
+<p><a href="../postprocessor-customization.html" class="xref page">Postprocessor Customization</a></p>
+</li>
+<li>
+<p><a href="../mbpp-postprocessor.html" class="xref page">Writing a Machine-Based Post-Processor</a></p>
+</li>
+<li>
+<p><a href="genealogy.html" class="xref page">Post-Processor Genealogy</a></p>
+</li>
+<li>
+<p><a href="../../job/sanity-check.html" class="xref page">Sanity Check</a></p>
+</li>
+<li>
+<p><a href="../../reference/glossary.html" class="xref page">Glossary</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a></span>
+  <span class="next"><a href="heidenhain.html">Heidenhain Post-Processor</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<script src="../../../../_/js/vendor/lunr.js"></script>
+<script src="../../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../../.." data-snippet-length="100" data-stylesheet="../../../../_/css/search.css"></script>
+<script async src="../../../../search-index.js"></script>
+  </body>
+</html>

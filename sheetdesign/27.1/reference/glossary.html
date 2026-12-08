@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Glossary :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="prev" href="box-styles.html">
+    <link rel="next" href="python-api.html">
+    <meta name="description" content="The vocabulary of the Sheet Design workbench, from ADR-000 in the FreeCAD source tree.">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="glossary.html" selected>27.1 (development)</option>
+            <option value="../../../cam/26.3/index.html">26.3 (page not in this version)</option>
+            <option value="../../../cam/wiki/index.html">Wiki (Aug 2026) (page not in this version)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="sheetdesign" data-version="27.1">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../../../cam/27.1/index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../../cam/27.1/index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../cam/27.1/tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/tutorials/first-job.html">Your first CAM job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/tutorials/holes.html">Drill holes and chamfer the edges</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/tutorials/sign.html">Engrave a sign</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/tutorials/3d-part.html">Machine a 3D shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../cam/27.1/how-to/index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Set up a job</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/create-a-job.html">Make a Job for a model</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/define-stock.html">Define the stock</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/set-the-origin.html">Set the origin and the fixtures</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/use-work-planes.html">Machine on a tilted Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/several-models.html">Machine several models in one Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/job-templates.html">Save and use a Job Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tools</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/manage-tool-libraries.html">Organize tool bits in libraries</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/create-a-tool-bit.html">Make a tool bit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/add-a-tool-controller.html">Add a tool to a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/calculate-feeds-and-speeds.html">Calculate feeds and speeds</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/import-export-tools.html">Import and export tool libraries</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Make toolpaths</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/select-base-geometry.html">Select the geometry of an operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/set-depths-and-heights.html">Set the depths and the heights</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/cut-an-outline.html">Cut the outline of a part</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/clear-a-pocket.html">Clear a pocket</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/face-the-stock.html">Face the top of the stock</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/drill-holes.html">Drill holes</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/mill-holes-and-threads.html">Mill holes and threads</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/cut-slots.html">Cut a slot</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/engrave-and-chamfer.html">Engrave text and chamfer edges</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/machine-3d-surfaces.html">Machine a 3D surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/machine-with-a-rotary-axis.html">Machine with a rotary axis</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Change toolpaths</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/hold-the-part-with-tags.html">Hold a part with tags</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/enter-and-leave-the-material.html">Enter and leave the material smoothly</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/square-inside-corners.html">Clear inside corners for a square fit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/repeat-a-toolpath.html">Repeat or mirror a toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/limit-a-toolpath.html">Limit a toolpath to a region</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/cut-with-a-drag-knife.html">Cut with a drag knife</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/probe-and-correct-height.html">Probe a surface and correct the height</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/order-operations.html">Change the order of the operations</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/add-g-code-by-hand.html">Add a comment, a stop, or your own G-code</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Check and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/simulate-a-job.html">Simulate a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/inspect-the-g-code.html">Inspect the commands of an operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/check-a-job.html">Check a Job before you cut</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/post-process-a-job.html">Write the G-code of a Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/configure-a-machine.html">Configure a machine</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/customize-a-post-processor.html">Customize a post-processor</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/make-a-setup-sheet.html">Make a setup sheet for the operator</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Automate</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/how-to/script-a-job.html">Make a Job with a Python script</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../cam/27.1/explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/cam-workflow.html">From a model to G-code</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/job.html">The Job, the model, and the stock</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/coordinates.html">Coordinate systems and Work Planes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/tools.html">Tool bits, libraries, and Tool Controllers</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/operations.html">How an operation makes a toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/depths-and-heights.html">Depths and heights</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/clearing.html">Clearing strategies and cut direction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/dressups.html">Dressups</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/post-processing.html">Post-processing and G-code</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/machines.html">Machines</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/feeds-and-speeds.html">Feeds and speeds</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/simulation.html">Simulation and its limits</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/other-workbenches.html">CAM and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../../cam/27.1/explanation/experimental-features.html">Experimental features and OpenCamLib</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../../cam/27.1/reference/index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/export-template.html">Export Template</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/fixture.html">Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/post-process-selected.html">Post Process Selected</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Inspect and simulate</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/inspect.html">Inspect</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/toggle-operation.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/start-point.html">Start Point</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tools</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/tool-bit-library.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/tool-bit-dock.html">Add Toolbit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/tool-bit-create.html">New Toolbit</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/tool-shapes.html">Tool bit shapes</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">2.5D operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/pocket-shape.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/slot.html">Slot</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Drilling, engraving, and 3D operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/vcarve.html">V-carve</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/planar-surface.html">Planar Surface</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/probe.html">Probe</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/operation-copy.html">Copy the Operation</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Dressups</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-array.html">Array dressup</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-boundary-2.html">Boundary2</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-plunge-milling.html">Plunge Milling</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/dressup-z-correct.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Experimental commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/path-from-shape.html">Path from Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/flute.html">Flute</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/commands/property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/post-processors.html">Post-processors</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/g-code.html">Path commands and G-code</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/files.html">Files and folders</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../../../cam/27.1/reference/python-api.html">Python API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../index.html">Sheet Design</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../tutorials/index.html">Tutorials</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/first-bracket.html">Your first sheet metal part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/first-box.html">Your first folded box</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../how-to/index.html">How-to guides</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/start-from-a-solid.html">Make a sheet part from a solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/fold-a-blank.html">Fold a flat blank</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Shape a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/close-corners.html">Close the corners of a tray</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/cut-across-a-bend.html">Cut an opening across a bend</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Bend data and materials</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/use-shop-bend-data.html">Use the bend data of your shop</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/assign-a-material.html">Take bend data from a material</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Organize and output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/organize-several-pieces.html">Organize a design with several pieces</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/hold-a-product.html">Make an insert that holds a product</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/make-a-drawing.html">Make a drawing of a flat pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/export-a-flat-pattern.html">Export a flat pattern to DXF or SVG</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="../how-to/check-the-fold.html">Check how a part folds</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../explanation/index.html">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/sheet-model.html">The sheet model</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/entries.html">Three ways to start a part</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/other-workbenches.html">Sheet Design and other workbenches</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/fold-and-bend.html">Fold, bend, and score</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/bend-data.html">K-factor, bend allowance, and bend deduction</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/rules-and-materials.html">Sheet rules and materials</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/overlap.html">Overlap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/sheet-metal-and-packaging.html">Sheet metal and packaging</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="index.html">Reference</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Start a part</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/sheet-rule.html">Sheet Rule</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/base-panel.html">Base Panel</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/base-shape.html">Base Shape</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/fold-blank.html">Fold Blank</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/unfold.html">Unfold</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/convert.html">Convert</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Features</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/flange.html">Flange</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/hem.html">Hem</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/extend.html">Extend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/sketched-bend.html">Sketched Bend</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/cut.html">Cut</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/cut-by-solid.html">Cut by Solid</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/corner-relief.html">Corner Relief</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/form.html">Form</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/perforation.html">Perforation</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Output</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/flat-pattern.html">Flat Pattern</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/flat-pattern-drawing.html">Flat Pattern Drawing</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="commands/export-flat-pattern.html">Export Flat Pattern</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Data</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="material-models.html">Material models</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="export-layers.html">Export layers</a>
+  </li>
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="box-styles.html">Box Style Catalog</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="3">
+    <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Scripting</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="3">
+    <a class="nav-link" href="python-api.html">Python API</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">FreeCAD Sheet Design</a></li>
+    <li><a href="index.html">Reference</a></li>
+    <li>Data</li>
+    <li><a href="glossary.html">Glossary</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/main/sheetdesign/modules/ROOT/pages/reference/glossary.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Glossary</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The documentation uses each term as this page gives it.
+An <em>Avoid</em> list names words that the documentation does not use for the term.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="scope-and-domains"><a class="anchor" href="#scope-and-domains"></a>Scope and domains</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="sheet-design"><a class="anchor" href="#sheet-design"></a>Sheet Design</h3>
+<div class="paragraph">
+<p>The umbrella concept and the name of the module (<code>src/Mod/SheetDesign</code>, namespace <code>SheetDesign</code>). The design of parts that are made from one flat sheet of constant thickness by cuts and folds.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "Sheet Metal" as the name of the module or of a generic concept (it is one <strong>Domain</strong>), "SheetMetalCore" (the earlier module name).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="domain"><a class="anchor" href="#domain"></a>Domain</h3>
+<div class="paragraph">
+<p>An industry that uses Sheet Design with its own words, materials, and standard parts. Two Domains are established: <strong>Sheet Metal</strong> and <strong>Packaging</strong>. A Domain adds capabilities and vocabulary. It does not change the <strong>Sheet Model</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sheet-metal"><a class="anchor" href="#sheet-metal"></a>Sheet Metal</h3>
+<div class="paragraph">
+<p><em>Domain</em></p>
+</div>
+<div class="paragraph">
+<p>Parts from metal sheet that a press brake or a folder bends. Its words: bend, flange, bend radius, K-factor, relief, hem.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="packaging"><a class="anchor" href="#packaging"></a>Packaging</h3>
+<div class="paragraph">
+<p><em>Domain</em></p>
+</div>
+<div class="paragraph">
+<p>Parts from corrugated or solid fiberboard that are scored and folded. Its words: score, flap, panel, slot, blank, scoring allowance. The reference for standard parts is the International Fibreboard Case Code (the box styles 02 to 09 of the Fibre Box Handbook).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sheetmetal-addon"><a class="anchor" href="#sheetmetal-addon"></a>SheetMetal addon</h3>
+<div class="paragraph">
+<p>The external workbench <code>FreeCAD_SheetMetal</code>. It is a different code base. Its user directory is <code>sheetmetal</code>, and FreeCAD lets a user directory replace a core module that has the same name in lowercase. This is one reason for the module name <strong>Sheet Design</strong>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "the old workbench", "SheetMetal" without "addon" when the addon is meant.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-sheet-and-its-rule"><a class="anchor" href="#the-sheet-and-its-rule"></a>The sheet and its rule</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="sheet"><a class="anchor" href="#sheet"></a>Sheet</h3>
+<div class="paragraph">
+<p>The material: flat, with one constant <strong>Thickness</strong>. A part is made from one Sheet.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> plate, board, stock (in code and UI).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sheet-rule"><a class="anchor" href="#sheet-rule"></a>Sheet Rule</h3>
+<div class="paragraph">
+<p>The object that holds the values for a full part. It is an <code>App::VarSet</code>. The properties <code>Thickness</code>, <code>BendRadius</code>, and <code>KFactor</code> are necessary. Optional properties: <code>KFactorStandard</code> (ANSI or DIN), <code>KFactorRatios</code> and <code>KFactorValues</code> (the <strong>K-Factor Table</strong>), the four <code>Allowance</code> properties (the <strong>Bend Allowance Table</strong>), and <code>ReliefType</code> (None, Rectangle, Round), <code>ReliefWidth</code>, and <code>ReliefDepth</code>. The relief properties: they give the <strong>Relief</strong> of each Flange that has the relief type <strong>Rule</strong>. A feature does not hold its own copy of the necessary values. The exceptions are explicit properties of a feature: the <code>Radius</code> of a Flange and the <code>Gap</code> of a Hem.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> gauge table, material sheet, defaults.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="piece-container"><a class="anchor" href="#piece-container"></a>Piece Container</h3>
+<div class="paragraph">
+<p><em>an <code>App::Part</code> that holds one Piece</em></p>
+</div>
+<div class="paragraph">
+<p>The recommended structure: one standard part container (Std_Part) for each <strong>Piece</strong>. It holds the Body of the Piece and the <strong>Flat Pattern</strong> of the Piece beside the Body. A design with several Pieces, for example a box and its cover, has several Piece Containers. It is not a Sheet Design object.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a <strong>Sheet Rule</strong> for all Pieces is at the top of the document, or in a group that holds the Piece Containers. A Sheet Rule in a Piece Container or in a Body is for that Piece only. See <strong>Rule Search</strong>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the material is on the <code>ShapeMaterial</code> of each Body, because two Pieces can be of different materials.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the Flat Pattern command puts the new Flat Pattern into the container of the Body. A Body does not accept a Flat Pattern as a child. Drawing pages stay at the top of the document. A user can move Flat Patterns and pages into a group.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the outline copy that a <strong>Flat Pattern Drawing</strong> makes is a child of its Flat Pattern in the tree.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> a Sheet Design container object (decision 2026-11-28: use Std_Part). One part container for all Pieces of a design.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="blank-sketch"><a class="anchor" href="#blank-sketch"></a>Blank Sketch</h3>
+<div class="paragraph">
+<p>One sketch that is the full input of <strong>Fold Blank</strong>: its normal geometry is the outline, and each of its construction lines is a <strong>Bend Line</strong>. The <code>Angles</code> follow the sequence of the construction lines in the sketch. An outline and a second object with the Bend Lines are also possible (<code>BendLines</code>).</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> die drawing, with cut lines and crease lines.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> each construction line of a Blank Sketch is a Bend Line. A reference line that must stay flat gets the angle zero.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rule-search"><a class="anchor" href="#rule-search"></a>Rule Search</h3>
+<div class="paragraph">
+<p>How an <strong>Entry</strong> finds its <strong>Sheet Rule</strong> at each recompute. The search starts in the container of the Entry, usually its Body. If that container has no Sheet Rule, the search goes to the container of that container (an <code>App::Part</code> or a group), and so on to the top of the document. The nearest Sheet Rule is used. Thus a Sheet Rule in a Body is for that part, a Sheet Rule in a group is for all the parts of the group, and a Sheet Rule at the top of the document is for all parts that have no nearer one.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the <code>Rule</code> link of an Entry is an override. If it has a value, there is no search. The output property <code>RuleUsed</code> shows the rule of the last recompute.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a container has one Sheet Rule. If it has more, the first is used, with a warning. The Sheet Rule command refuses a second one.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the material is on the <code>ShapeMaterial</code> of the Body. See <strong>Sheet Material</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sheet-material"><a class="anchor" href="#sheet-material"></a>Sheet Material</h3>
+<div class="paragraph">
+<p><em>the <code>ShapeMaterial</code> of the Body, with the models <code>SheetForming</code> and `SheetBendData`</em></p>
+</div>
+<div class="paragraph">
+<p>The material of a <strong>Piece</strong>, as the source of its bend data. The two models are in the Material module (<code>Resources/Models/Sheet</code>), beside the Machinability model of CAM. <code>SheetForming</code> holds values of the material: the K-Factor, a K-Factor Table, and the smallest bend radius. <code>SheetBendData</code> holds values of a shop: the stock thicknesses, and a bend table with one table of angle, radius, and value for each thickness.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the <strong>Sheet Rule</strong> decides. Its switch <code>PreferMaterial</code> says that the K-Factor and the bend data come from the material of the Body, if the material has them. With the switch off, or with a rule that does not have the switch, the values of the rule are used. The Thickness and the Bend Radius always come from the rule.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the bend table of the material is used only for the Thickness of the rule. With no table for that Thickness, the K-Factor of the material is used.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a document holds only the identifier of a material, not its values. If the library with the material is not available, the bend data is gone. An <strong>Entry</strong> keeps the name of the material of its last recompute (<code>MaterialUsed</code>) and gives a warning when that material no longer gives values.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> material cards with bend data are not in FreeCAD. They come from a shop, or from the Supplemental Materials project.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="thickness"><a class="anchor" href="#thickness"></a>Thickness</h3>
+<div class="paragraph">
+<p>The thickness of the <strong>Sheet</strong>. In flat space the material is between z = 0 and z = Thickness.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> caliper.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-radius"><a class="anchor" href="#bend-radius"></a>Bend Radius</h3>
+<div class="paragraph">
+<p>The inner radius of a <strong>Bend</strong>. A score in fiberboard uses the radius 0.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="k-factor"><a class="anchor" href="#k-factor"></a>K-Factor</h3>
+<div class="paragraph">
+<p>The position of the neutral axis as a fraction of the <strong>Thickness</strong>, measured from the inner surface of the bend (the ANSI convention). Range 0 to 1.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="k-factor-table"><a class="anchor" href="#k-factor-table"></a>K-Factor Table</h3>
+<div class="paragraph">
+<p><em>`KFactorRatios` and <code>KFactorValues</code> of the Sheet Rule</em></p>
+</div>
+<div class="paragraph">
+<p>Two lists of the same length that give a K-Factor for each ratio of Bend Radius to Thickness. A Bend uses the first ratio that is not smaller than its own ratio. Empty lists mean that all Bends use <code>KFactor</code>. <code>KFactorStandard</code> (ANSI or DIN) applies to the single value and to the table; a DIN value is two times the ANSI value.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "material definition sheet", "MDS" (addon words).</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the table is on the Sheet Rule because the values change with the tools of a shop. A material card can later supply default values.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-allowance"><a class="anchor" href="#bend-allowance"></a>Bend Allowance</h3>
+<div class="paragraph">
+<p>The length of a <strong>Bend Zone</strong> in the <strong>Flat Pattern</strong>: the length of the neutral line of the Bend. Flat length = leg 1 + leg 2 + Bend Allowance, with the legs measured to the tangent lines. With no table, it is <code>(BendRadius + KFactor × Thickness) × angle</code>, with the angle in radians. The model holds this value for each Bend.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> scoring allowance.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "bend allowance" for a <strong>Bend Deduction</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-deduction"><a class="anchor" href="#bend-deduction"></a>Bend Deduction</h3>
+<div class="paragraph">
+<p>The value that a shop subtracts: flat length = outer size 1 + outer size 2 − Bend Deduction. The outer sizes are measured to the <strong>Virtual Sharp</strong>, as in SolidWorks. Bend Deduction = 2 × <strong>Outside Setback</strong> − Bend Allowance. It is an input only: the model converts it to a Bend Allowance.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="outside-setback"><a class="anchor" href="#outside-setback"></a>Outside Setback</h3>
+<div class="paragraph">
+<p>The distance from the tangent line of a Bend to the Virtual Sharp: <code>(BendRadius + Thickness) × tan(angle / 2)</code>, for all angles. The angle is the Bend angle (0 for a flat sheet), not the angle between the two Panels.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="virtual-sharp"><a class="anchor" href="#virtual-sharp"></a>Virtual Sharp</h3>
+<div class="paragraph">
+<p>The point where the outer faces of the two Panels of a Bend meet, if the Bend had no radius. It is far from the part for a large angle, and it does not exist at 180 degrees. Thus a Bend Deduction is not accepted for an angle larger than 170 degrees.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-allowance-table"><a class="anchor" href="#bend-allowance-table"></a>Bend Allowance Table</h3>
+<div class="paragraph">
+<p><em>`AllowanceAngles`, <code>AllowanceRadii</code>, <code>AllowanceValues</code>, and <code>AllowanceKind</code> of the Sheet Rule</em></p>
+</div>
+<div class="paragraph">
+<p>The bend data that a shop measured on its press brake: one row for a Bend angle and a Bend Radius, with a value. <code>AllowanceKind</code> says what the values are: Bend Allowances or Bend Deductions. A Bend with rows for its radius uses the table, with a linear interpolation between the two nearest angles. There is no interpolation between radii, because a tool gives one radius. A Bend with no row for its radius, or with an angle out of the range of the rows, uses the K-Factor.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the Flat Pattern reports the result for each Bend in <code>BendAllowances</code> and <code>BendSources</code> (Table or K-factor). A user must see when a value did not come from the data of the shop.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> Bend Table for this table (that is the symbol on a drawing).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="the-model"><a class="anchor" href="#the-model"></a>The model</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="fold-and-bend"><a class="anchor" href="#fold-and-bend"></a>Fold and bend</h3>
+<div class="paragraph">
+<p><em>the rule for the two words</em></p>
+</div>
+<div class="paragraph">
+<p>"Bend" is a noun: the thing in the model and in the tree. "Fold" is a verb or a state: the action on a part and its result. Thus the terms are Bend, Bend Line, Bend Zone, <strong>Sketched Bend</strong>, and Sharp Bend for things, and <strong>Fold Blank</strong>, Unfold, Fold State, Fold Check, Fold Solver, Folded Solid, and Coupled Fold for actions and states. A tooltip uses "folds" for an action on the part and "adds a bend" for a feature.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the feature names follow the SolidWorks terms where one exists (Sketched Bend).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sheet-model"><a class="anchor" href="#sheet-model"></a>Sheet Model</h3>
+<div class="paragraph">
+<p><em>`SheetModel`</em></p>
+</div>
+<div class="paragraph">
+<p>The explicit description of a part: a tree of <strong>Panels</strong> that <strong>Bends</strong> join. The <strong>Folded Solid</strong> and the <strong>Flat Pattern</strong> are two outputs of the same Sheet Model. No operation makes a Flat Pattern from the faces of a solid that Sheet Design made.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "the solid" when the model is meant.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="panel"><a class="anchor" href="#panel"></a>Panel</h3>
+<div class="paragraph">
+<p>A flat region of the part. It has a profile (one face with its openings) in <strong>Flat Space</strong> and a <strong>Folded Position</strong>.</p>
+</div>
+<div class="paragraph">
+<p><strong>Sheet Metal:</strong> wall, face. <strong>Packaging:</strong> panel (side panel, end panel), flap.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="root-panel"><a class="anchor" href="#root-panel"></a>Root Panel</h3>
+<div class="paragraph">
+<p>The Panel that does not move when the part folds. It gives the position of the <strong>Flat Pattern</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend"><a class="anchor" href="#bend"></a>Bend</h3>
+<div class="paragraph">
+<p>A fold that joins a parent Panel to a child Panel along a straight line. It has an angle, a direction (up or down), and a radius.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> score, scoreline.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> fold as a noun for this concept (see the open questions), crease.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-line"><a class="anchor" href="#bend-line"></a>Bend Line</h3>
+<div class="paragraph">
+<p>The straight line of a Bend. In the model it is the edge of the parent Panel where the Bend starts. In a <strong>Flat Pattern</strong> and in the input of <strong>Fold Blank</strong> it is the center line of the <strong>Bend Zone</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-zone"><a class="anchor" href="#bend-zone"></a>Bend Zone</h3>
+<div class="paragraph">
+<p>The region of the <strong>Flat Pattern</strong> that a Bend uses, inside a strip with the width of the <strong>Bend Allowance</strong>. It can have any outline and openings, and a cut can divide it into parts. A zone that is the full rectangle gives an exact solid of revolution. Each other zone is wrapped on the cylinders of the Bend.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> with the Bend Radius 0, a curved edge of a Bend Zone must go in one direction along the Bend Line. An opening inside the zone is not available, because the solid would touch itself on the bend axis.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flat-space"><a class="anchor" href="#flat-space"></a>Flat Space</h3>
+<div class="paragraph">
+<p>The plane z = 0 in which all Panel profiles and all Bend Zones are. All Panels use the same Flat Space, thus their profiles make the Flat Pattern without a transformation.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="folded-position"><a class="anchor" href="#folded-position"></a>Folded Position</h3>
+<div class="paragraph">
+<p>The rigid transformation of a Panel from Flat Space to its place in the folded part.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="layer"><a class="anchor" href="#layer"></a>Layer</h3>
+<div class="paragraph">
+<p>The position of a Panel in a stack of Panels that are one on the other, for example the flaps that close a box. Panels in the same Layer and the same area collide.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="offset"><a class="anchor" href="#offset"></a>Offset</h3>
+<div class="paragraph">
+<p><em>`Flange.Offset`</em></p>
+</div>
+<div class="paragraph">
+<p>A move of a Bend Line out of its parent Panel (positive) or into it (negative). An Offset of one Thickness puts a Panel in the next Layer.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="overlap"><a class="anchor" href="#overlap"></a>Overlap</h3>
+<div class="paragraph">
+<p><em>`Feature.Overlap`</em></p>
+</div>
+<div class="paragraph">
+<p>The volume of material that two or more Panels or Bends have in the same space. Zero for a part that can exist.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> collision count, interference (use Overlap for the measured value).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="origin"><a class="anchor" href="#origin"></a>Origin</h3>
+<div class="paragraph">
+<p><em>`Origin`</em></p>
+</div>
+<div class="paragraph">
+<p>The record of where a straight boundary segment of a Panel came from: the feature that made it and its role (for example the end of a Flange, or edge 3 of the base profile). A later cut or Offset changes the sequence of the edges of a Panel. It does not change the Origin.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tag"><a class="anchor" href="#tag"></a>Tag</h3>
+<div class="paragraph">
+<p>The text of an Origin or of a Panel, for example <code>Flange002_End</code> or <code>Base</code>. It starts with the name of the feature that made the element.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="stable-name"><a class="anchor" href="#stable-name"></a>Stable Name</h3>
+<div class="paragraph">
+<p>The name that Sheet Design gives to an edge or a face of an output shape, from a Tag and a suffix: <code>_T</code> and <code>_B</code> for an edge on the top or bottom side of a Panel, <code>_S</code> for a side face, <code>_Top</code> and <code>_Bottom</code> for the faces of a Panel, <code>_F</code> for an edge of the Flat Pattern, <code>_BendLine</code> for a Bend Line. FreeCAD keeps a link to an element by this name, thus the link stays correct when the number of the element changes.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "edge number" or "Edge12" as an identity (the number is not stable).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="coupled-fold"><a class="anchor" href="#coupled-fold"></a>Coupled Fold</h3>
+<div class="paragraph">
+<p>A set of Bends around a point that can move only together, for example the web at the corner of a bellows box. The Panels around the point make a closed loop.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="closing-bend"><a class="anchor" href="#closing-bend"></a>Closing Bend</h3>
+<div class="paragraph">
+<p><em>`Bend.closing`</em></p>
+</div>
+<div class="paragraph">
+<p>The Bend that closes a loop of Panels. Its two Panels have their Folded Position from other Bends. The model checks that the angle of the Closing Bend agrees with those positions, and gives an error if the folds do not close. A Closing Bend has a Bend Zone in the Flat Pattern and no solid in the Folded Solid.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the user gives all angles. The model does not calculate the angles of a Coupled Fold.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="relief-opening"><a class="anchor" href="#relief-opening"></a>Relief Opening</h3>
+<div class="paragraph">
+<p>A small opening that <strong>Fold Blank</strong> makes where two Bend Lines cross. The Bend Zones of the two lines end at the opening. The sheet cannot fold at such a point without it.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="through-line"><a class="anchor" href="#through-line"></a>Through Line</h3>
+<div class="paragraph">
+<p>A Bend Line that does not end at a point where Bend Lines meet, or that a second line continues on the same axis. A Through Line stops the Bend Zones of the other lines at the point. A line that only ends at the point, for example the diagonal of a web, gets the region that the Through Lines leave.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="outputs"><a class="anchor" href="#outputs"></a>Outputs</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="folded-solid"><a class="anchor" href="#folded-solid"></a>Folded Solid</h3>
+<div class="paragraph">
+<p>The solid of the part in its folded state. It is the shape of a Sheet Design feature.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flat-pattern"><a class="anchor" href="#flat-pattern"></a>Flat Pattern</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::FlatPattern`</em></p>
+</div>
+<div class="paragraph">
+<p>The part in its flat state: one face and the Bend Lines. It follows its source feature. Its properties <code>BendAngles</code> and <code>BendRadii</code> give the data of each Bend, in the sequence of the Bend Lines. A positive angle is a Bend to the top side of the Root Panel (up).</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> blank, box blank.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> unfolded shape, development, net.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="extend"><a class="anchor" href="#extend"></a>Extend</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Extend`</em></p>
+</div>
+<div class="paragraph">
+<p>A feature that moves a straight edge of a Panel out or in, or adds the outline of a sketch to the Panel that it touches. The edge cannot have a Bend.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sketched-bend"><a class="anchor" href="#sketched-bend"></a>Sketched Bend</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::SketchedBend`</em></p>
+</div>
+<div class="paragraph">
+<p>A feature that puts a Bend on a line across a Panel. The line is the center line of the Bend Zone, thus the Flat Pattern does not change. The part of the Panel with the Bend to its parent stays; for the Root Panel, the larger part stays. Features on the other part move with it.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a Sketched Bend changes one Panel of a model. Fold Blank makes a model from a flat outline.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> Fold as the name of this feature.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="hem"><a class="anchor" href="#hem"></a>Hem</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Hem`</em></p>
+</div>
+<div class="paragraph">
+<p>The edge of the sheet folded back on the sheet. Types: Flat (radius 0, 180 degrees), Open (180 degrees with a gap), Teardrop (more than 180 degrees; the end comes down to the middle of the gap), Rolled (270 degrees with no flat part). <code>Gap</code> is the distance between the sheet and the hem at the bend: two times the inner radius.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="corner-relief"><a class="anchor" href="#corner-relief"></a>Corner Relief</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::CornerRelief`</em></p>
+</div>
+<div class="paragraph">
+<p>A circle or a square cut at each corner where two Bends of one Panel meet. The center is the point where the two bend lines meet. Do not confuse with a Relief, which is a slot at the end of one Bend.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="base-shape"><a class="anchor" href="#base-shape"></a>Base Shape</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::BaseShape`</em></p>
+</div>
+<div class="paragraph">
+<p>An Entry that makes a complete part from sizes: Plate, Angle, Channel, Tub, Hat, or Box.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="section-profile"><a class="anchor" href="#section-profile"></a>Section Profile</h3>
+<div class="paragraph">
+<p>An open sketch of straight lines as the profile of a Base Panel. It is the section of the part: one side of the sheet with sharp corners. <code>Width</code> gives the size at 90 degrees to the sketch plane.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="wrapped-cut"><a class="anchor" href="#wrapped-cut"></a>Wrapped Cut</h3>
+<div class="paragraph">
+<p><em>`Cut.Space` = Wrapped</em></p>
+</div>
+<div class="paragraph">
+<p>A Cut with its profile on a folded Panel that goes on into the Bends and Panels beside that Panel. The profile is moved into flat space with the position of its Panel.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="sharp-bend"><a class="anchor" href="#sharp-bend"></a>Sharp Bend</h3>
+<div class="paragraph">
+<p>Two faces of the top side of a solid that meet on a line with no cylinder between them. Unfold replaces it with a Bend that has the Bend Radius of the Sheet Rule and is tangent to the two faces. The outer sizes of the part stay the same.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="convert"><a class="anchor" href="#convert"></a>Convert</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Convert`</em></p>
+</div>
+<div class="paragraph">
+<p>An Entry that makes a sheet part from flat faces of a solid that is not a sheet, for example a box. The first face is the Root Panel. Do not confuse with Unfold, whose source is a sheet.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rip"><a class="anchor" href="#rip"></a>Rip</h3>
+<div class="paragraph">
+<p>An edge between two faces of a Convert source that gets no Bend. The two Panels end there with the <code>RipGap</code> between them. The tree of Panels from the root face decides which edges are Bends: the other common edges are Rips.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "junction" (addon word).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="form"><a class="anchor" href="#form"></a>Form</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Form`) and *Formed Region*</em></p>
+</div>
+<div class="paragraph">
+<p>A region of a Panel that a tool presses out of the plane of the sheet. The tool is a solid with its base face on the Panel. The Formed Region is a shell on the other faces of the tool, with the Thickness. An open face of the tool gives an opening, for example for a louver.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a Formed Region has no flat equivalent. The Flat Pattern keeps the material of the region and shows its outline as a mark.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="perforation"><a class="anchor" href="#perforation"></a>Perforation</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Perforation`</em></p>
+</div>
+<div class="paragraph">
+<p>Slots along a Bend Line with tabs between them, for a Bend made by hand. <code>Width</code> zero gives slots as wide as the Bend Zone.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="closed-corner"><a class="anchor" href="#closed-corner"></a>Closed Corner</h3>
+<div class="paragraph">
+<p><em>`Flange.CornerType`</em></p>
+</div>
+<div class="paragraph">
+<p>The corner between two Flanges of one feature on adjacent edges, for Bends of 90 degrees. The Panels of the two Flanges become wider than their Bends until they meet. Types: Open (no change), Butt (the inner edges meet), Overlap (the first Flange covers the end of the second), Underlap (the second covers the first). <code>CornerGap</code> is the distance between the two.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "corner seam".</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a Closed Corner changes the Panels of the Flanges. A Corner Relief cuts the corner of the parent Panel. A part can have the two.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="extension"><a class="anchor" href="#extension"></a>Extension</h3>
+<div class="paragraph">
+<p><em>`Flange.Extend1`, `Flange.Extend2`</em></p>
+</div>
+<div class="paragraph">
+<p>A value that makes the Panel of a Flange wider than its Bend at one end of the edge.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="score"><a class="anchor" href="#score"></a>Score</h3>
+<div class="paragraph">
+<p><em>`SheetDesignExport.Score`, `scores_of`</em></p>
+</div>
+<div class="paragraph">
+<p>One straight line of the blank that folds in one action. It is the unit of the designer and of the shop: one rule in a die, one hit of a press brake. A Score has one <strong>Bend</strong> or more. The Sheet Model cuts a Score into Bends where a different Score crosses it, because a Bend joins exactly two Panels. The Bends of one Score can end at different angles, for example 90 degrees between two walls and 180 degrees between a flap and a web.</p>
+</div>
+<div class="paragraph">
+<p><em>Rule</em>: two Bends are one Score if their Bend Lines are parallel, not farther apart than 2.5 thicknesses across the line, and end to end with a gap of not more than 5 thicknesses. Two lines side by side (a double score) are two Scores.</p>
+</div>
+<div class="paragraph">
+<p><strong>Sheet Metal:</strong> bend, in the meaning of the shop ("this part has four bends").</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the user interface counts Scores. The bend table, the Bend Sequence, the Bend Labels, the Bend Notes, and the Bend Table of a drawing have one entry for each Score. The kernel counts Bends.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-sequence"><a class="anchor" href="#bend-sequence"></a>Bend Sequence</h3>
+<div class="paragraph">
+<p><em>`FlatPattern.BendOrder`</em></p>
+</div>
+<div class="paragraph">
+<p>The number of each Score in the sequence of the press brake. With no value, the numbers follow the model. The property holds the number of its Score for each Bend. The number is in the Bend Label, in the Bend Table, and in the Bend Notes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flat-pattern-drawing"><a class="anchor" href="#flat-pattern-drawing"></a>Flat Pattern Drawing</h3>
+<div class="paragraph">
+<p><em>`SheetDesignDrawing.make_drawing`</em></p>
+</div>
+<div class="paragraph">
+<p>A TechDraw page of a Flat Pattern. It has a part view of the outline, the <strong>Bend Notes</strong>, and the <strong>Bend Table</strong>. The view is a normal TechDraw view, thus dimensions are possible.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-notes"><a class="anchor" href="#bend-notes"></a>Bend Notes</h3>
+<div class="paragraph">
+<p>A symbol on the view of a Flat Pattern Drawing with the Bend Lines and the number of each Bend. A Bend up and a Bend down have different colors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-table"><a class="anchor" href="#bend-table"></a>Bend Table</h3>
+<div class="paragraph">
+<p>A symbol on a Flat Pattern Drawing with the direction, the angle, and the radius of each Bend, in the Bend Sequence. It also shows the flat size, the Thickness, and the scale. If a Bend uses the <strong>Bend Allowance Table</strong>, a column shows the data source of each Bend. Do not confuse with the <strong>K-Factor Table</strong> or the <strong>Bend Allowance Table</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fold-state"><a class="anchor" href="#fold-state"></a>Fold State</h3>
+<div class="paragraph">
+<p><em>`SheetDesign.foldedShape`, `SheetDesignFold`</em></p>
+</div>
+<div class="paragraph">
+<p>A view of a part between flat (0 %) and folded (100 %). Each Bend has a part of its angle. A Bend that is not complete keeps the length of material in its Bend Zone, thus its radius is larger. With the Bend Sequence, the Scores fold one after the other, and the Bends of one Score fold together. The Fold State is not a property of the part: the model does not change.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "animation" for the function (an animation is a series of Fold States).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fold-solver"><a class="anchor" href="#fold-solver"></a>Fold Solver</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::FoldSolver`, <code>SheetDesign.foldPath</code>, `SheetDesignFold.motion`</em></p>
+</div>
+<div class="paragraph">
+<p>The part of the kernel that gives the motion of a part with <strong>Coupled Folds</strong> from flat to folded. It moves one Score at a time and finds the angles of the other Bends that keep each loop of Panels closed. The Fold State uses it for each part that has a Closing Bend.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the solver needs the finished model. It gives the motion to the end angles. It does not find the end angles of a new blank.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="driver"><a class="anchor" href="#driver"></a>Driver</h3>
+<div class="paragraph">
+<p><em>and *Follower*</em></p>
+</div>
+<div class="paragraph">
+<p>In the Fold Solver, the Driver is the Score that moves in a step: its longest Bend gets its angle from the fold sequence. A Follower is a Bend whose angle the solver calculates. The bellows box has 16 Scores, and six of them are Drivers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="mechanism"><a class="anchor" href="#mechanism"></a>Mechanism</h3>
+<div class="paragraph">
+<p>The Bends that can move together: those in a loop with a Bend, through Bends that are not yet complete. A complete Bend divides the part into Mechanisms that do not depend on each other. An end of a box, after the tube is square, is one Mechanism.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ideal-pattern"><a class="anchor" href="#ideal-pattern"></a>Ideal Pattern</h3>
+<div class="paragraph">
+<p>The thin pattern that the Fold Solver uses: each Bend is a hinge on a line, all Bends of one Score are on one line, and a single Score that almost meets two other Scores goes through their meeting point. It is the pattern as the designer draws it. The Bend Lines of the model have Layer offsets and Bend Allowances, and a loop of such hinges cannot move.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fold-check"><a class="anchor" href="#fold-check"></a>Fold Check</h3>
+<div class="paragraph">
+<p>A measure of the Overlap at each step of the fold. It finds a Panel that goes through other material on its way, for a given Bend Sequence, also if the folded part has no Overlap.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="export-layer"><a class="anchor" href="#export-layer"></a>Export Layer</h3>
+<div class="paragraph">
+<p>One of the groups of a Flat Pattern in a DXF or an SVG file: <code>OUTLINE</code>, <code>CUTOUT</code> (openings), <code>BEND_UP</code>, <code>BEND_DOWN</code> (dashed center lines), <code>BEND_TEXT</code>, and <code>FORM</code> (outlines of Formed Regions; a mark, not a cut). A cutter must not cut a Bend Line, thus the layers are apart.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="bend-label"><a class="anchor" href="#bend-label"></a>Bend Label</h3>
+<div class="paragraph">
+<p>The text of a Bend in an export: the direction, the angle, and the radius, for example <code>UP 90° R1</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="features-and-operations"><a class="anchor" href="#features-and-operations"></a>Features and operations</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="base-panel"><a class="anchor" href="#base-panel"></a>Base Panel</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::BasePanel`</em></p>
+</div>
+<div class="paragraph">
+<p>The first Panel of a part, from a closed planar profile.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flange"><a class="anchor" href="#flange"></a>Flange</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Flange`</em></p>
+</div>
+<div class="paragraph">
+<p>A Bend and a Panel on each selected straight edge of a Panel. One feature can hold several edges; Flanges on adjacent edges can get a <strong>Closed Corner</strong>. A Flange uses the Bend Radius of the Sheet Rule, or its own <code>Radius</code> if <code>UseRuleRadius</code> is not set.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> flap.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> wall (the addon word).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flange-position"><a class="anchor" href="#flange-position"></a>Flange Position</h3>
+<div class="paragraph">
+<p><em>`Flange.Position`</em></p>
+</div>
+<div class="paragraph">
+<p>Where a Flange is against the selected edge.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Material Outside</strong>: the Bend starts at the edge. The part becomes longer by the Bend Radius and the Thickness.</p>
+</li>
+<li>
+<p><strong>Material Inside</strong>: the outer face of the Flange is at the edge. The parent Panel becomes shorter.</p>
+</li>
+<li>
+<p><strong>Thickness Outside</strong>: the inner face of the Flange is at the edge.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <strong>Offset</strong> adds to the position.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> the values are exact for a Bend of 90 degrees. For other angles the Bend Line has the same position as for 90 degrees.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="length-type"><a class="anchor" href="#length-type"></a>Length Type</h3>
+<div class="paragraph">
+<p><em>`Flange.LengthType`</em></p>
+</div>
+<div class="paragraph">
+<p>How the <code>Length</code> of a Flange is measured.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Leg</strong>: the flat part of the Flange, from the end of the Bend.</p>
+</li>
+<li>
+<p><strong>Outer Sharp</strong>: from the line where the outer faces of the two Panels meet.</p>
+</li>
+<li>
+<p><strong>Inner Sharp</strong>: from the line where the inner faces of the two Panels meet.</p>
+</li>
+<li>
+<p><strong>Tangential</strong>: from the plane that touches the outer side of the Bend. For 90 degrees this is the full height of the Flange.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "flange height" and "flange length" without the Length Type.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="relief"><a class="anchor" href="#relief"></a>Relief</h3>
+<div class="paragraph">
+<p><em>`Flange.ReliefType`, <code>ReliefWidth</code>, `ReliefDepth`</em></p>
+</div>
+<div class="paragraph">
+<p>A slot in the parent Panel at an end of a Bend, in the <strong>Gap</strong> of the Flange. It prevents a tear at the end of the Bend. Its type is <strong>Rule</strong> (the default: the values of the <strong>Sheet Rule</strong>), <strong>None</strong>, <strong>Rectangle</strong>, or <strong>Round</strong> (the inner end is a half circle). The width is along the edge and is not larger than the Gap. The depth is from the Bend Line into the Panel. An end with no Gap gets no Relief.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "bend relief" for a <strong>Relief Opening</strong> (that is the opening where two Bend Lines cross in Fold Blank), notch.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="flange-profile"><a class="anchor" href="#flange-profile"></a>Flange Profile</h3>
+<div class="paragraph">
+<p><em>`Flange.Profile`</em></p>
+</div>
+<div class="paragraph">
+<p>An optional sketch that gives a Flange its form. There are two kinds.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Shaped Flange</strong>: a closed outline in the plane of the parent Panel, on the outer side of the edge. Its straight side on the edge gives the Bend Line. The outline is the flat part of the Flange.</p>
+</li>
+<li>
+<p><strong>Contour</strong>: an open line of straight segments in a plane at 90 degrees to the edge. It starts on the edge, on the top or the bottom side of the Panel. Each segment gives one Bend and one Panel. The line is the outline of that side of the sheet with sharp corners, thus that side of the Folded Solid is on the line.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "sketch wall", "multi-bend".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="miter"><a class="anchor" href="#miter"></a>Miter</h3>
+<div class="paragraph">
+<p><em>`Flange.Miter1`, `Flange.Miter2`</em></p>
+</div>
+<div class="paragraph">
+<p>The angle of a side of a Flange. The side starts at the Bend Line, thus the Bend Zone and the Panel of the Flange are narrower to the far end for a positive angle.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="automatic-miter"><a class="anchor" href="#automatic-miter"></a>Automatic Miter</h3>
+<div class="paragraph">
+<p><em>`Flange.AutoMiter`, `Flange.MiterGap`</em></p>
+</div>
+<div class="paragraph">
+<p>A cut of two Flanges on adjacent edges of one Panel that are in the same region of the Flat Pattern, for example at an inner corner. The cut is on the line through the point where the two Bend Lines meet, in the middle between the Flanges. It changes the new Flange and the earlier Flange. Two Flanges that are apart in the Flat Pattern stay as they are.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "corner treatment" (not defined), "miter" for a <strong>Relief</strong>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="gap"><a class="anchor" href="#gap"></a>Gap</h3>
+<div class="paragraph">
+<p><em>`Flange.Gap1`, `Flange.Gap2`</em></p>
+</div>
+<div class="paragraph">
+<p>The distance from an end of the selected edge to the start of the Flange.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> the Gaps of two flaps make a slot.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cut"><a class="anchor" href="#cut"></a>Cut</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Cut`</em></p>
+</div>
+<div class="paragraph">
+<p>A removal of a profile through the Thickness. The profile is on a Panel (space <strong>Folded</strong>) or on the Flat Pattern (space <strong>Flat</strong>). A Cut across a Bend Zone must be in the space Flat, because a profile on a Panel has no clear position in the Bend.</p>
+</div>
+<div class="paragraph">
+<p><strong>Packaging:</strong> slot, die cut.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cut-by-solid"><a class="anchor" href="#cut-by-solid"></a>Cut by Solid</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::CutBySolid`</em></p>
+</div>
+<div class="paragraph">
+<p>A Cut with the shape of a solid that is not part of the sheet, for example a product in a box insert. Each Panel that the solid touches gets a cut straight through the Thickness. The outline of the cut is the projection of the solid on the Panel, made larger by the <strong>Clearance</strong>. Thus the cut is large enough for the solid on the two sides of the sheet.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> a solid that touches a Bend gives an error. Cut by Solid cuts Panels only.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="clearance"><a class="anchor" href="#clearance"></a>Clearance</h3>
+<div class="paragraph">
+<p><em>`CutBySolid.Clearance`</em></p>
+</div>
+<div class="paragraph">
+<p>The gap between the solid and the edge of a Cut by Solid.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="insertion-direction"><a class="anchor" href="#insertion-direction"></a>Insertion Direction</h3>
+<div class="paragraph">
+<p><em>`CutBySolid.InsertionDirection`</em></p>
+</div>
+<div class="paragraph">
+<p>The direction in which the solid moves when it goes into the part, in the coordinates of the solid (the solid moves, thus its own frame gives the direction; a Body that its container turns does not change it). A zero vector: the cut is a closed opening. Parallel to a Panel: the cut goes on to the edge of the Panel, thus the solid can go in. At 90 degrees to a Panel: the cut lets all of the solid that goes through the Panel pass. Another angle gives an error.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "insert direction", "approach vector".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="unfold"><a class="anchor" href="#unfold"></a>Unfold</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::Unfold`</em></p>
+</div>
+<div class="paragraph">
+<p>The operation that reads a folded solid from a different tool and gives its Sheet Model and its Flat Pattern. The Thickness and each Bend Radius come from the geometry.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> convert, flatten, "from solid".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fold-blank"><a class="anchor" href="#fold-blank"></a>Fold Blank</h3>
+<div class="paragraph">
+<p><em>`SheetDesign::FoldBlank`</em></p>
+</div>
+<div class="paragraph">
+<p>The operation that folds a finished flat outline along Bend Lines and gives its Sheet Model and its Folded Solid.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> Refold, "from flat", fold up.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="body"><a class="anchor" href="#body"></a>Body</h3>
+<div class="paragraph">
+<p><em>PartDesign</em></p>
+</div>
+<div class="paragraph">
+<p>The container of a part. Each Sheet Design feature is a PartDesign feature, thus a Body accepts it and it can be the Tip. The commands put a new part into a Body. A PartDesign feature (for example a Pocket) can follow a Sheet Design feature. It changes the solid, and it has no <strong>Sheet Model</strong>. To continue with Sheet Design features after it, use <strong>Unfold</strong> on its solid.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> "sheet metal body", "sheet body".</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="resource-library"><a class="anchor" href="#resource-library"></a>Resource library</h3>
+<div class="paragraph">
+<p><em>`SheetDesignGui`</em></p>
+</div>
+<div class="paragraph">
+<p>The C++ library of the GUI side. It holds only the compiled resources: the icons, and the <code>.ui</code> files of the task panels. All GUI logic is in Python, as in the CAM workbench.</p>
+</div>
+<div class="paragraph">
+<p><strong>Avoid:</strong> GUI logic in C++.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="task-panel"><a class="anchor" href="#task-panel"></a>Task Panel</h3>
+<div class="paragraph">
+<p>The edit dialog of a feature. It has two parts: a <code>.ui</code> file in the Resource library (<code>Gui/Resources/panels</code>), and a Python class in <code>SheetDesignTaskPanels.py</code>. The base class connects each widget to the property of the feature that has the same name as the widget. A new value thus needs a property on the feature and a widget with that name in the <code>.ui</code> file.</p>
+</div>
+<div class="paragraph">
+<p><strong>Note:</strong> OK keeps the changes. Cancel puts all values back.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="view-provider-proxy"><a class="anchor" href="#view-provider-proxy"></a>View Provider Proxy</h3>
+<div class="paragraph">
+<p><em>`SheetDesignViewProviders.ViewProvider`</em></p>
+</div>
+<div class="paragraph">
+<p>The Python object that gives a feature its icon and opens its Task Panel. The commands attach it to each new feature.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="edge-check"><a class="anchor" href="#edge-check"></a>Edge check</h3>
+<div class="paragraph">
+<p><em>`SheetDesign.edgeInfo`</em></p>
+</div>
+<div class="paragraph">
+<p>The function that tells Python code if a Flange is possible on an edge or a side face of a feature. A Task Panel uses it to limit the selection.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="entry"><a class="anchor" href="#entry"></a>Entry</h3>
+<div class="paragraph">
+<p>One of the three ways to make a Sheet Model: build it (Base Panel and Flanges), <strong>Fold Blank</strong> it, or <strong>Unfold</strong> it. After each Entry the same features can follow.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="terms-from-the-domains-that-are-not-implemented"><a class="anchor" href="#terms-from-the-domains-that-are-not-implemented"></a>Terms from the domains that are not implemented</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="box-styles.html">Box Style Catalog</a></span>
+  <span class="next"><a href="python-api.html">Python API</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

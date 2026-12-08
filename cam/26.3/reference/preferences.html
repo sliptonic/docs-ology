@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CAM Preferences :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="canonical" href="https://sliptonic.github.io/docs-ology/cam/26.3/reference/preferences.html">
+    <link rel="prev" href="glossary.html">
+    <link rel="next" href="scripting.html">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="../../27.1/reference/preferences.html">27.1 (development)</option>
+            <option value="preferences.html" selected>26.3</option>
+            <option value="../../wiki/reference/preferences.html">Wiki (Aug 2026)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cam" data-version="26.3">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CAM Workbench</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/post-process-selected.html">Post Process Selected</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/machine.html">Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/machine-configuration.html">Machine Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/export-template.html">Export Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tool Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/inspect.html">Inspect Toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/camotics.html">CAMotics</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/op-active-toggle.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/set-start-point.html">Start Point Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/library-manager.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/add-toolbit.html">Add Toolbit…</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Basic Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/slot.html">Slot</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/vcarve.html">Vcarve</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">3D Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Dressup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/path-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/zcorrect.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/probe.html">Probe</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/path-from-shape-tc.html">Path from Shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/copy.html">Copy Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Miscellaneous</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ToolBit architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/index.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-shape.html">Tool Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit.html">Tool Bit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit-library.html">Tool Library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/feeds-speeds.html">Feeds and Speeds</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Additional</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="scripting.html">Scripting</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Other pages</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="artwork.html">Artwork CAM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/development-roadmap.html">CAM Development Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="faq.html">CAM FAQ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/fixture.html">CAM Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/postprocessor-customization.html">CAM Postprocessor Customization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/fanuc.html">Fanuc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/heidenhain.html">Heidenhain Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/genealogy.html">Post-Processor Genealogy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/linuxcnc.html">linuxcnc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../job/setup-sheet.html">CAM SetupSheet</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/walkthrough-for-the-impatient.html">CAM Walkthrough for the Impatient</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="experimental.html">CAM experimental</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="fourth-axis.html">CAM fourth axis</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-face.html">Face (obsolete)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="opencamlib.html">OpenCamLib</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/tapping.html">Tapping (obsolete)</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">About</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../about/import-report.html">Import report</a>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">FreeCAD CAM</a></li>
+    <li>Additional</li>
+    <li><a href="preferences.html">Preferences</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/26.3/cam/modules/ROOT/pages/reference/preferences.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">CAM Preferences</h1>
+<div class="sect1">
+<h2 id="overview"><a class="anchor" href="#overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>After selecting the <a href="../index.html" class="xref page">CAM Workbench</a> the preferences screen is found in the <a href="https://wiki.freecad.org/Preferences_Editor">Preferences Editor</a>, <span class="menuseq"><b class="menu">Edit</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="submenu">Preferences</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">CAM</b></span>.</p>
+</div>
+<div class="paragraph">
+<p>There are five pages: <a href="#gui">GUI</a>, <a href="#assets">Assets</a> (<span class="since">introduced in 1.1</span>), <a href="#job-preferences">Job Preferences</a>, <a href="#dressups">Dressups</a>, and <a href="#advanced">Advanced</a>. All settings are stored under <span class="menuseq"><b class="menu">Tools</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Edit parameters</b></span> → <code>BaseApp/Preferences/Mod/CAM</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="gui"><a class="anchor" href="#gui"></a>GUI</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="default-path-colors"><a class="anchor" href="#default-path-colors"></a>Default Path Colors</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Default pathline width</strong> (1 to 9).</p>
+</li>
+<li>
+<p><strong>Default normal path color</strong>.</p>
+</li>
+<li>
+<p><strong>Rapid path color</strong>.</p>
+</li>
+<li>
+<p><strong>Path highlight color</strong>.</p>
+</li>
+<li>
+<p><strong>Probe path color</strong>.</p>
+</li>
+<li>
+<p><strong>Default path marker color</strong>.</p>
+</li>
+<li>
+<p><strong>Bounding box normal color</strong>.</p>
+</li>
+<li>
+<p><strong>Bounding box selection color</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ui-settings"><a class="anchor" href="#ui-settings"></a>UI Settings</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Path selection style</strong>: Shape, Bounding box or None; default behaviour when selecting Toolpaths in the 3D view.</p>
+</li>
+<li>
+<p><strong>Task panel layout</strong>: Classic, Classic - reversed, Multi-panel or Multi-panel - reversed; layout of the operation task panels.</p>
+</li>
+<li>
+<p><strong>Hide first rapid move</strong> <span class="since">introduced in 26.3</span>: hide the initial rapid move in the Toolpath display.</p>
+</li>
+<li>
+<p><strong>Show editor before writing G-code</strong> <span class="since">introduced in 26.3</span>: open the G-code editor for review before the post-processor output file is written.</p>
+</li>
+<li>
+<p><strong>Maximum lines of G-code to use highlighter</strong> <span class="since">introduced in 26.3</span> (default 1000): larger files are shown without syntax highlighting; set to zero to disable the highlighter.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="assets"><a class="anchor" href="#assets"></a>Assets</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="since">introduced in 1.1</span></p>
+</div>
+<div class="sect2">
+<h3 id="asset-location"><a class="anchor" href="#asset-location"></a>Asset Location</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Default path</strong>: the CAM asset directory holding the <code>Tools</code> folder (<code>Bit</code>, <code>Shape</code> and <code>Library</code> subfolders), the <code>Machines</code> folder and the <code>Templates</code> folder for Job Templates. Use the folder button to pick a directory and <b class="button">Reset</b> to return to the default (<code>CamAssets</code> in the user application data directory). The directory must be writable. Changing it resets the remembered last tool library. See <a href="../tools/index.html" class="xref page">CAM Tools</a>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="machines"><a class="anchor" href="#machines"></a>Machines</h3>
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span></p>
+</div>
+<div class="paragraph">
+<p>The figure shows the Assets page with one Machine in the Machines list.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/reference/preferences/assets-machines.png" alt="Assets page of the CAM preferences, with the Machines list and the buttons Add, Import&#8230;&#8203;, Edit and Delete" width="400">
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>List of Machine templates (<code>.fcm</code> files in the <code>Machines</code> folder plus templates provided by add-ons). <b class="button">Add</b> creates a new machine in the Machine Editor, <b class="button">Edit</b> (or double-click) opens the selected machine in the Machine Editor, <b class="button">Delete</b> removes the file after confirmation. See <a href="../output/machine.html" class="xref page">CAM Machine</a>.</p>
+</li>
+<li>
+<p><b class="button">Import&#8230;&#8203;</b> is between <b class="button">Add</b> and <b class="button">Edit</b>. <b class="button">Import&#8230;&#8203;</b> creates a Machine from the probe document of an MTConnect agent. The import dialog reads the probe document from the URL of the agent or from an XML file. The Machine Editor then opens with the imported Machine. The list shows the imported Machine after the Machine Editor is accepted.</p>
+</li>
+<li>
+<p>The page shows the note <em>Warning: Machine definition is an experimental feature.</em></p>
+</li>
+<li>
+<p><strong>Check for tool updates from the library when opening a document</strong> <span class="since">introduced in 26.3</span>: when enabled (default), opening a document compares the Tool Bits embedded in its Jobs with the library and offers to update them (see <a href="../tools/toolbit.html" class="xref page">CAM ToolBit</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Machine templates created here are selected per Job in the Job task panel (General tab → Machine) and used by machine-based post-processors; see <a href="../output/machine.html" class="xref page">CAM Machine</a> and <a href="../job/job.html" class="xref page">CAM Job</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="job-preferences"><a class="anchor" href="#job-preferences"></a>Job Preferences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are three tabs: General, Post processor and Setup.</p>
+</div>
+<div class="sect2">
+<h3 id="general"><a class="anchor" href="#general"></a>General</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Defaults → <strong>Template</strong>: Job Template preselected when creating a new Job; leave empty for none.</p>
+</li>
+<li>
+<p>Geometry → <strong>Default geometry tolerance</strong>: default tolerance of new Jobs used when computing Toolpaths; smaller values increase accuracy and computation time.</p>
+</li>
+<li>
+<p>Geometry → <strong>Default curve accuracy</strong> <span class="since">introduced in 26.3</span>: accuracy used when arcs are approximated; smaller values increase accuracy and computation time.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="post-processor"><a class="anchor" href="#post-processor"></a>Post processor</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Output File → <strong>Default path</strong>: default directory and optional file name for the G-code output. Substitutions: <code>%D</code> directory of the active document, <code>%d</code> name of the active document, <code>%M</code> user macro directory, <code>%j</code> name of the Job; when output is split: <code>%T</code> Tool Number, <code>%t</code> Tool Controller label, <code>%W</code> work coordinate system, <code>%O</code> Operation label, <code>%S</code> sequence number.</p>
+</li>
+<li>
+<p>Output File → <strong>File save policy</strong>: Open file dialog, Open file dialog on conflict, Overwrite existing file, or Append Unique ID on conflict.</p>
+</li>
+<li>
+<p>Post Processor → <strong>Post processors selection</strong>: check the post-processors that should be offered in Jobs; unchecked ones are blacklisted.</p>
+</li>
+<li>
+<p>Post Processor → <strong>Default post processor</strong> and <strong>Default arguments</strong>: preselected for new Jobs.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="setup"><a class="anchor" href="#setup"></a>Setup</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Stock</strong>: default Stock for new Jobs: Create box (Length, Width, Height), Create cylinder (Radius, Height) or Extend model&#8217;s bounding box (Ext. X, Ext. Y, Ext. Z, negative and positive).</p>
+</li>
+<li>
+<p><strong>Placement</strong> (optional): Angle, Axis and Position applied to the default Stock.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="dressups"><a class="anchor" href="#dressups"></a>Dressups</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Defaults for the <a href="../dressups/tag.html" class="xref page">Tag</a> dressup.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Tag Parameters: <strong>Default width</strong>, <strong>Default height</strong>, <strong>Default angle</strong> (plunge angle of the tag flanks), <strong>Default radius</strong> (fillet on the tag&#8217;s top edge).</p>
+</li>
+<li>
+<p>Tag Generation: <strong>Initial # tags</strong>: number of tags created when a new dressup is added.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="advanced"><a class="anchor" href="#advanced"></a>Advanced</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Warnings: <strong>Suppress all missing speeds warning</strong>, <strong>Suppress missing rapid speeds warning</strong> (ignored if all speed warnings are suppressed), <strong>Suppress selection mode warning</strong>.</p>
+</li>
+<li>
+<p>OpenCAMLib: <strong>Enable OCL dependent features</strong> (requires a restart; enables the Surface, Waterline and, with experimental features, Rotary Surface operations and the Camotics command) and <strong>Suppress openCAMlib warning</strong>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="parameters-without-a-preferences-page"><a class="anchor" href="#parameters-without-a-preferences-page"></a>Parameters without a preferences page</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Under <code>BaseApp/Preferences/Mod/CAM</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>EnableExperimentalFeatures</code> (Bool): enables the Helpful Tools toolbar (Area, Area Workplane), Rotary Surface (with OCL) and Path Shape with Tool Controller; requires a restart.</p>
+</li>
+<li>
+<p><code>DefaultSimulatorLegacy</code> (Bool): makes the legacy CAM Simulator the default entry of the simulator toolbar button.</p>
+</li>
+<li>
+<p><code>PostProcessorBlacklist</code> (JSON list, maintained by the Post processors selection list).</p>
+</li>
+<li>
+<p><code>DefaultStockTemplate</code> (String): stock defaults written by the Setup tab.</p>
+</li>
+<li>
+<p><code>CheckAssetPathWritable</code> (Bool, default true): skip the writability check of the asset path when disabled.</p>
+</li>
+<li>
+<p><code>DefaultFilePath</code> (String): legacy tool/template directory, migrated into the asset path on first use.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Under <code>BaseApp/Preferences/Mod/CAM/Tools</code>:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ToolPath</code>: the asset directory.</p>
+</li>
+<li>
+<p><code>LastToolLibrary</code>, <code>LastToolLibrarySortKey</code>: library and sort order remembered by the Library Manager and Toolbit Selector.</p>
+</li>
+<li>
+<p><code>ToolUpdateOnLoad</code>: the Assets page checkbox.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="glossary.html">Glossary</a></span>
+  <span class="next"><a href="scripting.html">Scripting</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>

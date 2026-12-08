@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CAM Sanity :: Sliptonic&#x27;s Documentation Test Bed</title>
+    <link rel="canonical" href="https://sliptonic.github.io/docs-ology/cam/26.3/job/sanity-check.html">
+    <link rel="prev" href="../output/machine-configuration.html">
+    <link rel="next" href="quick-validate.html">
+    <meta name="generator" content="Antora 3.1.15">
+<link rel="stylesheet" href="../../../_/css/site.css">
+<link rel="stylesheet" href="../../../_/css/freecad.css">
+<script type="module">
+// A literal block with the role "mermaid" is drawn as a diagram. Without JavaScript, or when the
+// library does not load, the block stays readable as text.
+document.addEventListener('DOMContentLoaded', async () => {
+  const blocks = document.querySelectorAll('.literalblock.mermaid pre')
+  if (!blocks.length) return
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs')
+  blocks.forEach((pre) => { pre.classList.add('mermaid'); pre.style.background = 'none'; pre.style.boxShadow = 'none' })
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+  await mermaid.run({ nodes: blocks })
+})
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://sliptonic.github.io/docs-ology">Sliptonic&#x27;s Documentation Test Bed</a>
+      <span class="navbar-item tb-unofficial" title="A personal experiment. The FreeCAD project does not maintain this site.">Not official FreeCAD documentation</span>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs">
+        </div>
+      </div>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item fc-version">
+          <label class="fc-version-label" for="fc-version-select">Version</label>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            <option value="../../27.1/index.html">27.1 (development) (page not in this version)</option>
+            <option value="sanity-check.html" selected>26.3</option>
+            <option value="../../wiki/job/sanity-check.html">Wiki (Aug 2026)</option>
+          </select>
+        </div>
+        <a class="navbar-item" href="../../../about.html">About</a>
+        <a class="navbar-item" href="https://github.com/sliptonic/docs-ology">Repository</a>
+        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="cam" data-version="26.3">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../index.html">Test bed home</a>
+  </li>
+  <li class="nav-item" data-depth="0">
+    <a class="nav-link" href="../../../about.html">About the test bed</a>
+  </li>
+</ul>
+    <ul class="nav-list tb-section is-current-section">
+      <li class="nav-item" data-depth="0">
+        <button class="nav-item-toggle"></button>
+        <a class="nav-link" href="../index.html">CAM</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">CAM Workbench</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Project Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="job.html">New Job</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/post-process.html">Post Process</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/post-process-selected.html">Post Process Selected</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/machine.html">Machine</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/machine-configuration.html">Machine Configuration</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="sanity-check.html">Sanity Check</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="quick-validate.html">Quick Validate</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="export-template.html">Export Template</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Tool Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/inspect.html">Inspect Toolpath</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator-legacy.html">Legacy CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/simulator.html">CAM Simulator</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/camotics.html">CAMotics</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/select-loop.html">Finish Selecting Loop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/op-active-toggle.html">Toggle Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../inspect/set-start-point.html">Start Point Selection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/library-manager.html">Toolbit Library Manager</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/add-toolbit.html">Add Toolbit…</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Basic Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/profile.html">Profile</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket.html">Pocket Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-facing.html">Mill Facing</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/helix.html">Helix</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/adaptive.html">Adaptive</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/slot.html">Slot</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/drilling.html">Drilling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/thread-milling.html">Thread Milling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/engrave.html">Engrave</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/deburr.html">Deburr</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/vcarve.html">Vcarve</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">3D Operations</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/pocket-3d.html">3D Pocket</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/surface.html">3D Surface</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/waterline.html">Waterline</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/rotary-surface.html">Rotary Surface</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Dressup</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/axis-map.html">Axis Map</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/path-boundary.html">Boundary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/dogbone.html">Dogbone</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/drag-knife.html">Drag Knife</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/lead-in-out.html">Lead In/Out</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/mirror.html">Mirror</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/ramp-entry.html">Ramp Entry</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/tag.html">Tag</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../dressups/zcorrect.html">Z Depth Correction</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Supplemental Commands</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/comment.html">Comment</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/stop.html">Stop</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/custom.html">Custom</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/probe.html">Probe</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/path-from-shape-tc.html">Path from Shape</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Path Modification</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/copy.html">Copy Operation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/array.html">Array</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../modify/simple-copy.html">Simple Copy</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Miscellaneous</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area.html">Area</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/area-workplane.html">Area Workplane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../misc/property-bag.html">Property Bag</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">ToolBit architecture</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/index.html">Tools</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-shape.html">Tool Shape</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit.html">Tool Bit</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/toolbit-library.html">Tool Library</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/tool-controller.html">Tool Controller</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tools/feeds-speeds.html">Feeds and Speeds</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Additional</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/glossary.html">Glossary</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/preferences.html">Preferences</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/scripting.html">Scripting</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Other pages</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/artwork.html">Artwork CAM</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../contributing/development-roadmap.html">CAM Development Roadmap</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/faq.html">CAM FAQ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="fixture.html">CAM Fixture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="work-plane.html">Work Plane</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/postprocessor-customization.html">CAM Postprocessor Customization</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/mbpp-postprocessor.html">Writing a Machine-Based Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/fanuc.html">Fanuc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/heidenhain.html">Heidenhain Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/genealogy.html">Post-Processor Genealogy</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/posts/linuxcnc.html">linuxcnc Post-Processor</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="setup-sheet.html">CAM SetupSheet</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../tutorials/walkthrough-for-the-impatient.html">CAM Walkthrough for the Impatient</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/experimental.html">CAM experimental</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/fourth-axis.html">CAM fourth axis</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/mill-face.html">Face (obsolete)</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../reference/opencamlib.html">OpenCamLib</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../operations/tapping.html">Tapping (obsolete)</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">About</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../about/import-report.html">Import report</a>
+  </li>
+</ul>
+  </li>
+</ul>
+      </li>
+    </ul>
+  </nav>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">FreeCAD CAM</a></li>
+    <li>Project Commands</li>
+    <li><a href="sanity-check.html">Sanity Check</a></li>
+  </ul>
+</nav>
+<div class="edit-this-page"><a href="https://github.com/sliptonic/docs-ology/edit/26.3/cam/modules/ROOT/pages/job/sanity-check.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">CAM Sanity</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="openblock fcinfobox">
+<div class="content">
+<div class="paragraph fcTitle">
+<p><span class="image"><img src="../_images/CAM_Sanity.svg" alt="CAM Sanity" width="32"></span> <strong>CAM Sanity</strong></p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Menu location</dt>
+<dd>
+<p><span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Sanity Check</b></span>; also in the Tree View context menu of a Job</p>
+</dd>
+<dt class="hdlist1">Workbenches</dt>
+<dd>
+<p><a href="../index.html" class="xref page">CAM</a></p>
+</dd>
+<dt class="hdlist1">Default shortcut</dt>
+<dd>
+<p><kbd>P</kbd> <kbd>S</kbd></p>
+</dd>
+<dt class="hdlist1">Introduced in version</dt>
+<dd>
+<p>0.19</p>
+</dd>
+<dt class="hdlist1">See also</dt>
+<dd>
+<p><a href="quick-validate.html" class="xref page">CAM QuickValidate</a>, <a href="../output/post-process.html" class="xref page">CAM Post</a></p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="description"><a class="anchor" href="#description"></a>Description</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Many CAM users are hobbyists and DIYers. As such, they use their CNC machines to run G-code that they configured and generated themselves. That isn&#8217;t the case for most professional and commercial users. In professional shops, different people are responsible for creating the G-code and for running it on the machine.</p>
+</div>
+<div class="paragraph">
+<p>Hobbyists usually run the G-code shortly after post-processing it and probably only once or twice. In a professional shop, proven G-code may be run many times over a long period.</p>
+</div>
+<div class="paragraph">
+<p>One issue in that workflow is that many assumptions made by the programmer are not communicated by the G-code itself. For example, the G-code may call for a tool <code>T3</code>, but the file does not necessarily explain what tool that is, how the stock is oriented, or what setup is expected. Similar assumptions can apply to machine setup, tooling, material, part orientation, coolant, and work-holding.</p>
+</div>
+<div class="paragraph">
+<p>Even if the G-code itself is correct, differences between the programmed setup and the actual machine setup can still lead to mistakes. Commercial shops often solve this by preparing a setup report or setup book for the machine operator.</p>
+</div>
+<div class="paragraph">
+<p>The <span class="image"><img src="../_images/CAM_Sanity.svg" alt="CAM Sanity" width="24"></span> <a href="#">CAM Sanity</a> command (tooltip: <em>Checks the CAM job for common errors</em>; toolbar: <strong>Project Setup → Sanity Check</strong>) is used to generate this kind of setup-oriented information. The output is a standalone HTML report with embedded images that can be opened in a web browser.</p>
+</div>
+<div class="paragraph">
+<p>The figure shows the report of a Job that has one Profile Operation.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/job/sanity-check/report.png" alt="Setup Report for CAM Job: Job, with the Run Summary table and the Squawks section" width="600">
+</div>
+</div>
+<div class="paragraph caption">
+<p>Above: Example of a CAM Sanity generated report</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-the-report"><a class="anchor" href="#about-the-report"></a>About the Report</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As much as possible, the content is FreeCAD-agnostic. The machine operator may never use FreeCAD, so FreeCAD- and CAM-specific terminology should be kept to a minimum. The report contains a table of contents and the sections <strong>Part Information</strong>, <strong>Run Summary</strong>, <strong>Rough Stock</strong>, <strong>Tool Data</strong>, <strong>Output (G-code)</strong>, <strong>Fixtures</strong> and <strong>Squawks</strong>.</p>
+</div>
+<div class="sect2">
+<h3 id="part-information"><a class="anchor" href="#part-information"></a>Part Information</h3>
+<div class="paragraph">
+<p>Shows the CAD file name and last save date, the Customer (document Company field), the Job type, the Job&#8217;s sequence among the Jobs of the document, the Job description, an image of the Model(s) and the list of Models with their counts.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="run-summary"><a class="anchor" href="#run-summary"></a>Run Summary</h3>
+<div class="paragraph">
+<p>Lists the estimated total cycle time, the lowest and highest Z of the Job, and a table of every Operation with its Z range, cycle time and coolant mode. Inactive Operations are flagged with "(INACTIVE)"; Dressups are listed with their base Operation.</p>
+</div>
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: The Z values of the Run Summary are in Job coordinates. For an Operation that links to a <a href="work-plane.html" class="xref page">Work Plane</a>, the report calculates the Z range from the Toolpath at its position in the Job. The Z range of the Job is the lowest Z and the highest Z of all its Operations. An Operation without a Toolpath has an empty Z range.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rough-stock"><a class="anchor" href="#rough-stock"></a>Rough Stock</h3>
+<div class="paragraph">
+<p>Shows the Stock dimensions, the assigned stock material with its carbide and HSS surface speeds (if defined; see <b class="button">Assign Material</b> on the Job&#8217;s Setup tab), and an image of the Stock.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tool-data"><a class="anchor" href="#tool-data"></a>Tool Data</h3>
+<div class="paragraph">
+<p>One subsection per tool number with the Tool Bit description, shape, diameter, an image of the Tool Bit, horizontal feed, spindle speed and the Operations that use the Tool Controller. Manufacturer, URL, part number and inspection notes are reserved and currently empty.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="output-g-code"><a class="anchor" href="#output-g-code"></a>Output (G-code)</h3>
+<div class="paragraph">
+<p>Shows when the Job was last post-processed, the G-code file name, size and line count, whether the Job contains Stop operations (so the operator knows whether the machine run requires attention during execution), the Post-Processor and its arguments.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="fixtures"><a class="anchor" href="#fixtures"></a>Fixtures</h3>
+<div class="paragraph">
+<p>Lists the Work Offsets (Fixtures) and the output order, with an image showing the part datum relative to Stock and Model.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="squawks"><a class="anchor" href="#squawks"></a>Squawks</h3>
+<div class="paragraph">
+<p>This section lists warnings and errors detected by <a href="#">CAM Sanity</a>. Each squawk has a type (Note, Tip, Caution, Warning) shown by an icon, a date, an operator and a note. Current checks: Job not yet post-processed; last G-code file missing; no stock material assigned; legacy tool; tool number used by several Tool Bits; Tool Controller without feed rate or spindle speed; unused Tool Controller; Job without Operations or Model. When a Machine is assigned, the machine-based Post-Processor can add its own checks. These items may or may not be actual problems, but they should be reviewed before post-processing or running the Job.</p>
+</div>
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: A machine-based Post-Processor checks each commanded Spindle Speed of the Job against the speed limits of the Toolhead of the <a href="../output/machine.html" class="xref page">Machine</a>. The check reads the Spindle Speed from the <code>M3</code> and <code>M4</code> commands in the Toolpaths of the Tool Controllers and the Operations. The check does not read the <strong>Spindle Speed</strong> property of the Tool Controller.</p>
+</div>
+<div class="paragraph">
+<p>The Spindle Speed check gives these Squawks:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A Spindle Speed below the minimum speed of the Toolhead gives a <code>WARNING</code> Squawk: <code>'&lt;label&gt;' commands spindle speed &lt;speed&gt; rpm, below the machine minimum of &lt;minimum&gt; rpm</code>.</p>
+</li>
+<li>
+<p>A Spindle Speed above the maximum speed of the Toolhead gives a <code>WARNING</code> Squawk: <code>'&lt;label&gt;' commands spindle speed &lt;speed&gt; rpm, above the machine maximum of &lt;maximum&gt; rpm</code>.</p>
+</li>
+<li>
+<p>A Machine with more than one Toolhead gives a <code>NOTE</code> Squawk: <code>Machine defines &lt;count&gt; toolheads; spindle speed was not checked against their limits</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>&lt;label&gt;</code> in a <code>WARNING</code> Squawk is the label of the Tool Controller or the Operation that commands the Spindle Speed. The Spindle Speed check reports each combination of label and Spindle Speed one time.</p>
+</div>
+<div class="paragraph">
+<p>The Spindle Speed check has these conditions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The check applies only when the Machine has exactly one Toolhead and the type of that Toolhead is <code>rotary</code>.</p>
+</li>
+<li>
+<p>A Toolhead limit of 0 is a limit that is not specified. The check does not compare the Spindle Speed with a limit that is not specified.</p>
+</li>
+<li>
+<p>The check ignores a commanded Spindle Speed of 0.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: A machine-based Post-Processor checks the rotary axis moves between the Operations of the Job. The rotary axis check calculates the rotary axis positions of each active Operation from the Work Plane of the Operation. A Dressup uses the Work Plane of its base Operation.</p>
+</div>
+<div class="paragraph">
+<p>The rotary axis check gives a <code>WARNING</code> Squawk when all these conditions are true:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The Machine has rotary axes.</p>
+</li>
+<li>
+<p>The <strong>Pre-Rotary Move</strong> Post-Processor Property of the Machine is empty.</p>
+</li>
+<li>
+<p>Two consecutive active Operations have different rotary axis positions.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The text of the rotary axis Squawk is: <code>The rotary axes move between operations and the Pre-Rotary Move property of machine '&lt;machine&gt;' is empty. Put the moves that bring the tool clear of the part there, in machine coordinates (for example G53 G0 Z0).</code></p>
+</div>
+<div class="paragraph">
+<p>The rotary axis check ignores an Operation on a Work Plane that the Machine cannot index to. The Post-Processor refuses that Operation when it writes the G-code.</p>
+</div>
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span>: A machine-based Post-Processor checks the <strong>Fixture</strong> property of each Work Plane of the Job. A Fixture is a <code>G54</code> to <code>G59.9</code> selection, not the clamping of the Stock. The Fixture check ignores a Work Plane that names no Fixture.</p>
+</div>
+<div class="paragraph">
+<p>The Fixture check gives these Squawks:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A <strong>Fixture</strong> value that is not an accepted Fixture word gives a <code>WARNING</code> Squawk: <code>Work plane '&lt;plane&gt;' names '&lt;fixture&gt;' as its fixture, which is not a work coordinate system (G54-G59.9, or G54.1 Pn). The post will refuse it.</code></p>
+</li>
+<li>
+<p>A Fixture that is also in the <strong>Fixtures</strong> list of the Job gives a <code>WARNING</code> Squawk when that list has more than one Fixture: <code>Work plane '&lt;plane&gt;' selects &lt;fixture&gt;, which is also one of the fixtures the Job repeats its program for. Inside each repetition the plane&#8217;s selection wins.</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <code>&lt;plane&gt;</code> in a Fixture Squawk is the label of the Work Plane. The accepted Fixture words are <code>G54</code> to <code>G59</code>, each with an optional decimal digit from 1 to 9 and an optional <code>P</code> number. The Fixture check accepts upper case and lower case letters.</p>
+</div>
+<div class="paragraph">
+<p>A Post-Processor can replace, add or remove a check. Refer to <a href="../output/mbpp-postprocessor.html" class="xref page">Writing a Machine-Based Post-Processor</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="usage"><a class="anchor" href="#usage"></a>Usage</h2>
+<div class="sectionbody">
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Select a <span class="image"><img src="../_images/CAM_Job.svg" alt="CAM Job" width="16"></span> <a href="job.html" class="xref page">CAM Job</a> in the <a href="https://wiki.freecad.org/Tree_View">Tree View</a>.</p>
+</li>
+<li>
+<p>There are several ways to invoke the command:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Press the <span class="image"><img src="../_images/CAM_Sanity.svg" alt="CAM Sanity" width="16"></span> <a href="#">Sanity Check</a> button.</p>
+</li>
+<li>
+<p>Select the <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Sanity Check</b></span> option from the menu.</p>
+</li>
+<li>
+<p>Select <strong>Sanity Check</strong> from the context menu of the Job.</p>
+</li>
+<li>
+<p>Use the keyboard shortcut: <kbd>P</kbd> then <kbd>S</kbd>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>In the <strong>Save Sanity Check Report</strong> dialog choose where to save the HTML file (defaults to the folder of the FreeCAD document).</p>
+</li>
+<li>
+<p>The report is written and opened in the system&#8217;s default web browser; the path is also printed in the Report view.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="quick-validate"><a class="anchor" href="#quick-validate"></a>Quick Validate</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span></p>
+</div>
+<div class="paragraph">
+<p>The related command <a href="quick-validate.html" class="xref page">CAM QuickValidate</a> (shortcut <kbd>P</kbd> <kbd>V</kbd>, not in the menus; run it with <code>Gui.runCommand('CAM_QuickValidate')</code>) runs the same checks without images or HTML and prints the squawks to the Report view.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="post-process-dialog-integration"><a class="anchor" href="#post-process-dialog-integration"></a>Post Process dialog integration</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="since">introduced in 26.3</span></p>
+</div>
+<div class="paragraph">
+<p>When post-processing with a Machine, the <a href="../output/post-process.html" class="xref page">Post Process</a> dialog runs the same checks and shows them on its <strong>Warnings</strong> tab (the tab label shows the count and a "(!)" marker when warnings or cautions exist). The Overview tab has a <strong>Generate HTML sanity report</strong> checkbox (in the current development version this option is collected but does not yet write a report).</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="notes"><a class="anchor" href="#notes"></a>Notes</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The report is generated directly as HTML by FreeCAD. A separate AsciiDoc or Asciidoctor installation is not required.</p>
+</li>
+<li>
+<p>The generated HTML file is intended to be easy to review, archive, or share together with the Job output.</p>
+</li>
+<li>
+<p>Report images are captured from the 3D view and embedded directly in the generated HTML file, so a report generated in FreeCADCmd (without the GUI) has no images.</p>
+</li>
+<li>
+<p>The target folder must exist.</p>
+</li>
+<li>
+<p>Where applicable, report values are formatted for display using the current unit formatting.</p>
+</li>
+<li>
+<p>Tool diameter and feed values are formatted for display, and spindle speed is shown with an <code>rpm</code> suffix.</p>
+</li>
+<li>
+<p>The report is a review aid. It does not replace visual Toolpath inspection, simulation, or machine-specific setup documentation.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="scripting"><a class="anchor" href="#scripting"></a>Scripting</h2>
+<div class="sectionbody">
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-python hljs" data-lang="python">from Path.Main.Sanity import Sanity
+checker = Sanity.CAMSanity(job, '/tmp/report.html')
+open('/tmp/report.html', 'w').write(checker.get_output_report())
+squawks, critical = Sanity.CAMSanity.validate_job(job)</code></pre>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="../output/machine-configuration.html">Machine Configuration</a></span>
+  <span class="next"><a href="quick-validate.html">Quick Validate</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<script src="../../../_/js/vendor/lunr.js"></script>
+<script src="../../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../../.." data-snippet-length="100" data-stylesheet="../../../_/css/search.css"></script>
+<script async src="../../../search-index.js"></script>
+  </body>
+</html>
