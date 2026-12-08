@@ -1,0 +1,44 @@
+= Hold a part with tags
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Dressup/Tags.py, Path/Dressup/Gui/Tags.py
+:description: Add tags to a Profile so that the part stays attached to the stock, and move or remove a tag.
+
+When a xref:reference/commands/profile.adoc[Profile] cuts through the xref:reference/glossary.adoc#stock[Stock], the part comes loose at the end of the cut.
+xref:reference/glossary.adoc#tag[Tags] are small bridges of material that keep the part attached.
+You add them with the xref:reference/commands/dressup-tag.adoc[Tag] xref:reference/glossary.adoc#dressup[Dressup].
+
+== Before you start
+
+* You have a xref:reference/glossary.adoc#job[Job] with a Profile xref:reference/glossary.adoc#operation[Operation] that cuts through the Stock.
+* Optional: set the initial Tag size and number in menu:Edit[Preferences > CAM > Dressups].
+
+== Steps
+
+. Select the Profile in the tree view.
+. Select menu:CAM[Path Dressup > Tag].
++
+The task panel _Holding Tags_ opens. The Dressup adds Tags along the bottom of the xref:reference/glossary.adoc#toolpath[Toolpath], and the 3D view shows a marker for each Tag.
+. Set *Width*, *Height*, *Angle*, and *Radius* for the Tags.
+. To change the number of Tags, set *Min* and *Max* in the _Auto Generate_ group. Then click btn:[Replace Existing Tags].
+. To add a Tag, click btn:[Add]. Click a point on the Toolpath in the 3D view. Press kbd:[Esc] to stop.
+. To move a Tag, double-click it in the list. Click the new point on the Toolpath in the 3D view.
+. To remove a Tag, select it in the list and click btn:[Remove].
+. To keep a Tag in the list but not cut it, clear its check box.
+. Click btn:[OK].
+
+To edit the Tags later, double-click the Dressup in the tree view.
+
+== Result
+
+The Toolpath rises over the material at each Tag.
+After the cut, the part stays attached to the Stock at the Tags.
+
+If a Tag does not lie on the Toolpath, or if it overlaps the Tag before it, the Dressup disables it.
+Make sure that each Tag that you need has a check mark in the list.
+
+== Related
+
+* xref:reference/commands/dressup-tag.adoc[Tag]
+* xref:how-to/cut-an-outline.adoc[Cut the outline of a part]
+* xref:explanation/dressups.adoc[Dressups]

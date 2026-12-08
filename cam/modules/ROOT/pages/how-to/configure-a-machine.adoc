@@ -1,0 +1,43 @@
+= Configure a machine
+:page-form: how-to
+:page-status: draft
+:page-sources: Machine, Path/Post/Processor.py
+:description: Make a Machine with its axes, its Toolhead, and its Post-Processor, and give it to a Job.
+
+== Before you start
+
+* Know the travel of each axis, the speed range of the spindle, and the control of the machine.
+* Find the xref:reference/glossary.adoc#post-processor[Post-Processor] for the control in xref:reference/post-processors.adoc[Post-processors]. Only a machine-based Post-Processor is available for a xref:reference/glossary.adoc#machine[Machine].
+
+== Steps
+
+. Open the Machine Editor. Use one of these:
+** Select menu:Edit[Preferences], then the _Assets_ page of _CAM_. In the _Machines_ group, press btn:[Add].
+** In the task panel of a xref:reference/glossary.adoc#job[Job], on the _Output_ tab, press btn:[New Machine].
+. On the _Machine_ tab, enter the *Name* of the Machine. The Job finds the Machine by this name.
+. Select the *Units* of the values that you enter.
+. Select the *Type*, for example `3-Axis Mill (XYZ)`. The editor makes the axes of that type.
+. In the _Axes_ group, enter the *Min Limit*, the *Max Limit*, and the *Max Velocity* of each axis.
+. For a machine with rotary axes, select the *Rotation Strategy* in the _Kinematics_ group. xref:explanation/machines.adoc[Machines] explains the values.
+. On the _Toolheads_ tab, press btn:[Add Toolhead]. Select the *Type* of the xref:reference/glossary.adoc#toolhead[Toolhead] and enter *Min RPM* and *Max RPM*.
+. On the _Postprocessor_ tab, select the *Post Processor:*.
+. In the _Postprocessor Configuration_ group, set the properties for the control, for example *File Extension*, *Preamble*, and *Postamble*.
+. On the _Options_ tab, set the output format: units, header, comments, line numbers, and precision.
+. Press btn:[Validate]. Correct each error that the _Validation_ dialog shows.
+. Press btn:[Save].
+. In the Job task panel, on the _Output_ tab, select the Machine in *Machine*.
+
+To make a Machine from an MTConnect agent, press btn:[Import...] in the _Machines_ group of the _Assets_ page. Examine the imported values before you save.
+
+== Result
+
+The *Machine* property of the Job shows the name of the Machine. The _Output_ tab hides *Processor* and *Arguments*, because the Machine gives the Post-Processor. xref:reference/commands/post-process.adoc[Post Process] now opens the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog].
+
+To use a legacy Post-Processor again, select `(Legacy post-processor)` in *Machine*.
+
+== Related
+
+* xref:explanation/machines.adoc[Machines]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:how-to/customize-a-post-processor.adoc[Customize a post-processor]
+* xref:reference/files.adoc[Files and folders]

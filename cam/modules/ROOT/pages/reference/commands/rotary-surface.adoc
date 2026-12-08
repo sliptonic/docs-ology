@@ -1,0 +1,62 @@
+= Rotary Surface
+:page-form: reference
+:page-status: draft
+:page-command: CAM_RotarySurface
+:description: Rotary Surface makes a continuous four-axis Toolpath for a part that turns on one rotary axis of the Machine.
+
+include::partial$generated/commands/rotary-surface.adoc[]
+
+== Description
+
+Rotary Surface makes an xref:reference/glossary.adoc#operation[Operation] that cuts the surface of a part on a rotary axis.
+The part turns while the tool moves along the axis, and the xref:reference/glossary.adoc#toolpath[Toolpath] has continuous X, Y, Z, and rotary moves.
+The Operation drops the tool onto a triangle mesh of the xref:reference/glossary.adoc#model[Model] at each angle.
+With a *Step Down*, the Operation cuts radial layers from the Stock radius down to the surface.
+The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+The Operation needs these settings of the xref:reference/glossary.adoc#job[Job]:
+
+* A xref:reference/glossary.adoc#machine[Machine] with at least one rotary axis. The axis must be parallel to the X axis or to the Y axis.
+* A cylinder xref:reference/glossary.adoc#stock[Stock] with its axis on the rotary axis.
+
+== Usage
+
+. Optional: select faces of the Model in the 3D view.
+. Select menu:CAM[Rotary Surface].
+. Set *Start X*, *Stop X*, and the other options on the _Operation_ page of the task panel.
+. Click btn:[OK].
+
+== Options
+
+The _Operation_ page has these controls:
+
+* *Cut Mode*: `Climb` turns the rotary axis in the positive direction. `Conventional` turns it in the negative direction.
+* *Cut Pattern*: `Spiral` is one continuous helix. `Parallel` makes passes along the axis, with an angular step between them. `Rings` makes full turns, with an axial step between them.
+* *Feed Mode*: `Axial Only` writes the *Horizontal Feed* of the Tool Controller in each cutting move. `Surface Speed` changes the feed with the radius, so that the cutting point keeps the *Horizontal Feed* on the surface.
+* *Start X* and *Stop X*: the start and the end of the area along the rotary axis. *Stop X* must be more than *Start X*.
+* *Start Angle* and *Stop Angle*: the angular area, in degrees. `0` to `360` is a full turn.
+* *Step Over*: the axial advance for each turn. For `Spiral`, it is the pitch.
+* *Angular Resolution*: the angle between two sample points. A smaller value gives a smoother surface and more G-code.
+* *Radial stock to leave*: the material to leave on the surface.
+* *Max Feed*: the maximum feed of the rotary moves. `0` uses the largest rapid rate of the Tool Controller, with a minimum of 1000 mm/min.
+* *Restrict to Selected Faces*: limit the Toolpath to the axial and angular area of the selected faces.
+
+== Properties
+
+include::partial$generated/properties/rotary-surface.adoc[]
+
+== Notes and limitations
+
+* The Operation uses the first rotary axis of the Machine. A rotary axis parallel to the Z axis is not supported.
+* The Operation uses only the first object of the Model.
+* The part must be on the rotary axis. When the center of the part is farther from the axis than *Linear Deflection*, the Operation writes a warning.
+* When *Start Angle* or *Stop Angle* is outside the limits of the Machine axis, the Operation writes a warning.
+* A ball end or bull nose xref:reference/glossary.adoc#tool-bit[Tool Bit] is recommended. With another shape, the Operation writes a warning.
+* The wrap strategy of the Machine axis sets the form of the angle values in the output.
+* *Restrict to Selected Faces* does not limit the angles when the faces go around 350 degrees or more.
+
+== Related
+
+* xref:how-to/machine-with-a-rotary-axis.adoc[Machine with a rotary axis]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]
+* xref:reference/commands/dressup-axis-map.adoc[Axis Map]

@@ -1,0 +1,8 @@
+= How-to guides
+:page-form: index
+:page-status: draft
+:description: Steps for one task, for a user who knows the basics.
+
+Steps for one task, for a user who knows the basics.
+
+include::partial$generated/list-how-to.adoc[]

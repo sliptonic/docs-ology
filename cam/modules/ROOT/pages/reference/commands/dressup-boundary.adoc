@@ -1,0 +1,55 @@
+= Boundary
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupPathBoundary
+:description: The Boundary dressup keeps the Toolpath of an Operation inside or outside a solid that the dressup makes.
+
+include::partial$generated/commands/dressup-boundary.adoc[]
+
+== Description
+
+The Boundary command adds a xref:reference/glossary.adoc#dressup[Dressup] that cuts the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation] with a solid.
+The Dressup keeps the moves inside the solid, or the moves outside the solid.
+The Dressup makes its own boundary solid, with the label `Boundary`, under the Dressup in the tree view.
+Between two kept parts of the Toolpath, the Dressup adds linking moves.
+
+== Usage
+
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Boundary].
+. In the task panel, select the type of the boundary solid and set its dimensions.
+. Click btn:[OK].
+
+== Options
+
+The task panel has the group _Boundary Body_:
+
+* The list at the top of the group sets the type of the boundary solid:
+** `Create box`: A box with *Length*, *Width*, and *Height*.
+** `Create cylinder`: A cylinder with *Radius* and *Height*.
+** `Extend model's bounding box`: The bounding box of the xref:reference/glossary.adoc#model[Model], with an extension on each side. *Ext. X*, *Ext. Y*, and *Ext. Z* each have a field for the minimum side and a field for the maximum side. A negative value makes the box smaller.
+** `Use existing solid`: A solid of the document. Select it in the list below.
+* *Constrained to inside*: If checked, the Dressup keeps the Toolpath inside the solid. If not checked, the solid is an area where the tool does not go.
+
+Click btn:[Apply] to see the result before you close the task panel.
+
+== Properties
+
+include::partial$generated/properties/dressup-boundary.adoc[]
+
+== Notes and limitations
+
+* The command is available only when the base Operation has a *Clearance Height* and a *Safe Height*.
+* *Offset* makes the boundary solid larger or smaller. With *Inside* `true`, a positive value makes the kept area smaller.
+* If the gap between two kept parts is shorter than *Retract Threshold*, the Dressup connects them with one feed move and does not retract.
+* For longer gaps, the Dressup uses the linking moves of the base Operation. If that is not possible, it retracts to *Clearance Height*.
+* The Dressup keeps a drilling cycle only if the full cycle is inside the kept area.
+* *Rest Machining Pass* does not change this Toolpath. When it is `true`, a later Operation with rest machining uses the Toolpath of the base Operation, not the bounded Toolpath.
+* When you delete the Dressup, FreeCAD also deletes its boundary solid.
+* To set the location of a box or a cylinder, change the *Placement* of the `Boundary` object.
+
+== Related
+
+* xref:how-to/limit-a-toolpath.adoc[Limit a toolpath to a region]
+* xref:reference/commands/dressup-boundary-2.adoc[Boundary2]
+* xref:explanation/dressups.adoc[Dressups]

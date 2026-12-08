@@ -1,0 +1,83 @@
+= Dressups
+:page-form: explanation
+:page-status: draft
+:page-sources: Path/Dressup/Utils.py
+:description: A dressup changes the toolpath of one operation; dressups stack, and they cannot change the settings of the operation.
+
+== Overview
+
+An xref:reference/glossary.adoc#operation[Operation] makes a xref:reference/glossary.adoc#toolpath[Toolpath] from the Model and its settings.
+A xref:reference/glossary.adoc#dressup[Dressup] takes the Toolpath of one Operation and changes it.
+For example, a Dressup adds xref:reference/glossary.adoc#tag[Tags], a lead-in, or a ramp, or it removes the moves outside a region.
+The Operation stays unchanged. When the Operation recomputes, the Dressup recomputes from the new Toolpath.
+
+== Where a dressup sits in the Job
+
+A Dressup takes the location of its base Operation in the Operations group of the xref:reference/glossary.adoc#job[Job].
+The tree view shows the base Operation below the Dressup, and the 3D view hides it.
+The Job sends the Toolpath of the Dressup to the xref:reference/glossary.adoc#post-processor[Post-Processor], not the Toolpath of the base Operation.
+
+When you delete a Dressup, the base Operation goes back into the Operations group and the 3D view shows it again.
+
+== Stacked dressups
+
+A Dressup command accepts one Operation or one Dressup.
+Thus you can apply a Dressup to a Dressup.
+Each Dressup reads the Toolpath of the object directly below it.
+The sequence is important: the upper Dressup sees the moves that the lower Dressup added.
+For example, a second Dogbone dressup does not add the bones that the first Dogbone dressup made.
+
+The xref:reference/commands/operation-copy.adoc[Copy the Operation] command copies an Operation together with all its Dressups.
+
+== What a dressup takes from the operation
+
+A Dressup has no xref:reference/glossary.adoc#tool-controller[Tool Controller] and no xref:reference/glossary.adoc#work-plane[Work Plane] of its own.
+It uses the Tool Controller, the coolant mode, and the Work Plane of the base Operation at the bottom of the stack.
+The *Placement* of a Dressup is read-only. It always agrees with the base Operation.
+
+Many Dressups also read the heights, the depths, or the side of the base Operation.
+For example, Boundary needs the *Clearance Height* and the *Safe Height*, and Lead In/Out reads the *Side* and the *Direction*.
+
+To disable a Dressup, select it and use xref:reference/commands/toggle-operation.adoc[Toggle Operation].
+The command changes the *Active* property of the base Operation, and the tree view shows the icon of an inactive Operation.
+Array, Boundary2, Lead In/Out, and Ramp Entry then make an empty Toolpath.
+
+== What a dressup cannot change
+
+A Dressup changes only the moves of the Toolpath.
+It cannot change the Tool Controller, the depths, the Base Geometry, or the other settings of the Operation.
+To change them, edit the base Operation below the Dressup in the tree view.
+
+A Dressup changes moves without full knowledge of the part.
+Boundary, Boundary2, and Lead In/Out check their travel moves against the Model, with the collision settings of the Operation. They do not check the Stock or a xref:reference/glossary.adoc#fixture[Fixture].
+The other Dressups do not check if a new move cuts into the Model.
+
+WARNING: Simulate the Job after you add a Dressup. A changed move can cut into the part or the Fixture.
+
+== The dressup commands
+
+The commands are in menu:CAM[Path Dressup]. The context menu of an Operation in the tree view also has a _Path Dressup_ submenu.
+The _Path Modification_ toolbar has a _Dressup Operations_ button with the same commands.
+
+|===
+| Dressup | What it does
+
+| xref:reference/commands/dressup-array.adoc[Array] | Repeats the Toolpath in a pattern.
+| xref:reference/commands/dressup-axis-map.adoc[Axis Map] | Changes X or Y moves into moves of a rotary axis.
+| xref:reference/commands/dressup-boundary.adoc[Boundary] | Keeps the Toolpath inside or outside a solid.
+| xref:reference/commands/dressup-boundary-2.adoc[Boundary2] | Keeps the Toolpath inside or outside a solid of the document.
+| xref:reference/commands/dressup-dogbone.adoc[Dogbone] | Clears inside corners.
+| xref:reference/commands/dressup-drag-knife.adoc[Drag Knife] | Adds corner moves for a drag knife.
+| xref:reference/commands/dressup-lead-in-out.adoc[Lead In/Out] | Adds entry and exit moves.
+| xref:reference/commands/dressup-mirror.adoc[Mirror] | Mirrors the Toolpath.
+| xref:reference/commands/dressup-plunge-milling.adoc[Plunge Milling] | Cuts with vertical plunges only.
+| xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] | Replaces plunges with ramps.
+| xref:reference/commands/dressup-tag.adoc[Tag] | Leaves Tags that hold the part.
+| xref:reference/commands/dressup-z-correct.adoc[Z Depth Correction] | Follows a probed surface.
+|===
+
+== Related
+
+* xref:explanation/operations.adoc[How an operation makes a toolpath]
+* xref:explanation/cam-workflow.adoc[From a model to G-code]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]

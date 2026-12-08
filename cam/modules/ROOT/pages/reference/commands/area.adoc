@@ -1,0 +1,51 @@
+= Area
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Area
+:description: Area makes a 2D shape from selected objects with Boolean operations, offsets, pocket patterns, and sections.
+
+include::partial$generated/commands/area.adoc[]
+
+== Description
+
+Area makes a feature area: a 2D shape that the CAM area library calculates from the selected objects.
+The feature area can unite, subtract, or intersect the shapes, offset them, fill them with a pocket pattern, or cut sections through a solid.
+The result is a shape, not a xref:reference/glossary.adoc#toolpath[Toolpath], and the command does not add it to a xref:reference/glossary.adoc#job[Job].
+Use the shape as the input of a command that makes a Toolpath, for example xref:reference/commands/path-from-shape.adoc[Path from Shape].
+Area is an experimental command, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+== Usage
+
+. Select one or more objects, or faces and edges of objects.
+. Select menu:CAM[Area], or click image:CAM_Area.svg[Area,16] on the _Helpful Tools_ toolbar.
+. Change the properties of the new feature area in the property editor.
+
+== Options
+
+The command has no task panel.
+Change the properties in the https://wiki.freecad.org/Property_editor[Property editor].
+
+== Properties
+
+This command makes a feature area object. Its main property groups are:
+
+* _Area_: *Operation* (`Union`, `Difference`, `Intersection`, `Xor`, `Compound`), *Fill*, *Coplanar*, *Reorient*, *Outline*, *Explode*, and *Open Mode*.
+* _Offset_: *Offset* (positive to make the shape larger, negative to make it smaller), *Extra Pass*, and *Stepover*.
+* _Pocket_: *Pocket Mode* (`None`, `ZigZag`, `Offset`, `Spiral`, `ZigZagOffset`, `Line`, `Grid`, `Triangle`), *Tool Radius*, *Pocket Stepover*, and *Angle*.
+* _Section_: *Section Count*, *Stepdown*, *Section Offset*, and *Section Mode*. They cut a solid into sections.
+* *Sources*: the input objects. *Work Plane*: the plane of the area, see xref:reference/commands/area-workplane.adoc[Area Workplane].
+
+The tooltips in the property editor describe each value.
+
+== Notes and limitations
+
+* For each selected face or edge, the command makes a new shape object, and the feature area uses it as a source.
+* A selected sub-element that is not a face or an edge gives the error `Selected shape is not 2D`.
+* The command hides the source objects. The tree view shows them below the feature area. Drag a shape onto the feature area to add it as a source.
+* When you delete the feature area, the source objects become visible again.
+* Select one feature area only and use the command again: it makes a feature area view. The view shows some sections of the feature area, set by *Section Index* and *Section Count*.
+
+== Related
+
+* xref:reference/commands/area-workplane.adoc[Area Workplane]
+* xref:reference/commands/path-from-shape.adoc[Path from Shape]

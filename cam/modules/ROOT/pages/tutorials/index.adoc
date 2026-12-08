@@ -1,0 +1,8 @@
+= Tutorials
+:page-form: index
+:page-status: draft
+:description: Lessons that take a new user through a complete part, from a model to G-code.
+
+Lessons that take a new user through a complete part, from a model to G-code.
+
+include::partial$generated/list-tutorials.adoc[]

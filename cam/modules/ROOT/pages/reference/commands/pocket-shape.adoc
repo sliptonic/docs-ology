@@ -1,0 +1,66 @@
+= Pocket Shape
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Pocket_Shape
+:description: Pocket Shape makes a toolpath that clears the material of a pocket, from its floor, its walls, or a closed loop of edges, with a fixed pattern.
+
+include::partial$generated/commands/pocket-shape.adoc[]
+
+== Description
+
+Pocket Shape makes an xref:reference/glossary.adoc#operation[Operation] that removes all the material inside an area, level by level.
+The area comes from the xref:reference/glossary.adoc#base-geometry[Base Geometry]: the floor of a pocket, its vertical walls, or horizontal edges that form a closed loop.
+The Operation cuts with a fixed pattern: `Offset`, `ZigZag`, `Line`, or `Grid`.
+It needs Base Geometry: with no Base Geometry, it makes no xref:reference/glossary.adoc#toolpath[Toolpath].
+
+== Usage
+
+. Select the floor or the walls of the pocket in the 3D view.
+. Select menu:CAM[Pocket Shape] or click image:CAM_Pocket.svg[Pocket Shape,16].
+. If the document has more than one xref:reference/glossary.adoc#job[Job], select the Job.
+. Set the options and the depths.
+. Click btn:[OK].
+
+See xref:how-to/clear-a-pocket.adoc[Clear a pocket].
+
+== Options
+
+The task panel has the _Base Geometry_, _Extensions_, _Heights_, _Tool Controller_, and _Operation_ pages.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
+The _Operation_ page has these controls:
+
+* *Cut Mode*: `Climb` or `Conventional`.
+* *Pattern*: `ZigZag`, `Offset`, `Line`, `Grid`, or `No clearing`. See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
+* *Start at*: `Center` or `Edge`, the first loop of the `Offset` pattern.
+* *Sorting*: `Automatic` sorts the areas by distance. `Manual` keeps the sequence of the Base Geometry.
+* *Angle*: the direction of the cuts of `ZigZag`, `Line`, and `Grid`.
+* *Step over*: the distance between two cuts, as a percentage of the tool diameter.
+* *Finishing passes*: the number of passes along the walls after the clearing.
+* *Finishing offset*: the material that the clearing leaves for the finishing passes.
+* *Radial stock to leave*: material that stays on the walls.
+* *Retract threshold*: below this distance, the tool moves to the next area with no retract. The button sets it to `0` or to the tool diameter.
+* *Finishing one step down*: the finishing passes cut only at the Final Depth.
+* *Ignore holes*: clear the full area inside the outer edge of the face, also over the holes in the face.
+* *Use rest machining*: skip the areas that earlier Operations of the Job cleared.
+* *Use start point*: start at the *Start Point*. Not available with *Start at* `Center`. Select a point in the 3D view and click the button at its right to copy that point.
+
+== Properties
+
+include::partial$generated/properties/pocket-shape.adoc[]
+
+*Close Open Paths* is available only in the property editor.
+It closes an open chain of edges, or an open set of walls, with a straight line.
+
+== Notes and limitations
+
+* Pocket Shape accepts flat faces, vertical walls, and vertical cylinders. It does not accept other curved faces.
+* The initial Final Depth is the height of the selected floor.
+* The finishing passes go in the direction opposite to the clearing.
+* The tool plunges straight down at the start of each area. To enter on a ramp, add a xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] Dressup.
+
+== Related
+
+* xref:how-to/clear-a-pocket.adoc[Clear a pocket]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:reference/commands/adaptive.adoc[Adaptive]
+* xref:reference/commands/pocket-3d.adoc[3D Pocket]

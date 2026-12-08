@@ -1,0 +1,40 @@
+= Toggle Operation
+:page-form: reference
+:page-status: draft
+:page-command: CAM_OpActiveToggle
+:description: Toggle Operation switches the Active property of the selected Operations, so that they make a Toolpath or not.
+
+include::partial$generated/commands/toggle-operation.adoc[]
+
+== Description
+
+The *Toggle Operation* command changes the *Active* property of each selected xref:reference/glossary.adoc#operation[Operation]. An inactive Operation makes no xref:reference/glossary.adoc#toolpath[Toolpath]. Its G-code is only the comment `(inactive operation)`, and the 3D view does not show its Toolpath. The Operation stays in the xref:reference/glossary.adoc#job[Job] with all its settings.
+
+If you select a xref:reference/glossary.adoc#dressup[Dressup], the command changes the *Active* property of its base Operation.
+
+== Usage
+
+. In the tree view, select one or more Operations, a Job, or the _Operations_ group of a Job.
+. Select menu:CAM[Toggle Operation], or press kbd:[P] then kbd:[X].
+
+The command is also in the context menu of an Operation and of a Job.
+
+== Options
+
+The command has no task panel.
+
+== Properties
+
+This command makes no object. It changes the *Active* property of the Operation.
+
+== Notes and limitations
+
+* If you select a Job or its _Operations_ group, the command applies to all Operations of the Job. If all Operations have the same state, the command changes each of them. If the states are mixed, the command makes all Operations active.
+* An inactive Operation and its Dressups show the inactive icon in the tree view.
+* xref:reference/commands/comment.adoc[Comment] and xref:reference/commands/stop.adoc[Stop] objects have no *Active* property. If the selected objects include one of them, the command is not available.
+* You can also set *Active* in the property editor.
+
+== Related
+
+* xref:how-to/order-operations.adoc[Change the order of the operations]
+* xref:reference/commands/post-process.adoc[Post Process]

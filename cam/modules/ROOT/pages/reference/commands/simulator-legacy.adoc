@@ -1,0 +1,53 @@
+= Legacy CAM Simulator
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Simulator
+:description: The Legacy CAM Simulator command removes material from the Stock of a Job in voxels and shows the result in the 3D view.
+
+include::partial$generated/commands/simulator-legacy.adoc[]
+
+== Description
+
+The image:CAM_Simulator.svg[Legacy CAM Simulator,16] *Legacy CAM Simulator* command removes material from the xref:reference/glossary.adoc#stock[Stock] of a xref:reference/glossary.adoc#job[Job] with a volumetric (voxel) method.
+The tool has the shape of the xref:reference/glossary.adoc#tool-bit[Tool Bit] of each xref:reference/glossary.adoc#operation[Operation].
+The command shows the cut Stock as a mesh object in the 3D view, and it can keep the mesh in the document.
+The command is available when the document has a Job.
+The xref:reference/commands/simulator.adoc[CAM Simulator] makes no object. Use the legacy simulator when you need the cut Stock as an object.
+
+== Usage
+
+. Select the Job.
+. Select menu:CAM[Legacy CAM Simulator], or press kbd:[P] then kbd:[M]. The task panel opens.
+. Clear the Operations that you do not want to simulate.
+. Click btn:[Play].
+. Click btn:[OK] to keep the cut Stock, or btn:[Cancel] to remove it.
+
+== Options
+
+* *Stop*: stops the simulation and resets it.
+* *Play*: starts or continues the simulation.
+* *Pause*: pauses the simulation.
+* *Step*: simulates one command.
+* *Fast Forward*: runs the simulation to its end with no animation.
+* *Speed*: the number of commands per second, from `1` to `50` (`G/s`).
+* *Accuracy*: the size of a voxel, from `1.0%` to `0.1%` of the larger of the X and Y lengths of the Stock. A larger voxel is faster.
+* *Job*: the Job to simulate. A selected Job, or the only Job of the document, is the first value.
+* The list of Operations: the active Operations of the Job. Set the Operations to simulate.
+
+== Properties
+
+This command makes the objects `CutTool`, `CutMaterial`, and `CutMaterialIn`. btn:[OK] keeps `CutMaterial` as one mesh and removes the other objects. btn:[Cancel] removes all of them.
+
+== Notes and limitations
+
+* The simulator removes material along Z only and shows the tool vertical. It does not show a cut on a xref:reference/glossary.adoc#work-plane[Work Plane] that is not parallel to the table.
+* The simulator does not find collisions or gouges. A rapid move removes material in the simulation.
+* The simulator divides drill cycles into rapid and feed moves.
+* When an Operation has no xref:reference/glossary.adoc#tool-controller[Tool Controller], the simulator shows `No tool assigned for the operation` and does not start.
+* The menu and the _Simulators_ toolbar group show the CAM Simulator first. To show the legacy simulator first, set the boolean parameter `DefaultSimulatorLegacy` in `BaseApp/Preferences/Mod/CAM` to `true` in the https://wiki.freecad.org/Std_DlgParameter[Parameter editor]. Restart FreeCAD after the change.
+
+== Related
+
+* xref:reference/commands/simulator.adoc[CAM Simulator]
+* xref:explanation/simulation.adoc[Simulation and its limits]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]

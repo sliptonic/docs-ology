@@ -1,0 +1,67 @@
+= Post-processing and G-code
+:page-form: explanation
+:page-status: draft
+:page-sources: Path/Post/Processor.py, Path/Post/scripts, GCode-description.md
+:description: How FreeCAD changes path commands into the G-code of one control, and the difference between a legacy and a machine-based Post-Processor.
+
+== Overview
+
+Each xref:reference/glossary.adoc#operation[Operation] makes a xref:reference/glossary.adoc#toolpath[Toolpath]: a list of path commands. The path commands look like G-code, but they are not the G-code of a control. A xref:reference/glossary.adoc#post-processor[Post-Processor] changes them into a file that one control can run. This change is post-processing. xref:reference/commands/post-process.adoc[Post Process] starts it.
+
+== Path commands and G-code
+
+Path commands have these properties:
+
+* All lengths are in millimeters.
+* A feed is in millimeters per second. G-code gives a feed per minute.
+* All coordinates are absolute. Path commands have no modal state.
+* Path commands do not know the machine.
+
+An Operation on a xref:reference/glossary.adoc#work-plane[Work Plane] keeps its Toolpath in the coordinates of that Work Plane. The Post-Processor moves the Toolpath into the coordinates of the machine. xref:reference/g-code.adoc[Path commands and G-code] lists the commands.
+
+== What a Post-Processor does
+
+A Post-Processor makes the output agree with one control. It can do these things:
+
+* Write a header with the date, the tools, and the Fixtures, and comments.
+* Add a preamble and a postamble, for example the units and the program end.
+* Change the units to inches and the feeds to units per minute.
+* Remove repeated words, and add line numbers.
+* Write the words of a line in a fixed sequence, with a fixed number of decimals.
+* Change drill cycles into straight moves, or arcs into lines, for a control that cannot run them.
+* Write the tool change, the tool length compensation, and the coolant commands.
+* Write the commands of a tilted Work Plane for a machine with rotary axes.
+
+A Post-Processor can also write a language that is not G-code. The `heidenhain` Post-Processor writes Klartext. The `svg` and `dxf` Post-Processors write drawings.
+
+== Two types of Post-Processor
+
+FreeCAD finds a Post-Processor by its file name, `<name>_post.py`. xref:reference/post-processors.adoc[Post-processors] lists the Post-Processors that come with FreeCAD.
+
+A legacy Post-Processor is a script with an `export()` function, or a class without the `POST_TYPE` constant. The *Post Processor* property of the xref:reference/glossary.adoc#job[Job] selects it. The *Post Processor Args* property configures it with command-line arguments, for example `--no-header --precision 4`. Each legacy Post-Processor has its own arguments.
+
+A machine-based Post-Processor is a class with the constant `POST_TYPE = "machine"`. A xref:reference/glossary.adoc#machine[Machine] selects it. Its settings are xref:reference/glossary.adoc#post-processor-property[Post-Processor Properties], with names, types, and initial values. The Machine Editor and the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog] make a control for each property. The xref:reference/glossary.adoc#property-scope[Property Scope] of a property tells where you can change it.
+
+[cols="1,2,2",options="header"]
+|===
+| |Legacy |Machine-based
+|Selected by |The *Post Processor* property of the Job |The Machine of the Job
+|Configured by |Arguments in *Post Processor Args* |Post-Processor Properties and the output options of the Machine
+|Dialog |An editor, if the Post-Processor shows one |The Post-Processing Dialog
+|Machine limits |Not known |Axes, limits, and spindle speeds of the Machine
+|Tilted Work Plane |Refused |Written, if the Machine has a Rotation Strategy
+|===
+
+The two types can be in one document. A Job with a Machine uses the machine-based type. A Job with no Machine uses the legacy type.
+
+== The output
+
+A Post-Processor gives one or more sections of G-code. With *Split Output* set to `false`, the Job gives one section and one file. With *Split Output* set to `true`, the Job gives one section for each Fixture, Tool, or Operation, as *Order Output By* sets. Each section becomes a file. xref:how-to/post-process-a-job.adoc[Write the G-code of a Job] gives the file names.
+
+== Related
+
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:how-to/customize-a-post-processor.adoc[Customize a post-processor]
+* xref:explanation/machines.adoc[Machines]
+* xref:reference/g-code.adoc[Path commands and G-code]
+* xref:reference/post-processors.adoc[Post-processors]

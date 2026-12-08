@@ -1,0 +1,66 @@
+= Sanity Check
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Sanity
+:description: The Sanity Check command writes an HTML report of a Job for the machine operator, with a list of Squawks.
+
+include::partial$generated/commands/sanity-check.adoc[]
+
+== Description
+
+The image:CAM_Sanity.svg[Sanity Check,16] *Sanity Check* command examines a xref:reference/glossary.adoc#job[Job] and writes an HTML report, the xref:reference/glossary.adoc#sanity-check[Sanity Check] report.
+The report has the title `Setup Report for CAM Job` and the label of the Job. It has images of the xref:reference/glossary.adoc#model[Model], the xref:reference/glossary.adoc#stock[Stock], the Job, and each xref:reference/glossary.adoc#tool-bit[Tool Bit].
+The report also lists the findings of the check, the xref:reference/glossary.adoc#squawk[Squawks].
+The command does not change the Job.
+The command is available when the document has a Job.
+
+== Usage
+
+. Select the Job or one of its objects.
+. Select menu:CAM[Sanity Check], or press kbd:[P] then kbd:[S]. The _Save Sanity Check Report_ dialog opens.
+. Enter a file name and click btn:[Save].
+
+FreeCAD writes the file and opens it in the web browser. The Report view gives the file name.
+The context menu of a Job and the _Sanity check_ group of the _Project Setup_ toolbar also have the command.
+
+== Options
+
+The command has no task panel.
+
+* When no object is selected and the document has more than one Job, the _Choose a CAM Job_ dialog opens. Select the Job.
+* The *Sanity report output file* preference (menu:Edit[Preferences > CAM > Job Preferences], _General_ tab) gives the proposed file name. Without it, the proposed file is next to the document and has the name of the document.
+
+== Properties
+
+This command makes no object.
+
+== Notes and limitations
+
+The report has these sections:
+
+* _Part Information_: the file, the last save, the customer (the *Company* of the document), the Job description, and the Models.
+* _Run Summary_: the total cycle time, the lowest and the highest Z, and for each xref:reference/glossary.adoc#operation[Operation] its Z range, cycle time, and coolant mode.
+* _Rough Stock_: the size of the Stock, its material, and the surface speeds of the material.
+* _Tool Data_: for each tool number, the Tool Bit, its shape and diameter, the feed, the spindle speed, and the Operations.
+* _Output (G-code)_: the last post-process date, the G-code file with its size and line count, the Stop Operations, and the xref:reference/glossary.adoc#post-processor[Post-Processor].
+* _Fixtures_: the xref:reference/glossary.adoc#fixture[Fixtures], the output order, and an image of the Job (_Part Datum_).
+* _Squawks_: the findings. A Squawk has one of the types `NOTE`, `TIP`, `WARNING`, or `CAUTION`.
+
+The report gives a Squawk for these conditions:
+
+* A xref:reference/glossary.adoc#tool-controller[Tool Controller] has no feed, has no spindle speed, or has no Operation (`WARNING`).
+* Two Tool Controllers with different tool shapes have the same tool number (`CAUTION`).
+* A Tool Controller has a legacy tool (`WARNING`).
+* The Stock has no material (`TIP`).
+* The unit schema of the document gives speeds per second (`WARNING`). G-code feeds are per minute.
+* An Operation is xref:reference/glossary.adoc#deprecated[Deprecated] (`NOTE`), or it was deleted and makes no Toolpath (`CAUTION`).
+
+The report does not contain the Squawks of the Post-Processor and the xref:reference/glossary.adoc#machine[Machine]. xref:reference/commands/quick-validate.adoc[Quick Validate] gives them.
+To make the images, the command opens and closes 3D views.
+
+== Related
+
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:how-to/make-a-setup-sheet.adoc[Make a setup sheet for the operator]
+* xref:reference/commands/quick-validate.adoc[Quick Validate]
+* xref:reference/commands/post-process.adoc[Post Process]

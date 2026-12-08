@@ -1,0 +1,39 @@
+= Comment
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Comment
+:description: Comment adds a line of text to the G-code of the Job, as a G-code comment.
+
+include::partial$generated/commands/comment.adoc[]
+
+== Description
+
+The *Comment* command adds a Comment object to the _Operations_ group of a xref:reference/glossary.adoc#job[Job]. The Comment object writes its text in the G-code as a comment in parentheses, for example `(Change to the 6 mm end mill)`. The operator can read it in the G-code file. Some machine controllers also show it on their screen.
+
+== Usage
+
+. Select menu:CAM[Supplemental Commands > Comment].
+. If the document has more than one Job, select the Job in the dialog.
+. Select the Comment object in the tree view.
+. In the property editor, type the text in *Comment*.
+
+== Options
+
+The command has no task panel.
+
+== Properties
+
+include::partial$generated/properties/comment.adoc[]
+
+== Notes and limitations
+
+* The command is available only when the document contains a Job.
+* The Comment object goes to the end of the _Operations_ group. To move it, see xref:how-to/order-operations.adoc[Change the order of the operations].
+* Do not type a closing parenthesis in the text. It ends the G-code comment.
+* A Comment object is not an xref:reference/glossary.adoc#operation[Operation]. It has no xref:reference/glossary.adoc#tool-controller[Tool Controller] and no *Active* property. xref:reference/commands/toggle-operation.adoc[Toggle Operation] does not apply to it.
+
+== Related
+
+* xref:how-to/add-g-code-by-hand.adoc[Add a comment, a stop, or your own G-code]
+* xref:reference/commands/stop.adoc[Stop]
+* xref:reference/commands/custom.adoc[Custom]

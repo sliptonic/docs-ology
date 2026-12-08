@@ -1,0 +1,40 @@
+= Simple Copy
+:page-form: reference
+:page-status: draft
+:page-command: CAM_SimpleCopy
+:description: Simple Copy makes a Custom operation that contains the G-code of the selected Operations, with no link to them.
+
+include::partial$generated/commands/simple-copy.adoc[]
+
+== Description
+
+The *Simple Copy* command makes a copy that is not parametric. The copy is a xref:reference/commands/custom.adoc[Custom] xref:reference/glossary.adoc#operation[Operation]. It contains the G-code of the xref:reference/glossary.adoc#toolpath[Toolpaths] of all selected Operations. The copy has no link to the originals: a change to an original does not change the copy.
+
+The copy uses the xref:reference/glossary.adoc#tool-controller[Tool Controller] and the *Coolant Mode* of the first selected Operation. Its name is `<Operation>_SimpleCopy` for one Operation and `SimpleCopy` for more than one.
+
+== Usage
+
+. In the tree view, select one or more Operations or Dressups.
+. Select menu:CAM[Path Modification > Simple Copy].
+. To edit the G-code, double-click the copy in the tree view.
+
+The command is also in the _Path Modification_ submenu of the context menu of an Operation.
+
+== Options
+
+The command has no task panel. The copy opens the task panel of the xref:reference/commands/custom.adoc[Custom] Operation.
+
+== Properties
+
+The copy has the properties of a xref:reference/commands/custom.adoc[Custom] Operation. *Source* is `Text`, and *Gcode* has one line for each command of the copied Toolpaths.
+
+== Notes and limitations
+
+* All selected Operations must use the same Tool Controller and the same *Coolant Mode*. If not, the command is not available.
+* The copy goes to the end of the _Operations_ group. To move it, see xref:how-to/order-operations.adoc[Change the order of the operations].
+* The copy does not change when you change the Model or the original Operation.
+
+== Related
+
+* xref:reference/commands/operation-copy.adoc[Copy the Operation]: a parametric copy.
+* xref:reference/commands/custom.adoc[Custom]

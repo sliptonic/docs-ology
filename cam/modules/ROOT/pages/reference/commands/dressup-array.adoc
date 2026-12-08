@@ -1,0 +1,46 @@
+= Array dressup
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupArray
+:description: The Array dressup repeats the Toolpath of one Operation in a linear, grid, or polar pattern.
+
+include::partial$generated/commands/dressup-array.adoc[]
+
+== Description
+
+The Array command adds a xref:reference/glossary.adoc#dressup[Dressup] that repeats the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation].
+The result contains the original Toolpath, then the copies.
+The pattern is a line (`Linear1D`), a grid (`Linear2D`), or a circle around the Z axis (`Polar`).
+The copies use the xref:reference/glossary.adoc#tool-controller[Tool Controller] of the base Operation.
+
+== Usage
+
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Array].
+. Select the new Dressup and set its properties in the property editor.
+
+== Options
+
+This command has no task panel. Set the pattern in the property editor.
+The property editor shows only the properties that apply to the selected *Type*.
+
+* `Linear1D`: The distance from each copy to the next is *Offset*. *Copies* is the number of copies.
+* `Linear2D`: The copies make a grid of (*Copies X* + 1) × (*Copies Y* + 1) locations. The original Toolpath is at the first location. *Offset* gives the spacing in X and Y. *Swap Direction* changes the sequence of the rows.
+* `Polar`: Each copy turns around the Z axis through *Centre*. Copy number n turns by *Angle* / *Copies* × n.
+* *Jitter Percent*, *Jitter Magnitude*, *Jitter Seed*: The Dressup moves this percentage of the copies by a random distance, to a maximum of *Jitter Magnitude*. With *Jitter Seed* `0`, each recompute gives the same result.
+
+== Properties
+
+include::partial$generated/properties/dressup-array.adoc[]
+
+== Notes and limitations
+
+* The last copy of a `Polar` pattern turns by the full *Angle*. With *Angle* `360°`, the last copy cuts on the original Toolpath. For n parts on a full circle, set *Copies* to n − 1 and *Angle* to 360° × (n − 1) / n.
+* If the base Operation is not active, the Dressup makes an empty Toolpath.
+* The Dressup takes one Operation. To repeat several Operations as one pattern, use the xref:reference/commands/array.adoc[Array] command of the Path Modification group.
+
+== Related
+
+* xref:how-to/repeat-a-toolpath.adoc[Repeat or mirror a toolpath]
+* xref:reference/commands/dressup-mirror.adoc[Mirror]
+* xref:explanation/dressups.adoc[Dressups]

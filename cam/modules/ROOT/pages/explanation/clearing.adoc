@@ -1,0 +1,92 @@
+= Clearing strategies and cut direction
+:page-form: explanation
+:page-status: draft
+:page-sources: Path/Op/PocketShape.py, Path/Op/Adaptive.py, Path/Op/Area.py
+:description: The clearing patterns of Pocket Shape and Mill Facing, the Adaptive strategy, climb and conventional milling, and when to use each.
+
+== Overview
+
+A clearing xref:reference/glossary.adoc#operation[Operation] removes all the material inside an area, level by level.
+The clearing xref:reference/glossary.adoc#strategy[Strategy] decides the layout of the cuts in one level.
+xref:reference/commands/pocket-shape.adoc[Pocket Shape] and xref:reference/commands/mill-facing.adoc[Mill Facing] use a fixed pattern of cuts.
+xref:reference/commands/adaptive.adoc[Adaptive] calculates curved cuts that keep the load on the tool constant.
+
+The *Step Over* sets the distance between two adjacent cuts, as a percentage of the diameter of the xref:reference/glossary.adoc#tool-bit[Tool Bit].
+A smaller Step Over gives a lighter cut and a longer xref:reference/glossary.adoc#toolpath[Toolpath].
+
+== The patterns of Pocket Shape
+
+The *Pattern* of Pocket Shape has these values:
+
+`Offset`:: Closed loops parallel to the boundary of the area, one Step Over apart.
+The last loop follows the walls, so the walls get a continuous cut.
+*Start at* selects the first loop: `Center` or `Edge`.
+This is the initial pattern.
+`ZigZag`:: Parallel straight cuts at the *Angle*, connected at their ends.
+The tool cuts in the two directions, so half of the cuts are climb cuts and half are conventional cuts.
+`Line`:: Parallel straight cuts at the *Angle*, all in the same direction.
+Each cut is separate, and the tool moves from the end of one cut to the start of the next cut.
+`Grid`:: Straight cuts at the *Angle* and at 90° to it.
+`No clearing`:: No clearing cuts. The Operation makes only the passes of *Finishing passes*.
+
+== The patterns of Mill Facing
+
+Mill Facing cuts a rectangle that covers the xref:reference/glossary.adoc#stock[Stock]:
+
+`ZigZag`:: Back and forth cuts, connected at their ends.
+`Bidirectional`:: The cuts start alternately from the two opposite sides and meet in the middle.
+All cuts keep the same cut mode.
+`Directional`:: All cuts go in the same direction.
+At the end of each cut, the tool goes to the Safe Height and moves back to the next start point.
+`Spiral Rectangular`:: A rectangular spiral.
+`Spiral Circular`:: A circular spiral from the outside to the inside.
+
+== Adaptive
+
+Adaptive changes the shape of each cut so that the tool engagement stays constant.
+The tool enters the material on a helix, and does not plunge straight down.
+Its initial Step Over is 20 %, and the initial Step Over of Pocket Shape is 50 %.
+Use Adaptive when a fixed pattern puts too much load on the tool, for example with a large Step Down.
+*Operation type* `Profiling` uses the same Strategy for a profile instead of a clearing.
+
+== Climb and conventional milling
+
+In climb milling, the cutting edge of the tool moves in the same direction as the feed at the point of contact.
+In conventional milling, it moves against the feed.
+Climb milling usually gives a better surface on a rigid machine.
+Conventional milling is more tolerant of backlash in the machine.
+
+The result depends on the side of the cut, the direction of the Toolpath, and the *Spindle Dir* of the xref:reference/glossary.adoc#tool-controller[Tool Controller].
+With `Forward` spindle rotation (clockwise from above), these combinations give climb milling:
+
+[cols="1,1"]
+|===
+|Side of the cut |Direction of the Toolpath
+
+|Outside of a profile |Clockwise (`CW`)
+|Inside of a profile or a pocket |Counterclockwise (`CCW`)
+|===
+
+The other combinations give conventional milling.
+`Reverse` spindle rotation reverses the result.
+
+The Operations set the cut direction in different ways:
+
+* Pocket Shape and Mill Facing have a *Cut Mode* property: `Climb` or `Conventional`.
+* xref:reference/commands/profile.adoc[Profile] has a *Direction* property: `CW` or `CCW`.
+Profile cuts the holes of a face in the opposite direction, so the holes get the same cut mode as the outline.
+
+== Finishing passes
+
+A xref:reference/glossary.adoc#finish-pass[Finish Pass] removes a thin, constant amount of material after the clearing cuts.
+In Pocket Shape and Profile, *Finishing passes* sets the number of these passes.
+The clearing cuts leave the *Finishing offset* on the walls for them.
+A Finish Depth does the same for the floor.
+See xref:explanation/depths-and-heights.adoc[Depths and heights].
+
+== Related
+
+* xref:how-to/clear-a-pocket.adoc[Clear a pocket]
+* xref:how-to/face-the-stock.adoc[Face the top of the stock]
+* xref:how-to/cut-an-outline.adoc[Cut the outline of a part]
+* xref:explanation/feeds-and-speeds.adoc[Feeds and speeds]

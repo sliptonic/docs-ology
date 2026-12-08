@@ -1,0 +1,74 @@
+= Feeds and speeds
+:page-form: explanation
+:page-status: draft
+:page-sources: Path/Tool/FeedsSpeeds
+:description: How the Spindle Speed, the feeds, the Chipload, the Surface Speed, and the material relate, and how FreeCAD suggests values.
+
+== Overview
+
+A xref:reference/glossary.adoc#tool-controller[Tool Controller] keeps three values that control the cut: the xref:reference/glossary.adoc#spindle-speed[Spindle Speed], the xref:reference/glossary.adoc#horizontal-feed[Horizontal Feed], and the xref:reference/glossary.adoc#vertical-feed[Vertical Feed].
+You can type these values.
+Or the _Suggest Feeds & Speeds_ dialog can calculate them from the tool, the material, and the type of cut.
+xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds] gives the procedure.
+
+== The formulas
+
+Two values come from the tool catalog:
+
+* The xref:reference/glossary.adoc#surface-speed[Surface Speed] (Vc) is the speed of the cutting edge through the material, in m/min. The material of the part and the material of the tool decide it.
+* The xref:reference/glossary.adoc#chipload[Chipload] (Fz) is the thickness of material that one cutting edge removes in one revolution, in mm.
+
+FreeCAD calculates the other values from the *Diameter* (D) and the *Flutes* of the xref:reference/glossary.adoc#tool-bit[Tool Bit]:
+
+* Spindle Speed (rpm) = Vc × 1000 / (π × D)
+* Horizontal Feed (mm/min) = Spindle Speed × Flutes × Fz
+* Vertical Feed = Horizontal Feed × the vertical feed ratio. The ratio is 0.33 if the Preset does not give a different value.
+
+Thus a tool with a larger diameter turns more slowly for the same Surface Speed.
+A tool with more flutes moves faster for the same Chipload.
+If the number of flutes is not known, FreeCAD uses 1 and shows a warning.
+
+== Presets
+
+A xref:reference/glossary.adoc#preset[Preset] is a record on a Tool Bit.
+It keeps a Surface Speed, a Chipload, and a vertical feed ratio for a material and an operation type.
+A Preset does not keep the Spindle Speed or the feed.
+FreeCAD calculates them from the dimensions of the Tool Bit when it uses the Preset.
+Thus a Preset stays correct when you change the diameter of the Tool Bit.
+
+A Preset can apply to all materials, to all operation types, or to both.
+The operation types are `profile`, `pocket`, `slot`, `drill`, `adaptive`, and `surface_finish`.
+
+== How FreeCAD finds the values
+
+The xref:reference/glossary.adoc#resolver[Resolver] asks a sequence of xref:reference/glossary.adoc#provider[Providers].
+For each value, the first Provider that has the value gives it:
+
+. The Preset of the Tool Bit that agrees best with the material of the xref:reference/glossary.adoc#stock[Stock] and the operation type. A Preset for the same material and the same type agrees better than a general Preset. A Preset for a different material or type does not apply.
+. The machinability data of the Stock material. It gives the Surface Speed for an `HSS` or a `Carbide` tool, from the *Material* of the Tool Bit.
+. The *Chipload* property of the Tool Bit.
+
+The dialog shows the Provider of the result in _Source_ and a value for its _Confidence_.
+A Preset that agrees exactly gives a high Confidence.
+The Tool Bit *Chipload* alone gives a low Confidence.
+
+== Limits of the machine
+
+If the Job has a xref:reference/glossary.adoc#machine[Machine], the Resolver reads the lowest and the highest Spindle Speed of its first xref:reference/glossary.adoc#toolhead[Toolhead].
+If the calculated Spindle Speed is out of this range, the Resolver uses the limit.
+It then changes the feeds by the same ratio, so that the Chipload stays the same.
+The dialog shows a warning.
+
+== Where the values come from
+
+When you click btn:[Apply], the dialog writes the values to the Tool Controller.
+It records the xref:reference/glossary.adoc#feed-speed-provenance[Feed/Speed Provenance] of each value in the property *Feed Speed Provenance*.
+The Presets of a Tool Bit in a Job are part of the copy of the Tool Bit in the document.
+*Update Tools from Library* in the context menu of the Job gets the new Presets from the library.
+
+== Related
+
+* xref:how-to/calculate-feeds-and-speeds.adoc[Calculate feeds and speeds]
+* xref:reference/commands/tool-controller.adoc[Tool Controller]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
+* xref:explanation/machines.adoc[Machines]

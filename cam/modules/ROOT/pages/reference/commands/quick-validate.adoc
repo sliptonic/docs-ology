@@ -1,0 +1,59 @@
+= Quick Validate
+:page-form: reference
+:page-status: draft
+:page-command: CAM_QuickValidate
+:description: The Quick Validate command lists the Squawks of a Job in the Report view, with no report file.
+
+include::partial$generated/commands/quick-validate.adoc[]
+
+== Description
+
+The image:CAM_SanityQuick.svg[Quick Validate,16] *Quick Validate* command examines a xref:reference/glossary.adoc#job[Job] and lists its xref:reference/glossary.adoc#squawk[Squawks] in the https://wiki.freecad.org/Report_view[Report view].
+It makes no file and no images, so it is faster than xref:reference/commands/sanity-check.adoc[Sanity Check].
+It gives the Squawks of the Sanity Check report, and also the Squawks of the xref:reference/glossary.adoc#post-processor[Post-Processor] of the xref:reference/glossary.adoc#machine[Machine] of the Job.
+The command does not change the Job.
+The command is available when the document has a Job.
+
+== Usage
+
+. Select the Job or one of its objects.
+. Select menu:CAM[Quick Validate], or press kbd:[P] then kbd:[V].
+. Read the Report view.
+
+The _Sanity check_ group of the _Project Setup_ toolbar also has the command.
+
+== Options
+
+The command has no task panel. When no object is selected and the document has more than one Job, the _Choose a CAM Job_ dialog opens. Select the Job.
+
+== Properties
+
+This command makes no object.
+
+== Notes and limitations
+
+The Report view shows one of these results:
+
+* `Quick Validate: No issues found.`
+* The line `=== Quick Validation Results ===`, one line for each Squawk, and the line `=== N issue(s) found, M critical ===`.
+
+Each Squawk line starts with its type, for example `[WARNING]`. A `WARNING` or a `CAUTION` is critical and shows in the warning color.
+
+When the Job has a Machine, its Post-Processor adds Squawks for these conditions:
+
+* A spindle speed of an `M3` or `M4` command is below the minimum or above the maximum of the xref:reference/glossary.adoc#toolhead[Toolhead] (`WARNING`).
+* The Machine has more than one Toolhead, so the spindle speeds are not examined (`NOTE`).
+* The rotary axes move between Operations, and the *Pre-Rotary Move* of the Machine is empty (`WARNING`).
+* The Machine uses the DWO xref:reference/glossary.adoc#rotation-strategy[Rotation Strategy], and its *Post-Rotary Move* is empty (`WARNING`).
+* The Machine uses the post transform Rotation Strategy (`NOTE`). The Fixture zero must be on the rotary axis.
+* A xref:reference/glossary.adoc#work-plane[Work Plane] names a xref:reference/glossary.adoc#fixture[Fixture] that is not a work coordinate system, or a Fixture that the Job repeats its program for (`WARNING`).
+* The tool change settings of the Machine do not agree (`WARNING`).
+
+The _Warnings_ tab of the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog] shows the same Squawks.
+
+== Related
+
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:reference/commands/sanity-check.adoc[Sanity Check]
+* xref:reference/commands/post-process.adoc[Post Process]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]

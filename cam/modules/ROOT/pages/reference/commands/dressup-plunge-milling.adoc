@@ -1,0 +1,47 @@
+= Plunge Milling
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupPlungeMilling
+:description: The Plunge Milling dressup replaces the horizontal cuts of a Toolpath with a row of vertical plunges.
+
+include::partial$generated/commands/dressup-plunge-milling.adoc[]
+
+== Description
+
+The Plunge Milling command adds a xref:reference/glossary.adoc#dressup[Dressup] that cuts the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation] with vertical plunges only.
+The Dressup divides each horizontal or sloped feed move into points at the distance *Step Over*.
+At each point the tool moves down to the depth of the point at the *Vertical Feed*, then retracts to the *Safe Height*.
+The tool then cuts mostly along its axis, not with its side.
+
+== Usage
+
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Plunge Milling].
+. Select the new Dressup and set its properties in the property editor.
+
+== Options
+
+This command has no task panel. Set these properties in the property editor:
+
+* *Step Over*: The distance between two plunges. The command sets an expression: 0.2 × the diameter of the tool.
+* *Use Drilling Cycle*: The Dressup makes each plunge with a drilling cycle that starts at the *Start Depth* of the base Operation. The properties below are shown only when this property is `true`.
+* *Peck Depth*: The depth of each peck before a retract. `0` makes no pecks.
+* *Peck Retract*: The height for the retract between pecks. The command sets an expression: the *Start Depth* of the base Operation. Shown only when *Peck Depth* is above zero.
+* *Chip Break*: Uses a chip-breaking cycle. Shown only when *Peck Depth* is above zero.
+* *Dwell Time*: The dwell time of the drilling cycle. `0` makes no dwell. Shown only when *Peck Depth* is `0`.
+
+== Properties
+
+include::partial$generated/properties/dressup-plunge-milling.adoc[]
+
+== Notes and limitations
+
+* If *Step Over* is zero or less, the Toolpath is empty and the report view shows a warning.
+* The Dressup removes the vertical feed moves and the linking moves of the base Toolpath. It keeps the other rapid moves.
+* The plunges use the *Vertical Feed* of the xref:reference/glossary.adoc#tool-controller[Tool Controller].
+
+== Related
+
+* xref:how-to/enter-and-leave-the-material.adoc[Enter and leave the material smoothly]
+* xref:reference/commands/drilling.adoc[Drilling]
+* xref:explanation/dressups.adoc[Dressups]

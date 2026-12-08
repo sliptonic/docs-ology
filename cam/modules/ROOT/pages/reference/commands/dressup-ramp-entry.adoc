@@ -1,0 +1,50 @@
+= Ramp Entry
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupRampEntry
+:description: The Ramp Entry dressup replaces each vertical plunge of a Toolpath with a ramp or a helix along the Toolpath.
+
+include::partial$generated/commands/dressup-ramp-entry.adoc[]
+
+== Description
+
+The Ramp Entry command adds a xref:reference/glossary.adoc#dressup[Dressup] that changes how the tool enters the material.
+The Dressup replaces each vertical plunge of the xref:reference/glossary.adoc#toolpath[Toolpath] with a sloped move along the Toolpath, at a maximum of *Angle*.
+The tool then cuts to depth gradually, not with a straight plunge.
+
+== Usage
+
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Ramp Entry].
+. Select the new Dressup and set its properties in the property editor.
+
+== Options
+
+This command has no task panel. Set these properties in the property editor:
+
+* *Angle*: The maximum angle of the ramp from the horizontal plane. The command sets `60°`.
+* *Method*: The shape of the ramp. The command sets `RampMethod3`.
+** `Helix`: A helical path. Only for a closed Toolpath.
+** `RampMethod1`: Ramps down along the Toolpath, then goes back along the Toolpath to the end point of the original plunge.
+** `RampMethod2`: Moves along the Toolpath at the start depth, then ramps back down to the end point of the original plunge.
+** `RampMethod3`: Ramps down along the Toolpath for half of the depth, then ramps back to the end point of the original plunge.
+** `RampMethod4`: Ramps down along the Toolpath and continues the Toolpath. On the last loop, the Dressup extends the Toolpath to the end point of the ramp.
+* *Use Start Depth*: The Dressup does not change the moves above *Dressup Start Depth*.
+* *Dressup Start Depth*: The depth where the ramps start. The command sets an expression: the *Start Depth* of the base Operation. Shown only when *Use Start Depth* is `true`.
+
+== Properties
+
+include::partial$generated/properties/dressup-ramp-entry.adoc[]
+
+== Notes and limitations
+
+* The Dressup limits *Angle* to the range from 0.1° to 89.9°. A larger angle makes a steeper and shorter ramp.
+* The ramp moves use the *Ramp Feed* of the xref:reference/glossary.adoc#tool-controller[Tool Controller]. Vertical moves use the *Vertical Feed*, and horizontal moves use the *Horizontal Feed*.
+* The *Horizontal Feed*, the *Vertical Feed*, and the *Ramp Feed* of the Tool Controller must be more than zero. If one of them is zero, the recompute of the Dressup fails.
+* If the base Operation is not active, the Toolpath is empty.
+
+== Related
+
+* xref:how-to/enter-and-leave-the-material.adoc[Enter and leave the material smoothly]
+* xref:reference/commands/dressup-lead-in-out.adoc[Lead In/Out]
+* xref:explanation/dressups.adoc[Dressups]

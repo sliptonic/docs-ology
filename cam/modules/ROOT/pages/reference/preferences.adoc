@@ -1,0 +1,115 @@
+= Preferences
+:page-form: reference
+:page-status: draft
+:page-sources: Path/Preferences.py, Gui/Resources/preferences
+:description: Each CAM preference page, each setting with its label, its initial value, and its effect.
+
+== Description
+
+Select menu:Edit[Preferences], then _CAM_. The CAM preferences have five pages: _Assets_, _Job Preferences_, _Dressups_, _Advanced_, and _GUI_. FreeCAD keeps the values in the parameter group `BaseApp/Preferences/Mod/CAM`. https://wiki.freecad.org/Preferences_Editor[Preferences Editor] describes the dialog.
+
+== Assets
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|_Asset Location_: *Default path* |`<user data>/CamAssets` |The folder of the Tool Bits, Tool Libraries, Tool Shapes, Job Templates, and Machines. The folder button selects a folder. btn:[Reset] sets the initial folder again.
+|_Machines_ list |Empty |The Machines in the `Machines` folder of the asset path.
+|btn:[Add], btn:[Import...], btn:[Edit], btn:[Delete] |- |Make a Machine, make a Machine from an MTConnect agent, change a Machine, or delete a Machine. A double-click on a Machine also opens it.
+|*Check for tool updates from the library when opening a document* |Set |Compares the Tool Bits of a document with the Tool Library when FreeCAD opens the document.
+|===
+
+xref:reference/files.adoc[Files and folders] gives the structure of the asset folder. xref:how-to/configure-a-machine.adoc[Configure a machine] uses the _Machines_ group.
+
+== Job Preferences
+
+=== General tab
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|_Defaults_: *Template* |Empty |The xref:reference/glossary.adoc#job-template[Job Template] that a new Job uses.
+|_Defaults_: *Sanity report output file* |Empty |The file name of the xref:reference/commands/sanity-check.adoc[Sanity Check] report. `%D`, `%d`, `%j`, and `%M` are replaced. Empty: the report goes beside the document, with the document name and `.html`.
+|_Geometry_: *Default geometry tolerance* |`0.01 mm` |The *Geometry Tolerance* of a new Job.
+|_Geometry_: *Default curve accuracy* |`0.01 mm` |The accuracy of arcs in the area calculations.
+|===
+
+=== Post processor tab
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|_Output File_: *Default path* |Empty |The folder and file name of the G-code when the Job has no *Post Processor Output File*. xref:how-to/post-process-a-job.adoc[Write the G-code of a Job] lists the substitutions.
+|_Output File_: *File save policy* |Empty: overwrite |What a legacy Post-Processor does with the file name: `Open file dialog`, `Open file dialog on conflict`, `Overwrite existing file`, or `Append Unique ID on conflict`.
+|_Post Processor_: *Post processors selection* |All set |The legacy Post-Processors that the Job task panel offers. Clear a Post-Processor to hide it.
+|_Post Processor_: *Default post processor* |Empty |The legacy Post-Processor of a Job that has none.
+|_Post Processor_: *Default arguments* |Empty |The arguments for the default post processor.
+|===
+
+=== Setup tab
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|_Stock_ group |Cleared |When set, a new Job makes its xref:reference/glossary.adoc#stock[Stock] with these values.
+|Stock type |`Extend model's bounding box` |`Create box`, `Create cylinder`, or `Extend model's bounding box`.
+|*Ext. X*, *Ext. Y*, *Ext. Z* |`1 mm` each |The extension of the bounding box on each side.
+|*Length*, *Width*, *Height* |`10 mm` |The size of a box.
+|*Radius*, *Height* |`5 mm`, `10 mm` |The size of a cylinder.
+|_Placement_: *Angle*, *Axis*, *Position* |Cleared |The placement of the Stock.
+|===
+
+== Dressups
+
+The _Holding Tag_ part sets the values of a new xref:reference/commands/dressup-tag.adoc[Tag] Dressup.
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|*Default width* |`0 mm` |The width of a tag. `0`: the Dressup calculates a width.
+|*Default height* |`0 mm` |The height of a tag. `0`: half the height of the part.
+|*Default angle* |`45°` |The angle of the sides of a tag, from 5° to 90°.
+|*Default radius* |`0 mm` |The radius of the fillet on the top edge of a tag.
+|*Initial # tags* |`4` |The number of tags in a new Dressup. Minimum 2.
+|===
+
+== Advanced
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|*Suppress all missing speeds warning* |Set |No warning about a Tool Controller with no feed for the cycle time. Also sets the next setting.
+|*Suppress missing rapid speeds warning* |Set |No warning about a Tool Controller with no rapid speed.
+|*Suppress selection mode warning* |Set |No warning when a selection mode starts.
+|*Enable OCL dependent features* |Cleared |Makes the Operations that need OpenCamLib available. Restart FreeCAD after a change.
+|*Suppress openCAMlib warning* |Set |No warning when FreeCAD cannot find OpenCamLib.
+|===
+
+== GUI
+
+[cols="2,1,4",options="header"]
+|===
+|Setting |Default |Effect
+|_Tool Bit Shape Drawing_: dimension colors |- |The colors of the dimensions in the Tool Bit drawing, for the light theme, the dark theme, and the highlight.
+|*Tool artwork brightness (dark theme)* |`85%` |The brightness of the Tool Bit drawing on a dark theme, from 10% to 100%.
+|_Default Path Colors_ |- |The line width and the colors of new Toolpaths: normal, rapid, probe, highlight, marker, and bounding box.
+|*Path selection style* |`Shape` |How a click selects a Toolpath in the 3D view: `Shape`, `Bounding box`, or `None`.
+|*Task panel layout* |`Classic` |`Classic`, `Classic - reversed`, `Multi-panel`, or `Multi-panel - reversed`.
+|*Hide first rapid move* |Cleared |Hides the first rapid move of a Toolpath in the 3D view.
+|*Show editor before writing G-code* |Set |Shows the G-code in an editor before a machine-based Post-Processor writes a file. xref:reference/commands/post-process.adoc[Post Process] with a Machine shows the G-code in the Post-Processing Dialog, and this setting has no effect there.
+|*Maximum lines of G-code to use highlighter* |`1000` |Above this number of lines, the G-code editor shows no colors. `0`: no colors.
+|===
+
+== Parameters without a control
+
+Set these in the https://wiki.freecad.org/Std_DlgParameter[parameter editor], group `BaseApp/Preferences/Mod/CAM`:
+
+* `EnableExperimentalFeatures` (Boolean, `false`): shows the experimental commands. xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib] lists them.
+* `EnableMachinePostprocessor` (Boolean, `true`): when `false`, the Machine Editor hides the _Postprocessor_ and _Options_ tabs.
+
+== Related
+
+* xref:reference/files.adoc[Files and folders]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:how-to/job-templates.adoc[Save and use a Job Template]
+* xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib]

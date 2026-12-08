@@ -1,0 +1,58 @@
+= 3D Pocket
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Pocket3D
+:description: 3D Pocket clears the material above selected faces of a 3D Model in layers, down to the faces.
+
+include::partial$generated/commands/pocket-3d.adoc[]
+
+== Description
+
+3D Pocket makes an xref:reference/glossary.adoc#operation[Operation] that clears the material above one or more selected faces.
+The faces can be curved or at an angle.
+The Operation removes the material in layers, one layer for each *Step Down*.
+In each layer, the tool clears the area with a clearing pattern, as xref:reference/commands/pocket-shape.adoc[Pocket Shape] does.
+3D Pocket does not need OpenCamLib, and it is always in the menu.
+
+== Usage
+
+. Select one or more faces of the xref:reference/glossary.adoc#model[Model] in the 3D view.
+. Select menu:CAM[3D Pocket].
+. Set the options on the _Operation_ page of the task panel.
+. Click btn:[OK].
+
+== Options
+
+The _Operation_ page has these controls:
+
+* *Cut Mode*: `Climb` or `Conventional`.
+* *Pattern*: the clearing pattern: `ZigZag`, `Offset`, `Line`, `Grid`, or `No clearing`.
+* *Start at*: `Center` or `Edge`. Available for the `Offset` pattern only.
+* *Sorting*: the sequence of the areas: `Automatic` or `Manual` (the sequence of the selection).
+* *Angle*: the angle of the `ZigZag`, `Line`, and `Grid` patterns.
+* *Step over*: the distance between two passes, in percent of the tool diameter.
+* *Finishing passes*: the number of finishing passes.
+* *Finishing offset*: the material that the clearing passes leave for the finishing passes. Available when *Finishing passes* is more than 0.
+* *Radial stock to leave*: the material to leave on the walls.
+* *Retract threshold*: the maximum distance for a move with the tool down. The button next to the field sets the value to the tool diameter, or back to 0.
+* *Finishing one step down*: make the finishing passes at the last depth only.
+* *Use rest machining*: skip the areas that earlier Operations cleared.
+* *Use start point*: start at the *Start Point*. The button next to the checkbox sets the *Start Point* to the point that you selected in the 3D view.
+
+== Properties
+
+include::partial$generated/properties/pocket-3d.adoc[]
+
+== Notes and limitations
+
+* 3D Pocket needs faces in its xref:reference/glossary.adoc#base-geometry[Base Geometry]. With no Base Geometry, it makes no xref:reference/glossary.adoc#toolpath[Toolpath]. The *Process Stock Area* property does not change this.
+* The selected faces set the final depth. The property editor does not show *Final Depth*.
+* The Operation uses the tool diameter only. It calculates the Toolpath for a flat end mill, also for a ball end Tool Bit.
+* The layers leave steps on a curved face. Finish the surface with xref:reference/commands/surface.adoc[3D Surface] or xref:reference/commands/waterline.adoc[Waterline].
+* *Adaptive Pocket Start* and *Adaptive Pocket Finish* try to remove cuts in air above the top and below the bottom of the pocket.
+
+== Related
+
+* xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface]
+* xref:explanation/clearing.adoc[Clearing]
+* xref:reference/commands/adaptive.adoc[Adaptive]

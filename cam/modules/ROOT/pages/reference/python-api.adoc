@@ -1,0 +1,154 @@
+= Python API
+:page-form: reference
+:page-status: draft
+:page-sources: Path/Main/Job.py, Path/Op/Base.py, Path/Tool/Controller.py, Path/Post/Processor.py
+:description: The Python functions that make Jobs, Tool Controllers, and Operations, and that write G-code with no graphical interface.
+
+== Description
+
+The CAM workbench is in Python. A script can make and change all CAM objects. Each object is a document object: change its properties as the property editor shows them, with the code names, for example `FinalDepth`. Call `doc.recompute()` after a change.
+
+The examples on this page continue each other. Run them in sequence in one Python console, or in one script with `FreeCADCmd`. xref:how-to/script-a-job.adoc[Make a Job with a Python script] has a complete script.
+
+== Modules
+
+[cols="2,3",options="header"]
+|===
+|Module |Content
+|`Path.Main.Job` |The xref:reference/glossary.adoc#job[Job]
+|`Path.Tool.Controller` |The xref:reference/glossary.adoc#tool-controller[Tool Controller]
+|`Path.Op.<Name>` |One module for each Operation, for example `Path.Op.Profile`, `Path.Op.Pocket`, `Path.Op.Drilling`
+|`Path.Post.Processor` |`PostProcessorFactory` and the class `PostProcessor`
+|`Path.Post.Utils` |`FilenameGenerator`
+|`Machine.models.machine` |`Machine`, `MachineFactory`, `RotationStrategy`
+|`Machine.models.validate` |`validate_file`, `validate_machine`, `validate_paths`
+|`Path.Preferences` |The values of the preferences
+|===
+
+== Jobs
+
+`Path.Main.Job.Create(name, base, templateFile=None)` makes a Job and returns it. `base` is a list of the Model objects, or of their names. `templateFile` is the path of a xref:reference/glossary.adoc#job-template[Job Template]. A Job with no template gets one Tool Controller.
+
+[source,python]
+----
+import FreeCAD
+import Path.Main.Job as PathJob
+
+doc = FreeCAD.newDocument("ApiExample")
+box = doc.addObject("Part::Box", "Box")
+doc.recompute()
+
+job = PathJob.Create("Job", [box])
+print(job.Model.Group, job.Stock, job.Tools.Group)
+----
+
+The Job has these children:
+
+* `job.Model`: a group of the Models.
+* `job.Stock`: the Stock.
+* `job.Tools`: a group of the Tool Controllers.
+* `job.Operations`: a group of the Operations.
+* `job.SetupSheet`: the Setup Sheet.
+
+`job.Proxy.addToolController(tc)` and `job.Proxy.addOperation(op)` add an object to the Job.
+
+== Tool Controllers
+
+`Path.Tool.Controller.Create(name="TC: 5mm Endmill", tool=None, toolNumber=1, assignViewProvider=True, assignTool=True)` makes a Tool Controller. With no `tool`, it makes a Tool Bit with the shape `endmill.fcstd`. The feeds are in millimeters per second.
+
+[source,python]
+----
+import Path.Tool.Controller as PathToolController
+
+tc = PathToolController.Create("TC: Endmill 2", toolNumber=2)
+tc.HorizFeed = 15.0
+tc.VertFeed = 5.0
+tc.SpindleSpeed = 18000
+job.Proxy.addToolController(tc)
+----
+
+== Operations
+
+Each Operation module has `Create(name, obj=None, parentJob=None)`. With `parentJob`, the Operation goes into that Job. The new Operation uses the Tool Controller of the Operation before it. If there is none and the Job has more than one Tool Controller, the graphical interface asks for one. With no graphical interface, the Operation uses the last Tool Controller of the Job. Set `ToolController` to select a different one.
+
+[source,python]
+----
+import Path.Op.Profile as PathProfile
+
+profile = PathProfile.Create("Profile", parentJob=job)
+profile.ToolController = tc
+profile.Base = [(box, ("Face6",))]
+doc.recompute()
+print(len(profile.Path.Commands), "path commands")
+----
+
+`Base` is a list of pairs: an object and a tuple of its sub-element names. A Profile with an empty `Base` cuts around each Model. The `Path` property of the Operation holds its xref:reference/glossary.adoc#toolpath[Toolpath]. xref:reference/g-code.adoc[Path commands and G-code] lists the commands.
+
+[#post-processing]
+== Post-processing
+
+`PostProcessorFactory.get_post_processor(job, postname)` loads the xref:reference/glossary.adoc#post-processor[Post-Processor] with the name `postname` and returns an object. `job` can also be a dictionary `{"job": job, "operations": [...]}` to write only some Operations.
+
+* `export()` runs a legacy Post-Processor with the *Post Processor Args* of the Job.
+* `export2()` runs a machine-based Post-Processor with the Machine of the Job.
+* Each returns a list of `(section name, G-code)` pairs, or `None` if the Post-Processor stops. The name `allitems` is the full program.
+* `get_file_extension()` returns the file extension of a machine-based Post-Processor.
+
+[source,python]
+----
+import os
+from Path.Post.Processor import PostProcessorFactory
+
+job.PostProcessorArgs = "--no-show-editor"
+post = PostProcessorFactory.get_post_processor(job, "linuxcnc_legacy")
+for name, gcode in post.export():
+    print(name, len(gcode.splitlines()), "lines")
+----
+
+With a xref:reference/glossary.adoc#machine[Machine]:
+
+[source,python]
+----
+from Machine.models.machine import Machine, MachineFactory
+
+machine = Machine.create_3axis_config()
+machine.name = "Script Router"
+machine.postprocessor_file_name = "linuxcnc"
+MachineFactory.save_configuration(machine)
+
+job.Machine = "Script Router"
+post = PostProcessorFactory.get_post_processor(job, machine.postprocessor_file_name)
+sections = post.export2()
+
+filename = os.path.join(os.path.expanduser("~"), "api_example." + post.get_file_extension())
+with open(filename, "w") as f:
+    for name, gcode in sections:
+        f.write(gcode)
+----
+
+== Machines
+
+* `Machine.create_3axis_config()`, `create_4axis_A_config()`, `create_4axis_B_config()`, `create_AC_table_config()`, `create_AB_table_config()`, and `create_BC_head_config()` make a Machine with standard axes.
+* `machine.postprocessor_properties` is a dictionary of the changed xref:reference/glossary.adoc#post-processor-property[Post-Processor Properties], for example `{"file_extension": "ngc"}`.
+* `machine.kinematics.rotation_strategy` is a `RotationStrategy`: `NONE`, `DWO`, `TWP`, or `POST_TRANSFORM`.
+* `MachineFactory.save_configuration(machine, filename=None)` writes the `.fcm` file in `MachineFactory.get_config_directory()` and returns its path.
+* `MachineFactory.get_machine(name)` loads a saved Machine by its name.
+* `MachineFactory.list_configuration_files()` returns `(name, file)` pairs of the saved Machines.
+* `validate_file(path)` returns the findings of the Machine Editor btn:[Validate] for one `.fcm` file.
+
+[source,python]
+----
+from Machine.models.validate import validate_file
+
+path = MachineFactory.get_config_directory() / "Script_Router.fcm"
+for finding in validate_file(path):
+    print(finding)
+----
+
+== Related
+
+* xref:how-to/script-a-job.adoc[Make a Job with a Python script]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]
+* xref:explanation/machines.adoc[Machines]
+* xref:reference/files.adoc[Files and folders]
+* https://wiki.freecad.org/Python_scripting_tutorial[Python scripting tutorial]

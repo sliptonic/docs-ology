@@ -1,0 +1,54 @@
+= Change the order of the operations
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Job.py, Path/Op/Gui/Base.py
+:description: Change the sequence of the Operations in a Job, make an Operation inactive, and set the start point of an Operation.
+
+The xref:reference/glossary.adoc#job[Job] outputs its xref:reference/glossary.adoc#operation[Operations] in the sequence of its _Operations_ group. A new Operation goes to the end of this group.
+
+== Before you start
+
+* A Job with two or more Operations. See xref:how-to/create-a-job.adoc[Create a Job].
+
+== Steps
+
+=== Change the sequence
+
+. In the tree view, double-click the Job to open the Job editor.
+. Open the _Workplan_ tab.
+. In the list of Operations, select the Operation to move.
+. Click the arrow buttons below the list to move the Operation higher or lower.
+. Click btn:[OK].
+
+Alternative: in the tree view, drag the Operation to a new location in the _Operations_ group.
+
+=== Make an Operation inactive
+
+. In the tree view, select the Operation.
+. Select menu:CAM[Toggle Operation].
+
+The Operation stays in the Job, but makes no xref:reference/glossary.adoc#toolpath[Toolpath] and no G-code. Do the same steps again to make it active. For the details, see xref:reference/commands/toggle-operation.adoc[Toggle Operation].
+
+=== Set the start point
+
+This applies to an Operation that has a *Start Point* property, for example xref:reference/commands/profile.adoc[Profile].
+
+. In the tree view, right-click the Operation.
+. Select menu:Start Point Selection[] in the context menu.
+. In the 3D view, click the point where the Operation must start.
+
+For the details, see xref:reference/commands/start-point.adoc[Start Point].
+
+== Result
+
+* The _Workplan_ tab and the _Operations_ group show the new sequence. The numbers in the `#` column of the _Workplan_ tab give the sequence of the output.
+* An inactive Operation has the inactive icon in the tree view.
+* The *Use Start Point* property of the Operation is `true`.
+
+Use xref:reference/commands/inspect.adoc[Inspect Toolpath] or the simulator to make sure that the Toolpaths are correct.
+
+== Related
+
+* xref:reference/commands/job.adoc[New Job]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:how-to/post-process-a-job.adoc[Post-process a Job]

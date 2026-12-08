@@ -1,0 +1,14 @@
+# Component descriptor for main: the development version of the CAM documentation, against
+# FreeCAD main (27.1dev). A rewrite in the Diataxis form; structure.yml sets the pages.
+name: cam
+title: FreeCAD CAM
+version: dev
+display_version: Development
+prerelease: true
+start_page: index.adoc
+nav:
+  - modules/ROOT/nav.adoc
+asciidoc:
+  attributes:
+    freecad-version: 27.1dev
+    page-status: ''

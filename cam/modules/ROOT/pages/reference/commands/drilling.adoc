@@ -1,0 +1,77 @@
+= Drilling
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Drilling
+:description: Drilling makes a canned-cycle Toolpath that drills or taps circular holes.
+
+include::partial$generated/commands/drilling.adoc[]
+
+== Description
+
+Drilling makes an xref:reference/glossary.adoc#operation[Operation] that drills or taps circular holes with canned cycles.
+The *Strategy* property selects the cycle family: `Drilling` or `Tapping`.
+The xref:reference/glossary.adoc#base-geometry[Base Geometry] is a set of xref:reference/glossary.adoc#drillable[drillable] holes: circular edges, cylindrical or conical faces, and flat circular faces.
+The _Base Location_ tab adds holes at X and Y values that you type.
+The xref:reference/glossary.adoc#tool-controller[Tool Controller] must use a drill, or a tap for the `Tapping` strategy.
+
+== Usage
+
+. Select the holes in the 3D view, or select nothing.
+. Select menu:CAM[Drilling].
+. On the _Base Geometry_ tab, click btn:[Auto-select] if the list is empty.
+. On the _Operation_ tab, set the *Strategy* and the cycle options.
+. Click btn:[OK].
+
+== Options
+
+_Operation_ tab:
+
+* *Strategy*: `Drilling` or `Tapping`. `Tapping` hides the peck, chip break, and feed retract options.
+* *Keep tool down*: between holes, retract only to the R plane (`G99`). When clear, retract to the height before the cycle (`G98`).
+* *Peck*: drill in increments, with a retract after each increment (`G83`).
+* *Peck depth*: the depth of each increment (`Q` word).
+* *Peck retract*: the R plane of a peck cycle. It is not the *Retract* height of the _Heights_ tab.
+* *Chip break*: with *Peck*, make small retracts that break the chip (`G73`).
+* *Feed retract*: retract out of the hole at the feed (`G85`).
+* *Dwell*: pause at the bottom of the hole (`G82`).
+* *Time*: the dwell time (`P` word).
+* *Extend depth*: drill below *Final Depth* by `None`, `Tool tip`, or `2x tool tip`.
+
+*Peck*, *Dwell*, and *Feed retract* cannot be used together. When you set one, the panel disables the other two.
+
+_Base Geometry_ tab:
+
+* *Sorting*: `Automatic` sorts the holes for a short travel. `Manual` uses the order of the table. Drag the rows to change it.
+* *Select All*: set or clear the check box of each visible row. A cleared row is a disabled hole.
+* *Filter*: show only the rows that contain the text.
+* The table: `#` (order), *Feature*, *Diameter*, *X*, *Y*, and *Blind*.
+* btn:[Add]: add the holes selected in the 3D view.
+* btn:[Remove]: remove the selected rows.
+* btn:[Auto-select]: replace the list with all drillable holes of the xref:reference/glossary.adoc#model[Models], or of the objects selected in the 3D view.
+* btn:[Clear All]: remove all rows.
+
+The _Heights_ tab and the _Tool Controller_ tab are the same for all Operations.
+xref:explanation/depths-and-heights.adoc[Depths and heights] tells what each value does.
+
+== Properties
+
+include::partial$generated/properties/drilling.adoc[]
+
+== Notes and limitations
+
+* Without *Peck*, the cycle uses *Safe Height* as the R plane. *Peck Retract* applies only to a peck cycle.
+* When *Peck Retract* is at or below *Final Depth*, the Operation uses *Safe Height* and writes a warning.
+* *Extend depth* uses the *Tip Angle* of the xref:reference/glossary.adoc#tool-bit[Tool Bit]. A Tool Bit without a tip angle adds nothing.
+* `Tapping` needs a Tool Bit with a *Pitch* that is not zero, and a Tool Controller with a spindle speed. Without them, the Operation makes no Toolpath.
+* `Tapping` writes `G84` for a right-hand tap and `G74` for a tap with the spindle direction `Reverse`.
+* btn:[Auto-select] finds only holes that are not smaller than the Tool Bit. In a Job that is not multi-axis, it finds only holes along Z.
+* When two holes have the same X and Y, the Operation drills only the larger one.
+* The separate Tapping command is xref:reference/glossary.adoc#deprecated[Deprecated] and not in the menus. Use Drilling with the `Tapping` strategy.
+
+== Related
+
+* xref:how-to/drill-holes.adoc[Drill holes]
+* xref:tutorials/holes.adoc[Drill holes and chamfer the edges]
+* xref:reference/commands/helix.adoc[Helix]
+* xref:reference/commands/thread-milling.adoc[Thread Milling]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]

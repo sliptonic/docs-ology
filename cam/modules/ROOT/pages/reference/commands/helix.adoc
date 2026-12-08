@@ -1,0 +1,62 @@
+= Helix
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Helix
+:description: Helix mills circular holes and bosses with helical moves.
+
+include::partial$generated/commands/helix.adoc[]
+
+== Description
+
+Helix makes an xref:reference/glossary.adoc#operation[Operation] that mills a circular hole or a circular boss with helical moves.
+The hole can be larger than the xref:reference/glossary.adoc#tool-bit[Tool Bit].
+For a hole that is wider than two Tool Bit diameters, Helix cuts concentric helices between the center and the wall.
+The xref:reference/glossary.adoc#base-geometry[Base Geometry] is circular edges, and cylindrical or conical faces.
+The _Base Geometry_ tab is the same as the tab of xref:reference/commands/drilling.adoc[Drilling].
+
+== Usage
+
+. Select the walls or edges of the holes in the 3D view.
+. Select menu:CAM[Helix].
+. On the _Operation_ tab, set *Side* and *Step over*.
+. On the _Heights_ tab, set *Step down* if the hole is deep.
+. Click btn:[OK].
+
+== Options
+
+_Operation_ tab:
+
+* *Side*: `Inside` mills a hole. `Outside` mills a boss.
+* *Start from*: start at the `Inside` or at the `Outside` of the area and move across it.
+* *Cut mode*: `Climb` or `Conventional`.
+* *Max pitch*: the maximum descent in one turn of the helix. `0` removes the limit.
+* *Max ramp angle*: the maximum ramp angle of the helix, from `0` to `90` degrees. `0` removes the limit.
+* *Step over*: the distance between two helices, in percent of the Tool Bit diameter.
+* *Radial stock to leave (outer)*: the material that stays on the outer wall.
+* *Radial stock to leave (inner)*: the material that stays at the inner radius. A negative value moves the first helix nearer to the center.
+* *Cone angle*: the angle of a conical hole. Click btn:[…] to read it from conical faces.
+* *Starting angle*: the angle of the start point and the end point. `-1` calculates it. `0` is along X.
+* *Spiral mill*: cut a flat spiral at each depth.
+* *Single helix*: cut only one helix. The panel hides it when *Spiral mill* is set.
+* *Override arc feed rate*: change the feed of each arc to keep a constant speed at the cutting edge.
+* *Start from bottom*: cut a cone from the bottom to the top. The panel shows it only for a cone angle that is not zero.
+* *Retract from wall*: move away from the wall before the retract, if there is space.
+
+== Properties
+
+include::partial$generated/properties/helix.adoc[]
+
+== Notes and limitations
+
+* *Step Down* is `StartDepth - FinalDepth` when you make the Operation. Thus Helix cuts the full depth in one pass. Set a smaller value for more depth passes.
+* *Max pitch* gets the step-down expression of the xref:reference/glossary.adoc#setup-sheet[Setup Sheet].
+* Helix skips a hole that is too small for the Tool Bit and writes `Skipped hole at position` with the X and Y.
+* *Radial stock to leave (inner)* cannot be less than minus the Tool Bit radius. At that value, the tool plunges straight down.
+* Helix keeps the steps of a stepped hole. Each step stops at its floor.
+
+== Related
+
+* xref:how-to/mill-holes-and-threads.adoc[Mill holes and threads]
+* xref:reference/commands/drilling.adoc[Drilling]
+* xref:reference/commands/thread-milling.adoc[Thread Milling]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

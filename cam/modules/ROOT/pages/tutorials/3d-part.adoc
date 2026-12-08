@@ -1,0 +1,96 @@
+= Machine a 3D shape
+:page-form: tutorial
+:page-status: draft
+:page-sources: Path/Op/Adaptive.py, Path/Op/Surface.py, Path/Op/Waterline.py
+:description: Rough a dome with Adaptive and finish it with 3D Surface and Waterline.
+
+== What you make
+
+You make a dome with a radius of 20 mm from a block of Stock.
+An Adaptive Operation removes most of the material and leaves 0.5 mm.
+A 3D Surface Operation finishes the top of the dome.
+A Waterline Operation finishes the steep sides of the dome.
+
+== Before you start
+
+* This tutorial is for FreeCAD 27.1dev.
+* Do the tutorial xref:tutorials/first-job.adoc[Your first CAM job] first. It shows the Job, the task panels, and the simulator.
+* 3D Surface and Waterline need the OpenCamLib library. Install it, and set *Enable OCL dependent features* in the CAM preferences. Then restart FreeCAD. See xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+* When the preference is set, menu:CAM[3D Surface] and menu:CAM[Waterline] are in the CAM menu.
+
+== Steps
+
+=== 1. Make the dome
+
+. Make a new document.
+. Select the https://wiki.freecad.org/Part_Workbench[Part workbench].
+. Select menu:Part[Primitives > Sphere]. A sphere with a radius of 5 mm shows in the 3D view.
+. In the property editor, set *Radius* to `20 mm`.
+. Set *Angle1* to `0°`. The sphere becomes a dome. Its flat bottom is at Z = 0 and its top is at Z = 20 mm.
+
+=== 2. Make the Job
+
+. Select the CAM workbench.
+. Select the dome in the tree view.
+. Select menu:CAM[New Job]. The _New Job_ dialog opens, with the dome selected.
+. Click btn:[OK]. The Job task panel opens.
+. Click btn:[OK]. The tree view shows the xref:reference/glossary.adoc#job[Job]. The Job has a xref:reference/glossary.adoc#stock[Stock] around the dome and the Tool Controller `TC: 5mm Endmill`.
+
+=== 3. Add the ball end Tool Bit
+
+. Select menu:CAM[Add Toolbit…]. The _Toolbit Selector_ dialog opens.
+. Select `6mm Ball End`.
+. Click btn:[Add to Job].
+. Accept the tool number with btn:[OK].
+. Click btn:[Close]. The Job has a second xref:reference/glossary.adoc#tool-controller[Tool Controller], for the ball end Tool Bit.
+
+=== 4. Rough the dome with Adaptive
+
+. Clear the selection.
+. Select menu:CAM[Adaptive]. The task panel of the xref:reference/commands/adaptive.adoc[Adaptive] Operation opens.
+. On the _Tool Controller_ page, select `TC: 5mm Endmill`.
+. On the _Heights_ page, set *Final* to `0 mm`.
+. On the _Operation_ page, set *Radial stock to leave* to `0.5 mm`.
+. Click btn:[OK].
+. Select the Adaptive Operation in the tree view.
+. In the property editor, set *Model Aware Experiment* to `true`.
+. Set *Z Stock To Leave* to `0.5 mm`.
+. Press kbd:[Ctrl+R] to recompute. The xref:reference/glossary.adoc#toolpath[Toolpath] clears the Stock around the dome in layers.
+
+With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no Base Geometry is selected.
+
+=== 5. Finish the top with 3D Surface
+
+. Select menu:CAM[3D Surface]. The task panel of the xref:reference/commands/surface.adoc[3D Surface] Operation opens.
+. On the _Tool Controller_ page, select the Tool Controller of the ball end Tool Bit.
+. On the _Heights_ page, set *Final* to `0 mm`.
+. On the _Operation_ page, set *Cut pattern* to `ZigZag`.
+. Set *Step over* to `15`. The passes are 0.9 mm apart.
+. Click btn:[OK]. The calculation can take some time. The Toolpath moves over the dome in parallel lines.
+
+=== 6. Finish the sides with Waterline
+
+. Select menu:CAM[Waterline]. The task panel of the xref:reference/commands/waterline.adoc[Waterline] Operation opens.
+. On the _Tool Controller_ page, select the Tool Controller of the ball end Tool Bit.
+. On the _Heights_ page, set *Final* to `0 mm`.
+. Set *Step down* to `1 mm`.
+. On the _Operation_ page, set *Layer mode* to `Multi-pass`.
+. Click btn:[OK]. The Toolpath has one horizontal contour around the dome for each millimeter of height.
+
+=== 7. Simulate the Job
+
+. Select the Job in the tree view.
+. Select menu:CAM[CAM Simulator].
+. Start the simulation. The simulator cuts the Stock with the three Operations.
+
+== Result
+
+The Job has three Operations: Adaptive, 3D Surface, and Waterline.
+The simulation shows the dome on the remaining Stock.
+The Toolpaths of 3D Surface and Waterline remove the 0.5 mm that Adaptive left on the dome.
+
+== Next steps
+
+* Write the G-code: xref:how-to/post-process-a-job.adoc[Post-process a job].
+* Learn the other 3D Operations: xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface].
+* Use one Operation for the two finishing strategies: xref:reference/commands/planar-surface.adoc[Planar Surface].

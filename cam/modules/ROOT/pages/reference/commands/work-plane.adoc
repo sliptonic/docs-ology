@@ -1,0 +1,52 @@
+= Work Plane
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Workplane
+:description: The Work Plane command adds a named Work Plane to a Job, from a planar face or at the Job origin, for operations to share.
+
+include::partial$generated/commands/work-plane.adoc[]
+
+== Description
+
+The *Work Plane* command adds a named xref:reference/glossary.adoc#work-plane[Work Plane] to a xref:reference/glossary.adoc#job[Job].
+A Work Plane is the frame that an xref:reference/glossary.adoc#operation[Operation] works in. Its local +Z is the xref:reference/glossary.adoc#tool-axis[Tool Axis].
+With one planar face selected, the command attaches the Work Plane to that face. The +Z of the Work Plane is the normal of the face, and its origin is the centroid of the face.
+With no planar face selected, the command puts the Work Plane at the Job origin, aligned with the axes of the Job.
+The command is available when the document has a minimum of one Job.
+
+== Usage
+
+. Optional: select one planar face of a Model in the 3D view.
+. Select menu:CAM[Work Plane], or press image:CAM_Area_Workplane.svg[Work Plane,16] in the _Project Setup_ toolbar.
+. In the _Work Plane_ dialog, accept or change the *Name*.
+. Press btn:[OK].
+. In the task panel of an Operation, select the Work Plane in *Work plane* on the _Heights_ page.
+
+== Options
+
+* *Name*: the label of the new Work Plane. The default is the label of the model and the face, for example `Model-Plate.Face6`, or `Workplane`. FreeCAD adds a number when the label is already in use.
+
+== Properties
+
+include::partial$generated/properties/work-plane.adoc[]
+
+The Work Plane is a `Part::LocalCoordinateSystem`.
+Move its origin with *Attachment Offset*.
+Set *Fixture* to a work coordinate system (`G54` to `G59.9`, or `G54.1 Pn`) to use a different xref:reference/glossary.adoc#fixture[Fixture] for its Operations. Empty *Fixture* gives the Fixture of the Job.
+
+== Notes and limitations
+
+* The command uses the Job whose Model has the selected face. With no face, it uses the first Job of the document.
+* A face of the original object and a face of the xref:reference/glossary.adoc#resource-clone[Resource Clone] give the same result: the Work Plane attaches to the clone.
+* A Work Plane at the Job origin attaches to the first Model of the Job. It stays at its position on the part when you move the Model.
+* A Work Plane is not selectable in the 3D view. Select it in the tree view, in the _Workplanes_ group of the Job.
+* The context menu of an Operation has *Set Work Plane from Face*. It makes a Work Plane from the next planar face that you click and links the Operation to it.
+* A new Operation gets the Work Plane of the Operation before it.
+* The command does not examine the xref:reference/glossary.adoc#machine[Machine]. The xref:reference/glossary.adoc#post-processor[Post-Processor] refuses a tilted Work Plane that the Machine cannot reach.
+
+== Related
+
+* xref:how-to/use-work-planes.adoc[Machine on a tilted Work Plane]
+* xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
+* xref:reference/commands/job.adoc[New Job]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]

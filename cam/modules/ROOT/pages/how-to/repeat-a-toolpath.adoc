@@ -1,0 +1,54 @@
+= Repeat or mirror a toolpath
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Dressup/Array.py, Path/Dressup/Gui/Mirror.py, Path/Main/Gui/SimpleCopy.py
+:description: Repeat an operation in a pattern with the Array dressup, mirror it with the Mirror dressup, or copy it.
+
+To cut the same shape more than one time, repeat the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation].
+Select the command for the task:
+
+* xref:reference/commands/dressup-array.adoc[Array dressup]: Repeats the Toolpath of one Operation in a line, a grid, or a circle. The copies follow changes to the Operation.
+* xref:reference/commands/dressup-mirror.adoc[Mirror]: Mirrors the Toolpath of one Operation, with or without the original.
+* xref:reference/commands/array.adoc[Array] (Path Modification): Repeats the Toolpaths of one or more Operations as one pattern. It also has a pattern from points.
+* xref:reference/commands/operation-copy.adoc[Copy the Operation]: Makes an independent copy of an Operation and its xref:reference/glossary.adoc#dressup[Dressups]. Change the copy as a new Operation.
+* xref:reference/commands/simple-copy.adoc[Simple Copy]: Makes a Custom operation with the G-code of the Operation. The copy does not follow changes to the original.
+
+== Before you start
+
+* You have an Operation with a Toolpath.
+* You know the spacing of the parts, or the location of the mirror line.
+
+== Steps
+
+=== Repeat a toolpath in a pattern
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Array].
+. Select the new Dressup in the tree view.
+. In the property editor, set *Type* to `Linear1D`, `Linear2D`, or `Polar`.
+. For `Linear1D`, set *Copies* and *Offset*. *Offset* is the distance from one copy to the next.
+. For `Linear2D`, set *Copies X*, *Copies Y*, and *Offset*.
+. For `Polar`, set *Copies*, *Angle*, and *Centre*.
+
+=== Mirror a toolpath
+
+. Select the Operation in the tree view.
+. Select menu:CAM[Path Dressup > Mirror].
+. Select the new Dressup in the tree view.
+. In the property editor, set *Mirror Axis*.
+. To mirror about the center of the Model, set *Center Model* to `true`. Or set *Offset* to move the mirror line.
+. To keep the original cut, set *Keep Base Path* to `true`.
+
+== Result
+
+The 3D view shows the original Toolpath and the new Toolpaths.
+All copies use the same xref:reference/glossary.adoc#tool-controller[Tool Controller] as the Operation.
+
+WARNING: A copy can be outside the Stock or cut into a Fixture. Simulate the Job before you cut.
+
+== Related
+
+* xref:reference/commands/dressup-array.adoc[Array dressup]
+* xref:reference/commands/dressup-mirror.adoc[Mirror]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:explanation/dressups.adoc[Dressups]

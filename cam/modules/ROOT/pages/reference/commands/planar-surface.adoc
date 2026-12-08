@@ -1,0 +1,96 @@
+= Planar Surface
+:page-form: reference
+:page-status: draft
+:page-command: CAM_PlanarSurface
+:description: Planar Surface finishes the 3D shape of a Model with one of three strategies: a surface scan, waterline contours, or Z-level contours.
+
+include::partial$generated/commands/planar-surface.adoc[]
+
+== Description
+
+Planar Surface makes a 3D finishing xref:reference/glossary.adoc#operation[Operation] that unites the work of xref:reference/commands/surface.adoc[3D Surface] and xref:reference/commands/waterline.adoc[Waterline].
+The *Strategy* selects the method:
+
+* `Surface Scan`: the tool follows a pattern that the Operation projects onto the xref:reference/glossary.adoc#model[Model].
+* `Waterline`: the tool follows contours of constant height. OpenCamLib calculates the contours.
+* `Z-Level Hybrid`: the tool follows contours of constant height that the Operation gets from slices of the shape, without OpenCamLib.
+
+The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+== Usage
+
+. Optional: select faces of the Model in the 3D view.
+. Select menu:CAM[Planar Surface].
+. Select the *Strategy* on the _Operation_ page of the task panel.
+. Set the other options.
+. Click btn:[OK].
+
+== Options
+
+The _Operation_ page shows the controls that the selected *Strategy* uses.
+
+_Strategy_ group:
+
+* *Strategy*: `Surface Scan`, `Waterline`, or `Z-Level Hybrid`.
+* *Cut pattern*: `Line`, `ZigZag`, `Circular`, `CircularZigZag`, `Spiral`, or `Offset`. `Surface Scan` only.
+* *Cut pattern Z-Level*: the clearing pattern of each level: `None`, `Line`, `ZigZag`, `Offset`, `Adaptive`, or `Grid`. `Z-Level Hybrid` only.
+* *Layer mode*: `Single-pass` or `Multi-pass`. `Surface Scan` only.
+
+_Performance and Accuracy_ group (not for `Z-Level Hybrid`):
+
+* *Accuracy*: a slider from 1 (Fastest) to 7 (Ultra). It sets the sample intervals and the mesh settings together.
+* *Sample interval*: the distance between two sample points.
+* *Adaptive sampling*: add samples where the surface curves much. Available when *Sample interval* is 0.30 mm or more.
+* *Min sample interval*: the smallest sample distance for *Adaptive sampling*.
+
+_Boundary Control_ group (not for `Waterline`):
+
+* *Boundary box*: `BaseBoundBox` (the Model) or `Stock`.
+* *Boundary adjustment*: a positive value moves the tool toward or across the boundary, a negative value moves it away.
+* *Stock to leave (XY)*: the material to leave on the part in the XY plane. `Z-Level Hybrid` only.
+* *Depth offset (Z)*: the distance in Z between the Toolpath and the surface.
+* *Avoid last X faces*: the number of faces at the end of the Base Geometry list that the tool does not cut.
+* *Avoid faces overlap*: the distance that the tool can go into the avoided faces. `Surface Scan` only.
+
+_Clearing Options_ group (not for `Waterline`):
+
+* *Step over*: the distance between two passes, in percent of the tool diameter.
+* *Profile edges*: add a profile around the selection: `None`, `First`, `Last`, or `Only`. Not for `Z-Level Hybrid`.
+* *Pattern angle*: the angle of the `Line`, `ZigZag`, and `Grid` patterns.
+* *Reverse cut pattern*: reverse the sequence of the passes.
+* *Clear planar only*: clear only the horizontal floors. `Z-Level Hybrid` only.
+* *Ignore Outer*: do not cut the outer contours. `Z-Level Hybrid` only.
+* *Fill selected holes*: close the selected vertical faces of the Base Geometry. `Z-Level Hybrid` only.
+* *Use start point*: start at the *Start Point*. `Z-Level Hybrid` only.
+
+_Optimization_ group (not for `Z-Level Hybrid`):
+
+* *Keep tool down*: keep the tool down for short moves between passes. `Surface Scan` only.
+* *Optimize linear paths*: remove the points that are on a straight line from the G-code.
+
+_Adaptive Pattern Settings_ group (`Z-Level Hybrid` with the `Adaptive` pattern only):
+
+* *Accuracy*: the balance of calculation speed against stability and accuracy.
+* *Lift distance*: the lift of the tool for linking moves.
+* *Keep tool down threshold*: the maximum length of a linking move with the tool down.
+* *Helix max ramp angle* and *Helix max diameter*: the limits of the helix entry.
+* *Force inside-out*: start inside the material and clear toward the edges.
+* *Finishing profile*: add a finishing profile at the end.
+
+== Properties
+
+include::partial$generated/properties/planar-surface.adoc[]
+
+== Notes and limitations
+
+* Planar Surface accepts a rotated xref:reference/glossary.adoc#work-plane[Work Plane] (3+2). A mesh Model is not accepted with a rotated Work Plane.
+* The Operation unites two or more Models into one shape.
+* *Mesh Simplification* needs the Python library `pyvista`.
+* *Lead In Out* works with the `Surface Scan` strategy only, and it switches off *Keep Tool Down*.
+* OpenCamLib accepts these xref:reference/glossary.adoc#tool-bit[Tool Bit] shapes only: end mill, ball end, bull nose, drill, engraver, and V-bit. With another shape, the Operation stops with an error.
+* A high *Accuracy* makes a long calculation.
+
+== Related
+
+* xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface]
+* xref:how-to/use-work-planes.adoc[Use work planes]

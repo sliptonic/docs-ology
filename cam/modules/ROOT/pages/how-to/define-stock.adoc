@@ -1,0 +1,51 @@
+= Define the stock
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Stock.py, Path/Main/Gui/Job.py
+:description: Select the type of the stock (an extended bounding box, a box, a cylinder, or a solid), and set its size and its position.
+
+== Before you start
+
+* A xref:reference/glossary.adoc#job[Job]. See xref:how-to/create-a-job.adoc[Make a Job for a model].
+
+== Steps
+
+. Double-click the Job in the tree view. The Job task panel opens.
+. On the _Setup_ tab, open the _Layout_ page.
+. In the _Stock_ group, select the type of the xref:reference/glossary.adoc#stock[Stock]:
+* `Extend model's bounding box`: the bounding box of all Models, plus an allowance on each side. This is the default.
+* `Create box`: a box with a length, a width, and a height.
+* `Create cylinder`: a cylinder along an axis.
+* `Use existing solid`: a solid of the document, for example a casting.
+. Set the size for the type:
+* `Extend model's bounding box`: in each row *Ext. X*, *Ext. Y*, and *Ext. Z*, enter the allowance in the negative direction in the first field. Enter the allowance in the positive direction in the second field. A negative value makes the Stock smaller than the Model.
+* `Create box`: enter *Length*, *Width*, and *Height*.
+* `Create cylinder`: select *Axis*, then enter *Radius* and *Height*.
+* `Use existing solid`: select the solid in the list.
+. Optional: to move a box, a cylinder, or a solid, press btn:[Stock] in the _Selection Target_ group. Select the Stock in the 3D view and move it with the _Transform_ group.
+. Optional: press btn:[Assign Material] and select the material of the Stock.
+. Press btn:[OK].
+
+== Result
+
+The 3D view shows the Stock as a transparent object with dotted edges.
+A new xref:reference/glossary.adoc#operation[Operation] takes its default start depth from the top of the Stock. Its default safe height and clearance height are 3 mm and 5 mm above the Stock.
+The Stock does not trim the Toolpaths. It shows the material, and Operations take their default heights from it.
+
+== Notes
+
+* While the two fields of a row have the same value, a change in the first field also changes the second field.
+* The default allowance is 1 mm, or 0.125 in when the unit schema uses inches.
+* An extended bounding box takes its size from the Models when they change. It does not move when you move a Model.
+* A new box or cylinder gets the size and the position of the bounding box of the Models.
+* `Use existing solid` makes a clone of the solid. The list does not show the Models of the Job or features of a Part Design Body.
+* btn:[Refresh] makes the Stock again at the bounding box of the Models. For `Extend model's bounding box`, it keeps the allowances of the panel. A box or a cylinder gets the size of the bounding box again.
+* When *Link stock and model* is selected, btn:[X=0], btn:[Y=0], and btn:[Z=0] also move the Stock. The check box is clear by default.
+* A change of the type makes a new Stock.
+
+== Related
+
+* xref:explanation/job.adoc[The Job, the model, and the stock]
+* xref:how-to/set-the-origin.adoc[Set the origin and the fixtures]
+* xref:reference/commands/job.adoc[New Job]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]

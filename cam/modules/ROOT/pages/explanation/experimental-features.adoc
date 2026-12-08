@@ -1,0 +1,76 @@
+= Experimental features and OpenCamLib
+:page-form: explanation
+:page-status: draft
+:page-sources: InitGui.py, Path/Preferences.py
+:description: Two preferences show more commands in the CAM workbench: one for the commands that need the OpenCamLib library, and one for experimental commands.
+
+== Overview
+
+The CAM workbench does not show all its commands by default.
+Two independent preferences show more commands:
+
+* The OpenCamLib preference shows the 3D finishing Operations that need the OpenCamLib library.
+* The experimental preference shows commands that are not complete or not in the standard workflow.
+
+The workbench reads the two preferences when it starts.
+After you change a preference, restart FreeCAD.
+
+== OpenCamLib
+
+OpenCamLib (OCL) is an optional open source library of CAM algorithms.
+FreeCAD does not need it, but four Operations do not work without it:
+
+* xref:reference/commands/surface.adoc[3D Surface]
+* xref:reference/commands/waterline.adoc[Waterline]
+* xref:reference/commands/planar-surface.adoc[Planar Surface]
+* xref:reference/commands/rotary-surface.adoc[Rotary Surface]
+
+The CAM menu shows the commands of these Operations only when two conditions are true:
+
+* The *Enable OCL dependent features* checkbox is set. It is in the _OpenCAMLib_ group of the _Advanced_ page of the CAM preferences.
+* The Python of FreeCAD can import the library as `ocl` or as `opencamlib`.
+
+When the two conditions are true, the _New Operations_ toolbar also gets a _3D Operations_ group.
+This group contains 3D Pocket and the four Operations.
+xref:reference/commands/pocket-3d.adoc[3D Pocket] does not need OpenCamLib and is always available.
+
+When the checkbox is set but the import fails, the commands stay hidden.
+FreeCAD then writes `OpenCamLib is not working!` in the Report view, but only if *Suppress openCAMlib warning* is clear.
+This checkbox is set by default.
+
+The Operations of OpenCamLib make a triangle mesh from the xref:reference/glossary.adoc#model[Model].
+The tool moves on this mesh, so the deflection and sample settings control the accuracy and the calculation time.
+OpenCamLib converts the xref:reference/glossary.adoc#tool-bit[Tool Bit] to one of its tool types: cylinder, ball, bull nose, or cone.
+It accepts these Tool Bit shapes only: end mill, ball end, bull nose, drill, engraver, and V-bit.
+
+== Experimental commands
+
+The experimental preference is the Boolean parameter `EnableExperimentalFeatures` in `BaseApp/Preferences/Mod/CAM`.
+No preference page has a checkbox for it.
+To set it, use the https://wiki.freecad.org/Std_DlgParameter[Parameter editor]: add a Boolean item with this name and set it to `true`.
+
+The parameter adds these commands:
+
+* xref:reference/commands/path-from-shape.adoc[Path from Shape], in menu:CAM[Supplemental Commands].
+* xref:reference/commands/area.adoc[Area] and xref:reference/commands/area-workplane.adoc[Area Workplane], in the CAM menu and on the _Helpful Tools_ toolbar.
+* xref:reference/commands/flute.adoc[Flute], in the CAM menu and in the _Engraving Operations_ toolbar group.
+
+An experimental command can be incomplete, and its behavior can change.
+Examine each xref:reference/glossary.adoc#toolpath[Toolpath] of an experimental command in a simulator before you cut.
+
+== Other experimental items
+
+Some Operations have an experimental option that needs no preference:
+
+* The Waterline *Algorithm* `Experimental` does not use OpenCamLib for the contours. The Waterline command still needs OpenCamLib.
+* The Adaptive property *Model Aware Experiment* makes Adaptive respect the 3D shape of the Model.
+
+A xref:reference/glossary.adoc#deprecated[deprecated] item is different from an experimental item.
+For example, the *Scan Type* `Rotational` of 3D Surface is deprecated, and Rotary Surface replaces it.
+
+== Related
+
+* xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface]
+* xref:how-to/machine-with-a-rotary-axis.adoc[Machine with a rotary axis]
+* xref:reference/preferences.adoc[Preferences]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]

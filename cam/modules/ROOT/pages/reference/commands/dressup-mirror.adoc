@@ -1,0 +1,48 @@
+= Mirror
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupMirror
+:description: The Mirror dressup mirrors the Toolpath of one Operation about the X axis, the Y axis, or both.
+
+include::partial$generated/commands/dressup-mirror.adoc[]
+
+== Description
+
+The Mirror command adds a xref:reference/glossary.adoc#dressup[Dressup] that mirrors the xref:reference/glossary.adoc#toolpath[Toolpath] of one xref:reference/glossary.adoc#operation[Operation].
+The mirror line is the X axis, the Y axis, or both axes.
+Three properties move the mirror line: *Offset*, *Center Model*, and *Reference Offset*.
+The Dressup changes the direction of the arcs, so that the mirrored Toolpath cuts on the correct side.
+
+== Usage
+
+. Select one Operation or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Mirror].
+. Select the new Dressup and set its properties in the property editor.
+
+== Options
+
+This command has no task panel. Set these properties in the property editor:
+
+* *Mirror Axis*: `X` changes the sign of the Y coordinates. `Y` changes the sign of the X coordinates. `XY` changes both. `None` keeps the Toolpath unchanged.
+* *Offset*: The Dressup adds this vector to the mirrored Toolpath.
+* *Center Model*: The mirror line goes through the center of the bounding box of the xref:reference/glossary.adoc#model[Model].
+* *Reference Offset*: The mirror line goes through the center of the selected shape or element.
+* *Keep Base Path*: The result has the original Toolpath and then the mirrored Toolpath.
+
+== Properties
+
+include::partial$generated/properties/dressup-mirror.adoc[]
+
+== Notes and limitations
+
+* With *Mirror Axis* `X` or `Y`, a clockwise arc becomes a counterclockwise arc, and the opposite. With `XY`, the arcs keep their direction.
+* For *Center Model*, the Dressup uses the first object of the Base Geometry of the Operation. If there is none, it uses the first object of the Model group of the xref:reference/glossary.adoc#job[Job].
+* When *Center Model* is `true`, the property editor does not show *Reference Offset*.
+* If *Reference Offset* is a vertical line (no extent in X), the Dressup sets *Mirror Axis* to `Y`. If it is a horizontal line (no extent in Y), it sets `X`.
+* The climb or conventional direction of the cut changes in the mirrored Toolpath.
+
+== Related
+
+* xref:how-to/repeat-a-toolpath.adoc[Repeat or mirror a toolpath]
+* xref:reference/commands/dressup-array.adoc[Array dressup]
+* xref:explanation/dressups.adoc[Dressups]

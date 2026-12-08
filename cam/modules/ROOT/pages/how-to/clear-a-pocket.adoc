@@ -1,0 +1,66 @@
+= Clear a pocket
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Op/PocketShape.py, Path/Op/Adaptive.py
+:description: Remove the material of a pocket with Pocket Shape or Adaptive, and select the correct one of the two.
+
+== Before you start
+
+* You have a xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#tool-controller[Tool Controller].
+* Select the Operation:
+** xref:reference/commands/pocket-shape.adoc[Pocket Shape] uses a fixed pattern of cuts.
+Use it for shallow pockets and for a light Step Down.
+** xref:reference/commands/adaptive.adoc[Adaptive] keeps the load on the tool constant and enters on a helix.
+Use it for deep pockets and for a large Step Down.
+
+See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
+
+== Steps
+
+=== Clear a pocket with Pocket Shape
+
+. In the 3D view, select the floor of the pocket.
+For a pocket that goes through the part, select the walls.
+. Select menu:CAM[Pocket Shape].
+. On the _Heights_ page, check *Final* and set *Step down*.
+. On the _Operation_ page, set *Pattern* and *Step over*.
+. Set *Cut Mode* to `Climb` or `Conventional`.
+. Optional: set *Finishing passes* to `1` and *Finishing offset* to the material for that pass.
+. Click btn:[OK].
+
+=== Clear a pocket with Adaptive
+
+. In the 3D view, select the floor of the pocket.
+. Select menu:CAM[Adaptive].
+. On the _Heights_ page, check *Final* and set *Step down*.
+. On the _Operation_ page, set *Cut region* to `Inside` and *Operation type* to `Clearing`.
+. Set *Step over (percent)*.
+. Click btn:[OK].
+
+To stop a long calculation, click btn:[Stop] on the _Operation_ page.
+
+=== Clear an open pocket
+
+For a step or a pocket that is open on one side, extend the floor face past the open edges.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation].
+
+=== Clear only the material that is left
+
+. Put the Operation after the Operation that cleared most of the material.
+. Select *Use rest machining*.
+
+The Operation then skips the areas that earlier active Operations of the Job cleared.
+
+== Result
+
+The xref:reference/glossary.adoc#toolpath[Toolpath] removes the material between the walls, from the *Start* level down to *Final*.
+The initial *Final* is the height of the selected floor.
+
+WARNING: Pocket Shape plunges straight down into the material. Use a tool that can cut straight down, or add a xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] Dressup.
+
+== Related
+
+* xref:reference/commands/pocket-shape.adoc[Pocket Shape]
+* xref:reference/commands/adaptive.adoc[Adaptive]
+* xref:how-to/square-inside-corners.adoc[Clear inside corners for a square fit]
+* xref:how-to/order-operations.adoc[Change the order of the operations]

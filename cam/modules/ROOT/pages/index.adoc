@@ -1,0 +1,40 @@
+= CAM
+:page-form: index
+:page-status: draft
+:description: The CAM workbench of FreeCAD makes toolpaths for a CNC machine from a 3D model and writes them as G-code.
+
+The CAM workbench makes the toolpaths that a CNC machine follows to cut a part from stock.
+You start from a 3D model.
+The workbench calculates the moves of the tool and writes them as G-code for the controller of your machine.
+
+This is the development version of the documentation, for FreeCAD 27.1dev.
+For the released version, select *26.3* in the *Version* selector.
+
+== What you can do
+
+* Make a Job that holds the model, the stock, the tools, and the machine.
+* Cut outlines, pockets, and faces with 2.5D operations, and clear material with Adaptive.
+* Drill, tap, and mill holes and threads.
+* Engrave text, V-carve, and chamfer edges.
+* Machine 3D surfaces, also with a rotary axis.
+* Change a toolpath with dressups: tags, lead-in and lead-out moves, ramps, dogbones, and more.
+* Simulate the Job, and check it before you cut.
+* Write the G-code with a post-processor for your controller.
+
+xref:explanation/cam-workflow.adoc[From a model to G-code] tells you the sequence of the work.
+xref:explanation/other-workbenches.adoc[CAM and other workbenches] tells you where the model comes from.
+
+== Where to go
+
+include::partial$generated/sections.adoc[]
+
+If you are new, start with xref:tutorials/first-job.adoc[Your first CAM job].
+
+If you look for one command, go to the xref:reference/index.adoc[Reference].
+
+== State of this documentation
+
+This version is a new set of pages in the Diátaxis form.
+The aim is to have a short page for each command, each frequent task, and each concept.
+A page with the status "stub" is in the navigation, but its text is not written.
+The reference content comes from a FreeCAD that runs: the infobox and the property list of each command are always current.

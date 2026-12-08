@@ -1,0 +1,44 @@
+= Make a setup sheet for the operator
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Gui/SetupSheet.py
+:description: Make the Sanity Check report of a Job, an HTML document that tells the machine operator the Stock, the Fixtures, and the tools.
+
+The document for the machine operator is the report of xref:reference/commands/sanity-check.adoc[Sanity Check].
+The report has the title `Setup Report for CAM Job`. It tells the operator the xref:reference/glossary.adoc#stock[Stock], the xref:reference/glossary.adoc#fixture[Fixtures], the tools, and the G-code file.
+
+NOTE: In FreeCAD, the xref:reference/glossary.adoc#setup-sheet[Setup Sheet] is a different thing. It is an object of the Job that holds the start values of new xref:reference/glossary.adoc#operation[Operations].
+
+== Before you start
+
+* You have a xref:reference/glossary.adoc#job[Job] with its Fixtures set. The operator sets the zero of each Fixture on the machine.
+* Do xref:how-to/check-a-job.adoc[Check a Job before you cut] first.
+
+== Steps
+
+. Double-click the Job in the Tree view. The Job task panel opens.
+. On the _Setup_ tab, click btn:[Assign Material] and select the material of the Stock.
+. On the _General_ tab, enter a text for the operator in the _Description_ box.
+. Click btn:[OK].
+. Optional: enter the customer in the *Company* field of the https://wiki.freecad.org/Std_ProjectInfo[document information].
+. Write the G-code of the Job. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]. The report then gives the G-code file, its size, and its line count.
+. Select the Job.
+. Select menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
+. Enter a file name and click btn:[Save]. The report opens in the web browser.
+. Print the report from the web browser, or send the HTML file to the operator. The file contains its images.
+
+== Result
+
+The operator has one HTML file. It gives the size and the material of the Stock, and the tools with their feeds and spindle speeds.
+It gives the Fixtures, their output order, and an image of the Job under _Part Datum_.
+It also gives the cycle time, the Z range of each Operation, and the G-code file.
+xref:reference/commands/sanity-check.adoc[Sanity Check] lists all the sections of the report.
+
+To propose the same file name each time, set the *Sanity report output file* preference. See xref:reference/commands/sanity-check.adoc[Sanity Check].
+
+== Related
+
+* xref:reference/commands/sanity-check.adoc[Sanity Check]
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:how-to/set-the-origin.adoc[Set the origin and the fixtures]
+* xref:reference/commands/fixture.adoc[Fixture]

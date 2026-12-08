@@ -1,0 +1,57 @@
+= Simulation and its limits
+:page-form: explanation
+:page-status: draft
+:page-sources: PathSimulator, Path/Main/Gui/SimulatorGL.py
+:description: What the CAM Simulator and the Legacy CAM Simulator show, how they differ, and what they do not check.
+
+== Overview
+
+A simulation removes material from the xref:reference/glossary.adoc#stock[Stock] along the xref:reference/glossary.adoc#toolpath[Toolpaths] of a xref:reference/glossary.adoc#job[Job].
+The result shows the shape that the machine will cut, before you use the machine.
+The CAM workbench has two simulators: the xref:reference/commands/simulator.adoc[CAM Simulator] and the xref:reference/commands/simulator-legacy.adoc[Legacy CAM Simulator].
+A simulation helps you to find problems. It does not prove that a program is safe.
+
+== What a simulation uses
+
+The two simulators read the commands of each xref:reference/glossary.adoc#operation[Operation].
+They do not read the G-code that the xref:reference/glossary.adoc#post-processor[Post-Processor] writes.
+A mistake in the output of the Post-Processor is thus not in the simulation.
+
+The tool is the shape of the xref:reference/glossary.adoc#tool-bit[Tool Bit] of the xref:reference/glossary.adoc#tool-controller[Tool Controller] of each Operation.
+The Stock is the Stock of the Job. The CAM Simulator also shows the xref:reference/glossary.adoc#model[Model], so that you can compare the cut Stock with the part.
+
+== The two simulators
+
+The CAM Simulator draws the cut Stock in its own view, a tab of the main window.
+You can play the program, stop it, and move to each Operation.
+The playback is at the programmed feeds, and a readout gives the time of the program.
+The CAM Simulator applies the xref:reference/glossary.adoc#placement[Placement] of each Operation.
+An Operation on a tilted xref:reference/glossary.adoc#work-plane[Work Plane] thus cuts along its xref:reference/glossary.adoc#tool-axis[Tool Axis].
+When the xref:reference/glossary.adoc#machine[Machine] of the Job has rotary axes, the simulator turns the part as the rotary table of the Machine does.
+The CAM Simulator makes no object in the document.
+
+The Legacy CAM Simulator removes material in voxels and shows the result in the 3D view.
+It removes material along Z only, with a vertical tool. It cannot show a cut on a tilted Work Plane.
+It can keep the cut Stock as a mesh object in the document.
+Its task panel says: `Volumetric simulation, inaccuracies are inherent`.
+
+The two simulators have an *Accuracy* control. A higher accuracy shows smaller details, and it takes more time.
+
+== What a simulation does not check
+
+* The simulators do not find collisions or gouges. They show the cut Stock, and you must look at it.
+* A rapid move removes material in the simulation. A rapid move through the Stock is a collision on the machine.
+* The simulators do not show the holder of the tool, the spindle, the clamps, or the machine.
+* The simulators do not check the travel limits of the axes.
+* The time of the CAM Simulator is at the programmed feeds. The time on the machine can be different.
+
+Other checks find other problems. xref:reference/commands/sanity-check.adoc[Sanity Check] and xref:reference/commands/quick-validate.adoc[Quick Validate] find settings that are not set or that are wrong, for example a Tool Controller with no feed.
+xref:reference/commands/inspect.adoc[Inspect] shows each command of an Operation.
+
+== Related
+
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:how-to/check-a-job.adoc[Check a Job before you cut]
+* xref:reference/commands/simulator.adoc[CAM Simulator]
+* xref:reference/commands/simulator-legacy.adoc[Legacy CAM Simulator]
+* xref:explanation/coordinates.adoc[Coordinates]

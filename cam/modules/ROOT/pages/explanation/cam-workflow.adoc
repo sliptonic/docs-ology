@@ -1,0 +1,98 @@
+= From a model to G-code
+:page-form: explanation
+:page-status: draft
+:page-sources: Roadmap/ADR/ADR-000.md, Roadmap/Functionality/Job Management.md
+:description: The sequence of the CAM work, from a model to a G-code file, and the object that each stage adds to the document.
+
+== Overview
+
+The CAM workbench turns a 3D or 2D model into G-code for a CNC machine.
+The work has a fixed sequence. Each stage adds an object to the document, below one xref:reference/glossary.adoc#job[Job].
+A later stage uses the objects of the stages before it.
+
+[cols="1,2,2"]
+|===
+|Stage |What you do |Object in the document
+
+|Model
+|Make the part in a different workbench.
+|A solid or a 2D object
+
+|Job
+|Make a Job for the part and set the stock and the origin.
+|The Job, with a clone of the xref:reference/glossary.adoc#model[Model] and the xref:reference/glossary.adoc#stock[Stock]
+
+|Tools
+|Add the tools that the machine uses.
+|xref:reference/glossary.adoc#tool-controller[Tool Controllers], each with a xref:reference/glossary.adoc#tool-bit[Tool Bit]
+
+|Operations
+|Add the cuts in their sequence.
+|xref:reference/glossary.adoc#operation[Operations], each with a xref:reference/glossary.adoc#toolpath[Toolpath]
+
+|Dressups
+|Change the Toolpath of an Operation.
+|xref:reference/glossary.adoc#dressup[Dressups]
+
+|Simulation
+|Look at the cut material and find errors.
+|No object
+
+|Post-processing
+|Write the G-code for one machine.
+|A G-code file outside the document
+|===
+
+== The stages
+
+=== Model
+
+CAM does not make the part. You make it in a different workbench, or you import it.
+xref:explanation/other-workbenches.adoc[CAM and other workbenches] tells which objects a Job accepts.
+
+=== Job
+
+The Job holds all the CAM objects of one setup of the part on the machine.
+It keeps a clone of the model, so that the Job can turn and move the part without a change to the original.
+The Stock shows the material before the cut. The origin of the Job is the zero point of the G-code.
+See xref:explanation/job.adoc[The Job, the model, and the stock] and xref:explanation/coordinates.adoc[Coordinate systems and Work Planes].
+
+=== Tools
+
+A Tool Bit describes the shape and the size of a tool. A Tool Controller adds the tool number, the spindle speed, and the feed rates.
+Each Operation uses one Tool Controller of the Job.
+See xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers].
+
+=== Operations
+
+An Operation calculates a Toolpath from the geometry that you select, its Tool Controller, and its depths and heights.
+The sequence of the Operations in the Job is the sequence of the cuts on the machine.
+See xref:explanation/operations.adoc[How an operation makes a toolpath].
+
+=== Dressups
+
+A Dressup takes the Toolpath of one Operation and changes it, for example to add tags that hold the part.
+The Dressup replaces its Operation in the output.
+See xref:explanation/dressups.adoc[Dressups].
+
+=== Simulation
+
+The CAM Simulator removes the material of the Stock along the Toolpaths. It shows the result before you cut.
+See xref:explanation/simulation.adoc[Simulation and its limits].
+
+=== Post-processing
+
+A xref:reference/glossary.adoc#post-processor[Post-Processor] turns the Toolpaths of a Job into G-code for one control.
+The Job selects the Post-Processor directly, or through a xref:reference/glossary.adoc#machine[Machine].
+See xref:explanation/post-processing.adoc[Post-processing and G-code].
+
+== Changes after a stage
+
+The objects stay linked. After a change to the model, a tool, or a depth, FreeCAD calculates the Toolpaths again at the next recompute.
+Post-process the Job again after each change: the G-code file does not change by itself.
+
+== Related
+
+* xref:tutorials/first-job.adoc[Your first CAM job]
+* xref:explanation/job.adoc[The Job, the model, and the stock]
+* xref:reference/glossary.adoc[Glossary]

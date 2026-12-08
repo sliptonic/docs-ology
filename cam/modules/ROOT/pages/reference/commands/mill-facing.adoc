@@ -1,0 +1,55 @@
+= Mill Facing
+:page-form: reference
+:page-status: draft
+:page-command: CAM_MillFacing
+:description: Mill Facing makes a toolpath that cuts the top of the stock flat, down to the Final Depth, with a zigzag, directional, or spiral pattern.
+
+include::partial$generated/commands/mill-facing.adoc[]
+
+== Description
+
+Mill Facing makes an xref:reference/glossary.adoc#operation[Operation] that machines the top surface of the xref:reference/glossary.adoc#stock[Stock].
+It needs no xref:reference/glossary.adoc#base-geometry[Base Geometry].
+It takes the outline of the Stock at the Final Depth and turns it into a rectangle aligned with the *Angle*.
+The initial Start Depth is the top of the Stock, and the initial Final Depth is the top of the xref:reference/glossary.adoc#model[Model].
+Mill Facing replaces the Face Operation, which is deprecated and hidden.
+
+== Usage
+
+. Select menu:CAM[Mill Facing] or click image:CAM_Face.svg[Mill Facing,16].
+. If the document has more than one xref:reference/glossary.adoc#job[Job], select the Job.
+. Set the options and the depths.
+. Click btn:[OK].
+
+See xref:how-to/face-the-stock.adoc[Face the top of the stock].
+
+== Options
+
+The task panel has the _Heights_, _Tool Controller_, and _Operation_ pages.
+See xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
+The _Operation_ page has these controls:
+
+* *Clearing Pattern*: `ZigZag`, `Bidirectional`, `Directional`, `Spiral Circular`, or `Spiral Rectangular`. See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
+* *Cut Mode*: `Climb` or `Conventional`.
+* *Angle*: the direction of the cuts, in degrees from the X axis, counterclockwise.
+* *Reverse*: reverse the cut direction of the pattern.
+* *Step over*: the distance between two cuts, as a percentage of the tool diameter, from 1 to 100.
+* *Pass Extension*: the distance that each cut goes past the boundary, so that the tool leaves the material. Not available for the spiral patterns.
+* *Stock Extension*: make the boundary larger on all sides. A negative value makes it smaller.
+* *Axial stock to leave*: material that stays above the Final Depth.
+
+== Properties
+
+include::partial$generated/properties/mill-facing.adoc[]
+
+== Notes and limitations
+
+* Mill Facing has no Finish Depth and no start point.
+* With round Stock, all patterns except `Spiral Circular` cut the full rectangle around the Stock.
+* If the Job has no Stock, or the Stock has no section at the Final Depth, the Operation makes no xref:reference/glossary.adoc#toolpath[Toolpath].
+
+== Related
+
+* xref:how-to/face-the-stock.adoc[Face the top of the stock]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:how-to/define-stock.adoc[Define the stock]

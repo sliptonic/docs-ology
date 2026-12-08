@@ -1,0 +1,55 @@
+= Save and use a Job Template
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Gui/JobCmd.py, Path/Main/Gui/JobDlg.py
+:description: Export the settings of a Job as a Job Template, and start a new Job from the template.
+
+== Before you start
+
+* A xref:reference/glossary.adoc#job[Job] with the settings to keep: for example the post-processor, the Tool Controllers, the Stock, and the default heights.
+
+A xref:reference/glossary.adoc#job-template[Job Template] keeps settings, not geometry. It does not keep the Models or the Operations.
+
+== Steps
+
+=== Save the template
+
+. In the tree view, select the Job.
+. Select menu:CAM[Export Template]. The _Job Template Export_ dialog opens.
+. In *Description*, enter a text that tells what the template is for.
+. Select the groups to save: *Post Processing*, *Tools*, *Setup Sheet*, and *Stock*.
+. In *Tools*, clear the Tool Controllers that you do not want in the template.
+. In *Stock*, select *Extent* to keep the size, and *Placement* to keep the position.
+. Press btn:[OK]. A file dialog opens in the `Templates` directory of the CAM asset path.
+. Enter a name, for example `router`, and press btn:[Save]. FreeCAD saves `job_router.json`.
+
+=== Start a Job from the template
+
+. Select the objects for the new Job.
+. Select menu:CAM[New Job].
+. In *Template*, select the template, for example `router`. The tooltip of the entry shows the description.
+. Press btn:[OK].
+
+=== Select a default template
+
+. Select menu:Edit[Preferences].
+. Open the _CAM_ group and the _Job Preferences_ page.
+. On the _General_ tab, in _Defaults_, set *Template* to the template file.
+. Press btn:[OK]. The _New Job_ dialog then selects this template.
+
+== Result
+
+The new Job has the settings of the template.
+When the template has Tool Controllers, the new Job gets them in place of the default Tool Controller.
+The _New Job_ dialog lists each `job_*.json` file in these directories:
+
+* The `Templates` directory of the CAM asset path.
+* The CAM file path of the preferences.
+* The macro directory.
+
+== Related
+
+* xref:reference/commands/export-template.adoc[Export Template]
+* xref:reference/commands/job.adoc[New Job]
+* xref:reference/preferences.adoc[Preferences]
+* xref:reference/files.adoc[Files]

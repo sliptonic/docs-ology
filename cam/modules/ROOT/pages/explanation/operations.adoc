@@ -1,0 +1,83 @@
+= How an operation makes a toolpath
+:page-form: explanation
+:page-status: draft
+:page-sources: Path/Op/Base.py
+:description: The inputs of an operation (Base Geometry, Tool Controller, depths, heights), how the operation turns them into a toolpath, and when FreeCAD calculates the toolpath again.
+
+== Overview
+
+An xref:reference/glossary.adoc#operation[Operation] is an object in the Operations group of a xref:reference/glossary.adoc#job[Job].
+It makes one xref:reference/glossary.adoc#toolpath[Toolpath] from a set of inputs.
+When an input changes, FreeCAD calculates the Toolpath again.
+The Operation does not keep a copy of the geometry: it reads the xref:reference/glossary.adoc#model[Model] and the xref:reference/glossary.adoc#stock[Stock] of the Job at each calculation.
+
+== The inputs
+
+xref:reference/glossary.adoc#base-geometry[Base Geometry]::
+The faces, edges, or vertices of the Model that the Operation machines.
+Each Operation accepts different types.
+Some Operations use the full Model when the Base Geometry is empty, and xref:reference/commands/mill-facing.adoc[Mill Facing] uses only the Stock.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation].
+xref:reference/glossary.adoc#tool-controller[Tool Controller]::
+The xref:reference/glossary.adoc#tool-bit[Tool Bit], the spindle speed, and the feeds.
+The Operation uses the tool diameter to calculate the Toolpath.
+Depths and heights::
+The levels where the tool cuts and moves.
+See xref:explanation/depths-and-heights.adoc[Depths and heights].
+xref:reference/glossary.adoc#work-plane[Work Plane]::
+The frame of the Operation. With no Work Plane, the Operation works in the XY plane of the Job.
+Operation properties::
+The settings of the Operation page of the task panel, for example the cut side or the clearing pattern.
+
+== The initial values of a new Operation
+
+When you make an Operation, FreeCAD fills some inputs for you:
+
+* The items that you selected in the 3D view before the command become the Base Geometry.
+* The Operation uses the Tool Controller and the Work Plane of the last Operation of the Job.
+If the Job has no Operation, FreeCAD uses the Tool Controller selected in the tree view or the only Tool Controller.
+Else it asks you to select one.
+* The depths and the heights get expressions from the xref:reference/glossary.adoc#setup-sheet[Setup Sheet].
+* The *Coolant Mode* comes from the Setup Sheet.
+
+If the Job has no Tool Controller, FreeCAD does not make the Operation.
+
+== The calculation
+
+FreeCAD does these steps each time it calculates an Operation:
+
+. If the Job is frozen, FreeCAD does not change the Toolpath.
+. If *Active* is `false`, the Toolpath is empty. The xref:reference/commands/toggle-operation.adoc[Toggle Operation] command changes *Active*.
+. FreeCAD checks the Base Geometry. If an item no longer exists in the Model, the Operation makes no Toolpath.
+. FreeCAD checks that the Tool Controller has a Tool Bit with a diameter.
+. FreeCAD calculates the *Op Start Depth*, *Op Final Depth*, and *Op Stock ZMax* values, and then the expressions of the depths and heights.
+. FreeCAD checks the depths and heights.
+. The Operation calculates its cut moves.
+. FreeCAD adds the coolant commands around the cut moves and a last rapid move to the Clearance Height.
+. FreeCAD calculates the *Cycle Time*.
+
+The Report view shows each problem that stops the calculation.
+
+== When FreeCAD calculates again
+
+FreeCAD calculates an Operation again when the document recomputes and the Operation is marked as changed.
+A change of these items marks the Operation:
+
+* a property of the Operation, also from the btn:[Apply] or btn:[OK] buttons of the task panel,
+* an object that the Operation links to, for example the object of the Base Geometry or the Tool Controller.
+
+A change of the Base Geometry, the Start Depth, or the Final Depth also updates the calculated depths at once.
+
+xref:reference/commands/adaptive.adoc[Adaptive] keeps the result of its clearing calculation.
+It repeats that calculation only when one of its inputs changes.
+
+A xref:reference/glossary.adoc#dressup[Dressup] reads the Toolpath of its Operation.
+It changes when the Operation changes.
+
+== Related
+
+* xref:explanation/depths-and-heights.adoc[Depths and heights]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:explanation/dressups.adoc[Dressups]
+* xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
+* https://wiki.freecad.org/Std_ToggleFreeze[Std ToggleFreeze]

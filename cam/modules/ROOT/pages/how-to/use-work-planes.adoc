@@ -1,0 +1,65 @@
+= Machine on a tilted Work Plane
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Workplane.py, Path/Post/TiltedWorkPlane.py
+:description: Add a Work Plane to a Job and give it to operations, so that a machine with rotary axes cuts a tilted face of the part.
+
+== Before you start
+
+* A xref:reference/glossary.adoc#job[Job] with a xref:reference/glossary.adoc#model[Model] that has a planar face to machine.
+* For a tilted face: a xref:reference/glossary.adoc#machine[Machine] with rotary axes and a *Rotation Strategy*, selected in *Machine* on the _Output_ tab of the Job. See xref:how-to/configure-a-machine.adoc[Configure a machine].
+* A Post-Processor of the Machine that writes the *Rotation Strategy* of the Machine. A legacy post-processor does not write a tilted Work Plane.
+
+A xref:reference/glossary.adoc#work-plane[Work Plane] parallel to the table does not need rotary axes. Use it on any machine to measure depths from a different height or to turn the X direction.
+
+== Steps
+
+=== Make the Work Plane
+
+. In the 3D view, select the planar face to machine.
+. Select menu:CAM[Work Plane].
+. In the _Work Plane_ dialog, enter a *Name*, for example `Side`.
+. Press btn:[OK]. The new Work Plane is in the _Workplanes_ group of the Job. Its +Z is the normal of the face, and its origin is the centroid of the face.
+. Optional: to move the origin, select the Work Plane in the tree view and change its *Attachment Offset* in the property editor.
+. Optional: to use a different xref:reference/glossary.adoc#fixture[Fixture] for this Work Plane, set its *Fixture* property, for example `G55`.
+
+=== Give the Work Plane to an operation
+
+. Make the operation, or double-click an operation in the tree view.
+. In the task panel, open the _Heights_ page.
+. In *Work plane*, select the Work Plane.
+. Press btn:[Reset to defaults] to calculate the heights and depths in the Work Plane again.
+. Select the faces or edges of the operation on the tilted face.
+. Press btn:[OK].
+
+A new operation gets the Work Plane of the operation before it.
+To make a Work Plane and give it to one operation in one action, right-click the operation and select *Set Work Plane from Face*. Then click a planar face.
+
+=== Write the G-code
+
+. Post-process the Job. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
+. Read the report view. The Post-Processor writes its errors there.
+
+== Result
+
+The operation calculates its xref:reference/glossary.adoc#toolpath[Toolpath] in the frame of the Work Plane. The origin of the Work Plane is zero, and each depth and height is a distance along the xref:reference/glossary.adoc#tool-axis[Tool Axis].
+The Post-Processor calculates the positions of the rotary axes from the Work Plane. It writes them in the form of the *Rotation Strategy* of the Machine:
+
+* `Dynamic work offset (DWO)`: the Post-Processor moves the rotary axes and writes the path in the frame that the machine reaches.
+* `Tilted work plane (TWP)`: the Post-Processor declares the plane to the control (`G68.2` for the Fanuc and LinuxCNC posts, `G268` for Haas, `PLANE SPATIAL` for Heidenhain). With the default settings, the control moves the rotary axes.
+
+The Post-Processor stops with an error in these conditions:
+
+* The Machine has no rotary axes and the Work Plane is not parallel to the table.
+* The Machine has no *Rotation Strategy*.
+* The Post-Processor cannot write the *Rotation Strategy* of the Machine.
+
+WARNING: Simulate the Job before you cut. Make sure that the tool and the spindle clear the part and the fixture at each rotary move.
+
+== Related
+
+* xref:reference/commands/work-plane.adoc[Work Plane]
+* xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
+* xref:explanation/machines.adoc[Machines]
+* xref:how-to/simulate-a-job.adoc[Simulate a Job]
+* xref:how-to/machine-with-a-rotary-axis.adoc[Machine with a rotary axis]

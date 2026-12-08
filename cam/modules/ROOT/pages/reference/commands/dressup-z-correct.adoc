@@ -1,0 +1,49 @@
+= Z Depth Correction
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupZCorrect
+:description: The Z Depth Correction dressup changes the Z values of a Toolpath to follow a surface that a Probe operation measured.
+
+include::partial$generated/commands/dressup-z-correct.adoc[]
+
+== Description
+
+The Z Depth Correction command adds a xref:reference/glossary.adoc#dressup[Dressup] that changes the Z values of a xref:reference/glossary.adoc#toolpath[Toolpath] to follow an uneven surface.
+The Dressup reads a file of probe points.
+The machine controller writes this file when it runs the G-code of a xref:reference/commands/probe.adoc[Probe] operation.
+The Dressup makes a smooth surface through the points.
+It adds the height of the surface at each X and Y location to the Z value of the Toolpath.
+
+== Usage
+
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Z Depth Correction].
+. In the task panel, type the name of the probe file, or click btn:[…] and select the file.
+. Click btn:[OK].
+
+== Options
+
+The task panel _Z Depth Correction_ has the group _Probe Points File_:
+
+* *File Name*: The file with the probe points. btn:[…] opens a file dialog.
+
+While the task panel is open, the 3D view shows the calculated surface at the top of the xref:reference/glossary.adoc#stock[Stock].
+
+== Properties
+
+include::partial$generated/properties/dressup-z-correct.adoc[]
+
+== Notes and limitations
+
+* Each line of the probe file starts with the X, Y, and Z values of one point. The Dressup ignores the other values on the line. A comma as decimal separator is permitted.
+* The Dressup skips the lines that do not have three numbers, and shows a warning.
+* The points must make a rectangular grid, with a minimum of three points. If a grid point is missing, the Dressup uses the average Z of its row.
+* The Dressup divides each feed move into short `G1` moves. *Seg Interpolate* sets the length for straight moves. *Arc Interpolate* sets the maximum deviation for arcs. Rapid moves do not change.
+* If a point of the Toolpath is outside the probed area, the Dressup does not change the Toolpath and shows a warning.
+* The Dressup works only with a xref:reference/glossary.adoc#work-plane[Work Plane] that is parallel to the machine table. For a different Work Plane, the Toolpath does not change.
+
+== Related
+
+* xref:how-to/probe-and-correct-height.adoc[Probe a surface and correct the height]
+* xref:reference/commands/probe.adoc[Probe]
+* xref:explanation/dressups.adoc[Dressups]

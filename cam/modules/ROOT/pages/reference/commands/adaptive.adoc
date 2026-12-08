@@ -1,0 +1,69 @@
+= Adaptive
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Adaptive
+:description: Adaptive makes a clearing or profiling toolpath that keeps the engagement of the tool constant and enters the material on a helix.
+
+include::partial$generated/commands/adaptive.adoc[]
+
+== Description
+
+Adaptive makes an xref:reference/glossary.adoc#operation[Operation] that clears an area or cuts a profile with a constant tool engagement.
+The cuts are curved, so that the load on the tool stays the same in corners and in open areas.
+The tool enters the material on a helix.
+The area comes from the faces or edges of the xref:reference/glossary.adoc#base-geometry[Base Geometry].
+Adaptive uses the outline of the xref:reference/glossary.adoc#stock[Stock] as the limit of the material.
+
+== Usage
+
+. Select faces or edges of the xref:reference/glossary.adoc#model[Model] in the 3D view.
+. Select menu:CAM[Adaptive] or click image:CAM_Adaptive.svg[Adaptive,16].
+. If the document has more than one xref:reference/glossary.adoc#job[Job], select the Job.
+. Set the options and the depths.
+. Click btn:[OK].
+
+See xref:how-to/clear-a-pocket.adoc[Clear a pocket].
+
+== Options
+
+The task panel has the _Base Geometry_, _Extensions_, _Heights_, _Tool Controller_, and _Operation_ pages.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
+The _Operation_ page has these controls:
+
+* *Accuracy vs performance*: a slider. To the right, the calculation is faster. To the left, the Toolpath is more accurate.
+* *Cut region*: `Inside` or `Outside` of the selected shapes.
+* *Operation type*: `Clearing` or `Profiling`.
+* *Step over (percent)*: the distance between two cuts, as a percentage of the tool diameter.
+* *Step over (distance)*: the same distance as a length. It changes with *Step over (percent)*.
+* *Lift distance*: how far the tool lifts for the links over cleared areas. If a link is not clear, the tool goes to the Clearance Height.
+* *Retract threshold*: the maximum length of a link with the tool down, as a ratio of the direct distance. A longer link goes to the Clearance Height. The button sets it to `0` or to the tool diameter.
+* *Radial stock to leave*: material that stays on the walls.
+* *Force clearing inside-out*: enter in the material and clear toward the edges.
+* *Use outline*: use only the outer edge of each selected face.
+* *Use rest machining*: skip the areas that earlier Operations of the Job cleared.
+* *Max pitch*: the maximum descent of the helix in one turn. `0` gives no limit.
+* *Max ramp angle*: the maximum angle of the helix. `0` gives no limit.
+* *Cone angle*: the angle of a cone-shaped helix.
+* *Max diameter*: the maximum diameter of the helix, as a percentage of the tool diameter.
+* *Min diameter*: the minimum diameter of the helix, as a percentage of the tool diameter.
+* btn:[Stop]: stop the calculation.
+
+== Properties
+
+include::partial$generated/properties/adaptive.adoc[]
+
+== Notes and limitations
+
+* With no Base Geometry, Adaptive makes no xref:reference/glossary.adoc#toolpath[Toolpath], and the Report view asks for Base Geometry.
+* Adaptive keeps the result of its calculation. It calculates again only when an input of the calculation changes.
+* Adaptive has no _Linking_ group and no start point.
+* *Model Aware Experiment* is available only in the property editor. It is an experimental feature.
+
+WARNING: *Use outline* ignores the inner edges of a face. The tool also cuts the areas inside these edges, for example a boss in the pocket.
+
+== Related
+
+* xref:how-to/clear-a-pocket.adoc[Clear a pocket]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:reference/commands/pocket-shape.adoc[Pocket Shape]
+* xref:reference/commands/helix.adoc[Helix]

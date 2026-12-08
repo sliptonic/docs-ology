@@ -1,0 +1,146 @@
+name: docs
+
+on:
+  push:
+    branches: [main, '26.3', wiki]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# The published site is assembled by the hub repository sliptonic/doc-testbed. A push here only
+# validates the build and asks the hub to rebuild. Pull-request previews still deploy to the
+# gh-pages branch of this repository (pr-<n>/), independent per PR.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Antora reads documentation versions from local branch refs. Make every content branch
+      # available as a local branch (actions/checkout only creates one).
+      - name: Materialize content branches
+        run: |
+          for b in wiki 26.3 main; do
+            git show-ref --verify --quiet "refs/heads/$b" || git branch "$b" "origin/$b" || true
+          done
+          git branch -a
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # gypsy lint: STYLE.md checks on the lines a pull request changes (advisory on push).
+      # The result goes into the preview comment. A finding does not stop the build: the
+      # reviewer needs the preview also when lint is not clean.
+      - name: Lint changed pages
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m pip install --quiet pyyaml
+          mkdir -p build
+          files=$(git diff --name-only "origin/${{ github.base_ref }}"...HEAD -- 'modules/ROOT/pages/*.adoc' | while read f; do [ -f "$f" ] && echo "$f"; done)
+          if [ -z "$files" ]; then
+            echo "**Lint:** no pages changed." > build/lint.md
+          elif python3 gypsy/lint.py --since "origin/${{ github.base_ref }}" $files > build/lint.txt 2>&1; then
+            echo "**Lint:** clean on the changed lines." > build/lint.md
+          else
+            { echo "**Lint:** findings on the changed lines."; echo; echo '```'; sed "s|^$PWD/||" build/lint.txt; echo '```'; } > build/lint.md
+          fi
+          cat build/lint.md | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - run: npm ci
+
+      # Pull-request builds use the checked-out PR content (HEAD) in place of the branch it
+      # targets, so reviewers see the change rendered alongside the other version.
+      - name: Select playbook
+        id: playbook
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/pr_playbook.py --base "${{ github.base_ref }}" \
+              --url "https://sliptonic.github.io/CAM_DOC/pr-${{ github.event.number }}" \
+              > antora-playbook-pr.yml
+            echo "file=antora-playbook-pr.yml" >> "$GITHUB_OUTPUT"
+          else
+            echo "file=antora-playbook.yml" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build site
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx antora --fetch --stacktrace "${{ steps.playbook.outputs.file }}"
+          else
+            npx antora --fetch --stacktrace antora-playbook.yml
+          fi
+
+      # Rendered diff: build the base branch too, then mark what the pull request changes in
+      # every page (<page>.diff.html) and list the changed pages (changes.html).
+      - name: Rendered diff (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m pip install --quiet pyyaml lxml
+          python3 tools/pr_playbook.py --base "${{ github.base_ref }}" --only-base \
+            --url "https://sliptonic.github.io/CAM_DOC" > antora-playbook-base.yml
+          npx antora --stacktrace --to-dir build/base antora-playbook-base.yml
+          python3 tools/render_diff.py --base build/base --head build/site \
+            --against "${{ github.base_ref }}" \
+            --head-label "pull request #${{ github.event.number }}" \
+            --url "https://sliptonic.github.io/CAM_DOC/pr-${{ github.event.number }}" \
+            --summary build/changes.md
+          cat build/changes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/site
+
+      # The hub rebuilds the whole test bed site. HUB_DISPATCH_TOKEN is a fine-grained token with
+      # 'Contents: read and write' on sliptonic/doc-testbed. Without it, the hub rebuilds on its
+      # daily schedule.
+      - name: Ask the hub to rebuild (push)
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.HUB_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "no HUB_DISPATCH_TOKEN: the hub rebuilds on its schedule"; exit 0; fi
+          curl -sf -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sliptonic/doc-testbed/dispatches \
+            -d '{"event_type":"content-changed","client_payload":{"repo":"${{ github.repository }}","ref":"${{ github.ref_name }}"}}'
+
+      - name: Deploy preview (pull request)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/site
+          destination_dir: pr-${{ github.event.number }}
+          keep_files: true
+          commit_message: 'preview: pr-${{ github.event.number }} ${{ github.sha }}'
+
+      - name: Comment preview URL
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = `https://sliptonic.github.io/CAM_DOC/pr-${context.issue.number}/`;
+            const marker = '<!-- docs-preview -->';
+            const fs = require('fs');
+            const changes = fs.existsSync('build/changes.md') ? fs.readFileSync('build/changes.md', 'utf8') : '';
+            const lint = fs.existsSync('build/lint.md') ? fs.readFileSync('build/lint.md', 'utf8') : '';
+            const body = `${marker}\nDocumentation preview: ${url}\n\n${changes}\n${lint}\nBuilt from ${context.sha}.`;
+            const {data: comments} = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number});
+            const mine = comments.find(c => c.body && c.body.startsWith(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({owner: context.repo.owner, repo: context.repo.repo, comment_id: mine.id, body});
+            } else {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body});
+            }

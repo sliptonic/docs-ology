@@ -1,0 +1,55 @@
+= Export Template
+:page-form: reference
+:page-status: draft
+:page-command: CAM_ExportTemplate
+:description: The Export Template command saves the settings of a Job in a Job Template file for new Jobs.
+
+include::partial$generated/commands/export-template.adoc[]
+
+== Description
+
+The *Export Template* command saves the settings of a xref:reference/glossary.adoc#job[Job] in a xref:reference/glossary.adoc#job-template[Job Template] file.
+The file is a `job_<name>.json` file.
+The _New Job_ dialog lists the templates in the template directories, and a new Job takes its settings from the selected template.
+The command is available when the document has one Job, or when you select one Job.
+
+== Usage
+
+. Select the Job in the tree view. This is not necessary when the document has one Job.
+. Select menu:CAM[Export Template], or select *Export Template* in the context menu of the Job.
+. In the _Job Template Export_ dialog, select the settings to save.
+. Press btn:[OK].
+. In the file dialog, enter a name and press btn:[Save].
+
+== Options
+
+* *Description*: a text that the _New Job_ dialog shows as the tooltip of the template. The default is the *Description* of the Job.
+* *Post Processing*: saves the *Processor*, the *Arguments*, and the *Output file* of the Job. The group is not available when the Job has no *Processor*.
+* *Tools*: saves the selected xref:reference/glossary.adoc#tool-controller[Tool Controllers], each with its xref:reference/glossary.adoc#tool-bit[Tool Bit].
+* *Setup Sheet*: saves default values of the xref:reference/glossary.adoc#setup-sheet[Setup Sheet]:
+** *Operation heights*, *Operation depths*, *Tool rapid speeds*, *Coolant Mode*: the default values of the Job.
+** The list: the Operation types whose defaults to save.
+* *Stock*: saves the type of the xref:reference/glossary.adoc#stock[Stock].
+** *Extent*: also saves the size of the Stock.
+** *Placement*: also saves the position and the rotation of the Stock.
+
+The dialog selects the _Setup Sheet_ settings that are different from the defaults.
+
+== Properties
+
+This command makes no object. It writes a file.
+
+== Notes and limitations
+
+* The file dialog opens in the `Templates` directory of the CAM asset path. FreeCAD adds the prefix `job_` and the extension `.json` when the name does not have them.
+* The template contains the *Geometry Tolerance* of the Job. It also contains the *Machine* and the post-processor property overrides when the Job has them.
+* The template contains *Fixtures*, *Order Output By*, and *Split Output* only when the Job has a *Processor*.
+* *Placement* is clear by default for a Stock of the type `Extend model's bounding box`.
+* A template cannot make a Stock of the type `Use existing solid`. A Job from such a template gets the default Stock.
+* When the post-processor of a template is not available, the new Job keeps the default post-processor, and the report view shows a warning.
+
+== Related
+
+* xref:how-to/job-templates.adoc[Save and use a Job Template]
+* xref:reference/commands/job.adoc[New Job]
+* xref:reference/files.adoc[Files]

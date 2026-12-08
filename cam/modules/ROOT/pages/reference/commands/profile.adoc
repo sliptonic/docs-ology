@@ -1,0 +1,69 @@
+= Profile
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Profile
+:description: Profile makes a toolpath around the full model, around selected faces, or along selected edges, on the inside or the outside.
+
+include::partial$generated/commands/profile.adoc[]
+
+== Description
+
+Profile makes an xref:reference/glossary.adoc#operation[Operation] that cuts along the outline of a shape, level by level.
+With no xref:reference/glossary.adoc#base-geometry[Base Geometry], it cuts around the outside of each solid of the xref:reference/glossary.adoc#model[Model].
+With horizontal faces, it cuts around the outer edge of the faces and, as an option, inside their holes.
+With vertical faces or edges, it cuts along them.
+Open chains of edges are possible.
+The tool stays on the side that *Cut side* selects, at a distance of the tool radius.
+
+== Usage
+
+. Optional: select faces or edges of the Model in the 3D view.
+. Select menu:CAM[Profile] or click image:CAM_Profile.svg[Profile,16].
+. If the document has more than one xref:reference/glossary.adoc#job[Job], select the Job.
+. Set the options and the depths.
+. Click btn:[OK].
+
+See xref:how-to/cut-an-outline.adoc[Cut the outline of a part].
+
+== Options
+
+The task panel has the _Base Geometry_, _Heights_, _Tool Controller_, and _Operation_ pages.
+See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
+The _Operation_ page has these controls:
+
+* *Cut side*: `Outside` or `Inside` of the geometry.
+* *Direction*: `CW` or `CCW` around the outline. Holes get the opposite direction.
+* *Start at*: with more than one pass, `Out of edge` starts with the outermost pass, and `Edge` starts at the geometry.
+* *Sorting*: `Automatic` sorts the shapes by distance. `Manual` keeps the sequence of the Base Geometry.
+* *Radial stock to leave*: material that stays on the wall.
+* *Retract threshold*: below this distance, the tool moves to the next shape with no retract. The button sets it to `0` or to the tool diameter.
+* *Number of passes*: the number of roughing passes.
+* *Pass stepover*: the distance between two roughing passes. Available with more than one pass.
+* *Finishing passes*: the number of passes after the roughing passes.
+* *Finishing offset*: the material that the roughing passes leave for the finishing passes.
+* *Finishing one step down*: the finishing passes cut only at the Final Depth.
+* *Process holes*: also cut the holes of a face that are not round. Only with a face.
+* *Use Compensation*: put the tool at the tool radius from the geometry. When cleared, the center of the tool follows the geometry.
+* *Process circles*: also cut the round holes of a face. Only with a face.
+* *Process Perimeter*: cut the outer edge of a face. Only with a face.
+* *Use longest edge*: start each shape at the middle of its longest edge. Not available with *Use start point*.
+* *Use start point*: start at the *Start Point*. Select a point in the 3D view and click the button at its right to copy that point.
+
+== Properties
+
+include::partial$generated/properties/profile.adoc[]
+
+== Notes and limitations
+
+* With a top face as Base Geometry, the initial Final Depth is the height of that face. Set the Final Depth.
+* With no Base Geometry, the initial depths go from the top to the bottom of the xref:reference/glossary.adoc#stock[Stock].
+* Profile cuts all roughing passes at one level before it goes to the next level. The finishing passes come last.
+* Profile has no Finish Depth.
+* The tool plunges straight down at the start. To enter on a ramp, add a xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] or xref:reference/commands/dressup-lead-in-out.adoc[Lead In/Out] Dressup.
+
+== Related
+
+* xref:how-to/cut-an-outline.adoc[Cut the outline of a part]
+* xref:explanation/clearing.adoc[Clearing strategies and cut direction]
+* xref:reference/commands/dressup-tag.adoc[Tag]
+* xref:reference/commands/adaptive.adoc[Adaptive]

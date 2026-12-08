@@ -1,0 +1,46 @@
+= Drag Knife
+:page-form: reference
+:page-status: draft
+:page-command: CAM_DressupDragKnife
+:description: The Drag Knife dressup adds the corner moves that turn the blade of a drag knife at each corner of a Toolpath.
+
+include::partial$generated/commands/dressup-drag-knife.adoc[]
+
+== Description
+
+The point of a drag knife blade trails behind the center of the spindle.
+The blade turns only when the spindle pulls it in a new direction.
+The Drag Knife command adds a xref:reference/glossary.adoc#dressup[Dressup] that adds corner moves to the xref:reference/glossary.adoc#toolpath[Toolpath] so that the blade turns correctly.
+At each corner, the Dressup extends the move by *Offset distance*. Then it lifts the blade to *Pivot height* and turns the blade with an arc.
+Then it lowers the blade to the cut depth.
+
+== Usage
+
+. Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
+. Select menu:CAM[Path Dressup > Drag Knife].
+. Set the values in the task panel.
+. Click btn:[OK].
+
+== Options
+
+The task panel _Dragknife Dressup_ has these controls:
+
+* *Filter Angle*: The Dressup adds no corner move at a corner with an angle less than this value. The command sets `20°`.
+* *Offset distance*: The distance from the center of the spindle to the point of the blade. The command sets `2`.
+* *Pivot height*: The Z height for the turn of the blade. The command sets `4`.
+
+== Properties
+
+include::partial$generated/properties/dressup-drag-knife.adoc[]
+
+== Notes and limitations
+
+* *Pivot height* is a Z coordinate, not a distance above the cut.
+* The arc of a corner turns in the direction that is shorter.
+* At the end of a cut, before a rapid move above *Pivot height*, the Dressup extends the last move by *Offset distance*.
+* The property names are `filterAngle`, `offset`, and `pivotheight`. `offset` and `pivotheight` are numbers without a unit, in millimeters.
+
+== Related
+
+* xref:how-to/cut-with-a-drag-knife.adoc[Cut with a drag knife]
+* xref:explanation/dressups.adoc[Dressups]

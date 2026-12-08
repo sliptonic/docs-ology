@@ -1,0 +1,75 @@
+= Post Process
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Post
+:description: Post Process writes the G-code of the selected Job through the Post-Processor of its Machine or of the Job.
+
+include::partial$generated/commands/post-process.adoc[]
+
+== Description
+
+Post Process writes the G-code files of one xref:reference/glossary.adoc#job[Job]. A xref:reference/glossary.adoc#post-processor[Post-Processor] changes the xref:reference/glossary.adoc#toolpath[Toolpaths] of the Job into the G-code of one control.
+
+A Job with a xref:reference/glossary.adoc#machine[Machine] opens the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog]. The Machine gives the Post-Processor and its settings. A Job with no Machine uses a legacy Post-Processor: the *Post Processor* and *Post Processor Args* properties of the Job select and configure it. xref:explanation/post-processing.adoc[Post-processing and G-code] explains the two types.
+
+The command is also in the _Post process Operations_ drop-down of the _Project Setup_ toolbar. It is also in the context menu of a Job or an Operation.
+
+== Usage
+
+. Select the Job, or one of its Operations, in the tree view.
+. Select menu:CAM[Post Process].
+. If the Post-Processing Dialog opens, press btn:[Generate Output].
+. On the _Output_ tab, examine the G-code.
+. Press btn:[Save to Disk].
+
+xref:how-to/post-process-a-job.adoc[Write the G-code of a Job] gives the full procedure, also for a Job with no Machine.
+
+== Options
+
+The Post-Processing Dialog has these tabs:
+
+* _Overview_:
+** *Machine*: the Machine for this output. The first entry, `(Legacy post-processor)`, uses the legacy Post-Processor of the Job.
+** _Fixtures_: the xref:reference/glossary.adoc#fixture[Fixtures] of the Job. Clear a Fixture to remove it from the output.
+** _Job Details_: *Author* and *Comment* for the header of the G-code.
+** _Options_: *Generate HTML sanity report*.
+** _Post Processor Parameters_: the xref:reference/glossary.adoc#post-processor-property[Post-Processor Properties] with Run xref:reference/glossary.adoc#property-scope[Property Scope]. They apply to this output only.
+* _Operations_: one row for each active Operation, with the columns *#*, *Operation*, *Tool*, *Tool Controller*, *Coolant* and *Time*. Clear the checkbox of an Operation to remove it from the output. btn:[Select All], btn:[Select None], and btn:[Workplan] are below the list.
+* _Options_: the output options of the Machine, and the _Postprocessor Properties_ group with Job-scope properties. A change applies to this output only.
+* _Output_:
+** *Output folder*: the folder for the files. btn:[Browse…] selects a folder.
+** *Filename template*: the file name, with substitutions. btn:[Apply] gives the new names to the generated files.
+** The list of files. The context menu of a file has *Rename*.
+** The G-code of the file that you select. You can edit it.
+** btn:[Save to Disk]: writes the files and closes the dialog.
+* _Warnings_: the xref:reference/glossary.adoc#squawk[Squawks] of the xref:reference/glossary.adoc#sanity-check[Sanity Check], with the columns *Severity* and *Note*.
+
+btn:[Generate Output] makes the G-code. btn:[Close] closes the dialog and writes no file.
+
+== Properties
+
+This command makes no object. It reads these properties of the Job:
+
+* *Machine*
+* *Post Processor* and *Post Processor Args*
+* *Post Processor Output File*
+* *Post Processor Property Overrides*
+* *Split Output*, *Order Output By*, and *Fixtures*
+
+xref:reference/commands/job.adoc[New Job] lists them.
+
+== Notes and limitations
+
+* A Job with no Machine opens no dialog. If the Job and the preferences give no Post-Processor, the _Post Processor_ dialog lists the enabled legacy Post-Processors. Close it with no item selected to stop the command.
+* A legacy Post-Processor writes each file with the *File save policy* preference. If that preference has no value, the command replaces a file of the same name.
+* A legacy Post-Processor stops the output for an Operation on a tilted xref:reference/glossary.adoc#work-plane[Work Plane].
+* The command does not use the value of the *Generate HTML sanity report* checkbox.
+* For each file, the https://wiki.freecad.org/Report_view[Report view] shows `File written to` and the file name.
+
+== Related
+
+* image:CAM_PostSelected.svg[Post Process Selected,16] xref:reference/commands/post-process-selected.adoc[Post Process Selected]
+* xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]
+* xref:reference/post-processors.adoc[Post-processors]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]

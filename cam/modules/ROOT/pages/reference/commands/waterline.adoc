@@ -1,0 +1,53 @@
+= Waterline
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Waterline
+:description: Waterline moves the tool along contours of constant height around the 3D shape of a Model, one contour for each layer.
+
+include::partial$generated/commands/waterline.adoc[]
+
+== Description
+
+Waterline makes an xref:reference/glossary.adoc#operation[Operation] that cuts the xref:reference/glossary.adoc#model[Model] in horizontal contours.
+At each layer, the tool moves around the Model at a constant height.
+With *Layer mode* `Multi-pass`, the *Step Down* sets the distance between the layers.
+The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+== Usage
+
+. Optional: select faces of the Model in the 3D view.
+. Select menu:CAM[Waterline].
+. Set the options on the _Operation_ page of the task panel.
+. Click btn:[OK].
+
+== Options
+
+The _Operation_ page shows the controls that the selected *Algorithm* uses:
+
+* *Algorithm*: `OCL Dropcutter`, `OCL Adaptive`, or `Experimental`. `Experimental` makes the contours without OpenCamLib.
+* *Bounding box*: the boundary of the Operation: `BaseBoundBox` (the Model) or `Stock`. `OCL Dropcutter` and `Experimental` only.
+* *Layer mode*: `Single-pass` makes one contour at the *Final Depth*. `Multi-pass` makes one contour at each *Step Down*.
+* *Cut pattern*: the clearing pattern between the contours: `None`, `Line`, `ZigZag`, `Circular`, `CircularZigZag`, `Offset`, or `Spiral`. `Experimental` only.
+* *Boundary adjustment*: a positive value moves the tool toward or across the boundary, a negative value moves it away. `Experimental` only.
+* *Step over*: the distance between two passes of the *Cut pattern*, in percent of the tool diameter. `Experimental` only, when the *Cut pattern* is not `None`.
+* *Sample interval*: the distance between two sample points. A smaller value gives more accuracy and a longer calculation. `OCL Dropcutter` and `OCL Adaptive` only.
+* *Min Sample interval*: the smallest sample distance. `OCL Adaptive` only.
+* *Optimize linear paths*: remove the points that are on a straight line from the G-code. `OCL Adaptive` only.
+
+== Properties
+
+include::partial$generated/properties/waterline.adoc[]
+
+== Notes and limitations
+
+* The command needs OpenCamLib also for the `Experimental` algorithm.
+* OpenCamLib accepts these xref:reference/glossary.adoc#tool-bit[Tool Bit] shapes only: end mill, ball end, bull nose, drill, engraver, and V-bit. With another shape, the Operation stops with an error.
+* The contours are at constant heights. On a flat or almost flat area, the horizontal distance between two contours is large. Finish such an area with xref:reference/commands/surface.adoc[3D Surface].
+* With `OCL Adaptive`, the Toolpath can go outside the Stock. The Operation then writes a warning. Use a xref:reference/commands/dressup-boundary.adoc[Boundary] Dressup to limit it.
+* A small *Step Down* or *Sample interval* makes a long calculation.
+* xref:reference/commands/planar-surface.adoc[Planar Surface] has a `Waterline` strategy.
+
+== Related
+
+* xref:how-to/machine-3d-surfaces.adoc[Machine a 3D surface]
+* xref:tutorials/3d-part.adoc[Machine a 3D shape]

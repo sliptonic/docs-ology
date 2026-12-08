@@ -1,0 +1,94 @@
+= Engrave a sign
+:page-form: tutorial
+:page-status: draft
+:page-sources: Path/Op/Vcarve.py, Path/Op/Engrave.py, Path/Dressup/Tags.py
+:description: Carve text into a plate with V-carve, and cut the outline of the sign with tags that hold it.
+
+== What you make
+
+You make a sign: a plate of 150 mm × 60 mm with the text `CAM` carved into its top face.
+A xref:reference/glossary.adoc#job[Job] carves the text with V-carve and a V-shaped xref:reference/glossary.adoc#tool-bit[Tool Bit].
+Then it cuts the outline of the plate with Profile.
+A Tag xref:reference/glossary.adoc#dressup[Dressup] leaves small xref:reference/glossary.adoc#tag[tags] that hold the sign in the stock.
+
+== Before you start
+
+* Use FreeCAD 27.1dev.
+* Do the tutorial xref:tutorials/first-job.adoc[Your first CAM job] first. This tutorial does not repeat how to simulate a Job and write the G-code.
+* Make the plate: in the https://wiki.freecad.org/Part_Workbench[Part workbench], make a https://wiki.freecad.org/Part_Box[Part Box]. Set its *Length* to `150 mm`, *Width* to `60 mm`, and *Height* to `10 mm`.
+* Make the text: in the https://wiki.freecad.org/Draft_Workbench[Draft workbench], make a https://wiki.freecad.org/Draft_ShapeString[Draft ShapeString].
+** Type the text `CAM`.
+** Set the height to `25 mm`.
+** Put the base point at X `20 mm`, Y `18 mm`, Z `10 mm`. The text is then on the top face of the plate.
+** Select a font file of your computer.
+
+== Steps
+
+=== 1. Make the Job
+
+. Select the Box and the ShapeString in the tree view.
+. Select menu:CAM[New Job].
+. In the dialog, make sure that the Box and the ShapeString are both set. Click btn:[OK].
+. In the task panel of the Job, click btn:[OK].
+
+The Job contains two xref:reference/glossary.adoc#model[Models]: the plate and the text.
+
+=== 2. Add the two tools
+
+. Select menu:CAM[Add Toolbit…].
+. In the _Toolbit Selector_, select `60 Deg. V-Bit`.
+. Click btn:[Add to Job].
+. Select `3.175mm Endmill`.
+. Click btn:[Add to Job].
+. Click btn:[Close].
+
+The _Tools_ group of the Job shows a xref:reference/glossary.adoc#tool-controller[Tool Controller] for each tool.
+
+=== 3. Carve the text with V-carve
+
+. Click in an empty area of the 3D view to clear the selection.
+. Select menu:CAM[Vcarve].
+. On the _Tool Controller_ tab, select the Tool Controller of the `60 Deg. V-Bit`.
+. On the _Heights_ tab, set *Final* to `6 mm`.
+. Click btn:[OK].
+
+With no selected geometry, V-carve uses the faces of the ShapeString.
+The 3D view shows a Toolpath along the middle of each letter.
+The Toolpath is deep where a letter is wide, and shallow at the ends of a letter.
+*Final* stops the carve at 4 mm below the top face.
+
+=== 4. Cut the outline with Profile
+
+. Select the Box in the tree view.
+. Select menu:CAM[Profile].
+. On the _Tool Controller_ tab, select the Tool Controller of the `3.175mm Endmill`.
+. On the _Operation_ tab, make sure that *Cut side* is `Outside`.
+. Click btn:[OK].
+
+The 3D view shows a Toolpath around the plate, from the top of the Stock to the bottom of the plate.
+
+=== 5. Add the tags
+
+. Select the Profile Operation in the tree view.
+. Select menu:CAM[Path Dressup > Tag].
+. Click btn:[OK].
+
+The tree view shows the Tag Dressup in the Job.
+The 3D view shows tags on the outline: there, the Toolpath goes over a small bridge of material.
+
+=== 6. Simulate and write the G-code
+
+. Select the Job in the tree view.
+. Select menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
+. Select menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
+
+== Result
+
+The simulation shows the carved text and the outline of the sign.
+The tags connect the sign to the Stock. After the machine stops, cut the tags to free the sign.
+
+== Next steps
+
+* xref:how-to/engrave-and-chamfer.adoc[Engrave text and chamfer edges]: Engrave and Deburr.
+* xref:how-to/hold-the-part-with-tags.adoc[Hold a part with tags]: the size and the location of the tags.
+* xref:reference/commands/vcarve.adoc[V-carve] and xref:reference/commands/engrave.adoc[Engrave]: all options.

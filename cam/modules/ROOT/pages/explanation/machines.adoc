@@ -1,0 +1,57 @@
+= Machines
+:page-form: explanation
+:page-status: draft
+:page-sources: Machine, Roadmap/ADR/ADR-000.md
+:description: What a Machine holds (axes, limits, Toolheads, Post-Processor, output format), and what a Job takes from it.
+
+== Overview
+
+A xref:reference/glossary.adoc#machine[Machine] describes one physical CNC machine. It holds the axes and their limits, the xref:reference/glossary.adoc#toolhead[Toolheads], the xref:reference/glossary.adoc#post-processor[Post-Processor], and the format of the G-code. The Machine Editor makes and changes a Machine. FreeCAD keeps each Machine in a `.fcm` file in the asset folder. xref:reference/files.adoc[Files and folders] gives the location and the format.
+
+A xref:reference/glossary.adoc#job[Job] keeps only the name of its Machine, in its *Machine* property. At output, FreeCAD finds the `.fcm` file with that name. Upper case and lower case are the same in this comparison. Many Jobs can use one Machine. A change to the Machine changes the next output of each of these Jobs.
+
+== What a Machine holds
+
+* *Axes*: each linear axis and each rotary axis, with its limits and its maximum velocity. The *Role* of an axis tells if it moves the table or the Toolhead. The *Parent* tells which axis carries it.
+* *Kinematics*: *TCP Supported*, and the xref:reference/glossary.adoc#rotation-strategy[Rotation Strategy] for an Operation on a tilted xref:reference/glossary.adoc#work-plane[Work Plane].
+* *Toolheads*: a spindle, a laser, a waterjet, a plasma torch, or a wire EDM unit. A rotary Toolhead has a minimum and a maximum speed. The xref:reference/glossary.adoc#sanity-check[Sanity Check] compares the spindle speeds of the Job with this range.
+* *Post-Processor*: the name of one machine-based Post-Processor, and the values of its xref:reference/glossary.adoc#post-processor-property[Post-Processor Properties].
+* *Output options*: units, header, comments, line numbers, precision, and the suppression of repeated words.
+* *Processing options*: for example split arcs, translate drill cycles, and the tool change format.
+
+== Rotation Strategy
+
+The Rotation Strategy tells how the control runs an Operation on a tilted Work Plane. The Machine declares the strategy. The Post-Processor gives the command words.
+
+* `Not declared`: a Machine with rotary axes cannot write such an Operation.
+* `Dynamic work offset (DWO)`: the Post-Processor commands the rotary axes. The control applies its pivot distances.
+* `Tilted work plane (TWP)`: the Post-Processor declares the plane. The control moves the rotary axes.
+* `Post transform`: the Post-Processor commands the rotary axes and turns the Toolpath about the zero point of the Fixture. This is correct only when that zero point is on the rotary axes.
+
+A Work Plane that is parallel to the table needs no rotary axis. Each Machine can write it.
+
+== Property Scope
+
+Each Post-Processor Property has one xref:reference/glossary.adoc#property-scope[Property Scope]. The scope tells where you can change the property.
+
+[cols="1,3",options="header"]
+|===
+|Scope |Where you change it
+|Machine |In the Machine Editor only. The `.fcm` file keeps the value.
+|Job |The Machine Editor sets the value. The _Options_ tab of the Post-Processing Dialog changes it for one output. The *Post Processor Property Overrides* property of the Job keeps changes for that Job.
+|Run |On the _Overview_ tab of the Post-Processing Dialog only. FreeCAD does not keep the value.
+|Internal |In no dialog. The Post-Processor calculates the value.
+|===
+
+== Machine and legacy Post-Processor
+
+A Job with no Machine uses a legacy Post-Processor and its arguments. A legacy Post-Processor knows no axes and no limits. It cannot write an Operation on a tilted Work Plane. xref:explanation/post-processing.adoc[Post-processing and G-code] compares the two types.
+
+== Related
+
+* xref:how-to/configure-a-machine.adoc[Configure a machine]
+* xref:explanation/post-processing.adoc[Post-processing and G-code]
+* xref:how-to/machine-with-a-rotary-axis.adoc[Machine with a rotary axis]
+* xref:how-to/use-work-planes.adoc[Machine on a tilted Work Plane]
+* xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
+* xref:reference/commands/post-process.adoc[Post Process]

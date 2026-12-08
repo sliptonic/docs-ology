@@ -1,0 +1,45 @@
+= Make a Job for a model
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Main/Job.py, Path/Main/Gui/Job.py, Path/Main/Gui/JobDlg.py
+:description: Make a Job, select its models, its stock, and its machine, and turn the model to the correct orientation.
+
+== Before you start
+
+* A document with a solid or a 2D object. See xref:explanation/other-workbenches.adoc[CAM and other workbenches].
+* The CAM workbench is active.
+
+== Steps
+
+. In the tree view, select the objects to machine.
+. Select menu:CAM[New Job].
+. In the _New Job_ dialog, select a *Template*, or keep `(none)`.
+. In the *Model* tree, make sure that each object to machine has a check mark.
+. Optional: in the *Count* column, enter the number of copies of an object.
+. In *Document Units*, select a green entry.
+. Press btn:[OK]. The Job task panel opens on the _Setup_ tab.
+. In the _Stock_ group, set the stock. See xref:how-to/define-stock.adoc[Define the stock].
+. To turn the model, select a planar face or a straight edge of the model in the 3D view.
+. In the _Origin && Alignment_ group, press btn:[Z-Axis] to align the face or the edge with the Z axis. Press btn:[Z-Axis] again to turn the model upside down.
+. Optional: turn the model in steps with the _Transform_ group. Select the axis, enter the angle, and press a rotate button.
+. Set the origin of the Job. See xref:how-to/set-the-origin.adoc[Set the origin and the fixtures].
+. On the _Tools_ tab, add the tools. See xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job].
+. On the _Output_ tab, in *Machine*, select a xref:reference/glossary.adoc#machine[Machine]. To use a legacy post-processor, select `(Legacy post-processor)` and then a *Processor*.
+. Press btn:[OK].
+
+NOTE: Do not press btn:[Cancel] in the task panel of a new Job. FreeCAD then deletes the Job.
+
+== Result
+
+The tree view shows the xref:reference/glossary.adoc#job[Job] with its _Operations_, _Model_, _Stock_, _SetupSheet_, _Tools_, and _Workplanes_ items.
+The _Model_ group holds a clone of each selected object, with the label `Model-` and the label of the object.
+The 3D view shows the stock as a transparent box and the axes of the origin.
+
+To change the Job later, double-click it in the tree view.
+
+== Related
+
+* xref:reference/commands/job.adoc[New Job]
+* xref:explanation/job.adoc[The Job, the model, and the stock]
+* xref:how-to/several-models.adoc[Machine several models in one Job]
+* xref:how-to/configure-a-machine.adoc[Configure a machine]

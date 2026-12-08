@@ -1,0 +1,89 @@
+= Drill holes and chamfer the edges
+:page-form: tutorial
+:page-status: draft
+:page-sources: Path/Op/Drilling.py, Path/Op/Deburr.py
+:description: Drill the holes of a plate with a peck cycle, and chamfer the top edges with Deburr.
+
+== What you make
+
+You make a xref:reference/glossary.adoc#job[Job] for a plate with four through holes.
+The Job drills the holes with a peck cycle.
+Then it cuts a small chamfer on the top edges of the plate and of the holes.
+
+== Before you start
+
+* Use FreeCAD 27.1dev.
+* Do the tutorial xref:tutorials/first-job.adoc[Your first CAM job] first. This tutorial does not repeat how to make a Job, simulate it, and write the G-code.
+* Make the plate in the https://wiki.freecad.org/PartDesign_Workbench[Part Design workbench]:
+** Pad a rectangle of 100 mm × 60 mm by 10 mm.
+** Pocket four circles of 5 mm diameter with the type `Through all`. Put each center 10 mm from the two nearest edges.
+
+== Steps
+
+=== 1. Make the Job
+
+. Select the Body of the plate in the tree view.
+. Select menu:CAM[New Job].
+. In the dialog, click btn:[OK].
+. In the task panel of the Job, click btn:[OK].
+
+The tree view shows the Job. The Job contains the xref:reference/glossary.adoc#model[Model], the xref:reference/glossary.adoc#stock[Stock], and the _Tools_ group.
+
+=== 2. Add the two tools
+
+. Select menu:CAM[Add Toolbit…].
+. In the _Toolbit Selector_, select `5mm Drill`.
+. Click btn:[Add to Job].
+. Select `45 Deg. Chamfer`.
+. Click btn:[Add to Job].
+. Click btn:[Close].
+
+The _Tools_ group of the Job shows a xref:reference/glossary.adoc#tool-controller[Tool Controller] for each tool.
+
+=== 3. Drill the holes with a peck cycle
+
+. Click in an empty area of the 3D view to clear the selection.
+. Select menu:CAM[Drilling].
+. On the _Tool Controller_ tab, select the Tool Controller of the `5mm Drill`.
+. On the _Base Geometry_ tab, click btn:[Auto-select].
++
+The table shows four holes with the *Diameter* `5 mm`.
+. On the _Operation_ tab, set *Peck*.
+. Set *Peck depth* to `2 mm`.
+. Set *Extend depth* to `Tool tip`.
+. Click btn:[OK].
+
+The 3D view shows a vertical Toolpath at each hole.
+*Extend depth* makes the drill go below the plate by the length of its tip. Thus the holes have their full diameter at the bottom face.
+
+WARNING: Put a sacrificial board below the plate. The drill tip cuts below the bottom face.
+
+=== 4. Chamfer the top edges
+
+. Select the top face of the plate in the 3D view.
+. Select menu:CAM[Deburr].
+. On the _Tool Controller_ tab, select the Tool Controller of the `45 Deg. Chamfer`.
+. On the _Operation_ tab, set *W =* to `0.5 mm`.
+. Keep *h =* at `0.5 mm`.
+. Click btn:[OK].
+
+The 3D view shows a Toolpath around the outer edge of the top face and around each hole.
+
+=== 5. Simulate and write the G-code
+
+. Select the Job in the tree view.
+. Select menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
+. Select menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
+
+The G-code contains a `G83` cycle for each hole. The `Q` word of each cycle is the peck depth.
+
+== Result
+
+You have a Job with two xref:reference/glossary.adoc#operation[Operations]: Drilling and Deburr.
+The simulation shows four through holes and a chamfer on the top edges.
+
+== Next steps
+
+* xref:how-to/drill-holes.adoc[Drill holes]: the other cycles, and tapping.
+* xref:how-to/mill-holes-and-threads.adoc[Mill holes and threads]: holes that are larger than the tool.
+* xref:reference/commands/drilling.adoc[Drilling] and xref:reference/commands/deburr.adoc[Deburr]: all options.

@@ -1,0 +1,60 @@
+= Drill holes
+:page-form: how-to
+:page-status: draft
+:page-sources: Path/Op/Drilling.py, Path/Op/CircularHoleBase.py, Path/Post/DrillCycleExpander.py
+:description: Drill, peck, chip-break, or tap a set of holes with the Drilling Operation.
+
+== Before you start
+
+* A xref:reference/glossary.adoc#job[Job] with the part as its xref:reference/glossary.adoc#model[Model]. See xref:how-to/create-a-job.adoc[Make a Job for a model].
+* A xref:reference/glossary.adoc#tool-controller[Tool Controller] with a drill of the hole diameter, or a tap for threads. See xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job].
+
+== Steps
+
+. Select the walls or the edges of the holes in the 3D view. To use all holes, select nothing.
+. Select menu:CAM[Drilling].
+. On the _Tool Controller_ tab, select the Tool Controller.
+. On the _Base Geometry_ tab, click btn:[Auto-select] if the list is empty.
+. Clear the check box of each hole that you do not want to drill.
+. On the _Operation_ tab, select the *Strategy*: `Drilling` for a hole, `Tapping` for a thread.
+. Select the cycle. Use the table below.
+. For a through hole, set *Extend depth* to `Tool tip`.
+. On the _Heights_ tab, examine *Final*.
+. Click btn:[OK].
+
+[cols="2,3,1",options="header"]
+|===
+|Purpose |Set on the _Operation_ tab |G-code
+|Drill in one pass |No option |`G81`
+|Pause at the bottom of the hole |*Dwell* and *Time* |`G82`
+|Deep hole, remove the chips |*Peck* and *Peck depth* |`G83`
+|Deep hole, break the chips |*Peck*, *Peck depth*, and *Chip break* |`G73`
+|Bore with a feed out of the hole |*Feed retract* |`G85`
+|Thread with a tap |*Strategy* `Tapping` |`G84` or `G74`
+|===
+
+For many holes, set *Keep tool down*. The tool then stays at the R plane between holes.
+xref:reference/commands/drilling.adoc[Drilling] gives each option.
+
+WARNING: Examine *Extend depth* and *Final Depth* before you cut. A through hole with an extended depth cuts into the surface below the part.
+
+=== Machines without canned cycles
+
+Some machines do not accept `G73`, `G81`, `G82`, `G83`, or `G85`.
+For such a machine, set *Translate Drill Cycles* in the xref:reference/glossary.adoc#machine[Machine] editor.
+The xref:reference/glossary.adoc#post-processor[Post-Processor] then writes each cycle as `G0` and `G1` moves.
+It does not change the tap cycles `G84` and `G74`.
+See xref:how-to/configure-a-machine.adoc[Configure a machine].
+
+== Result
+
+The tree view shows the Drilling Operation. The 3D view shows a vertical move at each hole.
+The G-code contains one cycle command for each hole.
+To see the moves, use xref:how-to/simulate-a-job.adoc[Simulate a Job].
+
+== Related
+
+* xref:reference/commands/drilling.adoc[Drilling]
+* xref:tutorials/holes.adoc[Drill holes and chamfer the edges]
+* xref:how-to/mill-holes-and-threads.adoc[Mill holes and threads]: for holes larger than the drill, and for milled threads.
+* xref:reference/g-code.adoc[Path commands and G-code]

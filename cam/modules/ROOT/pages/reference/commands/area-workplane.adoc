@@ -1,0 +1,42 @@
+= Area Workplane
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Area_Workplane
+:description: Area Workplane sets the plane of a feature area from a selected planar shape, face, or edge.
+
+include::partial$generated/commands/area-workplane.adoc[]
+
+== Description
+
+Area Workplane sets the *Work Plane* property of a feature area that the xref:reference/commands/area.adoc[Area] command made.
+The *Section Mode* `Workplane` of the feature area measures the sections from this plane.
+The plane comes from a selected planar object, or from one face or edge of an object.
+This *Work Plane* property is not a xref:reference/glossary.adoc#work-plane[Work Plane] of a Job.
+Area Workplane is an experimental command, see xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
+
+== Usage
+
+. Select one feature area in the tree view.
+. Add one planar object, or one face or edge of an object, to the selection.
+. Select menu:CAM[Area Workplane], or click image:CAM_Area_Workplane.svg[Area Workplane,16] on the _Helpful Tools_ toolbar.
+
+== Options
+
+The command has no options. It makes the feature area visible.
+
+== Properties
+
+This command makes no object. It changes the *Work Plane* property of the feature area.
+
+== Notes and limitations
+
+* The command is available only when the selection contains a feature area.
+* The command writes an error in the Report view and changes nothing when the selection is not correct:
+** `Please select one FeatureArea`: the selection has no feature area.
+** `Please select one shape object`: the selection has no shape for the plane.
+** `Select one sub shape object for plane only`: the selection has more than one face or edge.
+** `Selected shape is not 2D`: the shape for the plane has a shell, for example a solid, or the sub-element is not a face or an edge.
+
+== Related
+
+* xref:reference/commands/area.adoc[Area]

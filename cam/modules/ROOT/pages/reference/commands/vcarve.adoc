@@ -1,0 +1,53 @@
+= V-carve
+:page-form: reference
+:page-status: draft
+:page-command: CAM_Vcarve
+:description: V-carve carves flat faces, for example text, with a V-shaped Tool Bit along their medial line.
+
+include::partial$generated/commands/vcarve.adoc[]
+
+== Description
+
+V-carve makes an xref:reference/glossary.adoc#operation[Operation] that carves flat faces with a V-shaped xref:reference/glossary.adoc#tool-bit[Tool Bit].
+The tool follows the medial line of each face: the line at equal distance from the edges.
+The depth changes along the line, so that the cut touches the edges of the face.
+The faces come from a sketch, a https://wiki.freecad.org/Draft_ShapeString[Draft ShapeString], or selected faces.
+With no xref:reference/glossary.adoc#base-geometry[Base Geometry], V-carve uses the faces of each sketch or 2D Model of the xref:reference/glossary.adoc#job[Job].
+To cut along the lines with a constant depth, use xref:reference/commands/engrave.adoc[Engrave].
+
+== Usage
+
+. Select the 2D object or its faces in the 3D view, or select nothing.
+. Select menu:CAM[Vcarve].
+. On the _Tool Controller_ tab, select a Tool Controller with a Tool Bit of the `VBit` shape.
+. Click btn:[OK].
+
+== Options
+
+_Operation_ tab:
+
+* *Discretization Deflection*: the deflection used to change arcs into segments. A smaller value makes a longer G-code. A larger value can add unwanted segments.
+* *Filter colinear lines*: remove almost colinear segments, from `0` to `90` degrees. A larger value removes more.
+* *Finishing pass*: after the carve, move along the Toolpath again to remove marks.
+* *Finishing pass Z offset*: a change of depth for the finishing pass, for example `-0.2 mm`. The panel shows it only when *Finishing pass* is set.
+* *Optimize movements*: go to an adjacent edge without a retract. This can give an inaccuracy below 1 mm.
+
+== Properties
+
+include::partial$generated/properties/vcarve.adoc[]
+
+== Notes and limitations
+
+* V-carve needs a Tool Bit with a *Cutting Edge Angle* below 180 degrees and a *Tip Diameter*: the `VBit` or `Chamfer` shape.
+* With a different Tool Bit, the _Tool Controller_ tab shows `This operation requires a tool controller with a v-bit tool`.
+* The depth is limited by the depth where the Tool Bit cuts its full diameter, and by *Final Depth*.
+* *Start Depth* is the top of the faces. *Final Depth* is the bottom of the xref:reference/glossary.adoc#stock[Stock] when you make the Operation.
+* A *Step Down* that is not zero carves in more passes. Each pass goes deeper by the step down.
+* With no faces, V-carve writes `The Job Base Object has no engraveable element` and makes no Toolpath.
+
+== Related
+
+* xref:how-to/engrave-and-chamfer.adoc[Engrave text and chamfer edges]
+* xref:tutorials/sign.adoc[Engrave a sign]
+* xref:reference/commands/engrave.adoc[Engrave]
+* xref:reference/tool-shapes.adoc[Tool bit shapes]
