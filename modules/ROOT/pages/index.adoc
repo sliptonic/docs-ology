@@ -1,0 +1,51 @@
+= Sliptonic's Documentation Test Bed
+:page-role: home
+:description: A personal test bed for versioned FreeCAD workbench documentation. Not official FreeCAD documentation.
+
+[WARNING]
+====
+This site is *not official FreeCAD documentation*.
+It is a personal experiment by one FreeCAD contributor (sliptonic).
+The FreeCAD project did not review it and does not maintain it.
+
+For the official documentation, use the https://wiki.freecad.org/[FreeCAD wiki].
+====
+
+This site tests a different method to write and publish the user documentation of FreeCAD workbenches.
+Each documentation set is in a git repository, has one version for each FreeCAD release, and gets a review before it is published.
+Some reference content comes directly from the workbench source code.
+
+== Documentation sets
+
+[cols="1,3,2",options="header"]
+|===
+|Workbench |Versions |State
+
+|*CAM*
+a|
+* xref:dev@cam::index.adoc[Development] -- a new version for FreeCAD 27.1dev, in the Diátaxis form.
+* xref:26.3@cam::index.adoc[26.3] -- the documentation for the FreeCAD 26.3 release. This is the default version.
+* xref:wiki-2026-08@cam::index.adoc[Wiki (Aug 2026)] -- the CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the German, French, and Polish translations.
+|The development version is in work. Many pages are drafts.
+
+|*Sheet Design*
+a|
+* xref:sheetdesign::index.adoc[Development] -- for the Sheet Design workbench prototype.
+|The workbench is not merged into FreeCAD. There is no release version.
+|===
+
+Use the *Version* selector in the header to change the version of a page.
+
+== The structure of the documentation
+
+The Sheet Design documentation and the development version of the CAM documentation use the https://diataxis.fr/[Diátaxis] framework.
+Each page has one of four forms:
+
+Tutorials:: Lessons that take a new user through a complete task.
+How-to guides:: Steps for one task, for a user who knows the basics.
+Concepts:: Background that makes the behavior of the workbench clear.
+Reference:: Facts about each command and property. Most of the reference content comes from the workbench.
+
+The CAM versions 26.3 and Wiki (Aug 2026) keep the structure of the FreeCAD wiki: one page for each command.
+
+See xref:about.adoc[] for the method and the tools.

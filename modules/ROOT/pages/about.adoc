@@ -1,0 +1,50 @@
+= About the test bed
+:description: How the test bed is built, and where each part is.
+
+This site is a personal experiment.
+It is not a FreeCAD decision and it is not connected to the FreeCAD release process.
+
+== The problem
+
+The FreeCAD user documentation is one MediaWiki that changes continuously.
+A wiki page cannot show which FreeCAD version it describes.
+A change to a wiki page gets no review before readers see it, and it cannot be part of the pull request that changes the code.
+
+An audit of the CAM wiki pages against FreeCAD `main` in August 2026 found 1,125 necessary changes on 92 pages, and 13 linked pages that do not exist.
+
+== The method
+
+The method is that of the KiCad documentation, with maintained tools in place of the parts that KiCad made itself:
+
+* The pages are AsciiDoc files in git.
+* https://antora.org/[Antora] assembles the site. Each documentation version is one git branch.
+* A pull request gets a preview of the rendered site. A broken cross-reference stops the build.
+* The translation can use gettext (po4a).
+
+The newer documentation sets add these items:
+
+* A person owns one file, `structure.yml`, that sets the pages, their sequence, their Diátaxis form, and the goal of each page.
+* A script reads the commands and the properties from a FreeCAD that runs. The reference content, the navigation, and the page stubs come from these facts.
+* A status report shows the pages whose source files in FreeCAD changed after the page.
+
+== Repositories
+
+[cols="1,3",options="header"]
+|===
+|Repository |Content
+
+|https://github.com/sliptonic/doc-testbed[doc-testbed]
+|This landing page, the site build, and the user interface.
+
+|https://github.com/sliptonic/CAM_DOC[CAM_DOC]
+|The CAM documentation. Branch `main` is the development version, branch `26.3` is the 26.3 version, and branch `wiki` is the wiki snapshot.
+
+|https://github.com/sliptonic/SheetDesign_DOC[SheetDesign_DOC]
+|The Sheet Design documentation. Branch `main` is the development version.
+|===
+
+== Licenses
+
+The documentation content is licensed CC BY 3.0.
+The content of the wiki snapshot is © the FreeCAD wiki contributors.
+The tools are licensed LGPL-2.1-or-later.

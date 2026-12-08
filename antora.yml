@@ -1,0 +1,7 @@
+# The landing component of the test bed. It has no version: its pages are at the site root.
+name: ROOT
+title: Test Bed
+version: ~
+start_page: index.adoc
+nav:
+  - modules/ROOT/nav.adoc

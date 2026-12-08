@@ -1,0 +1,2 @@
+* xref:index.adoc[Test bed home]
+* xref:about.adoc[About the test bed]
