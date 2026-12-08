@@ -8,7 +8,7 @@ HTML files of the old gh-pages branch and writes, for each one, a page that send
 the same page on the test bed. Put the result on the gh-pages branch of the old repository.
 
     python3 tools/make_redirects.py --repo ../CAM_DOC --out build/redirects/CAM_DOC \\
-        --map cam/DEV/=cam/26.3/ --keep 'pr-'
+        --map cam/DEV/=cam/26.3/ --map cam/wiki-2026-08/=cam/wiki/ --keep 'pr-'
 
 A --map OLD=NEW changes the start of a path (applied in sequence, first match wins). A path
 with no map keeps its path below the new base. A path that starts with a --keep prefix gets no

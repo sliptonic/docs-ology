@@ -18,7 +18,6 @@
     </div>
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
-        {{#if (and page.component (ne page.component.name 'ROOT'))}}
         {{#if page.attributes.has-l10n}}
         <div class="navbar-item fc-version fc-language">
           <label class="fc-version-label" for="fc-language-select">Language</label>
@@ -37,21 +36,17 @@
           </select>
         </div>
         {{/if}}
+        {{!-- One version selector for the whole site. A language site has only the wiki version. --}}
+        {{#unless env.SITE_LANG}}
         <div class="navbar-item fc-version">
           <label class="fc-version-label" for="fc-version-select">Version</label>
-          <select id="fc-version-select" class="fc-version-select" aria-label="Documentation version" onchange="if (this.value) window.location.href = this.value">
-            {{#if page.versions}}
-            {{#each page.versions}}
-            <option value="{{{relativize ./url}}}"{{#if (eq ./version @root.page.version)}} selected{{/if}}>{{./displayVersion}}{{#if ./missing}} (page not in this version){{/if}}</option>
+          <select id="fc-version-select" class="fc-version-select" aria-label="FreeCAD version of the documentation" onchange="if (this.value) window.location.href = this.value">
+            {{#each (testbed-versions)}}
+            <option value="{{{relativize ./url}}}"{{#if ./current}} selected{{/if}}>{{./displayVersion}}{{#if ./missing}} (page not in this version){{/if}}</option>
             {{/each}}
-            {{else}}
-            {{#each page.component.versions}}
-            <option value="{{{relativize ./url}}}"{{#if (eq this @root.page.componentVersion)}} selected{{/if}}>{{./displayVersion}}</option>
-            {{/each}}
-            {{/if}}
           </select>
         </div>
-        {{/if}}
+        {{/unless}}
         {{!-- The documentation sets are in the navigation on the left. The top menu has only these links. --}}
         <a class="navbar-item" href="{{{siteRootPath}}}{{#if env.SITE_LANG}}/..{{/if}}/about.html">About</a>
         <a class="navbar-item" href="https://github.com/sliptonic/doc-testbed">Repository</a>

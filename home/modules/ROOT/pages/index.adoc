@@ -14,21 +14,30 @@ For the official documentation, use the https://wiki.freecad.org/[FreeCAD wiki].
 This site is a place to try new methods for the user documentation of FreeCAD workbenches.
 The navigation on the left has a section for each documentation set.
 
+== Versions
+
+Each version of the site is the documentation for one FreeCAD version.
+Use the *Version* selector at the top of a page to change the version.
+
+27.1 (development)::
+The documentation for FreeCAD 27.1, which is in development.
++
+* xref:27.1@cam::index.adoc[CAM]: a new set of pages in the Diátaxis form. Many pages are drafts.
+* xref:27.1@sheetdesign::index.adoc[Sheet Design]: the documentation of the Sheet Design workbench. The workbench is a prototype and is not in FreeCAD.
+
+26.3::
+The documentation for the FreeCAD 26.3 release. This is the default version.
++
+* xref:26.3@cam::index.adoc[CAM]
+
+Wiki (Aug 2026)::
+The CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the German, French, and Polish translations.
++
+* xref:wiki@cam::index.adoc[CAM]
+
 == Documentation sets
 
-CAM::
-xref:26.3@cam::index.adoc[CAM] makes toolpaths and G-code for a CNC machine.
-The documentation has three versions:
-+
-* xref:dev@cam::index.adoc[Development]: a new set of pages for FreeCAD 27.1dev, in the Diátaxis form. Many pages are drafts.
-* xref:26.3@cam::index.adoc[26.3]: the documentation for the FreeCAD 26.3 release. This is the default version.
-* xref:wiki-2026-08@cam::index.adoc[Wiki (Aug 2026)]: the CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the German, French, and Polish translations.
-
-Sheet Design::
-xref:sheetdesign::index.adoc[Sheet Design] makes folded parts of sheet metal or board, and their flat patterns.
-The workbench is a prototype and is not in FreeCAD.
-The documentation has only a development version.
-
-Use the *Version* selector at the top of a page to change the version.
+CAM:: The CAM workbench makes toolpaths and G-code for a CNC machine.
+Sheet Design:: The Sheet Design workbench makes folded parts of sheet metal or board, and their flat patterns.
 
 xref:about.adoc[About the test bed] tells how the site is made.

@@ -4,8 +4,8 @@
 #   home/         the test bed pages (component ROOT, at the site root)
 #   cam/          the CAM documentation
 #   sheetdesign/  the Sheet Design documentation
-# A version is a branch. Branch main has the development versions. Branches cam/26.3 and
-# cam/wiki have the 26.3 version and the wiki snapshot of CAM, in their cam/ folder.
+# A version is a FreeCAD release and a branch of this repository: main is 27.1 (development,
+# CAM and Sheet Design); 26.3 and wiki have only cam/. The header has one version selector.
 #
 # tools/build.py builds this playbook (English) and one site for each language of the CAM wiki
 # snapshot.
@@ -21,7 +21,7 @@ content:
       start_paths: [home, cam, sheetdesign]
       edit_url: 'https://github.com/sliptonic/doc-testbed/edit/main/{path}'
     - url: .
-      branches: [cam/26.3, cam/wiki]
+      branches: ['26.3', wiki]
       start_path: cam
       edit_url: 'https://github.com/sliptonic/doc-testbed/edit/{refname}/{path}'
 
@@ -39,7 +39,7 @@ antora:
       components:
         cam:
           default: '26.3'
-          order: [dev, '26.3', wiki-2026-08]
+          order: ['27.1', '26.3', wiki]
 
 asciidoc:
   attributes:

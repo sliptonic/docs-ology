@@ -113,11 +113,6 @@
 .nav-menu .tb-section > .nav-item > .nav-link {
   font-weight: 600;
 }
-.nav-menu .tb-section-version {
-  font-size: 0.75rem;
-  color: #5d5d5d;
-  margin-left: 0.4rem;
-}
 /* Test bed: room in the header for the title, the mark, the search, the selectors, and 3 links. */
 .navbar-brand .search input {
   width: 11rem;
@@ -128,4 +123,8 @@
 }
 @media screen and (max-width: 1500px) {
   .fc-version-label { display: none; }
+}
+/* Test bed: the one version selector stays narrow; an option can say "(page not in this version)". */
+#fc-version-select {
+  max-width: 11rem;
 }

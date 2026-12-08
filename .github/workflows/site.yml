@@ -1,11 +1,11 @@
 name: site
 
-# Build and publish Sliptonic's Documentation Test Bed. A push to a version branch (main,
-# cam/26.3, cam/wiki) deploys the whole site. A pull request gets a preview at pr-<n>/, with
+# Build and publish Sliptonic's Documentation Test Bed. A push to a version branch (main = 27.1,
+# 26.3, wiki) deploys the whole site. A pull request gets a preview at pr-<n>/, with
 # a rendered diff and the lint result of the changed pages.
 on:
   push:
-    branches: [main, 'cam/26.3', 'cam/wiki']
+    branches: [main, '26.3', wiki]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
       # Antora reads each version from a local branch. actions/checkout makes only one.
       - name: Make the version branches local
         run: |
-          for b in main cam/26.3 cam/wiki; do
+          for b in main 26.3 wiki; do
             git show-ref --verify --quiet "refs/heads/$b" || git branch "$b" "origin/$b" || true
           done
           git branch -a

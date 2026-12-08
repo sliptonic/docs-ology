@@ -12,7 +12,6 @@
       <li class="nav-item" data-depth="0">
         <button class="nav-item-toggle"></button>
         <a class="nav-link" href="{{{relativize ./url}}}">{{./title}}</a>
-        <span class="tb-section-version">{{./displayVersion}}</span>
         {{#each ./navigation}}
 {{> nav-tree navigation=./items level=1}}
         {{/each}}

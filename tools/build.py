@@ -4,7 +4,7 @@
 """Build the test bed site.
 
 The English site goes to build/site/. Each language of the CAM wiki snapshot gets one more site
-at build/site/<lang>/ (the per-language-site pattern). Only the branch cam/wiki has
+at build/site/<lang>/ (the per-language-site pattern). Only the branch wiki has
 translations, thus a language site reads only that branch.
 
     python3 tools/build.py [--local] [--fetch] [--base-url URL] [--langs de,fr,pl] [--pr-base BRANCH]
@@ -15,7 +15,7 @@ translations, thus a language site reads only that branch.
 --only-base with --pr-base: build only BRANCH as it is committed (the 'before' side of
             tools/render_diff.py).
 
-Antora reads the local branches of this clone (cam/26.3, cam/wiki) and the working tree of the
+Antora reads the local branches of this clone (26.3, wiki) and the working tree of the
 branch that is checked out. In CI, make the branches local first.
 """
 import argparse
@@ -29,7 +29,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_LANGS = ["de", "fr", "pl"]
-WIKI = "cam/wiki"
+WIKI = "wiki"
 
 
 def run(playbook, fetch, env_extra):

@@ -26,21 +26,24 @@ supplemental-ui/           header (About, Repository, FreeCAD wiki; version and 
 
 ## Versions
 
-A version is a branch. The `version` key of the `antora.yml` in the component folder names it.
+A version of the site is the documentation for one FreeCAD version, and it is one branch. The
+header has one version selector for the whole site. The `version` key of the `antora.yml` in
+each component folder of a branch names the version; all components of a branch have the same
+version.
 
-| Branch | Component | Version |
+| Branch | Version | Components |
 |---|---|---|
-| `main` | `cam` | `dev` (Development, FreeCAD 27.1dev, Diátaxis rewrite) |
-| `main` | `sheetdesign` | `dev` (Development, prototype workbench) |
-| `cam/26.3` | `cam` | `26.3` (the default CAM version; corrections only) |
-| `cam/wiki` | `cam` | `wiki-2026-08` (the imported wiki snapshot with de/fr/pl; does not change) |
+| `main` | `27.1` (27.1 (development)) | `cam` (Diátaxis rewrite), `sheetdesign` (prototype workbench); `home/` is on `main` only and has no version |
+| `26.3` | `26.3` (the default version; corrections only) | `cam` |
+| `wiki` | `wiki` (Wiki (Aug 2026), the imported wiki snapshot with de/fr/pl; does not change) | `cam` |
 
-A version branch has only its component folder. To make a release version of CAM, make a
-branch `cam/<release>` with the `cam/` folder of `main`, set the version in `cam/antora.yml`,
-and add the branch to `antora-playbook.yml` and to the workflow.
+When FreeCAD 27.1 is released: make a branch `27.1` from `main` without `home/` and `tools/`,
+remove `prerelease` and "(development)" from its `antora.yml` files, set the next development
+version on `main`, and add the branch to `antora-playbook.yml`, to the `order` of the
+default-version extension, and to the workflow.
 
-`cam/26.3` keeps the first version of gypsy, the bot that maintained it, for the record. The
-wiki importer is on `cam/wiki`.
+`26.3` keeps the first version of gypsy, the bot that maintained it, for the record. The wiki
+importer is on `wiki`.
 
 ## A documentation set (branch main)
 
@@ -78,8 +81,8 @@ make -C sheetdesign figures # the figures from scripts
 (default `~/FreeCAD/<source_root>`). The Sheet Design source is on the FreeCAD branch
 `sheetmetal-poc`.
 
-The local build reads the branches of this clone, thus `cam/26.3` and `cam/wiki` must exist
-locally. Antora reads the working tree of the branch that is checked out.
+The local build reads the branches of this clone, thus `26.3` and `wiki` must exist locally.
+Antora reads the working tree of the branch that is checked out.
 
 ## How a documentation set stays current
 
@@ -96,7 +99,7 @@ This loop is the interface for a later writer and reviewer agent (a new gypsy).
 
 ## CI and publish
 
-A push to `main`, `cam/26.3`, or `cam/wiki` builds the whole site and deploys it to
+A push to `main`, `26.3`, or `wiki` builds the whole site and deploys it to
 `gh-pages`. A pull request gets a preview at `https://sliptonic.github.io/doc-testbed/pr-<n>/`,
 with a rendered diff (`changes.html`) and the lint result in a comment.
 
@@ -107,9 +110,11 @@ took their content. `tools/make_redirects.py` makes a redirect page for each old
 
 ```
 python3 tools/make_redirects.py --repo ../CAM_DOC --out build/redirects/CAM_DOC \
-    --map cam/DEV/=cam/26.3/ --keep pr-
+    --map cam/DEV/=cam/26.3/ --map cam/wiki-2026-08/=cam/wiki/ \
+    --map de/cam/wiki-2026-08/=de/cam/wiki/ --map fr/cam/wiki-2026-08/=fr/cam/wiki/ \
+    --map pl/cam/wiki-2026-08/=pl/cam/wiki/ --keep pr-
 python3 tools/make_redirects.py --repo ../SheetDesign_DOC --out build/redirects/SheetDesign_DOC \
-    --map sheetdesign/DEV/=sheetdesign/dev/
+    --map sheetdesign/DEV/=sheetdesign/27.1/
 ```
 
 Put each result on the `gh-pages` branch of the old repository, then archive it.

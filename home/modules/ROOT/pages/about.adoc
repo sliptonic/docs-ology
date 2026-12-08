@@ -23,27 +23,23 @@ An audit of the CAM wiki pages against FreeCAD `main` in August 2026 found 1,125
 
 == The repository
 
-[cols="1,3",options="header"]
+A version of the site is the documentation for one FreeCAD version, and it is one branch of the repository.
+
+[cols="1,1,3",options="header"]
 |===
-|Folder or branch |Content
+|Branch |Version |Content
 
-|`home/`
-|The test bed pages: the home page and this page.
+|`main`
+|27.1 (development)
+|`home/`: the test bed pages. `cam/`: the new CAM documentation. `sheetdesign/`: the Sheet Design documentation. `tools/`: the tools that all documentation sets share.
 
-|`cam/` on branch `main`
-|The CAM documentation, development version.
+|`26.3`
+|26.3
+|`cam/`: the CAM documentation for FreeCAD 26.3.
 
-|`cam/` on branch `cam/26.3`
-|The CAM documentation for FreeCAD 26.3.
-
-|`cam/` on branch `cam/wiki`
-|The CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the translations.
-
-|`sheetdesign/`
-|The Sheet Design documentation, development version.
-
-|`tools/`
-|The tools that all documentation sets share: the site build, the generator, the lint, and the status report.
+|`wiki`
+|Wiki (Aug 2026)
+|`cam/`: the CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the translations.
 |===
 
 == Licenses
