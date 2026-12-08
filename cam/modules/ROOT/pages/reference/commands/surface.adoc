@@ -17,11 +17,14 @@ The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation
 == Usage
 
 . Optional: select faces of the Model in the 3D view.
-. Select menu:CAM[3D Surface].
+. Select image:CAM_3DSurface.svg[3D Surface,16] menu:CAM[3D Surface].
 . Set the options on the _Operation_ page of the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The 3D Surface panel, Operation tab
+image::reference/commands/surface/panel.png[The task panel of the 3D Surface operation with the Operation tab open.,452]
 
 The _Operation_ page has these controls:
 

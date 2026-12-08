@@ -24,7 +24,7 @@ To cut the full Toolpath with vertical plunges, use xref:reference/commands/dres
 === Add a lead-in and a lead-out
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Lead In/Out].
+. Select image:CAM_Dressup.svg[Lead In/Out,16] menu:CAM[Path Dressup > Lead In/Out].
 . In the _Lead In_ group, select a *Style*, for example `Arc`.
 . Set *Radius* (or *Length* for a line style) and *Angle*.
 . Set the same values in the _Lead Out_ group.
@@ -34,7 +34,7 @@ To cut the full Toolpath with vertical plunges, use xref:reference/commands/dres
 === Add a ramp
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Ramp Entry].
+. Select image:CAM_Dressup.svg[Ramp Entry,16] menu:CAM[Path Dressup > Ramp Entry].
 . Select the new Dressup in the tree view.
 . In the property editor, set *Angle*. A smaller angle makes a longer ramp.
 . Set *Method*. Use `Helix` only for a closed Toolpath.

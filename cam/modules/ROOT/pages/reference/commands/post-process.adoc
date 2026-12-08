@@ -17,7 +17,7 @@ The command is also in the _Post process Operations_ drop-down of the _Project S
 == Usage
 
 . Select the Job, or one of its Operations, in the tree view.
-. Select menu:CAM[Post Process].
+. Select image:CAM_Post.svg[Post Process,16] menu:CAM[Post Process].
 . If the Post-Processing Dialog opens, press btn:[Generate Output].
 . On the _Output_ tab, examine the G-code.
 . Press btn:[Save to Disk].

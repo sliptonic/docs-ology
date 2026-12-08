@@ -17,7 +17,7 @@ The command is available when the document has a Job.
 == Usage
 
 . Select the Job or one of its objects.
-. Select menu:CAM[Sanity Check], or press kbd:[P] then kbd:[S]. The _Save Sanity Check Report_ dialog opens.
+. Select image:CAM_Sanity.svg[Sanity Check,16] menu:CAM[Sanity Check], or press kbd:[P] then kbd:[S]. The _Save Sanity Check Report_ dialog opens.
 . Enter a file name and click btn:[Save].
 
 FreeCAD writes the file and opens it in the web browser. The Report view gives the file name.

@@ -13,7 +13,7 @@ Use one library for each machine or each tool changer.
 
 == Steps
 
-. Select menu:CAM[Toolbit Library Manager].
+. Select image:CAM_ToolTable.svg[Toolbit Library Manager,16] menu:CAM[Toolbit Library Manager].
 . Click the *Adds a new library* button above the left list.
 . In the _Library Property Editor_, type the *Name* of the library.
 . Click btn:[OK]. The new library is selected in the left list.

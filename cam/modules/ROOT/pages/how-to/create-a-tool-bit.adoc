@@ -15,7 +15,7 @@ xref:reference/tool-shapes.adoc[Tool bit shapes] lists the shapes and their para
 
 == Steps
 
-. Select menu:CAM[Toolbit Library Manager].
+. Select image:CAM_ToolTable.svg[Toolbit Library Manager,16] menu:CAM[Toolbit Library Manager].
 . In the left list, select the library.
 . Click the *Adds a toolbit* button.
 . In the _Toolbit Shape Selection_ dialog, click the shape of the tool. The _Toolbit Parameter Editor_ opens.

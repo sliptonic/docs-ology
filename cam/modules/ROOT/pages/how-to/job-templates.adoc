@@ -15,7 +15,7 @@ A xref:reference/glossary.adoc#job-template[Job Template] keeps settings, not ge
 === Save the template
 
 . In the tree view, select the Job.
-. Select menu:CAM[Export Template]. The _Job Template Export_ dialog opens.
+. Select image:CAM_ExportTemplate.svg[Export Template,16] menu:CAM[Export Template]. The _Job Template Export_ dialog opens.
 . In *Description*, enter a text that tells what the template is for.
 . Select the groups to save: *Post Processing*, *Tools*, *Setup Sheet*, and *Stock*.
 . In *Tools*, clear the Tool Controllers that you do not want in the template.
@@ -26,7 +26,7 @@ A xref:reference/glossary.adoc#job-template[Job Template] keeps settings, not ge
 === Start a Job from the template
 
 . Select the objects for the new Job.
-. Select menu:CAM[New Job].
+. Select image:CAM_Job.svg[New Job,16] menu:CAM[New Job].
 . In *Template*, select the template, for example `router`. The tooltip of the entry shows the description.
 . Press btn:[OK].
 

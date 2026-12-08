@@ -15,7 +15,7 @@ The simulator does not find a collision or a gouge for you. You find them when y
 == Steps
 
 . Select the Job in the Tree view.
-. Select menu:CAM[CAM Simulator]. The task panel opens.
+. Select image:CAM_SimulatorGL.svg[CAM Simulator,16] menu:CAM[CAM Simulator]. The task panel opens.
 . Make sure that *Accuracy* is `High`.
 . Clear the Operations that you do not want to see.
 . Click btn:[Play] in the task panel. The simulator view opens.

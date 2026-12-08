@@ -16,7 +16,7 @@ A Waterline Operation finishes the steep sides of the dome.
 * This tutorial is for FreeCAD 27.1dev.
 * Do the tutorial xref:tutorials/first-job.adoc[Your first CAM job] first. It shows the Job, the task panels, and the simulator.
 * 3D Surface and Waterline need the OpenCamLib library. Install it, and set *Enable OCL dependent features* in the CAM preferences. Then restart FreeCAD. See xref:explanation/experimental-features.adoc[Experimental features and OpenCamLib].
-* When the preference is set, menu:CAM[3D Surface] and menu:CAM[Waterline] are in the CAM menu.
+* When the preference is set, image:CAM_3DSurface.svg[3D Surface,16] menu:CAM[3D Surface] and image:CAM_Waterline.svg[Waterline,16] menu:CAM[Waterline] are in the CAM menu.
 
 == Steps
 
@@ -32,13 +32,13 @@ A Waterline Operation finishes the steep sides of the dome.
 
 . Select the CAM workbench.
 . Select the dome in the tree view.
-. Select menu:CAM[New Job]. The _New Job_ dialog opens, with the dome selected.
+. Select image:CAM_Job.svg[New Job,16] menu:CAM[New Job]. The _New Job_ dialog opens, with the dome selected.
 . Click btn:[OK]. The Job task panel opens.
 . Click btn:[OK]. The tree view shows the xref:reference/glossary.adoc#job[Job]. The Job has a xref:reference/glossary.adoc#stock[Stock] around the dome and the Tool Controller `TC: 5mm Endmill`.
 
 === 3. Add the ball end Tool Bit
 
-. Select menu:CAM[Add Toolbit…]. The _Toolbit Selector_ dialog opens.
+. Select image:CAM_ToolTable.svg[Add Toolbit…,16] menu:CAM[Add Toolbit…]. The _Toolbit Selector_ dialog opens.
 . Select `6mm Ball End`.
 . Click btn:[Add to Job].
 . Accept the tool number with btn:[OK].
@@ -47,7 +47,7 @@ A Waterline Operation finishes the steep sides of the dome.
 === 4. Rough the dome with Adaptive
 
 . Clear the selection.
-. Select menu:CAM[Adaptive]. The task panel of the xref:reference/commands/adaptive.adoc[Adaptive] Operation opens.
+. Select image:CAM_Adaptive.svg[Adaptive,16] menu:CAM[Adaptive]. The task panel of the xref:reference/commands/adaptive.adoc[Adaptive] Operation opens.
 . On the _Tool Controller_ page, select `TC: 5mm Endmill`.
 . On the _Heights_ page, set *Final* to `0 mm`.
 . On the _Operation_ page, set *Radial stock to leave* to `0.5 mm`.
@@ -61,7 +61,7 @@ With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no B
 
 === 5. Finish the top with 3D Surface
 
-. Select menu:CAM[3D Surface]. The task panel of the xref:reference/commands/surface.adoc[3D Surface] Operation opens.
+. Select image:CAM_3DSurface.svg[3D Surface,16] menu:CAM[3D Surface]. The task panel of the xref:reference/commands/surface.adoc[3D Surface] Operation opens.
 . On the _Tool Controller_ page, select the Tool Controller of the ball end Tool Bit.
 . On the _Heights_ page, set *Final* to `0 mm`.
 . On the _Operation_ page, set *Cut pattern* to `ZigZag`.
@@ -70,7 +70,7 @@ With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no B
 
 === 6. Finish the sides with Waterline
 
-. Select menu:CAM[Waterline]. The task panel of the xref:reference/commands/waterline.adoc[Waterline] Operation opens.
+. Select image:CAM_Waterline.svg[Waterline,16] menu:CAM[Waterline]. The task panel of the xref:reference/commands/waterline.adoc[Waterline] Operation opens.
 . On the _Tool Controller_ page, select the Tool Controller of the ball end Tool Bit.
 . On the _Heights_ page, set *Final* to `0 mm`.
 . Set *Step down* to `1 mm`.
@@ -80,7 +80,7 @@ With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no B
 === 7. Simulate the Job
 
 . Select the Job in the tree view.
-. Select menu:CAM[CAM Simulator].
+. Select image:CAM_SimulatorGL.svg[CAM Simulator,16] menu:CAM[CAM Simulator].
 . Start the simulation. The simulator cuts the Stock with the three Operations.
 
 == Result

@@ -17,11 +17,14 @@ For a cut with a V-shaped Tool Bit that follows the middle of a letter, use xref
 == Usage
 
 . Select the edges, the faces, or the flat object in the 3D view, or select nothing.
-. Select menu:CAM[Engrave].
+. Select image:CAM_Engrave.svg[Engrave,16] menu:CAM[Engrave].
 . On the _Heights_ tab, set *Final* below *Start*.
 . Click btn:[OK].
 
 == Options
+
+.The Engrave panel, Operation tab
+image::reference/commands/engrave/panel.png[The task panel of the Engrave operation with the Operation tab open.,452]
 
 _Operation_ tab:
 

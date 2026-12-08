@@ -20,12 +20,15 @@ The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation
 == Usage
 
 . Optional: select faces of the Model in the 3D view.
-. Select menu:CAM[Planar Surface].
+. Select image:CAM_PlanarSurface.svg[Planar Surface,16] menu:CAM[Planar Surface].
 . Select the *Strategy* on the _Operation_ page of the task panel.
 . Set the other options.
 . Click btn:[OK].
 
 == Options
+
+.The Planar Surface panel, Operation tab
+image::reference/commands/planar-surface/panel.png[The task panel of the Planar Surface operation with the Operation tab open.,452]
 
 The _Operation_ page shows the controls that the selected *Strategy* uses.
 

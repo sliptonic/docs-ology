@@ -26,6 +26,9 @@ See xref:how-to/clear-a-pocket.adoc[Clear a pocket].
 
 == Options
 
+.The Adaptive panel, Operation tab
+image::reference/commands/adaptive/panel.png[The task panel of the Adaptive operation with the Operation tab open.,331]
+
 The task panel has the _Base Geometry_, _Extensions_, _Heights_, _Tool Controller_, and _Operation_ pages.
 See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
 The _Operation_ page has these controls:

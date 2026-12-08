@@ -35,7 +35,7 @@ Each copy of an object starts at the position of the object. Move the copies apa
 === Select the geometry in the operations
 
 . In the 3D view, select the faces or edges of one or more Models.
-. Start the operation, for example menu:CAM[Profile]. The operation gets the selected geometry as its xref:reference/glossary.adoc#base-geometry[Base Geometry].
+. Start the operation, for example image:CAM_Profile.svg[Profile,16] menu:CAM[Profile]. The operation gets the selected geometry as its xref:reference/glossary.adoc#base-geometry[Base Geometry].
 . On the _Base Geometry_ page of the task panel, press btn:[Add] to add more geometry.
 . Press btn:[OK].
 

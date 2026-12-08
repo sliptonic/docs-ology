@@ -17,11 +17,14 @@ In each layer, the tool clears the area with a clearing pattern, as xref:referen
 == Usage
 
 . Select one or more faces of the xref:reference/glossary.adoc#model[Model] in the 3D view.
-. Select menu:CAM[3D Pocket].
+. Select image:CAM_3DPocket.svg[3D Pocket,16] menu:CAM[3D Pocket].
 . Set the options on the _Operation_ page of the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The 3D Pocket panel, Operation tab
+image::reference/commands/pocket-3d/panel.png[The task panel of the 3D Pocket operation with the Operation tab open.,452]
 
 The _Operation_ page has these controls:
 

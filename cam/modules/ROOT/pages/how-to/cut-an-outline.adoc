@@ -16,7 +16,7 @@ See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
 === Cut around the full part
 
 . Make sure that nothing is selected in the 3D view.
-. Select menu:CAM[Profile].
+. Select image:CAM_Profile.svg[Profile,16] menu:CAM[Profile].
 . On the _Heights_ page, check that *Final* is at or below the bottom of the part.
 . On the _Operation_ page, set *Direction*.
 With a `Forward` spindle, `CW` gives climb milling around the outside.
@@ -28,7 +28,7 @@ The initial depths go from the top to the bottom of the Stock.
 === Cut around a face or a hole
 
 . In the 3D view, select a horizontal face, for example the top face of the part.
-. Select menu:CAM[Profile].
+. Select image:CAM_Profile.svg[Profile,16] menu:CAM[Profile].
 . On the _Operation_ page, set the options for the face:
 * *Process Perimeter*: cut around the outer edge of the face.
 * *Process holes*: also cut inside the holes of the face that are not round.
@@ -46,7 +46,7 @@ This gives the holes the same cut mode as the outline.
 
 . Select the edges in the 3D view.
 Each group of connected edges can be a closed loop or an open chain.
-. Select menu:CAM[Profile].
+. Select image:CAM_Profile.svg[Profile,16] menu:CAM[Profile].
 . Set *Cut side*, *Direction*, and the depths.
 . Click btn:[OK].
 

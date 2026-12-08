@@ -22,11 +22,14 @@ The Operation needs these settings of the xref:reference/glossary.adoc#job[Job]:
 == Usage
 
 . Optional: select faces of the Model in the 3D view.
-. Select menu:CAM[Rotary Surface].
+. Select image:CAM_RotarySurface.svg[Rotary Surface,16] menu:CAM[Rotary Surface].
 . Set *Start X*, *Stop X*, and the other options on the _Operation_ page of the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The Rotary Surface panel, Operation tab
+image::reference/commands/rotary-surface/panel.png[The task panel of the Rotary Surface operation with the Operation tab open.,452]
 
 The _Operation_ page has these controls:
 

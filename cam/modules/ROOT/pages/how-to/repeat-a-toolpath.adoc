@@ -23,7 +23,7 @@ Select the command for the task:
 === Repeat a toolpath in a pattern
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Array].
+. Select image:CAM_Dressup.svg[Array,16] menu:CAM[Path Dressup > Array].
 . Select the new Dressup in the tree view.
 . In the property editor, set *Type* to `Linear1D`, `Linear2D`, or `Polar`.
 . For `Linear1D`, set *Copies* and *Offset*. *Offset* is the distance from one copy to the next.
@@ -33,7 +33,7 @@ Select the command for the task:
 === Mirror a toolpath
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Mirror].
+. Select image:CAM_Dressup.svg[Mirror,16] menu:CAM[Path Dressup > Mirror].
 . Select the new Dressup in the tree view.
 . In the property editor, set *Mirror Axis*.
 . To mirror about the center of the Model, set *Center Model* to `true`. Or set *Offset* to move the mirror line.

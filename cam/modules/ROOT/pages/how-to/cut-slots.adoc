@@ -15,7 +15,7 @@ Slot moves the center of the tool along one line or one arc.
 === Cut a slot along an edge
 
 . In the 3D view, select one horizontal edge of the Model: a straight edge, an arc, or a circle.
-. Select menu:CAM[Slot].
+. Select image:CAM_Slot.svg[Slot,16] menu:CAM[Slot].
 . On the _Heights_ page, check *Final* and set *Step down*.
 . Optional: on the _Operation_ page, set *Extend path start* and *Extend Path End*.
 A positive value makes the slot longer and a negative value makes it shorter.
@@ -27,7 +27,7 @@ To move the slot to the inside or the outside of the arc, set the *Extend Radius
 === Cut a slot between two features
 
 . Select two features of the same object: two vertices, two parallel edges, or two vertical faces.
-. Select menu:CAM[Slot].
+. Select image:CAM_Slot.svg[Slot,16] menu:CAM[Slot].
 . On the _Operation_ page, set the reference point of each feature, for example `Center of Mass`.
 . Set *Path orientation*:
 * `Start to end`: the slot goes from the first feature to the second.
@@ -40,7 +40,7 @@ The slot then goes along the long edge or the short edge of the face.
 === Cut a slot between two points
 
 . Make sure that nothing is selected in the 3D view.
-. Select menu:CAM[Slot] and click btn:[OK].
+. Select image:CAM_Slot.svg[Slot,16] menu:CAM[Slot] and click btn:[OK].
 . In the property editor, set *Custom Point1* and *Custom Point2*.
 The two points must have the same Z value.
 . Set *Final Depth*.

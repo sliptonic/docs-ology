@@ -17,7 +17,7 @@ The command is available when the document has a Job.
 == Usage
 
 . Select the Job or one of its Operations.
-. Select menu:CAM[CAM Simulator], or press kbd:[P] then kbd:[N]. The task panel opens.
+. Select image:CAM_SimulatorGL.svg[CAM Simulator,16] menu:CAM[CAM Simulator], or press kbd:[P] then kbd:[N]. The task panel opens.
 . Clear the Operations that you do not want to simulate.
 . Click btn:[Play] in the task panel. The simulator view opens.
 . Click *Play simulation* in the simulator view.

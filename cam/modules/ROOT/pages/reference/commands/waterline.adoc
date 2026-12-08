@@ -16,11 +16,14 @@ The command needs OpenCamLib and the OpenCamLib preference, see xref:explanation
 == Usage
 
 . Optional: select faces of the Model in the 3D view.
-. Select menu:CAM[Waterline].
+. Select image:CAM_Waterline.svg[Waterline,16] menu:CAM[Waterline].
 . Set the options on the _Operation_ page of the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The Waterline panel, Operation tab
+image::reference/commands/waterline/panel.png[The task panel of the Waterline operation with the Operation tab open.,452]
 
 The _Operation_ page shows the controls that the selected *Algorithm* uses:
 

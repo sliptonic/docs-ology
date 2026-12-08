@@ -16,11 +16,14 @@ The Dressup adds bones only at the corners that turn to the side that *Side* sel
 == Usage
 
 . Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Dogbone].
+. Select image:CAM_Dressup.svg[Dogbone,16] menu:CAM[Path Dressup > Dogbone].
 . Double-click the new Dressup in the tree view to open the task panel.
 . Set the values and click btn:[OK].
 
 == Options
+
+.The Dogbone panel
+image::reference/commands/dressup-dogbone/panel.png[The task panel of the Dogbone dressup.,331]
 
 The task panel _Dogbones_ has these controls:
 

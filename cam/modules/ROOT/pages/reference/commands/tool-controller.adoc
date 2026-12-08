@@ -25,6 +25,9 @@ xref:how-to/add-a-tool-controller.adoc[Add a tool to a Job] gives the usual proc
 
 == Options
 
+.The Tool Controller panel
+image::reference/commands/tool-controller/panel.png[The task panel of the Tool Controller.,331]
+
 The Tool Controller editor has these controls:
 
 * _Controller Name / Tool Number_: the label of the Tool Controller and the tool number in the tool change command.

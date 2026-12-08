@@ -16,7 +16,7 @@ The Dressup changes the direction of the arcs, so that the mirrored Toolpath cut
 == Usage
 
 . Select one Operation or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Mirror].
+. Select image:CAM_Dressup.svg[Mirror,16] menu:CAM[Path Dressup > Mirror].
 . Select the new Dressup and set its properties in the property editor.
 
 == Options

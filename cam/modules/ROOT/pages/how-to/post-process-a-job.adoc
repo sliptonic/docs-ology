@@ -14,7 +14,7 @@
 
 . Optional: set the file name. In the Job task panel, on the _Output_ tab, enter a folder and a name in *Output file*.
 . Select the Job in the tree view. To write only some Operations, select these Operations.
-. Select menu:CAM[Post Process], or menu:CAM[Post Process Selected] for selected Operations.
+. Select image:CAM_Post.svg[Post Process,16] menu:CAM[Post Process], or image:CAM_PostSelected.svg[Post Process Selected,16] menu:CAM[Post Process Selected] for selected Operations.
 . If the Job has a Machine, the xref:reference/glossary.adoc#post-processing-dialog[Post-Processing Dialog] opens. Do these steps:
 .. On the _Overview_ tab, make sure that *Machine* shows the correct Machine.
 .. On the _Operations_ tab, clear the Operations that you do not want.

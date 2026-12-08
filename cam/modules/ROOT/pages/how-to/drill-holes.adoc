@@ -12,7 +12,7 @@
 == Steps
 
 . Select the walls or the edges of the holes in the 3D view. To use all holes, select nothing.
-. Select menu:CAM[Drilling].
+. Select image:CAM_Drilling.svg[Drilling,16] menu:CAM[Drilling].
 . On the _Tool Controller_ tab, select the Tool Controller.
 . On the _Base Geometry_ tab, click btn:[Auto-select] if the list is empty.
 . Clear the check box of each hole that you do not want to drill.

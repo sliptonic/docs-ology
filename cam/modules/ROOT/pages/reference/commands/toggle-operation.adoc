@@ -15,7 +15,7 @@ If you select a xref:reference/glossary.adoc#dressup[Dressup], the command chang
 == Usage
 
 . In the tree view, select one or more Operations, a Job, or the _Operations_ group of a Job.
-. Select menu:CAM[Toggle Operation], or press kbd:[P] then kbd:[X].
+. Select image:CAM_OpActive.svg[Toggle Operation,16] menu:CAM[Toggle Operation], or press kbd:[P] then kbd:[X].
 
 The command is also in the context menu of an Operation and of a Job.
 

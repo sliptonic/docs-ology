@@ -23,7 +23,7 @@ NOTE: In FreeCAD, the xref:reference/glossary.adoc#setup-sheet[Setup Sheet] is a
 . Optional: enter the customer in the *Company* field of the https://wiki.freecad.org/Std_ProjectInfo[document information].
 . Write the G-code of the Job. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job]. The report then gives the G-code file, its size, and its line count.
 . Select the Job.
-. Select menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
+. Select image:CAM_Sanity.svg[Sanity Check,16] menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
 . Enter a file name and click btn:[Save]. The report opens in the web browser.
 . Print the report from the web browser, or send the HTML file to the operator. The file contains its images.
 

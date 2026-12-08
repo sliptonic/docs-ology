@@ -22,11 +22,14 @@ Flute is an experimental command, see xref:explanation/experimental-features.ado
 == Usage
 
 . Select the bottom face or faces of the groove, or the edges of a flat wire.
-. Select menu:CAM[Flute].
+. Select image:CAM_Engrave.svg[Flute,16] menu:CAM[Flute].
 . Set the options on the _Operation_ page of the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The Flute panel, Operation tab
+image::reference/commands/flute/panel.png[The task panel of the Flute operation with the Operation tab open.,452]
 
 The _Operation_ page has these controls:
 

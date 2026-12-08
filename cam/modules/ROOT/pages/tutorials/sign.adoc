@@ -27,7 +27,7 @@ A Tag xref:reference/glossary.adoc#dressup[Dressup] leaves small xref:reference/
 === 1. Make the Job
 
 . Select the Box and the ShapeString in the tree view.
-. Select menu:CAM[New Job].
+. Select image:CAM_Job.svg[New Job,16] menu:CAM[New Job].
 . In the dialog, make sure that the Box and the ShapeString are both set. Click btn:[OK].
 . In the task panel of the Job, click btn:[OK].
 
@@ -35,7 +35,7 @@ The Job contains two xref:reference/glossary.adoc#model[Models]: the plate and t
 
 === 2. Add the two tools
 
-. Select menu:CAM[Add Toolbit…].
+. Select image:CAM_ToolTable.svg[Add Toolbit…,16] menu:CAM[Add Toolbit…].
 . In the _Toolbit Selector_, select `60 Deg. V-Bit`.
 . Click btn:[Add to Job].
 . Select `3.175mm Endmill`.
@@ -47,7 +47,7 @@ The _Tools_ group of the Job shows a xref:reference/glossary.adoc#tool-controlle
 === 3. Carve the text with V-carve
 
 . Click in an empty area of the 3D view to clear the selection.
-. Select menu:CAM[Vcarve].
+. Select image:CAM_Vcarve.svg[Vcarve,16] menu:CAM[Vcarve].
 . On the _Tool Controller_ tab, select the Tool Controller of the `60 Deg. V-Bit`.
 . On the _Heights_ tab, set *Final* to `6 mm`.
 . Click btn:[OK].
@@ -60,7 +60,7 @@ The Toolpath is deep where a letter is wide, and shallow at the ends of a letter
 === 4. Cut the outline with Profile
 
 . Select the Box in the tree view.
-. Select menu:CAM[Profile].
+. Select image:CAM_Profile.svg[Profile,16] menu:CAM[Profile].
 . On the _Tool Controller_ tab, select the Tool Controller of the `3.175mm Endmill`.
 . On the _Operation_ tab, make sure that *Cut side* is `Outside`.
 . Click btn:[OK].
@@ -70,7 +70,7 @@ The 3D view shows a Toolpath around the plate, from the top of the Stock to the 
 === 5. Add the tags
 
 . Select the Profile Operation in the tree view.
-. Select menu:CAM[Path Dressup > Tag].
+. Select image:CAM_Dressup.svg[Tag,16] menu:CAM[Path Dressup > Tag].
 . Click btn:[OK].
 
 The tree view shows the Tag Dressup in the Job.
@@ -79,8 +79,8 @@ The 3D view shows tags on the outline: there, the Toolpath goes over a small bri
 === 6. Simulate and write the G-code
 
 . Select the Job in the tree view.
-. Select menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
-. Select menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
+. Select image:CAM_SimulatorGL.svg[CAM Simulator,16] menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
+. Select image:CAM_Post.svg[Post Process,16] menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
 
 == Result
 

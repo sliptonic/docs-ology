@@ -16,7 +16,7 @@ The command is available when the document has one Job, or when you select one J
 == Usage
 
 . Select the Job in the tree view. This is not necessary when the document has one Job.
-. Select menu:CAM[Export Template], or select *Export Template* in the context menu of the Job.
+. Select image:CAM_ExportTemplate.svg[Export Template,16] menu:CAM[Export Template], or select *Export Template* in the context menu of the Job.
 . In the _Job Template Export_ dialog, select the settings to save.
 . Press btn:[OK].
 . In the file dialog, enter a name and press btn:[Save].

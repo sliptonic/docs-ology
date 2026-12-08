@@ -16,7 +16,7 @@ xref:reference/commands/dressup-boundary-2.adoc[Boundary2] does the same with a 
 == Steps
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Boundary].
+. Select image:CAM_Dressup.svg[Boundary,16] menu:CAM[Path Dressup > Boundary].
 +
 The task panel opens, and the 3D view shows the boundary solid.
 . In the _Boundary Body_ group, select the type of solid:

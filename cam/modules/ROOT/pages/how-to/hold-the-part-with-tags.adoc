@@ -16,7 +16,7 @@ You add them with the xref:reference/commands/dressup-tag.adoc[Tag] xref:referen
 == Steps
 
 . Select the Profile in the tree view.
-. Select menu:CAM[Path Dressup > Tag].
+. Select image:CAM_Dressup.svg[Tag,16] menu:CAM[Path Dressup > Tag].
 +
 The task panel _Holding Tags_ opens. The Dressup adds Tags along the bottom of the xref:reference/glossary.adoc#toolpath[Toolpath], and the 3D view shows a marker for each Tag.
 . Set *Width*, *Height*, *Angle*, and *Radius* for the Tags.

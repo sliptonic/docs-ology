@@ -17,7 +17,7 @@ It is available when the document has a Job and the selection has edges.
 == Usage
 
 . Select one or more objects, or edges and faces of objects, in the 3D view.
-. Select menu:CAM[Supplemental Commands > Path from Shape].
+. Select image:CAM_ShapeTC.svg[Path from Shape,16] menu:CAM[Supplemental Commands > Path from Shape].
 . Change the properties in the property editor.
 
 == Options

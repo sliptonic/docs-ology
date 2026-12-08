@@ -17,11 +17,14 @@ When you make the Dressup, it adds Tags along the Toolpath.
 == Usage
 
 . Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view, usually a Profile.
-. Select menu:CAM[Path Dressup > Tag].
+. Select image:CAM_Dressup.svg[Tag,16] menu:CAM[Path Dressup > Tag].
 . In the task panel, change the Tags or their size.
 . Click btn:[OK].
 
 == Options
+
+.The Tag panel
+image::reference/commands/dressup-tag/panel.png[The task panel of the Tag dressup.,331]
 
 The task panel _Holding Tags_ has these controls:
 

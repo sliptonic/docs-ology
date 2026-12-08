@@ -17,11 +17,14 @@ It adds the height of the surface at each X and Y location to the Z value of the
 == Usage
 
 . Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Z Depth Correction].
+. Select image:CAM_Dressup.svg[Z Depth Correction,16] menu:CAM[Path Dressup > Z Depth Correction].
 . In the task panel, type the name of the probe file, or click btn:[…] and select the file.
 . Click btn:[OK].
 
 == Options
+
+.The Z Depth Correction panel
+image::reference/commands/dressup-z-correct/panel.png[The task panel of the Z Depth Correction dressup.,331]
 
 The task panel _Z Depth Correction_ has the group _Probe Points File_:
 

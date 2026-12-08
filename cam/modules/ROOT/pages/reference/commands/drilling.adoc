@@ -17,12 +17,15 @@ The xref:reference/glossary.adoc#tool-controller[Tool Controller] must use a dri
 == Usage
 
 . Select the holes in the 3D view, or select nothing.
-. Select menu:CAM[Drilling].
+. Select image:CAM_Drilling.svg[Drilling,16] menu:CAM[Drilling].
 . On the _Base Geometry_ tab, click btn:[Auto-select] if the list is empty.
 . On the _Operation_ tab, set the *Strategy* and the cycle options.
 . Click btn:[OK].
 
 == Options
+
+.The Drilling panel, Operation tab
+image::reference/commands/drilling/panel.png[The task panel of the Drilling operation with the Operation tab open.,336]
 
 _Operation_ tab:
 

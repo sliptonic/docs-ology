@@ -15,7 +15,7 @@ This page is about the Path Modification command `CAM_Array`. The xref:reference
 == Usage
 
 . In the tree view, select one or more Operations.
-. Select menu:CAM[Path Modification > Array].
+. Select image:CAM_Array.svg[Array,16] menu:CAM[Path Modification > Array].
 . Select the Array object in the tree view.
 . In the property editor, set *Type* and the properties of the pattern.
 

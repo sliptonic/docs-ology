@@ -17,7 +17,7 @@ The command is available when the selected object has a Toolpath with one or mor
 == Usage
 
 . Select one Operation or one Dressup in the https://wiki.freecad.org/Tree_view[Tree view].
-. Select menu:CAM[Inspect Toolpath], or press kbd:[P] then kbd:[I]. The dialog opens.
+. Select image:CAM_Inspect.svg[Inspect Toolpath,16] menu:CAM[Inspect Toolpath], or press kbd:[P] then kbd:[I]. The dialog opens.
 . Select one or more lines.
 . Click btn:[Close].
 

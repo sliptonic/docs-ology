@@ -25,6 +25,9 @@ See xref:how-to/cut-slots.adoc[Cut a slot].
 
 == Options
 
+.The Slot panel, Operation tab
+image::reference/commands/slot/panel.png[The task panel of the Slot operation with the Operation tab open.,452]
+
 The task panel has the _Base Geometry_, _Heights_, _Tool Controller_, and _Operation_ pages.
 See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
 The _Operation_ page has these controls:

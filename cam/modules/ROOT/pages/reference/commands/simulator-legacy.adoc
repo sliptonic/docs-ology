@@ -17,7 +17,7 @@ The xref:reference/commands/simulator.adoc[CAM Simulator] makes no object. Use t
 == Usage
 
 . Select the Job.
-. Select menu:CAM[Legacy CAM Simulator], or press kbd:[P] then kbd:[M]. The task panel opens.
+. Select image:CAM_Simulator.svg[Legacy CAM Simulator,16] menu:CAM[Legacy CAM Simulator], or press kbd:[P] then kbd:[M]. The task panel opens.
 . Clear the Operations that you do not want to simulate.
 . Click btn:[Play].
 . Click btn:[OK] to keep the cut Stock, or btn:[Cancel] to remove it.

@@ -26,7 +26,7 @@ For indexed work (3+2), where the rotary axes stay at one angle during the cut, 
 . Set *Axis* to the axis of the rotary axis, and set the radius and the height.
 . Click btn:[OK].
 . Add a xref:reference/glossary.adoc#tool-controller[Tool Controller] for a ball end or bull nose Tool Bit.
-. Select menu:CAM[Rotary Surface].
+. Select image:CAM_RotarySurface.svg[Rotary Surface,16] menu:CAM[Rotary Surface].
 . On the _Operation_ page, set *Start X* and *Stop X* to the ends of the area along the axis.
 . Set *Step Over* and *Cut Pattern*.
 . Click btn:[OK].
@@ -36,7 +36,7 @@ For indexed work (3+2), where the rotary axes stay at one angle during the cut, 
 . Make a flat shape of the surface of the cylinder: the length along the cylinder in X, and the circumference in Y.
 . Make an Operation that cuts this shape, for example an xref:reference/commands/engrave.adoc[Engrave] Operation.
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Axis Map].
+. Select image:CAM_Dressup.svg[Axis Map,16] menu:CAM[Path Dressup > Axis Map].
 . Set *Radius* to the radius of the cylinder.
 . Set *Axis mapping* to `Y->A`.
 . Click btn:[OK].

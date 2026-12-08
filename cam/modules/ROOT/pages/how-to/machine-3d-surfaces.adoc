@@ -15,17 +15,17 @@ Without OpenCamLib, you can rough with 3D Pocket, but the finishing commands are
 == Steps
 
 . Select the 3D faces to machine in the 3D view.
-. Select menu:CAM[3D Pocket].
+. Select image:CAM_3DPocket.svg[3D Pocket,16] menu:CAM[3D Pocket].
 . Select the end mill Tool Controller on the _Tool Controller_ page.
 . On the _Operation_ page, set *Radial stock to leave* to the material for the finishing, for example `0.5 mm`.
 . Click btn:[OK]. The xref:reference/commands/pocket-3d.adoc[3D Pocket] Operation clears the material in layers and leaves steps on the surface.
 . Select the same faces again.
-. Select menu:CAM[3D Surface].
+. Select image:CAM_3DSurface.svg[3D Surface,16] menu:CAM[3D Surface].
 . Select the ball end Tool Controller.
 . On the _Operation_ page, set *Cut pattern* to `ZigZag`.
 . Set a small *Step over*. A smaller value gives a smoother surface and a longer calculation.
 . Click btn:[OK]. The xref:reference/commands/surface.adoc[3D Surface] Operation moves the tool over the surface.
-. If the part has steep walls, select menu:CAM[Waterline].
+. If the part has steep walls, select image:CAM_Waterline.svg[Waterline,16] menu:CAM[Waterline].
 . Select the ball end Tool Controller.
 . On the _Operation_ page, set *Layer mode* to `Multi-pass`.
 . On the _Heights_ page, set *Step down* to a small value, for example `0.5 mm`.

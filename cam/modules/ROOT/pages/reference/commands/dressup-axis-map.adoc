@@ -16,11 +16,14 @@ Use it to cut a flat design on a round part with a fourth axis.
 == Usage
 
 . Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Axis Map].
+. Select image:CAM_Dressup.svg[Axis Map,16] menu:CAM[Path Dressup > Axis Map].
 . Set the values in the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The Axis Map panel
+image::reference/commands/dressup-axis-map/panel.png[The task panel of the Axis Map dressup.,331]
 
 The task panel _AxisMap Dressup_ has these controls:
 

@@ -25,7 +25,7 @@ Alternative: in the tree view, drag the Operation to a new location in the _Oper
 === Make an Operation inactive
 
 . In the tree view, select the Operation.
-. Select menu:CAM[Toggle Operation].
+. Select image:CAM_OpActive.svg[Toggle Operation,16] menu:CAM[Toggle Operation].
 
 The Operation stays in the Job, but makes no xref:reference/glossary.adoc#toolpath[Toolpath] and no G-code. Do the same steps again to make it active. For the details, see xref:reference/commands/toggle-operation.adoc[Toggle Operation].
 

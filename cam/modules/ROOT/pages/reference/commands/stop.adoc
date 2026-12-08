@@ -15,7 +15,7 @@ The *Stop* command adds a Stop object to the _Operations_ group of a xref:refere
 
 == Usage
 
-. Select menu:CAM[Supplemental Commands > Stop].
+. Select image:CAM_Stop.svg[Stop,16] menu:CAM[Supplemental Commands > Stop].
 . If the document has more than one Job, select the Job in the dialog.
 . Select the Stop object in the tree view.
 . In the property editor, set *Stop* to `Optional` or `Mandatory`.

@@ -14,13 +14,16 @@ The Operation needs a xref:reference/glossary.adoc#tool-controller[Tool Controll
 
 == Usage
 
-. Select menu:CAM[Supplemental Commands > Probe].
+. Select image:CAM_Probe.svg[Probe,16] menu:CAM[Supplemental Commands > Probe].
 . Set the number of points in X and in Y.
 . On the _Tool Controller_ page, select a Tool Controller with a probe Tool Bit.
 . On the _Heights_ page, set *Final* and *Retract*.
 . Click btn:[OK].
 
 == Options
+
+.The Probe panel, Operation tab
+image::reference/commands/probe/panel.png[The task panel of the Probe operation with the Operation tab open.,331]
 
 * *X*, *Y* (_Probe grid points_): the number of points in X and in Y, from `3` to `1000`.
 * *X offset*, *Y offset* (_Probe_): the distance from the tool to the probe. The Operation adds it to each point.

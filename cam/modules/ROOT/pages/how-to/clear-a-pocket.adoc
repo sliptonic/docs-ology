@@ -21,7 +21,7 @@ See xref:explanation/clearing.adoc[Clearing strategies and cut direction].
 
 . In the 3D view, select the floor of the pocket.
 For a pocket that goes through the part, select the walls.
-. Select menu:CAM[Pocket Shape].
+. Select image:CAM_Pocket.svg[Pocket Shape,16] menu:CAM[Pocket Shape].
 . On the _Heights_ page, check *Final* and set *Step down*.
 . On the _Operation_ page, set *Pattern* and *Step over*.
 . Set *Cut Mode* to `Climb` or `Conventional`.
@@ -31,7 +31,7 @@ For a pocket that goes through the part, select the walls.
 === Clear a pocket with Adaptive
 
 . In the 3D view, select the floor of the pocket.
-. Select menu:CAM[Adaptive].
+. Select image:CAM_Adaptive.svg[Adaptive,16] menu:CAM[Adaptive].
 . On the _Heights_ page, check *Final* and set *Step down*.
 . On the _Operation_ page, set *Cut region* to `Inside` and *Operation type* to `Clearing`.
 . Set *Step over (percent)*.

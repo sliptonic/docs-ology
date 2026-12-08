@@ -12,7 +12,7 @@ See xref:how-to/define-stock.adoc[Define the stock].
 
 == Steps
 
-. Select menu:CAM[Mill Facing].
+. Select image:CAM_Face.svg[Mill Facing,16] menu:CAM[Mill Facing].
 . On the _Heights_ page, check *Start* and *Final*.
 The initial *Start* is the top of the Stock.
 The initial *Final* is the top of the Model.

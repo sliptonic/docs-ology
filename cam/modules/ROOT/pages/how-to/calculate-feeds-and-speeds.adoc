@@ -17,7 +17,7 @@ xref:explanation/feeds-and-speeds.adoc[Feeds and speeds] tells how the values re
 
 Add a Preset to the Tool Bit in the library:
 
-. Select menu:CAM[Toolbit Library Manager].
+. Select image:CAM_ToolTable.svg[Toolbit Library Manager,16] menu:CAM[Toolbit Library Manager].
 . Double-click the Tool Bit.
 . Open the _Feeds & Speeds_ tab.
 . Click btn:[Add preset].

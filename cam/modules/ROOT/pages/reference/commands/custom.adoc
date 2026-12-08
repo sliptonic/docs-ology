@@ -12,13 +12,16 @@ The *Custom* command adds a Custom xref:reference/glossary.adoc#operation[Operat
 
 == Usage
 
-. Select menu:CAM[Supplemental Commands > Custom].
+. Select image:CAM_Custom.svg[Custom,16] menu:CAM[Supplemental Commands > Custom].
 . In *G-code source*, select `Text` or `File`.
 . Type the G-code, or select the file.
 . On the _Tool Controller_ page, select the *Tool controller*.
 . Click btn:[OK].
 
 == Options
+
+.The Custom panel, Operation tab
+image::reference/commands/custom/panel.png[The task panel of the Custom operation with the Operation tab open.,331]
 
 * *Post Process Output*: when set, the xref:reference/glossary.adoc#post-processor[Post-Processor] reads and formats each line. When cleared, the lines go to the output with no change.
 * *G-code source*: `Text` shows the editor. `File` shows the file name field.

@@ -17,7 +17,7 @@ A xref:reference/glossary.adoc#work-plane[Work Plane] parallel to the table does
 === Make the Work Plane
 
 . In the 3D view, select the planar face to machine.
-. Select menu:CAM[Work Plane].
+. Select image:CAM_Area_Workplane.svg[Work Plane,16] menu:CAM[Work Plane].
 . In the _Work Plane_ dialog, enter a *Name*, for example `Side`.
 . Press btn:[OK]. The new Work Plane is in the _Workplanes_ group of the Job. Its +Z is the normal of the face, and its origin is the centroid of the face.
 . Optional: to move the origin, select the Work Plane in the tree view and change its *Attachment Offset* in the property editor.

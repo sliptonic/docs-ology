@@ -15,7 +15,7 @@ The xref:reference/commands/dressup-dogbone.adoc[Dogbone] xref:reference/glossar
 == Steps
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Dogbone].
+. Select image:CAM_Dressup.svg[Dogbone,16] menu:CAM[Path Dressup > Dogbone].
 . Double-click the new Dressup in the tree view.
 +
 The task panel _Dogbones_ opens. The list shows one line for each corner that gets a bone, and the 3D view shows a marker at each bone.

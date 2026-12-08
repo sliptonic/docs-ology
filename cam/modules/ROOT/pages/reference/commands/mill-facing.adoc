@@ -25,6 +25,9 @@ See xref:how-to/face-the-stock.adoc[Face the top of the stock].
 
 == Options
 
+.The Mill Facing panel, Operation tab
+image::reference/commands/mill-facing/panel.png[The task panel of the Mill Facing operation with the Operation tab open.,374]
+
 The task panel has the _Heights_, _Tool Controller_, and _Operation_ pages.
 See xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
 The _Operation_ page has these controls:

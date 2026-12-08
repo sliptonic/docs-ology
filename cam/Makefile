@@ -16,10 +16,13 @@ facts:
 generate:
 	$(PYTHON) ../tools/generate.py
 
-# Make the figures that come from scripts (tools/figures/*.py), with an empty user folder.
+# Make the figures that come from scripts (tools/figures/*.py), with an empty user folder. Then
+# put the new panel captures on their reference pages, and the command icons before the menu paths.
 figures:
 	rm -rf build/figure-home && mkdir -p build/figure-home
 	for script in tools/figures/*.py; do [ -e "$$script" ] || continue; FREECAD_USER_HOME=$(CURDIR)/build/figure-home xvfb-run -a -s "-screen 0 1920x1080x24" $(FREECAD) $$script; done
+	$(PYTHON) tools/place_panels.py
+	$(PYTHON) ../tools/place_icons.py
 
 lint:
 	$(PYTHON) ../tools/lint.py

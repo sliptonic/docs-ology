@@ -12,7 +12,7 @@
 == Steps
 
 . In the tree view, select the objects to machine.
-. Select menu:CAM[New Job].
+. Select image:CAM_Job.svg[New Job,16] menu:CAM[New Job].
 . In the _New Job_ dialog, select a *Template*, or keep `(none)`.
 . In the *Model* tree, make sure that each object to machine has a check mark.
 . Optional: in the *Count* column, enter the number of copies of an object.

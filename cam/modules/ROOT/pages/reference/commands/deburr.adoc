@@ -17,11 +17,14 @@ Use a Tool Bit of the `Chamfer` or `VBit` shape for a chamfer. An end mill cuts 
 == Usage
 
 . Select the edges or the faces in the 3D view.
-. Select menu:CAM[Deburr].
+. Select image:CAM_Deburr.svg[Deburr,16] menu:CAM[Deburr].
 . On the _Operation_ tab, set *W =* and *h =*.
 . Click btn:[OK].
 
 == Options
+
+.The Deburr panel, Operation tab
+image::reference/commands/deburr/panel.png[The task panel of the Deburr operation with the Operation tab open.,452]
 
 _Operation_ tab:
 

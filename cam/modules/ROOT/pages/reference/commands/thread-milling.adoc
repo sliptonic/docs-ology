@@ -17,12 +17,15 @@ The _Base Geometry_ tab is the same as the tab of Drilling.
 == Usage
 
 . Select the walls or edges of the holes in the 3D view.
-. Select menu:CAM[Thread Milling].
+. Select image:CAM_ThreadMilling.svg[Thread Milling,16] menu:CAM[Thread Milling].
 . On the _Tool Controller_ tab, select a Tool Controller with a thread mill.
 . On the _Operation_ tab, set *Type* and select the thread in the list.
 . Click btn:[OK].
 
 == Options
+
+.The Thread Milling panel, Operation tab
+image::reference/commands/thread-milling/panel.png[The task panel of the Thread Milling operation with the Operation tab open.,452]
 
 _Thread_ group:
 

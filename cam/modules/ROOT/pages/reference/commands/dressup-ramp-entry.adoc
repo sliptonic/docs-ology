@@ -15,7 +15,7 @@ The tool then cuts to depth gradually, not with a straight plunge.
 == Usage
 
 . Select one xref:reference/glossary.adoc#operation[Operation] or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Ramp Entry].
+. Select image:CAM_Dressup.svg[Ramp Entry,16] menu:CAM[Path Dressup > Ramp Entry].
 . Select the new Dressup and set its properties in the property editor.
 
 == Options

@@ -13,7 +13,7 @@ The *Finish Selecting Loop* command adds elements to the edges or faces that you
 == Usage
 
 . In the 3D view, select one or two edges, or one or more faces.
-. Select menu:CAM[Finish Selecting Loop], or press kbd:[P] then kbd:[L].
+. Select image:CAM_SelectLoop.svg[Finish Selecting Loop,16] menu:CAM[Finish Selecting Loop], or press kbd:[P] then kbd:[L].
 
 To force one search mode, hold a modifier key when you start the command.
 

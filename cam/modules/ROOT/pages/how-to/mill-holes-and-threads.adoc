@@ -15,7 +15,7 @@
 === Mill the hole with Helix
 
 . Select the wall of each hole in the 3D view.
-. Select menu:CAM[Helix].
+. Select image:CAM_Helix.svg[Helix,16] menu:CAM[Helix].
 . On the _Tool Controller_ tab, select the end mill.
 . On the _Operation_ tab, make sure that *Side* is `Inside`.
 . Set *Step over*, in percent of the Tool Bit diameter.
@@ -29,7 +29,7 @@ To leave material for a finishing pass, set *Radial stock to leave (outer)*.
 === Cut the thread with Thread Milling
 
 . Select the wall of each hole in the 3D view.
-. Select menu:CAM[Thread Milling].
+. Select image:CAM_ThreadMilling.svg[Thread Milling,16] menu:CAM[Thread Milling].
 . On the _Tool Controller_ tab, select the thread mill.
 . On the _Operation_ tab, set *Orientation*.
 . Set *Type*, for example `Metric Internal (6H)` for a metric hole.

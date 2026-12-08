@@ -12,7 +12,7 @@ The *Comment* command adds a Comment object to the _Operations_ group of a xref:
 
 == Usage
 
-. Select menu:CAM[Supplemental Commands > Comment].
+. Select image:CAM_Comment.svg[Comment,16] menu:CAM[Supplemental Commands > Comment].
 . If the document has more than one Job, select the Job in the dialog.
 . Select the Comment object in the tree view.
 . In the property editor, type the text in *Comment*.

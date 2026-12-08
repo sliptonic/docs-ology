@@ -27,6 +27,9 @@ See xref:how-to/cut-an-outline.adoc[Cut the outline of a part].
 
 == Options
 
+.The Profile panel, Operation tab
+image::reference/commands/profile/panel.png[The task panel of the Profile operation with the Operation tab open.,331]
+
 The task panel has the _Base Geometry_, _Heights_, _Tool Controller_, and _Operation_ pages.
 See xref:how-to/select-base-geometry.adoc[Select the geometry of an operation] and xref:how-to/set-depths-and-heights.adoc[Set the depths and the heights].
 The _Operation_ page has these controls:

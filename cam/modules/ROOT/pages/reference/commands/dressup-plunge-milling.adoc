@@ -16,7 +16,7 @@ The tool then cuts mostly along its axis, not with its side.
 == Usage
 
 . Select one Operation or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Plunge Milling].
+. Select image:CAM_Dressup.svg[Plunge Milling,16] menu:CAM[Path Dressup > Plunge Milling].
 . Select the new Dressup and set its properties in the property editor.
 
 == Options

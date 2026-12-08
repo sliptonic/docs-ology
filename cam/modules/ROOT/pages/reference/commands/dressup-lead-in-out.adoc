@@ -16,11 +16,14 @@ If the Operation has no *Side*, the Dressup uses `Inside`. If it has no *Directi
 == Usage
 
 . Select one Operation or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Lead In/Out].
+. Select image:CAM_Dressup.svg[Lead In/Out,16] menu:CAM[Path Dressup > Lead In/Out].
 . Set the values in the task panel.
 . Click btn:[OK].
 
 == Options
+
+.The Lead In/Out panel
+image::reference/commands/dressup-lead-in-out/panel.png[The task panel of the Lead In/Out dressup.,331]
 
 The task panel _LeadInOut_ has a group _Lead In_ and a group _Lead Out_.
 Clear the check box of a group to remove that lead.

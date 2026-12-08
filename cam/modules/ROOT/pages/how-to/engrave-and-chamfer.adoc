@@ -21,7 +21,7 @@ Select the Operation for the result that you want:
 === Engrave lines or text
 
 . Select the ShapeString, the sketch, or the edges in the 3D view.
-. Select menu:CAM[Engrave].
+. Select image:CAM_Engrave.svg[Engrave,16] menu:CAM[Engrave].
 . On the _Tool Controller_ tab, select the Tool Controller.
 . On the _Heights_ tab, set *Final* to the depth of the groove, below *Start*.
 . Click btn:[OK].
@@ -29,7 +29,7 @@ Select the Operation for the result that you want:
 === Carve text with V-carve
 
 . Select the ShapeString or the sketch in the 3D view.
-. Select menu:CAM[Vcarve].
+. Select image:CAM_Vcarve.svg[Vcarve,16] menu:CAM[Vcarve].
 . On the _Tool Controller_ tab, select a Tool Controller with a Tool Bit of the `VBit` shape.
 . On the _Heights_ tab, set *Final* to the maximum depth of the carve.
 . Click btn:[OK].
@@ -37,7 +37,7 @@ Select the Operation for the result that you want:
 === Chamfer edges with Deburr
 
 . Select the edges, or the top face of the part, in the 3D view.
-. Select menu:CAM[Deburr].
+. Select image:CAM_Deburr.svg[Deburr,16] menu:CAM[Deburr].
 . On the _Tool Controller_ tab, select a Tool Controller with a Tool Bit of the `Chamfer` shape.
 . On the _Operation_ tab, set *W =* to the width of the chamfer.
 . Set *h =* to the extra depth of the tool tip.

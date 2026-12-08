@@ -15,7 +15,7 @@ The copy uses the xref:reference/glossary.adoc#tool-controller[Tool Controller] 
 == Usage
 
 . In the tree view, select one or more Operations or Dressups.
-. Select menu:CAM[Path Modification > Simple Copy].
+. Select image:CAM_SimpleCopy.svg[Simple Copy,16] menu:CAM[Path Modification > Simple Copy].
 . To edit the G-code, double-click the copy in the tree view.
 
 The command is also in the _Path Modification_ submenu of the context menu of an Operation.

@@ -15,7 +15,7 @@ If you select a xref:reference/glossary.adoc#dressup[Dressup], the command copie
 == Usage
 
 . In the tree view, select one or more Operations or Dressups.
-. Select menu:CAM[Path Modification > Copy Operation].
+. Select image:CAM_OpCopy.svg[Copy Operation,16] menu:CAM[Path Modification > Copy Operation].
 . Edit the copy in the property editor or in its task panel.
 
 The command is also in the _Path Modification_ submenu of the context menu of an Operation.

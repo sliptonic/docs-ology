@@ -16,11 +16,14 @@ Between two kept parts of the Toolpath, the Dressup adds linking moves.
 == Usage
 
 . Select one Operation or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Boundary].
+. Select image:CAM_Dressup.svg[Boundary,16] menu:CAM[Path Dressup > Boundary].
 . In the task panel, select the type of the boundary solid and set its dimensions.
 . Click btn:[OK].
 
 == Options
+
+.The Boundary panel
+image::reference/commands/dressup-boundary/panel.png[The task panel of the Boundary dressup.,331]
 
 The task panel has the group _Boundary Body_:
 

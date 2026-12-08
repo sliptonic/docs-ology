@@ -19,7 +19,7 @@ To move a library, move the library file and the Tool Bit files together.
 To export a library for a different FreeCAD:
 
 . Make a folder for the transfer, for example `transfer`, with the subfolders `Library` and `Bit`.
-. Select menu:CAM[Toolbit Library Manager].
+. Select image:CAM_ToolTable.svg[Toolbit Library Manager,16] menu:CAM[Toolbit Library Manager].
 . Select the library in the left list.
 . Click *Exports the library*.
 . Select the file type `FreeCAD Tool Library` and save the file in `transfer/Library`.
@@ -28,7 +28,7 @@ To export a library for a different FreeCAD:
 
 To import the library on the other computer:
 
-. Select menu:CAM[Toolbit Library Manager].
+. Select image:CAM_ToolTable.svg[Toolbit Library Manager,16] menu:CAM[Toolbit Library Manager].
 . Click *Imports a library*.
 . Select the `.fctl` file in `transfer/Library`.
 . If the _Import External Toolbits_ dialog opens, click btn:[Yes]. FreeCAD copies the Tool Bits from `transfer/Bit` into its asset folder.

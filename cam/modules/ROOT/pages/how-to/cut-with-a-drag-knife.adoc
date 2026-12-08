@@ -16,7 +16,7 @@ The xref:reference/commands/dressup-drag-knife.adoc[Drag Knife] xref:reference/g
 == Steps
 
 . Select the Operation in the tree view.
-. Select menu:CAM[Path Dressup > Drag Knife].
+. Select image:CAM_Dressup.svg[Drag Knife,16] menu:CAM[Path Dressup > Drag Knife].
 . In the task panel, set *Offset distance* to the distance from the center to the point of the blade.
 . Set *Pivot height*. This is the Z height to which the blade lifts when it turns at a corner.
 . Set *Filter Angle*. Corners with a smaller angle get no turn move.

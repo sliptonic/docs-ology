@@ -17,12 +17,12 @@ The two commands do not change the Job.
 == Steps
 
 . Select the Job in the Tree view.
-. Select menu:CAM[Quick Validate]. The Report view shows the result.
+. Select image:CAM_SanityQuick.svg[Quick Validate,16] menu:CAM[Quick Validate]. The Report view shows the result.
 . Read each Squawk line. The line starts with the type of the Squawk.
 . Correct each `WARNING` and each `CAUTION`. These types are critical.
 . Read each `NOTE` and each `TIP`, and decide if a change is necessary.
-. Select menu:CAM[Quick Validate] again. Do this until the Report view shows `Quick Validate: No issues found.`, or until all the Squawks that stay are acceptable.
-. Select menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
+. Select image:CAM_SanityQuick.svg[Quick Validate,16] menu:CAM[Quick Validate] again. Do this until the Report view shows `Quick Validate: No issues found.`, or until all the Squawks that stay are acceptable.
+. Select image:CAM_Sanity.svg[Sanity Check,16] menu:CAM[Sanity Check]. The _Save Sanity Check Report_ dialog opens.
 . Enter a file name and click btn:[Save]. The report opens in the web browser.
 . In the report, read the _Squawks_ section.
 . Read the _Run Summary_ section. Make sure that the lowest Z and the highest Z of each Operation agree with the part and the Stock.

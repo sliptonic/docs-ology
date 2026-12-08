@@ -18,11 +18,14 @@ To cut along the lines with a constant depth, use xref:reference/commands/engrav
 == Usage
 
 . Select the 2D object or its faces in the 3D view, or select nothing.
-. Select menu:CAM[Vcarve].
+. Select image:CAM_Vcarve.svg[Vcarve,16] menu:CAM[Vcarve].
 . On the _Tool Controller_ tab, select a Tool Controller with a Tool Bit of the `VBit` shape.
 . Click btn:[OK].
 
 == Options
+
+.The V-carve panel, Operation tab
+image::reference/commands/vcarve/panel.png[The task panel of the V-carve operation with the Operation tab open.,452]
 
 _Operation_ tab:
 

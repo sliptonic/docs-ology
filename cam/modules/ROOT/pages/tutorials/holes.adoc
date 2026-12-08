@@ -23,7 +23,7 @@ Then it cuts a small chamfer on the top edges of the plate and of the holes.
 === 1. Make the Job
 
 . Select the Body of the plate in the tree view.
-. Select menu:CAM[New Job].
+. Select image:CAM_Job.svg[New Job,16] menu:CAM[New Job].
 . In the dialog, click btn:[OK].
 . In the task panel of the Job, click btn:[OK].
 
@@ -31,7 +31,7 @@ The tree view shows the Job. The Job contains the xref:reference/glossary.adoc#m
 
 === 2. Add the two tools
 
-. Select menu:CAM[Add Toolbit…].
+. Select image:CAM_ToolTable.svg[Add Toolbit…,16] menu:CAM[Add Toolbit…].
 . In the _Toolbit Selector_, select `5mm Drill`.
 . Click btn:[Add to Job].
 . Select `45 Deg. Chamfer`.
@@ -43,7 +43,7 @@ The _Tools_ group of the Job shows a xref:reference/glossary.adoc#tool-controlle
 === 3. Drill the holes with a peck cycle
 
 . Click in an empty area of the 3D view to clear the selection.
-. Select menu:CAM[Drilling].
+. Select image:CAM_Drilling.svg[Drilling,16] menu:CAM[Drilling].
 . On the _Tool Controller_ tab, select the Tool Controller of the `5mm Drill`.
 . On the _Base Geometry_ tab, click btn:[Auto-select].
 +
@@ -61,7 +61,7 @@ WARNING: Put a sacrificial board below the plate. The drill tip cuts below the b
 === 4. Chamfer the top edges
 
 . Select the top face of the plate in the 3D view.
-. Select menu:CAM[Deburr].
+. Select image:CAM_Deburr.svg[Deburr,16] menu:CAM[Deburr].
 . On the _Tool Controller_ tab, select the Tool Controller of the `45 Deg. Chamfer`.
 . On the _Operation_ tab, set *W =* to `0.5 mm`.
 . Keep *h =* at `0.5 mm`.
@@ -72,8 +72,8 @@ The 3D view shows a Toolpath around the outer edge of the top face and around ea
 === 5. Simulate and write the G-code
 
 . Select the Job in the tree view.
-. Select menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
-. Select menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
+. Select image:CAM_SimulatorGL.svg[CAM Simulator,16] menu:CAM[CAM Simulator] and run the simulation. See xref:how-to/simulate-a-job.adoc[Simulate a Job].
+. Select image:CAM_Post.svg[Post Process,16] menu:CAM[Post Process] to write the G-code. See xref:how-to/post-process-a-job.adoc[Write the G-code of a Job].
 
 The G-code contains a `G83` cycle for each hole. The `Q` word of each cycle is the peck depth.
 

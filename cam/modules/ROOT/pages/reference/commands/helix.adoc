@@ -17,12 +17,15 @@ The _Base Geometry_ tab is the same as the tab of xref:reference/commands/drilli
 == Usage
 
 . Select the walls or edges of the holes in the 3D view.
-. Select menu:CAM[Helix].
+. Select image:CAM_Helix.svg[Helix,16] menu:CAM[Helix].
 . On the _Operation_ tab, set *Side* and *Step over*.
 . On the _Heights_ tab, set *Step down* if the hole is deep.
 . Click btn:[OK].
 
 == Options
+
+.The Helix panel, Operation tab
+image::reference/commands/helix/panel.png[The task panel of the Helix operation with the Operation tab open.,452]
 
 _Operation_ tab:
 

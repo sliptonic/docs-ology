@@ -14,7 +14,7 @@ The Tool Controller holds a copy of the xref:reference/glossary.adoc#tool-bit[To
 
 == Steps
 
-. Select menu:CAM[Add Toolbit…]. The _Toolbit Selector_ opens.
+. Select image:CAM_ToolTable.svg[Add Toolbit…,16] menu:CAM[Add Toolbit…]. The _Toolbit Selector_ opens.
 . In the first list, select the library.
 . Select the Tool Bit.
 . Click btn:[Add to Job]. The Tool Controller `TC: <Tool Bit label>` is added to the `Tools` group of the Job.

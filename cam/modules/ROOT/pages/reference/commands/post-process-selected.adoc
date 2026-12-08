@@ -13,7 +13,7 @@ Post Process Selected writes the G-code of some xref:reference/glossary.adoc#ope
 == Usage
 
 . Select one or more Operations in the tree view.
-. Select menu:CAM[Post Process Selected].
+. Select image:CAM_PostSelected.svg[Post Process Selected,16] menu:CAM[Post Process Selected].
 . If the selected Operations are not all the Operations of the Job, a _Post Process_ dialog asks `What needs to be exported?`. Press btn:[Only selected].
 . Continue as for xref:reference/commands/post-process.adoc[Post Process].
 

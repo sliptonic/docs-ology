@@ -17,7 +17,7 @@ The command is available when the document has a Job.
 == Usage
 
 . Select the Job or one of its objects.
-. Select menu:CAM[Quick Validate], or press kbd:[P] then kbd:[V].
+. Select image:CAM_SanityQuick.svg[Quick Validate,16] menu:CAM[Quick Validate], or press kbd:[P] then kbd:[V].
 . Read the Report view.
 
 The _Sanity check_ group of the _Project Setup_ toolbar also has the command.

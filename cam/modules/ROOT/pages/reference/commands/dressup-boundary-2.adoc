@@ -19,7 +19,7 @@ It has the same function as xref:reference/commands/dressup-boundary.adoc[Bounda
 
 . Make or select a solid that sets the region.
 . Select one Operation or one Dressup in the tree view.
-. Select menu:CAM[Path Dressup > Boundary2].
+. Select image:CAM_Dressup.svg[Boundary2,16] menu:CAM[Path Dressup > Boundary2].
 . Select the new Dressup.
 . In the property editor, set *Boundary* to the solid.
 
