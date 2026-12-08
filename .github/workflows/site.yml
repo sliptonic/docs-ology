@@ -1,23 +1,23 @@
 name: site
 
-# Build and publish Sliptonic's Documentation Test Bed. The content repositories ask for a
-# rebuild with a repository_dispatch (event type content-changed) after a push. The daily
-# schedule catches a push without a dispatch.
+# Build and publish Sliptonic's Documentation Test Bed. A push to a version branch (main,
+# cam/26.3, cam/wiki) deploys the whole site. A pull request gets a preview at pr-<n>/, with
+# a rendered diff and the lint result of the changed pages.
 on:
   push:
-    branches: [main]
-  repository_dispatch:
-    types: [content-changed]
-  schedule:
-    - cron: '17 6 * * *'
+    branches: [main, 'cam/26.3', 'cam/wiki']
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
+# Deploys write to the same gh-pages branch, thus they do not run at the same time. A preview
+# is independent for each pull request.
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -27,27 +27,84 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Antora reads each version from a local branch. actions/checkout makes only one.
+      - name: Make the version branches local
+        run: |
+          for b in main cam/26.3 cam/wiki; do
+            git show-ref --verify --quiet "refs/heads/$b" || git branch "$b" "origin/$b" || true
+          done
+          git branch -a
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - run: npm ci
+      - run: python3 -m pip install --quiet pyyaml lxml
 
-      - name: Build site (English, and the languages of the CAM wiki snapshot)
+      # The STYLE.md checks of each documentation set on main. A finding does not stop the
+      # build: a reviewer needs the preview also when lint is not clean.
+      - name: Lint
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
         run: |
-          python3 -m pip install --quiet pyyaml
-          python3 tools/build.py --fetch
+          mkdir -p build
+          { for c in cam sheetdesign; do echo "### $c"; (cd $c && python3 ../tools/lint.py | tail -20); done; } > build/lint.md || true
+          cat build/lint.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build site (push)
+        if: github.event_name != 'pull_request'
+        run: python3 tools/build.py
+
+      - name: Build preview and rendered diff (pull request)
+        if: github.event_name == 'pull_request'
+        run: |
+          url="https://sliptonic.github.io/doc-testbed/pr-${{ github.event.number }}"
+          python3 tools/build.py --langs "" --pr-base "${{ github.base_ref }}" --base-url "$url"
+          python3 tools/build.py --langs "" --pr-base "${{ github.base_ref }}" --only-base --out build/base
+          python3 tools/render_diff.py --base build/base --head build/site --against "${{ github.base_ref }}" \
+            --head-label "pull request #${{ github.event.number }}" --url "$url" --summary build/changes.md
+          cat build/changes.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
           name: site
           path: build/site
 
-      - name: Deploy
-        if: github.ref == 'refs/heads/main'
+      - name: Deploy (push)
+        if: github.event_name != 'pull_request'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build/site
-          commit_message: 'deploy: ${{ github.sha }} (${{ github.event_name }})'
+          keep_files: true          # keep the pr-<n>/ previews
+          commit_message: 'deploy: ${{ github.sha }}'
+
+      - name: Deploy preview (pull request)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/site
+          destination_dir: pr-${{ github.event.number }}
+          keep_files: true
+          commit_message: 'preview: pr-${{ github.event.number }} ${{ github.sha }}'
+
+      - name: Comment the preview URL
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = `https://sliptonic.github.io/doc-testbed/pr-${context.issue.number}/`;
+            const marker = '<!-- docs-preview -->';
+            const fs = require('fs');
+            const read = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+            const body = `${marker}\nDocumentation preview: ${url}\n\n${read('build/changes.md')}\n${read('build/lint.md')}\nBuilt from ${context.sha}.`;
+            const {data: comments} = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number});
+            const mine = comments.find(c => c.body && c.body.startsWith(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({owner: context.repo.owner, repo: context.repo.repo, comment_id: mine.id, body});
+            } else {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body});
+            }

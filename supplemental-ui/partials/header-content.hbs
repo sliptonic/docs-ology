@@ -52,25 +52,10 @@
           </select>
         </div>
         {{/if}}
-        {{#with site.components.cam}}
-        <a class="navbar-item" href="{{{relativize ./url}}}">CAM</a>
-        {{/with}}
-        {{#with site.components.sheetdesign}}
-        <a class="navbar-item" href="{{{relativize ./url}}}">Sheet Design</a>
-        {{/with}}
-        {{#with site.components.ROOT}}
-        <a class="navbar-item" href="{{{relativize '/about.html'}}}">About</a>
-        {{/with}}
-        {{#if (eq page.component.name 'cam')}}
-        <a class="navbar-item" href="https://github.com/sliptonic/CAM_DOC">Repository</a>
-        <a class="navbar-item" href="https://wiki.freecad.org/CAM_Workbench">FreeCAD wiki</a>
-        {{else if (eq page.component.name 'sheetdesign')}}
-        <a class="navbar-item" href="https://github.com/sliptonic/SheetDesign_DOC">Repository</a>
-        <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
-        {{else}}
+        {{!-- The documentation sets are in the navigation on the left. The top menu has only these links. --}}
+        <a class="navbar-item" href="{{{siteRootPath}}}{{#if env.SITE_LANG}}/..{{/if}}/about.html">About</a>
         <a class="navbar-item" href="https://github.com/sliptonic/doc-testbed">Repository</a>
         <a class="navbar-item" href="https://wiki.freecad.org/">FreeCAD wiki</a>
-        {{/if}}
       </div>
     </div>
   </nav>

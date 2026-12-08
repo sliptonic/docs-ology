@@ -1,12 +1,14 @@
 # Site assembly for Sliptonic's Documentation Test Bed.
 #
-# This repository has only the landing component (ROOT), the UI overrides, and the build. The
-# documentation is in the content repositories. Each listed branch becomes one documentation
-# version (the `version` key of the antora.yml on that branch).
+# One repository has the whole experiment. Each folder with an antora.yml is one component:
+#   home/         the test bed pages (component ROOT, at the site root)
+#   cam/          the CAM documentation
+#   sheetdesign/  the Sheet Design documentation
+# A version is a branch. Branch main has the development versions. Branches cam/26.3 and
+# cam/wiki have the 26.3 version and the wiki snapshot of CAM, in their cam/ folder.
 #
 # tools/build.py builds this playbook (English) and one site for each language of the CAM wiki
-# snapshot. `tools/build.py --local` reads the sibling clones ../CAM_DOC and ../SheetDesign_DOC
-# in place of GitHub.
+# snapshot.
 site:
   title: "Sliptonic's Documentation Test Bed"
   url: https://sliptonic.github.io/doc-testbed
@@ -16,13 +18,12 @@ content:
   sources:
     - url: .
       branches: HEAD
-      edit_url: false
-    - url: https://github.com/sliptonic/CAM_DOC.git
-      branches: [wiki, '26.3', main]
-      edit_url: 'https://github.com/sliptonic/CAM_DOC/edit/{refname}/{path}'
-    - url: https://github.com/sliptonic/SheetDesign_DOC.git
-      branches: main
-      edit_url: 'https://github.com/sliptonic/SheetDesign_DOC/edit/{refname}/{path}'
+      start_paths: [home, cam, sheetdesign]
+      edit_url: 'https://github.com/sliptonic/doc-testbed/edit/main/{path}'
+    - url: .
+      branches: [cam/26.3, cam/wiki]
+      start_path: cam
+      edit_url: 'https://github.com/sliptonic/doc-testbed/edit/{refname}/{path}'
 
 ui:
   bundle:

@@ -1,4 +1,5 @@
 FREECAD ?= $(HOME)/FreeCAD/build/bin/FreeCAD
+PYTHON ?= python3
 DOC_SOURCE ?= $(HOME)/FreeCAD/src/Mod/SheetDesign
 export DOC_SOURCE
 
@@ -16,7 +17,7 @@ facts:
 
 # Make the navigation, the stubs, and the generated reference content.
 generate:
-	python3 tools/generate.py
+	$(PYTHON) ../tools/generate.py
 
 # Make the figures that come from scripts (tools/figures/*.py). FreeCAD runs with an empty
 # user folder, thus the figures have the default theme and the default preferences.
@@ -30,13 +31,13 @@ figures:
 	find modules/ROOT/images -name "*.png" -not -name "panel*.png" -exec magick {} -trim +repage -bordercolor white -border 24 {} \;
 
 lint:
-	python3 tools/lint.py
+	$(PYTHON) ../tools/lint.py
 
 status:
-	python3 tools/status.py
+	$(PYTHON) ../tools/status.py
 
-# Build the site into build/site.
+# Build the whole test bed site (all components and versions) into ../build/site.
 site:
-	npx antora antora-playbook.yml
+	$(MAKE) -C .. site
 
 all: facts generate lint site

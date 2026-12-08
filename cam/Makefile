@@ -1,4 +1,5 @@
 FREECAD ?= $(HOME)/FreeCAD/build/bin/FreeCAD
+PYTHON ?= python3
 # The workbench in the FreeCAD source tree. The default is ~/FreeCAD/<source_root of structure.yml>.
 DOC_SOURCE ?= $(HOME)/FreeCAD/src/Mod/CAM
 export DOC_SOURCE
@@ -13,7 +14,7 @@ facts:
 
 # Make the navigation, the stubs, and the generated reference content.
 generate:
-	python3 tools/generate.py
+	$(PYTHON) ../tools/generate.py
 
 # Make the figures that come from scripts (tools/figures/*.py), with an empty user folder.
 figures:
@@ -21,13 +22,13 @@ figures:
 	for script in tools/figures/*.py; do [ -e "$$script" ] || continue; FREECAD_USER_HOME=$(CURDIR)/build/figure-home xvfb-run -a -s "-screen 0 1920x1080x24" $(FREECAD) $$script; done
 
 lint:
-	python3 tools/lint.py
+	$(PYTHON) ../tools/lint.py
 
 status:
-	python3 tools/status.py
+	$(PYTHON) ../tools/status.py
 
-# Build the CAM versions alone into build/site (the published site is the hub, doc-testbed).
+# Build the whole test bed site (all components and versions) into ../build/site.
 site:
-	npx antora antora-playbook.yml
+	$(MAKE) -C .. site
 
 all: facts generate lint site

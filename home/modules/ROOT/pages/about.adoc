@@ -1,8 +1,8 @@
 = About the test bed
-:description: How the test bed is built, and where each part is.
+:description: How the test bed is made, and where each part is.
 
 This site is a personal experiment.
-It is not a FreeCAD decision and it is not connected to the FreeCAD release process.
+It is not a FreeCAD decision, and it is not connected to the FreeCAD release process.
 
 == The problem
 
@@ -14,33 +14,36 @@ An audit of the CAM wiki pages against FreeCAD `main` in August 2026 found 1,125
 
 == The method
 
-The method is that of the KiCad documentation, with maintained tools in place of the parts that KiCad made itself:
-
-* The pages are AsciiDoc files in git.
+* The pages are AsciiDoc files in one git repository, https://github.com/sliptonic/doc-testbed[doc-testbed].
 * https://antora.org/[Antora] assembles the site. Each documentation version is one git branch.
 * A pull request gets a preview of the rendered site. A broken cross-reference stops the build.
-* The translation can use gettext (po4a).
+* The Sheet Design documentation and the development version of the CAM documentation use the https://diataxis.fr/[Diátaxis] forms: tutorials, how-to guides, concepts, and reference.
+* For each documentation set, one file (`structure.yml`) sets the pages, their sequence, their form, and the goal of each page.
+* A script reads the commands and the properties from a FreeCAD that runs. The reference infoboxes, the property lists, and the navigation come from these facts.
 
-The newer documentation sets add these items:
-
-* A person owns one file, `structure.yml`, that sets the pages, their sequence, their Diátaxis form, and the goal of each page.
-* A script reads the commands and the properties from a FreeCAD that runs. The reference content, the navigation, and the page stubs come from these facts.
-* A status report shows the pages whose source files in FreeCAD changed after the page.
-
-== Repositories
+== The repository
 
 [cols="1,3",options="header"]
 |===
-|Repository |Content
+|Folder or branch |Content
 
-|https://github.com/sliptonic/doc-testbed[doc-testbed]
-|This landing page, the site build, and the user interface.
+|`home/`
+|The test bed pages: the home page and this page.
 
-|https://github.com/sliptonic/CAM_DOC[CAM_DOC]
-|The CAM documentation. Branch `main` is the development version, branch `26.3` is the 26.3 version, and branch `wiki` is the wiki snapshot.
+|`cam/` on branch `main`
+|The CAM documentation, development version.
 
-|https://github.com/sliptonic/SheetDesign_DOC[SheetDesign_DOC]
-|The Sheet Design documentation. Branch `main` is the development version.
+|`cam/` on branch `cam/26.3`
+|The CAM documentation for FreeCAD 26.3.
+
+|`cam/` on branch `cam/wiki`
+|The CAM pages of the FreeCAD wiki, imported on 2026-08-22, with the translations.
+
+|`sheetdesign/`
+|The Sheet Design documentation, development version.
+
+|`tools/`
+|The tools that all documentation sets share: the site build, the generator, the lint, and the status report.
 |===
 
 == Licenses

@@ -1,6 +1,0 @@
-node_modules/
-build/
-.cache/
-*.pyc
-__pycache__/
-facts/*.log

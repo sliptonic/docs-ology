@@ -1,56 +1,109 @@
 # doc-testbed: Sliptonic's Documentation Test Bed
 
-A personal test bed for versioned FreeCAD workbench documentation. It is **not** official FreeCAD
+A personal test bed for FreeCAD workbench documentation. It is **not** official FreeCAD
 documentation, and the FreeCAD project does not maintain it. For the official documentation, use
 the [FreeCAD wiki](https://wiki.freecad.org/).
 
 Site: https://sliptonic.github.io/doc-testbed/
 
-## What is here
+This one repository has the whole experiment: the site, the documentation sets, and the tools.
+See [PROPOSAL.md](PROPOSAL.md) for what the experiment tries to show and why.
 
-This repository has the landing pages, the site build, and the user interface. The
-documentation is in the content repositories:
-
-| Repository | Component | Versions (branch: version) |
-|---|---|---|
-| [CAM_DOC](https://github.com/sliptonic/CAM_DOC) | `cam` | `main`: dev, `26.3`: 26.3 (default), `wiki`: wiki-2026-08 |
-| [SheetDesign_DOC](https://github.com/sliptonic/SheetDesign_DOC) | `sheetdesign` | `main`: dev |
-
-The aim is one repository with all the documentation. Until then, the hub reads the content
-repositories, and the content repositories share the same tools (`structure.yml`, `make facts
-generate lint status`).
+## Layout
 
 ```
-antora-playbook.yml        the sources and the versions of the site
-antora.yml, modules/       the landing component (ROOT): the home page and the about page
+antora-playbook.yml        the components and the versions of the site
+home/                      component ROOT: the test bed pages (home, about)
+cam/                       component cam: the CAM documentation
+sheetdesign/               component sheetdesign: the Sheet Design documentation
+tools/                     shared: build, generate, lint, status, render_diff, make_redirects
 lib/default-version.js     Antora extension: the default version and the order of the versions
-supplemental-ui/           header (version and language selectors, "not official" mark), CSS
-tools/build.py             builds the English site and one site for each wiki language
-tools/make_redirects.py    redirect pages for the old sites of the content repositories
-.github/workflows/site.yml build and deploy to gh-pages
+supplemental-ui/           header (About, Repository, FreeCAD wiki; version and language
+                           selectors; "not official" mark), left navigation with one section
+                           for each documentation set, CSS
+.github/workflows/         build, deploy, pull-request previews
 ```
 
-## Build locally
+## Versions
+
+A version is a branch. The `version` key of the `antora.yml` in the component folder names it.
+
+| Branch | Component | Version |
+|---|---|---|
+| `main` | `cam` | `dev` (Development, FreeCAD 27.1dev, Diátaxis rewrite) |
+| `main` | `sheetdesign` | `dev` (Development, prototype workbench) |
+| `cam/26.3` | `cam` | `26.3` (the default CAM version; corrections only) |
+| `cam/wiki` | `cam` | `wiki-2026-08` (the imported wiki snapshot with de/fr/pl; does not change) |
+
+A version branch has only its component folder. To make a release version of CAM, make a
+branch `cam/<release>` with the `cam/` folder of `main`, set the version in `cam/antora.yml`,
+and add the branch to `antora-playbook.yml` and to the workflow.
+
+`cam/26.3` keeps the first version of gypsy, the bot that maintained it, for the record. The
+wiki importer is on `cam/wiki`.
+
+## A documentation set (branch main)
+
+| Part | Owner | File (in the component folder) |
+|---|---|---|
+| Which pages exist, their sequence, their Diátaxis form, their goal, their sources | A person | `structure.yml` |
+| Style and language (ASD-STE100) | A person | `STYLE.md` |
+| Facts of the workbench: commands, menus, tooltips, icons, properties | The workbench | `facts/<component>.json`, from a FreeCAD that runs |
+| Vocabulary | ADR-000 of the workbench | `reference/glossary.adoc`, `facts/vocabulary.json` |
+| Navigation, section lists, stubs, infoboxes, property lists, data pages | `tools/generate.py` | `modules/ROOT/nav.adoc`, `modules/ROOT/partials/generated/`, generated pages |
+| The text of the pages | A person or a writer agent | `modules/ROOT/pages/` |
+
+The settings of a set are at the top of its `structure.yml` (`component`, `title`,
+`source_root`, `lint_allow`). Only `<component>/tools/extract_facts.py` and
+`<component>/tools/figures/` are specific to a workbench.
+
+The four forms: `tutorials/`, `how-to/`, `reference/`, `explanation/` (the navigation calls it
+"Concepts").
+
+## Commands
 
 ```
-npm ci
-python3 tools/build.py --local     # reads ../CAM_DOC and ../SheetDesign_DOC; output in build/site/
+npm ci                      # one time
+make site                   # the whole site, all versions and languages, into build/site/
+make site-en                # English only
+
+make -C cam facts           # read the facts from FreeCAD (needs a FreeCAD build and xvfb)
+make -C cam generate        # navigation, stubs, generated reference content
+make -C cam lint            # the mechanical checks of STYLE.md and of the structure
+make -C cam status          # the state of each page, and the pages whose source changed
+make -C sheetdesign figures # the figures from scripts
 ```
 
-The clones must have the local branches that the playbook names (`wiki`, `26.3`, `main` in
-CAM_DOC). Antora reads the working tree of the branch that is checked out.
+`FREECAD` selects the FreeCAD program. `DOC_SOURCE` selects the source tree of the workbench
+(default `~/FreeCAD/<source_root>`). The Sheet Design source is on the FreeCAD branch
+`sheetmetal-poc`.
 
-## Publish
+The local build reads the branches of this clone, thus `cam/26.3` and `cam/wiki` must exist
+locally. Antora reads the working tree of the branch that is checked out.
 
-A push to `main` here, a `repository_dispatch` of type `content-changed`, the daily schedule,
-or a manual run builds the site and deploys it to `gh-pages`. The content repositories send the
-dispatch after a push when they have the secret `HUB_DISPATCH_TOKEN` (a fine-grained token with
-"Contents: read and write" on this repository).
+## How a documentation set stays current
+
+1. `make facts` reads the commands and the properties again. A change of the workbench shows as
+   a difference in `facts/<component>.json`.
+2. `make generate` writes the generated content again. A new command needs one entry in
+   `structure.yml`.
+3. `make status` lists the pages whose source files have a newer commit than the page.
+4. A person or a writer agent revises the pages of that list, from the `goal` and the `sources`
+   of each page in `structure.yml`.
+5. `make lint` and the site build check the result.
+
+This loop is the interface for a later writer and reviewer agent (a new gypsy).
+
+## CI and publish
+
+A push to `main`, `cam/26.3`, or `cam/wiki` builds the whole site and deploys it to
+`gh-pages`. A pull request gets a preview at `https://sliptonic.github.io/doc-testbed/pr-<n>/`,
+with a rendered diff (`changes.html`) and the lint result in a comment.
 
 ## Old URLs
 
-The content repositories published their own sites before. `tools/make_redirects.py` makes a
-redirect page for each old page:
+The repositories CAM_DOC and SheetDesign_DOC published their own sites before this repository
+took their content. `tools/make_redirects.py` makes a redirect page for each old page:
 
 ```
 python3 tools/make_redirects.py --repo ../CAM_DOC --out build/redirects/CAM_DOC \
@@ -59,10 +112,10 @@ python3 tools/make_redirects.py --repo ../SheetDesign_DOC --out build/redirects/
     --map sheetdesign/DEV/=sheetdesign/dev/
 ```
 
-Put each result on the `gh-pages` branch of its repository. Keep the `pr-<n>/` folders of
-CAM_DOC: the pull-request previews stay there.
+Put each result on the `gh-pages` branch of the old repository, then archive it.
 
 ## Licenses
 
-- Content: [CC BY 3.0](LICENSE-CONTENT).
+- Content: [CC BY 3.0](LICENSE-CONTENT). The content of the wiki snapshot is © the FreeCAD wiki
+  contributors.
 - Tools, UI overrides, CI: [LGPL-2.1-or-later](LICENSE).

@@ -4,15 +4,19 @@
 """Build the test bed site.
 
 The English site goes to build/site/. Each language of the CAM wiki snapshot gets one more site
-at build/site/<lang>/ (the per-language-site pattern). Only the `wiki` branch of CAM_DOC has
+at build/site/<lang>/ (the per-language-site pattern). Only the branch cam/wiki has
 translations, thus a language site reads only that branch.
 
-    python3 tools/build.py [--fetch] [--local] [--base-url URL] [--langs de,fr,pl]
+    python3 tools/build.py [--local] [--fetch] [--base-url URL] [--langs de,fr,pl] [--pr-base BRANCH]
 
---local   read the sibling clones ../CAM_DOC and ../SheetDesign_DOC in place of GitHub. Antora
-          reads the local branches of a clone, and the working tree of the branch that is
-          checked out.
---fetch   fetch the remote repositories again (CI).
+--local     relative links, so the site opens from the disk.
+--pr-base   a pull request build: the checked-out content (HEAD) replaces BRANCH, the branch
+            that the pull request targets. Branch main must exist locally.
+--only-base with --pr-base: build only BRANCH as it is committed (the 'before' side of
+            tools/render_diff.py).
+
+Antora reads the local branches of this clone (cam/26.3, cam/wiki) and the working tree of the
+branch that is checked out. In CI, make the branches local first.
 """
 import argparse
 import copy
@@ -25,11 +29,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DEFAULT_LANGS = ["de", "fr", "pl"]
-CAM = "https://github.com/sliptonic/CAM_DOC.git"
-LOCAL = {
-    CAM: os.path.join(os.path.dirname(ROOT), "CAM_DOC"),
-    "https://github.com/sliptonic/SheetDesign_DOC.git": os.path.join(os.path.dirname(ROOT), "SheetDesign_DOC"),
-}
+WIKI = "cam/wiki"
 
 
 def run(playbook, fetch, env_extra):
@@ -50,6 +50,26 @@ def write(name, playbook):
     return path
 
 
+def as_list(value):
+    return list(value) if isinstance(value, list) else [value]
+
+
+def pull_request(playbook, base, only_base):
+    """Put HEAD (the pull request) in place of the base branch, or build the base branch only."""
+    sources = []
+    for source in playbook["content"]["sources"]:
+        branches = ["main" if branch == "HEAD" else branch for branch in as_list(source["branches"])]
+        if only_base:
+            if base not in branches:
+                continue
+            source["branches"] = [base]
+            source["worktrees"] = False  # the committed branch, not the checked-out files
+        else:
+            source["branches"] = ["HEAD" if branch == base else branch for branch in branches]
+        sources.append(source)
+    playbook["content"]["sources"] = sources
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default=None)
@@ -57,6 +77,9 @@ def main():
     parser.add_argument("--playbook", default=os.path.join(ROOT, "antora-playbook.yml"))
     parser.add_argument("--local", action="store_true")
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--pr-base", default=None)
+    parser.add_argument("--only-base", action="store_true")
+    parser.add_argument("--out", default=None, help="output folder (default build/site)")
     args = parser.parse_args()
     langs = [lang for lang in args.langs.split(",") if lang]
 
@@ -65,36 +88,40 @@ def main():
     if args.base_url:
         base["site"]["url"] = args.base_url
     elif args.local:
-        base["site"].pop("url", None)  # relative links, so the site opens from the disk
-    if args.local:
-        for source in base["content"]["sources"]:
-            if source["url"] in LOCAL:
-                source["url"] = LOCAL[source["url"]]
+        base["site"].pop("url", None)
+    if args.pr_base:
+        pull_request(base, args.pr_base, args.only_base)
+        base["site"]["title"] += " (pull request preview)"
+    if args.only_base and base["site"]["start_page"].startswith("ROOT::") and args.pr_base != "main":
+        base["site"].pop("start_page")
+    out = args.out or base["output"]["dir"]
+    base["output"]["dir"] = out
     base_url = base["site"].get("url")
     env = {"SITE_LANGS": ",".join(langs)}
 
     run(write("playbook-en.yml", base), args.fetch, env)
 
+    wiki_ref = "HEAD" if args.pr_base == WIKI and not args.only_base else WIKI
     for lang in langs:
+        if args.only_base:
+            break
         playbook = copy.deepcopy(base)
         if base_url:
             playbook["site"]["url"] = f"{base_url}/{lang}"
         playbook["site"]["start_page"] = "cam::index.adoc"
-        sources = []
-        for source in playbook["content"]["sources"]:
-            if source["url"] in (CAM, LOCAL[CAM]):
-                source["branches"] = ["wiki"]
-                source["start_path"] = f"l10n/{lang}"
-                source.pop("edit_url", None)
-                sources.append(source)
-        playbook["content"]["sources"] = sources
+        source = copy.deepcopy(base["content"]["sources"][0])
+        source["branches"] = [wiki_ref]
+        source.pop("start_paths", None)
+        source["start_path"] = f"cam/l10n/{lang}"
+        source.pop("edit_url", None)
+        playbook["content"]["sources"] = [source]
         # the language site has only the wiki snapshot of CAM
         playbook["antora"]["extensions"] = [
             ext for ext in playbook["antora"]["extensions"] if "default-version" not in str(ext.get("require", ext))
         ]
-        playbook["output"]["dir"] = f"./build/site/{lang}"
+        playbook["output"]["dir"] = f"{out}/{lang}"
         run(write(f"playbook-{lang}.yml", playbook), args.fetch, dict(env, SITE_LANG=lang))
-    print("built: en" + "".join(f", {lang}" for lang in langs))
+    print("built: en" + "".join(f", {lang}" for lang in ([] if args.only_base else langs)))
 
 
 if __name__ == "__main__":

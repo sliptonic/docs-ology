@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 """Paths and settings that the tools share.
 
-The tools are the same for each documentation component (CAM, Sheet Design). The settings of a
-component are at the top of its structure.yml:
+The tools are the same for each documentation component (cam/, sheetdesign/). Run them from
+the folder of the component (`cd cam && python3 ../tools/generate.py`), or set DOC_ROOT to that
+folder. The settings of a component are at the top of its structure.yml:
 
     component: cam              Antora component name; the facts file is facts/<component>.json
     title: CAM                  the name of the workbench in the text and the navigation
@@ -13,8 +14,21 @@ DOC_SOURCE selects a different source tree of the workbench. The default is
 """
 import os
 import re
+import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _component_root():
+    root = os.environ.get("DOC_ROOT") or os.getcwd()
+    root = os.path.abspath(root)
+    if not os.path.exists(os.path.join(root, "structure.yml")):
+        names = sorted(name for name in os.listdir(REPO) if os.path.exists(os.path.join(REPO, name, "structure.yml")))
+        sys.exit(f"no structure.yml in {root}: run the tool in a component folder ({', '.join(names)}) or set DOC_ROOT")
+    return root
+
+
+ROOT = _component_root()
 PAGES = os.path.join(ROOT, "modules", "ROOT", "pages")
 PARTIALS = os.path.join(ROOT, "modules", "ROOT", "partials", "generated")
 IMAGES = os.path.join(ROOT, "modules", "ROOT", "images")

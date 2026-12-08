@@ -104,3 +104,28 @@
 @media screen and (max-width: 768px) {
   .navbar-brand .tb-unofficial { display: none; }
 }
+/* Test bed: the left navigation has a section for each documentation set. */
+.nav-menu .tb-section {
+  margin-top: 0.75rem;
+  border-top: 1px solid #e1e1e1;
+  padding-top: 0.5rem;
+}
+.nav-menu .tb-section > .nav-item > .nav-link {
+  font-weight: 600;
+}
+.nav-menu .tb-section-version {
+  font-size: 0.75rem;
+  color: #5d5d5d;
+  margin-left: 0.4rem;
+}
+/* Test bed: room in the header for the title, the mark, the search, the selectors, and 3 links. */
+.navbar-brand .search input {
+  width: 11rem;
+}
+.navbar-end .navbar-item {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+@media screen and (max-width: 1500px) {
+  .fc-version-label { display: none; }
+}

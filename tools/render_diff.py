@@ -442,15 +442,11 @@ def render(base_root, head_root, labels, url, summary):
 
 
 def build(against, base_root, head_root):
-    """Build the branch `against` and the working tree (HEAD) with Antora."""
+    """Build the branch `against` and the working tree (HEAD), with tools/build.py (English only)."""
     for only_base, out in ((True, base_root), (False, head_root)):
-        playbook = os.path.join(ROOT, "antora-playbook-pr.yml")
-        cmd = [sys.executable, os.path.join(HERE, "pr_playbook.py"), "--base", against,
-               "--url", "http://localhost"] + (["--only-base"] if only_base else [])
-        with open(playbook, "w", encoding="utf-8") as fh:
-            subprocess.run(cmd, cwd=ROOT, check=True, stdout=fh)
         shutil.rmtree(out, ignore_errors=True)
-        subprocess.run(["npx", "antora", "--to-dir", out, playbook], cwd=ROOT, check=True)
+        cmd = [sys.executable, os.path.join(HERE, "build.py"), "--local", "--langs", "", "--pr-base", against, "--out", out]
+        subprocess.run(cmd + (["--only-base"] if only_base else []), cwd=ROOT, check=True)
 
 
 def main():
