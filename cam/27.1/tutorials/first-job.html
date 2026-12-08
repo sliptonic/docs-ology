@@ -827,6 +827,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 <p>You make the G-code for a plate with a pocket. The plate is 100 mm × 60 mm × 10 mm. The pocket is 40 mm × 20 mm, and 5 mm deep.
 On the way, you make a <a href="../reference/glossary.html#job" class="xref page">Job</a>, set a <a href="../reference/glossary.html#tool-controller" class="xref page">Tool Controller</a>, add two <a href="../reference/glossary.html#operation" class="xref page">Operations</a>, simulate the cut, and write a G-code file.</p>
 </div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/tutorials/first-job/result.png" alt="The plate with its pocket in the transparent stock. Green loops clear the pocket. Two green loops go around the outside of the plate. Red lines are the rapid moves." width="560">
+</div>
+<div class="title">Figure 1. The result: the toolpaths of the pocket and of the outline</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -886,7 +892,7 @@ FreeCADGui.SendMsgToActiveView("ViewFit")</code></pre>
 <p>In the tree view, select <code>Plate</code>.</p>
 </li>
 <li>
-<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Job</b></span>. The <em>New Job</em> dialog opens. <code>Plate</code> has a check mark in the <strong>Model</strong> tree.</p>
+<p>Select <span class="image"><img src="../_images/CAM_Job.svg" alt="New Job" width="16"></span> <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">New Job</b></span>. The <em>New Job</em> dialog opens. <code>Plate</code> has a check mark in the <strong>Model</strong> tree.</p>
 </li>
 <li>
 <p>In <strong>Document Units</strong>, select a green entry, for example the metric entry with <code>mm/min</code>.</p>
@@ -946,7 +952,7 @@ FreeCADGui.SendMsgToActiveView("ViewFit")</code></pre>
 <p>In the 3D view, select the floor of the pocket.</p>
 </li>
 <li>
-<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Pocket Shape</b></span>. The task panel of the Pocket Shape Operation opens. The floor of the pocket is in the list of the <em>Base Geometry</em> page.</p>
+<p>Select <span class="image"><img src="../_images/CAM_Pocket.svg" alt="Pocket Shape" width="16"></span> <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Pocket Shape</b></span>. The task panel of the Pocket Shape Operation opens. The floor of the pocket is in the list of the <em>Base Geometry</em> page.</p>
 </li>
 <li>
 <p>Press <b class="button">OK</b>. The 3D view shows the <a href="../reference/glossary.html#toolpath" class="xref page">Toolpath</a> in the pocket.</p>
@@ -965,7 +971,7 @@ FreeCADGui.SendMsgToActiveView("ViewFit")</code></pre>
 <p>Click an empty area of the 3D view to clear the selection.</p>
 </li>
 <li>
-<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Profile</b></span>. The task panel of the Profile Operation opens. Its base geometry list is empty.</p>
+<p>Select <span class="image"><img src="../_images/CAM_Profile.svg" alt="Profile" width="16"></span> <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Profile</b></span>. The task panel of the Profile Operation opens. Its base geometry list is empty.</p>
 </li>
 <li>
 <p>Press <b class="button">OK</b>. The 3D view shows a Toolpath around the outside of the plate.</p>
@@ -993,7 +999,7 @@ This Profile cuts the plate free from the Stock. Before you cut a real part, hol
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">CAM Simulator</b></span>. The simulator task panel opens, with the Job selected.</p>
+<p>Select <span class="image"><img src="../_images/CAM_SimulatorGL.svg" alt="CAM Simulator" width="16"></span> <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">CAM Simulator</b></span>. The simulator task panel opens, with the Job selected.</p>
 </li>
 <li>
 <p>Press <b class="button">Play</b>. The 3D view shows the tool, and the tool removes material from the Stock.</p>
@@ -1018,7 +1024,7 @@ This Profile cuts the plate free from the Stock. Before you cut a real part, hol
 <p>In the tree view, select the Job.</p>
 </li>
 <li>
-<p>Select <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Post Process</b></span>. A dialog shows the G-code.</p>
+<p>Select <span class="image"><img src="../_images/CAM_Post.svg" alt="Post Process" width="16"></span> <span class="menuseq"><b class="menu">CAM</b>&#160;<i class="fa fa-angle-right caret"></i> <b class="menuitem">Post Process</b></span>. A dialog shows the G-code.</p>
 </li>
 <li>
 <p>Press <b class="button">Save Without Changes</b>. FreeCAD writes the file, or asks for the file name first.</p>
