@@ -9,7 +9,7 @@ A part with square corners then does not fit into the cut.
 The xref:reference/commands/dressup-dogbone.adoc[Dogbone] xref:reference/glossary.adoc#dressup[Dressup] adds a short move into each inside corner and removes that material.
 
 .A Dogbone at an inside corner, from the top
-image::how-to/square-inside-corners/result.png[The inside corner of a pocket from the top. The green toolpath goes along the two walls. At the corner, a short diagonal move goes into the corner and back.,560]
+image::how-to/square-inside-corners/result.png["The inside corner of a pocket from the top. The green toolpath goes along the two walls. At the corner, a short diagonal move goes into the corner and back.",560]
 
 == Before you start
 

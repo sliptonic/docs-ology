@@ -28,7 +28,7 @@ FreeCAD ignores the items of a type that the Operation does not accept.
 . Open the _Base Geometry_ page.
 +
 .The Base Geometry page of a Pocket Shape, with one selected face
-image::reference/commands/pocket-shape/base-geometry.png[The Base Geometry page. The list has one entry, Model-Plate.Face13. Below the list are the buttons Add, Remove, and Clear.,331]
+image::reference/commands/pocket-shape/base-geometry.png["The Base Geometry page. The list has one entry, Model-Plate.Face13. Below the list are the buttons Add, Remove, and Clear.",331]
 . In the 3D view, select the faces, edges, or vertices to add.
 . Click btn:[Add].
 The button is available only when the Operation accepts the type of the selected item.
@@ -47,7 +47,7 @@ Use this for an open pocket or a step that reaches the side of the part.
 . Open the _Extensions_ page of the task panel.
 +
 .The Extensions page
-image::reference/commands/pocket-shape/extensions.png[The Extensions page with the check boxes Enable extensions, Show All, and Extend corners, the field Default length, and the buttons Enable, Disable, and Clear.,331]
+image::reference/commands/pocket-shape/extensions.png["The Extensions page with the check boxes Enable extensions, Show All, and Extend corners, the field Default length, and the buttons Enable, Disable, and Clear.",331]
 . Select *Enable extensions*.
 . In *Default length*, type the distance from the edge of the face to the outer limit of the cut.
 To reach the edge of the xref:reference/glossary.adoc#stock[Stock], use the distance from the face to the edge of the Stock.

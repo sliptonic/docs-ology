@@ -9,7 +9,7 @@
 You make a small open tray of corrugated board. You draw its blank as one sketch, fold it, look at the fold, and export the blank.
 
 .A blank, the tray half folded, and the folded tray. This tutorial makes a tray with fewer flaps.
-image::tutorials/first-box/states.png[A flat blank of board with many flaps, the same blank half folded, and the finished tray with a cover.,720]
+image::tutorials/first-box/states.png["A flat blank of board with many flaps, the same blank half folded, and the finished tray with a cover.",720]
 
 At the end you know the sequence for a part that starts from its flat shape.
 

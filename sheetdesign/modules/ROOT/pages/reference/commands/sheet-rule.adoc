@@ -13,7 +13,7 @@ A Sheet Rule holds the values that apply to a full sheet part: the thickness, th
 A part does not have a fixed link to a Sheet Rule. It uses the nearest rule in the tree view: the rule in its Body, or the rule in a container above the Body. xref:explanation/rules-and-materials.adoc[Sheet rules and materials] gives the search.
 
 .Sheet rules on three levels of a document
-image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.,640]
+image::explanation/rules-and-materials/search.svg["A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.",640]
 
 You do not have to make the first Sheet Rule. A command that starts a part makes one in the Body, if the part finds none.
 

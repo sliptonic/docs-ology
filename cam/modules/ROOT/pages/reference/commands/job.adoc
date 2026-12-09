@@ -39,7 +39,7 @@ To open the task panel of a Job again, double-click the Job in the tree view.
 The task panel has the tabs _Setup_, _General_, _Output_, _Tools_, _Workplan_, and _Advanced_.
 
 .The task panel of the New Job, Setup tab
-image::reference/commands/job/panel.png[The task panel of the New Job with the Setup tab open: the groups Stock, Selection Target, Origin and Alignment, and Transform.,374]
+image::reference/commands/job/panel.png["The task panel of the New Job with the Setup tab open: the groups Stock, Selection Target, Origin and Alignment, and Transform.",374]
 
 * _Setup_ tab, _Layout_ page: the _Stock_ group, the _Selection Target_ group, the _Origin && Alignment_ group, and the _Transform_ group. See xref:how-to/define-stock.adoc[Define the stock] and xref:how-to/set-the-origin.adoc[Set the origin and the fixtures].
 * _Setup_ tab, _Default values_ page: the default values for new Operations. These are the expressions of *Start depth*, *Final depth*, and *Step down*, the *Clearance* and *Safe* heights, and the *Coolant mode*.

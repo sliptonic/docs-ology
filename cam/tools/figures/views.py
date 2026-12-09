@@ -34,25 +34,60 @@ def log(text):
     LOG.flush()
 
 
+from PySide import QtCore, QtGui  # noqa: E402
+
+
+class ModalCatcher(QtCore.QObject):
+    """Log and close each modal dialog, so that the script does not stop on one."""
+
+    def __init__(self):
+        super().__init__()
+        self.timer = QtCore.QTimer()
+        self.timer.timeout.connect(self.check)
+        self.timer.start(300)
+
+    def check(self):
+        widget = QtGui.QApplication.activeModalWidget()
+        if widget is None:
+            return
+        message = widget.text() if hasattr(widget, "text") else ""
+        log(f"  modal dialog closed: '{widget.windowTitle()}' {message}")
+        if isinstance(widget, QtGui.QDialog):
+            widget.reject()
+        else:
+            widget.close()
+
+
+CATCHER = ModalCatcher()
+
+
 # ------------------------------------------------------------------------------ scene helpers
 
 def new_job(name, shape, extent=1.0):
-    """A document with one part and its Job. The Stock is larger by extent on each side."""
+    """A part and its Job. The Stock is larger by extent on each side.
+
+    shape is one shape, or a list of shapes for a Job with more than one Model.
+    """
     doc = FreeCAD.ActiveDocument or FreeCAD.newDocument("Figures")
-    part = doc.addObject("Part::Feature", name)
-    part.Shape = shape
+    parts = []
+    for index, one in enumerate(shape if isinstance(shape, list) else [shape]):
+        part = doc.addObject("Part::Feature", name + (str(index) if index else ""))
+        part.Shape = one
+        parts.append(part)
     doc.recompute()
-    job = JobGui.Create([part], openTaskPanel=False)
+    job = JobGui.Create(parts, openTaskPanel=False)
     for axis in ("X", "Y"):
         setattr(job.Stock, f"ExtXneg".replace("X", axis), extent)
         setattr(job.Stock, f"ExtXpos".replace("X", axis), extent)
     job.Stock.ExtZneg, job.Stock.ExtZpos = 0.0, extent
     tc = job.Tools.Group[0]
-    tc.HorizFeed, tc.VertFeed, tc.SpindleSpeed = 600, 200, 10000
+    tc.HorizFeed, tc.VertFeed, tc.SpindleSpeed = "600 mm/min", "200 mm/min", 10000
     doc.recompute()
-    part.ViewObject.hide()
+    for part in parts:
+        part.ViewObject.hide()
     model = job.Model.Group[0]
-    color(model, PART)
+    for clone in job.Model.Group:
+        color(clone, PART)
     job.Stock.ViewObject.ShapeColor = STOCK
     job.Stock.ViewObject.Transparency = 80
     job.Stock.ViewObject.DisplayMode = "Shaded"
@@ -80,17 +115,40 @@ def holes(face):
     return face.Surface.TypeId == "Part::GeomCylinder"
 
 
+def tool(job, file_name):
+    """A Tool Controller in the Job for a Tool Bit of the FreeCAD source, as from Add Toolbit."""
+    import Path.Tool.Controller as Controller
+    from Path.Tool.toolbit import ToolBit
+
+    bits = os.path.join(os.environ.get("DOC_SOURCE", os.path.expanduser("~/FreeCAD/src/Mod/CAM")), "Tools", "Bit")
+    bit = ToolBit.from_file(os.path.join(bits, file_name)).attach_to_doc(doc=job.Document)
+    tc = Controller.Create(f"TC: {bit.Label}", bit, len(job.Tools.Group) + 1)
+    tc.HorizFeed, tc.VertFeed, tc.SpindleSpeed = "600 mm/min", "200 mm/min", 10000
+    job.Proxy.addToolController(tc)
+    job.Document.recompute()
+    return tc
+
+
 def operation(job, module_name, name, base=None, **values):
     module = __import__(f"Path.Op.{module_name}", fromlist=["Create"])
     gui = __import__(f"Path.Op.Gui.{module_name}", fromlist=["Command"])
     import Path.Op.Gui.Base as OpGui
 
+    # With more than one Tool Controller, the Operation uses the one selected in the tree view.
+    FreeCADGui.Selection.clearSelection()
+    if "ToolController" in values:
+        FreeCADGui.Selection.addSelection(job.Document.Name, values["ToolController"].Name)
     obj = module.Create(name, parentJob=job)
+    FreeCADGui.Selection.clearSelection()
     # The view provider of the operation GUI: without it, the 3D view does not show the toolpath.
     obj.ViewObject.Proxy = OpGui.ViewProvider(obj.ViewObject, gui.Command.res)
     if base:
-        obj.Base = [(job.Model.Group[0], base)]
+        # base is a list of sub-element names of the first Model, or a list of (model, names).
+        obj.Base = base if isinstance(base[0], tuple) else [(job.Model.Group[0], base)]
     for key, value in values.items():
+        # A typed value replaces the expression of the Setup Sheet, as in the task panel.
+        if any(path == key for path, _ in obj.ExpressionEngine):
+            obj.setExpression(key, None)
         setattr(obj, key, value)
     job.Document.recompute()
     style(obj)
@@ -141,7 +199,7 @@ def shoot(path, job, yaw=30, pitch=55, margin=1.15, stock=True, extra=(), focus=
         pass
     job.Stock.ViewObject.Visibility = stock
     # Show only the model, the Stock, and the toolpaths: not the tool bit bodies and the groups.
-    shown = {job.Model.Group[0].Name, job.Stock.Name} | {op.Name for op in job.Operations.Group if op.ViewObject.Visibility}
+    shown = {clone.Name for clone in job.Model.Group} | {job.Stock.Name} | {op.Name for op in job.Operations.Group if op.ViewObject.Visibility}
     shown |= {obj.Name for obj in extra}
     for obj in doc.Objects:
         if obj.ViewObject is not None and obj.Name not in shown and obj.ViewObject.Visibility:
@@ -150,10 +208,11 @@ def shoot(path, job, yaw=30, pitch=55, margin=1.15, stock=True, extra=(), focus=
     for name in shown:
         doc.getObject(name).ViewObject.Visibility = True
     job.Stock.ViewObject.Visibility = stock
-    color(job.Model.Group[0], PART)
-    job.Model.Group[0].ViewObject.Transparency = see_through
+    for clone in job.Model.Group:
+        color(clone, PART)
+        clone.ViewObject.Transparency = see_through
     box = FreeCAD.BoundBox()
-    for obj in [job.Model.Group[0]] + ([job.Stock] if stock else []) + list(extra):
+    for obj in list(job.Model.Group) + ([job.Stock] if stock else []) + list(extra):
         box.add(obj.Shape.BoundBox)
     for op in job.Operations.Group:
         if op.ViewObject.Visibility and op.Path.Commands:
@@ -308,8 +367,94 @@ def dogbone():
           focus=FreeCAD.BoundBox(17.5, 37.5, 0, 31.5, 45.5, 10))
 
 
+def post_sample():
+    """The path commands of a Profile and the same moves in G-code, for the post-processing diagram.
+
+    Writes facts/post-sample.txt: path commands, a line "--", then G-code lines.
+    """
+    from Path.Post.Processor import PostProcessorFactory
+
+    doc, job, model = new_job("PostSample", plate_with_pocket())
+    profile = operation(job, "Profile", "Profile")
+    job.PostProcessorArgs = "--no-show-editor --no-header --no-comments"
+    post = PostProcessorFactory.get_post_processor(job, "linuxcnc_legacy")
+    gcode = [text.strip() for text in "\n".join(section for _, section in post.export()).splitlines()]
+    # The path commands with short numbers, so that they fit in the diagram. F is in mm/s.
+    commands = [c.Name + " " + " ".join(f"{key}{round(value, 3) + 0.0:g}" for key, value in c.Parameters.items())
+                for c in profile.Path.Commands if not c.Name.startswith("(")]
+
+    def from_first_feed(lines):
+        first = next(i for i, text in enumerate(lines) if text.startswith("G1 "))
+        return lines[first - 2:first + 5]
+
+    with open(os.path.join(ROOT, "facts", "post-sample.txt"), "w", encoding="utf-8") as handle:
+        handle.write("\n".join(from_first_feed(commands) + ["--"] + from_first_feed(gcode)) + "\n")
+
+
+# ------------------------------------------------------------------------------ tutorials
+
+def tutorial_holes():
+    """Drill holes and chamfer the edges: four holes with a peck cycle, and Deburr on the top face."""
+    plate = Part.makeBox(100, 60, 10)
+    for x, y in ((10, 10), (90, 10), (10, 50), (90, 50)):
+        plate = plate.cut(Part.makeCylinder(2.5, 10, V(x, y, 0)))
+    doc, job, model = new_job("TutorialHoles", plate)
+    drill, chamfer = tool(job, "5mm_Drill.fctb"), tool(job, "45degree_chamfer.fctb")
+    operation(job, "Drilling", "Drilling", faces(model, holes), ToolController=drill,
+              PeckEnabled=True, PeckDepth=2.0, ExtraOffset="Tool Tip")
+    operation(job, "Deburr", "Deburr", faces(model, flat_at(10)), ToolController=chamfer, Width=0.5)
+    shoot("tutorials/holes/result.png", job, 25, 60, stock=False, see_through=50)
+
+
+def tutorial_sign():
+    """Engrave a sign: V-carve of the text, and a Profile with tags around the plate."""
+    import Part as P
+
+    font = "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"
+    strings = P.makeWireString("CAM", font, 25.0, 0.0)
+    faces_of_text = []
+    for char in strings:
+        wires = sorted(char, key=lambda w: -P.Face(w).Area)
+        face = P.Face(wires[0])
+        for hole in wires[1:]:
+            face = face.cut(P.Face(hole))
+        faces_of_text.extend(face.Faces)
+    text = P.Compound(faces_of_text)
+    text.translate(V(20, 18, 10))
+    doc, job, model = new_job("TutorialSign", [P.makeBox(150, 60, 10), text])
+    vbit, mill = tool(job, "60degree_Vbit.fctb"), tool(job, "3.175mm_Endmill.fctb")
+    clone = job.Model.Group[1]
+    operation(job, "Vcarve", "Vcarve", [(clone, [f"Face{i + 1}" for i in range(len(clone.Shape.Faces))])],
+              ToolController=vbit, FinalDepth=6.0)
+    profile = operation(job, "Profile", "Profile", [(model, "")], ToolController=mill, Side="Outside")
+    dressup(profile, "Tags")
+    shoot("tutorials/sign/result.png", job, 20, 50, stock=False, see_through=60)
+    shoot("tutorials/sign/vcarve.png", job, 0, 0, 1.05, stock=False, see_through=60,
+          focus=FreeCAD.BoundBox(text.BoundBox.XMin - 3, text.BoundBox.YMin - 3, 0, text.BoundBox.XMax + 3, text.BoundBox.YMax + 3, 10))
+
+
+def tutorial_3d_part():
+    """Machine a 3D shape: Adaptive roughs the dome, 3D Surface and Waterline finish it."""
+    dome = Part.makeSphere(20, V(0, 0, 0), V(0, 0, 1), 0, 90)
+    doc, job, model = new_job("Tutorial3D", dome)
+    adaptive = operation(job, "Adaptive", "Adaptive", None, FinalDepth=0.0, StockToLeave=0.5,
+                         ModelAwareExperiment=True, ZStockToLeave=0.5)
+    shoot("tutorials/3d-part/rough.png", job, 30, 60)
+    adaptive.ViewObject.Visibility = False
+    ball = tool(job, "6mm_Ball_End.fctb")
+    surface = operation(job, "Surface", "Surface", None, ToolController=ball, FinalDepth=0.0,
+                        CutPattern="ZigZag", StepOver=15)
+    waterline = operation(job, "Waterline", "Waterline", None, ToolController=ball, FinalDepth=0.0,
+                          StepDown=1.0, LayerMode="Multi-pass")
+    surface.ViewObject.Visibility = False
+    shoot("tutorials/3d-part/waterline.png", job, 30, 60, stock=False)
+    surface.ViewObject.Visibility, waterline.ViewObject.Visibility = True, False
+    shoot("tutorials/3d-part/surface.png", job, 30, 60, stock=False)
+
+
 ONLY = os.environ.get("FIGURES", "").split(",") if os.environ.get("FIGURES") else None
-for function in (first_job, hero, outline, tags, lead_in_out, pocket, patterns, holes_figure, facing, stock, dogbone):
+for function in (first_job, hero, outline, tags, lead_in_out, pocket, patterns, holes_figure, facing, stock, dogbone,
+                 tutorial_holes, tutorial_sign, tutorial_3d_part, post_sample):
     if ONLY and function.__name__ not in ONLY:
         continue
     run(function)

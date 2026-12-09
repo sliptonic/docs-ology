@@ -13,7 +13,7 @@ Two xref:reference/glossary.adoc#dressup[Dressups] change these moves:
 To cut the full Toolpath with vertical plunges, use xref:reference/commands/dressup-plunge-milling.adoc[Plunge Milling].
 
 .A Lead In/Out at the start of a Profile, from the top
-image::how-to/enter-and-leave-the-material/result.png[The corner of a plate from the top. The green toolpath goes along the edge. At the start, an arc goes into the toolpath, and a second arc leaves it.,560]
+image::how-to/enter-and-leave-the-material/result.png["The corner of a plate from the top. The green toolpath goes along the edge. At the start, an arc goes into the toolpath, and a second arc leaves it.",560]
 
 == Before you start
 

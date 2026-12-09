@@ -17,6 +17,9 @@ An xref:reference/glossary.adoc#operation[Operation] uses a Tool Controller, not
 The Operation gets the dimensions of the tool from the Tool Bit of the Tool Controller.
 It gets the feeds from the Tool Controller.
 
+.The four tool objects, and where FreeCAD keeps them
+image::explanation/tools/objects.svg["In the asset folder, a Tool Shape plus values gives a Tool Bit, and a Tool Library refers to Tool Bits by ID. In the document, a Job has Tool Controllers, each with a copy of a Tool Bit. An Operation uses one Tool Controller.",640]
+
 == Shapes and tool bits
 
 A Tool Shape is a FreeCAD document (`.fcstd`) with a parametric body.

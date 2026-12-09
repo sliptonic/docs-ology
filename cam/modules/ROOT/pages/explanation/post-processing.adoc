@@ -19,6 +19,9 @@ Path commands have these properties:
 
 An Operation on a xref:reference/glossary.adoc#work-plane[Work Plane] keeps its Toolpath in the coordinates of that Work Plane. The Post-Processor moves the Toolpath into the coordinates of the machine. xref:reference/g-code.adoc[Path commands and G-code] lists the commands.
 
+.The same moves as path commands and as G-code
+image::explanation/post-processing/flow.svg["At the top, seven path commands of a Profile with feeds in millimeters per second. In the middle, the linuxcnc_legacy Post-Processor. At the bottom, the same seven moves as G-code with feeds in millimeters per minute.",640]
+
 == What a Post-Processor does
 
 A Post-Processor makes the output agree with one control. It can do these things:

@@ -8,7 +8,7 @@ You start from a 3D model.
 The workbench calculates the moves of the tool and writes them as G-code for the controller of your machine.
 
 .A part in its stock, with the toolpaths of three operations
-image::index/hero.png[A plate with rounded corners, a pocket, and four holes, in a transparent stock. Curved green Adaptive cuts fill the pocket. Red rapid moves go to the holes. A Profile goes around the plate, with two tags.,720]
+image::index/hero.png["A plate with rounded corners, a pocket, and four holes, in a transparent stock. Curved green Adaptive cuts fill the pocket. Red rapid moves go to the holes. A Profile goes around the plate, with two tags.",720]
 
 This is the development version of the documentation, for FreeCAD 27.1dev.
 For the released version, select *26.3* in the *Version* selector.

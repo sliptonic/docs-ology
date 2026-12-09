@@ -38,7 +38,8 @@ def block(page, title, kind, image, width):
     else:
         alt = f"The task panel of the {title}."
         caption = f"The {title} panel"
-    return f".{caption}\nimage::reference/commands/{page}/panel.png[{alt},{width}]\n\n"
+    # Quote the alt text: a comma in it would start the next attribute.
+    return f".{caption}\nimage::reference/commands/{page}/panel.png[\"{alt}\",{width}]\n\n"
 
 
 def main():

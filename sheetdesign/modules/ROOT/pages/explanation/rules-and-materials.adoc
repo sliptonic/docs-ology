@@ -18,7 +18,7 @@ A Sheet Rule is an object in the tree view. A part does not have a fixed link to
 . At the top of the document.
 
 .Sheet rules on three levels of a document
-image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.,640]
+image::explanation/rules-and-materials/search.svg["A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body. Each part uses the nearest rule.",640]
 
 The position of a rule in the tree thus says which parts use it. A rule in a Body is for that part. A rule in a group is for all parts in the group. A rule in a Body overrides a rule of the group.
 

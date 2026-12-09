@@ -21,7 +21,7 @@ A smaller Step Over gives a lighter cut and a longer xref:reference/glossary.ado
 a|.The Offset pattern
 image::explanation/clearing/offset.png[A rectangular pocket from the top. Green rectangular loops go from the wall to the center.,360]
 a|.The ZigZag pattern
-image::explanation/clearing/zigzag.png[A rectangular pocket from the top. Green parallel diagonal lines fill the pocket, inside one loop along the wall.,360]
+image::explanation/clearing/zigzag.png["A rectangular pocket from the top. Green parallel diagonal lines fill the pocket, inside one loop along the wall.",360]
 |===
 
 The *Pattern* of Pocket Shape has these values:
@@ -52,7 +52,7 @@ At the end of each cut, the tool goes to the Safe Height and moves back to the n
 == Adaptive
 
 .The Adaptive cuts in the same pocket, from the top
-image::explanation/clearing/adaptive.png[A rectangular pocket from the top. Green curved cuts spiral out from a circle at the center. At the ends of the pocket, the cuts change to arcs. Red lines are the moves between the cuts.,480]
+image::explanation/clearing/adaptive.png["A rectangular pocket from the top. Green curved cuts spiral out from a circle at the center. At the ends of the pocket, the cuts change to arcs. Red lines are the moves between the cuts.",480]
 
 Adaptive changes the shape of each cut so that the tool engagement stays constant.
 The tool enters the material on a helix, and does not plunge straight down.

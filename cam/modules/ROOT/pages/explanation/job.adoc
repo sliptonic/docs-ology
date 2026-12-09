@@ -21,6 +21,9 @@ When you delete the Job, FreeCAD deletes all these objects. The original model s
 
 A document can have more than one Job. Each Job is independent, with its own Stock, tools, and output.
 
+.The content of a Job
+image::explanation/job/structure.svg["Your object is outside the Job. An arrow labeled Resource Clone goes from it to the Model group of the Job. The Job also contains the groups Operations, Stock, SetupSheet, Tools, and Workplanes, and the output settings.",640]
+
 == Why the model is a clone
 
 The Job does not use your object directly. It makes a xref:reference/glossary.adoc#resource-clone[Resource Clone] of it, a Draft clone with the label `Model-` and the label of the object.

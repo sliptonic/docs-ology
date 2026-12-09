@@ -13,7 +13,7 @@ A Flat Pattern is the flat shape of a part: the outline to cut, and one line for
 The Flat Pattern goes into the container of the Body, beside the Body. It gets the material of the Body.
 
 .The Flat Pattern panel
-image::reference/commands/flat-pattern/panel.png[The Flat Pattern panel with a table of two bends. The columns are Sequence, Direction, Angle, Radius, Allowance, and Data. Below the table is the Fold State slider.,480]
+image::reference/commands/flat-pattern/panel.png["The Flat Pattern panel with a table of two bends. The columns are Sequence, Direction, Angle, Radius, Allowance, and Data. Below the table is the Fold State slider.",480]
 
 == Usage
 

@@ -29,6 +29,9 @@ For example, a second Dogbone dressup does not add the bones that the first Dogb
 
 The xref:reference/commands/operation-copy.adoc[Copy the Operation] command copies an Operation together with all its Dressups.
 
+.Two stacked Dressups on a Profile
+image::explanation/dressups/stack.svg["At the left, the tree view: the Tag Dressup contains the Lead In/Out Dressup, which contains the hidden Profile. At the right, the Toolpath goes from the Profile to Lead In/Out, then to Tag, then to the Post-Processor.",640]
+
 == What a dressup takes from the operation
 
 A Dressup has no xref:reference/glossary.adoc#tool-controller[Tool Controller] and no xref:reference/glossary.adoc#work-plane[Work Plane] of its own.

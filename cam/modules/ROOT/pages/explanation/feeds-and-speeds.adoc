@@ -28,6 +28,9 @@ Thus a tool with a larger diameter turns more slowly for the same Surface Speed.
 A tool with more flutes moves faster for the same Chipload.
 If the number of flutes is not known, FreeCAD uses 1 and shows a warning.
 
+.The formulas, with example values
+image::explanation/feeds-and-speeds/formulas.svg["At the left, a tool with two flutes from the top, with its diameter D, the direction of the spindle, and the direction of the horizontal feed. At the right, the formulas with an example: 150 m/min and 6 mm give 7958 rpm, then 796 mm/min and 263 mm/min.",640]
+
 == Presets
 
 A xref:reference/glossary.adoc#preset[Preset] is a record on a Tool Bit.

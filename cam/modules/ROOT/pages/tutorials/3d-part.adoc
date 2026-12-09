@@ -59,6 +59,9 @@ A Waterline Operation finishes the steep sides of the dome.
 
 With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no Base Geometry is selected.
 
+.The Adaptive Toolpath: layers around the dome
+image::tutorials/3d-part/rough.png[A dome in a transparent block of stock. Green loops at many levels go around the dome and clear the stock around it.,560]
+
 === 5. Finish the top with 3D Surface
 
 . Select image:CAM_3DSurface.svg[3D Surface,16] menu:CAM[3D Surface]. The task panel of the xref:reference/commands/surface.adoc[3D Surface] Operation opens.
@@ -68,6 +71,9 @@ With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no B
 . Set *Step over* to `15`. The passes are 0.9 mm apart.
 . Click btn:[OK]. The calculation can take some time. The Toolpath moves over the dome in parallel lines.
 
+.The 3D Surface Toolpath: parallel passes over the top of the dome
+image::tutorials/3d-part/surface.png["A dome. Parallel green passes go over the top part of the dome. At the end of each pass, the tool moves up and down.",560]
+
 === 6. Finish the sides with Waterline
 
 . Select image:CAM_Waterline.svg[Waterline,16] menu:CAM[Waterline]. The task panel of the xref:reference/commands/waterline.adoc[Waterline] Operation opens.
@@ -76,6 +82,9 @@ With *Model Aware Experiment*, Adaptive uses the 3D shape of the Model when no B
 . Set *Step down* to `1 mm`.
 . On the _Operation_ page, set *Layer mode* to `Multi-pass`.
 . Click btn:[OK]. The Toolpath has one horizontal contour around the dome for each millimeter of height.
+
+.The Waterline Toolpath: one contour for each millimeter of height
+image::tutorials/3d-part/waterline.png["A dome. Horizontal green contours go around the dome, one above the other, from the bottom to the top.",560]
 
 === 7. Simulate the Job
 

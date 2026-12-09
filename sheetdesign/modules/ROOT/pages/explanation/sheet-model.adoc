@@ -26,7 +26,7 @@ The xref:reference/glossary.adoc#folded-solid[Folded Solid] is the model with ea
 The xref:reference/glossary.adoc#flat-pattern[Flat Pattern] is the model with each Bend at zero. It is the shape that you cut.
 
 .The two outputs of one model
-image::index/hero.png[A folded tray and, below it, its flat pattern with bend lines.,560]
+image::index/hero.png["A folded tray and, below it, its flat pattern with bend lines.",560]
 
 A change of the model changes the two outputs at the same recompute. There is no unfold step that can fail later.
 

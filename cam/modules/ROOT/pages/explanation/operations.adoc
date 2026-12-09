@@ -29,6 +29,9 @@ The frame of the Operation. With no Work Plane, the Operation works in the XY pl
 Operation properties::
 The settings of the Operation page of the task panel, for example the cut side or the clearing pattern.
 
+.The inputs of an Operation
+image::explanation/operations/inputs.svg["Five input boxes, Base Geometry, Tool Controller, Depths and heights, Work Plane, and Operation properties, have arrows to the Operation. An arrow goes from the Operation to the Toolpath.",640]
+
 == The initial values of a new Operation
 
 When you make an Operation, FreeCAD fills some inputs for you:

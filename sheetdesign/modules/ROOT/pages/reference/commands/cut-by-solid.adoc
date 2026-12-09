@@ -33,7 +33,7 @@ The command keeps the solid visible. It hides the feature before the cut.
 == Options
 
 .The task panel of Cut by Solid
-image::reference/commands/cut-by-solid/panel.png[The task panel with the name of the solid, the clearance, the insertion list, and the check box Refine shape.,420]
+image::reference/commands/cut-by-solid/panel.png["The task panel with the name of the solid, the clearance, the insertion list, and the check box Refine shape.",420]
 
 * *Solid*: the name of the solid. To use a different solid, change the property *Tool*.
 * *Clearance*: the gap between the solid and the edge of the cut.

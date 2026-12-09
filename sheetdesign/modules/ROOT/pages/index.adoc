@@ -8,14 +8,14 @@ The Sheet Design workbench is for parts that you make from a flat sheet with ben
 You design the folded part. The workbench gives you its xref:reference/glossary.adoc#flat-pattern[Flat Pattern]: the outline to cut, with the position of each bend. The folded part and the flat pattern are two views of one model, thus they always agree.
 
 .A folded part (blue) and its flat pattern (yellow). The slot was cut in the flat pattern, and it crosses a bend in the folded part.
-image::index/hero.png[A sheet metal tray with hems, a dimple, a louver, and a slot. Below it is the flat pattern of the tray with its bend lines.,720]
+image::index/hero.png["A sheet metal tray with hems, a dimple, a louver, and a slot. Below it is the flat pattern of the tray with its bend lines.",720]
 
 == See a part fold
 
 The workbench can show a part at each state between the flat sheet and the folded part. You see the sequence of the bends, and you see if material collides on the way.
 
 .A blank of board folds to a tray with a cover, one score after the other
-image::index/fold.gif[An animation. A flat blank of board folds in steps: first the walls of the tray, then its rolled ends, then the cover with its flaps.,720]
+image::index/fold.gif["An animation. A flat blank of board folds in steps: first the walls of the tray, then its rolled ends, then the cover with its flaps.",720]
 
 xref:how-to/check-the-fold.adoc[Check how a part folds] has the steps.
 

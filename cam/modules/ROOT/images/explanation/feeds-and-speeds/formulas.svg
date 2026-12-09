@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="330" viewBox="0 0 940 330">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2028"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7785"/></marker></defs>
+<rect width="940" height="330" fill="#ffffff"/>
+<rect x="20" y="70" width="130" height="180" fill="#a9b8cf" stroke="none"/>
+<circle cx="150" cy="160" r="60" fill="#d7dbe0" stroke="#1a2028" stroke-width="2"/>
+<path d="M 150 160 Q 172.4 188.2 210.0 160.0" fill="none" stroke="#1a2028" stroke-width="2"/>
+<path d="M 150 160 Q 127.6 131.8 90.0 160.0" fill="none" stroke="#1a2028" stroke-width="2"/>
+<path d="M 228 130 A 78 78 0 0 1 216 204" fill="none" stroke="#1f5fbf" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="240.0" y="168.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1f5fbf" text-anchor="start" font-weight="bold">Spindle Speed</text>
+<line x1="150.0" y1="260.0" x2="60.0" y2="260.0" stroke="#1b8a3a" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="110.0" y="282.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1b8a3a" text-anchor="middle" font-weight="bold">Horizontal Feed</text>
+<line x1="90.0" y1="86.0" x2="210.0" y2="86.0" stroke="#1a2028" stroke-width="1.2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="150.0" y="78.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">D</text>
+<text x="390.0" y="60.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="normal">From the catalog</text>
+<text x="410.0" y="80.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#6b7785" text-anchor="start" font-weight="normal">Vc = 150 m/min, Fz = 0.05 mm</text>
+<text x="390.0" y="110.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="normal">From the Tool Bit</text>
+<text x="410.0" y="130.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#6b7785" text-anchor="start" font-weight="normal">D = 6 mm, Flutes = 2</text>
+<text x="390.0" y="160.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="bold">Spindle Speed = Vc × 1000 / (π × D)</text>
+<text x="410.0" y="180.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1f5fbf" text-anchor="start" font-weight="normal">= 7958 rpm</text>
+<text x="390.0" y="210.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="bold">Horizontal Feed = Spindle Speed × Flutes × Fz</text>
+<text x="410.0" y="230.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1f5fbf" text-anchor="start" font-weight="normal">= 796 mm/min</text>
+<text x="390.0" y="260.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="bold">Vertical Feed = Horizontal Feed × 0.33</text>
+<text x="410.0" y="280.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1f5fbf" text-anchor="start" font-weight="normal">= 263 mm/min</text>
+<text x="390.0" y="312.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">Example values. The vertical feed ratio 0.33 applies if the Preset gives no ratio.</text>
+</svg>

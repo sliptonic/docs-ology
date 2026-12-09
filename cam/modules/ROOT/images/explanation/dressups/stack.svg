@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2028"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7785"/></marker></defs>
+<rect width="820" height="330" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="300.0" height="230.0" rx="6" fill="#ffffff" stroke="#c8ced6" stroke-width="1"/>
+<text x="36.0" y="44.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold">Tree view</text>
+<text x="40.0" y="70.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">Job</text>
+<line x1="48.0" y1="89.0" x2="56.0" y2="89.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="60.0" y="94.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">Operations</text>
+<line x1="68.0" y1="113.0" x2="76.0" y2="113.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="80.0" y="118.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">DressupTag</text>
+<line x1="88.0" y1="137.0" x2="96.0" y2="137.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="100.0" y="142.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">DressupLeadInOut</text>
+<line x1="108.0" y1="161.0" x2="116.0" y2="161.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="120.0" y="166.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="start" font-weight="normal">Profile (hidden)</text>
+<line x1="48.0" y1="185.0" x2="56.0" y2="185.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="60.0" y="190.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">Model</text>
+<line x1="48.0" y1="209.0" x2="56.0" y2="209.0" stroke="#c8ced6" stroke-width="1"/>
+<text x="60.0" y="214.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">Stock</text>
+<rect x="420.0" y="250.0" width="220.0" height="56.0" rx="6" fill="#f3f5f8" stroke="#1a2028" stroke-width="1.5"/>
+<text x="530.0" y="272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Profile</text>
+<text x="530.0" y="292.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Base Operation</text>
+<rect x="420.0" y="174.0" width="220.0" height="56.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="530.0" y="196.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Lead In/Out</text>
+<text x="530.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Adds entry and exit moves</text>
+<line x1="530.0" y1="248.0" x2="530.0" y2="234.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="420.0" y="98.0" width="220.0" height="56.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="530.0" y="120.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Tag</text>
+<text x="530.0" y="140.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Adds the tags</text>
+<line x1="530.0" y1="172.0" x2="530.0" y2="158.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="420.0" y="22.0" width="220.0" height="56.0" rx="6" fill="#e5f3e9" stroke="#1a2028" stroke-width="1.5"/>
+<text x="530.0" y="44.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Post-Processor</text>
+<text x="530.0" y="64.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Gets the top Toolpath only</text>
+<line x1="530.0" y1="96.0" x2="530.0" y2="82.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="656.0" y="270.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">Tool Controller,</text>
+<text x="656.0" y="286.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">coolant, Work Plane:</text>
+<text x="656.0" y="302.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">from the base</text>
+<text x="656.0" y="318.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">Operation</text>
+</svg>

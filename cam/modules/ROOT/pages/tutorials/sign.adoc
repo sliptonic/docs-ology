@@ -11,6 +11,9 @@ A xref:reference/glossary.adoc#job[Job] carves the text with V-carve and a V-sha
 Then it cuts the outline of the plate with Profile.
 A Tag xref:reference/glossary.adoc#dressup[Dressup] leaves small xref:reference/glossary.adoc#tag[tags] that hold the sign in the stock.
 
+.The result: the V-carve of the text and the Profile with tags
+image::tutorials/sign/result.png["A transparent plate with the text CAM on its top face. Green toolpaths go through the letters. Three green loops go around the plate, and each loop goes up over the tags.",560]
+
 == Before you start
 
 * Use FreeCAD 27.1dev.
@@ -56,6 +59,9 @@ With no selected geometry, V-carve uses the faces of the ShapeString.
 The 3D view shows a Toolpath along the middle of each letter.
 The Toolpath is deep where a letter is wide, and shallow at the ends of a letter.
 *Final* stops the carve at 4 mm below the top face.
+
+.The V-carve Toolpath from the top
+image::tutorials/sign/vcarve.png["The letters CAM from the top. A green line goes along the middle of each letter. Where a letter is wide, the line is flat. From each corner of a letter, a short line goes to the middle line.",560]
 
 === 4. Cut the outline with Profile
 

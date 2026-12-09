@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="308" viewBox="0 0 884 308">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2028"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7785"/></marker></defs>
+<rect width="884" height="308" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="178.0" height="84.0" rx="6" fill="#f3f5f8" stroke="#1a2028" stroke-width="1.5"/>
+<text x="109.0" y="62.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Model</text>
+<text x="109.0" y="82.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">A solid or a</text>
+<text x="109.0" y="99.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">2D object</text>
+<line x1="202.0" y1="82.0" x2="238.0" y2="82.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="242.0" y="40.0" width="178.0" height="84.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="331.0" y="62.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Job</text>
+<text x="331.0" y="82.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Clone of the Model,</text>
+<text x="331.0" y="99.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Stock, origin</text>
+<line x1="424.0" y1="82.0" x2="460.0" y2="82.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="464.0" y="40.0" width="178.0" height="84.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="553.0" y="62.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Tools</text>
+<text x="553.0" y="82.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Tool Controllers</text>
+<text x="553.0" y="99.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">with Tool Bits</text>
+<line x1="646.0" y1="82.0" x2="682.0" y2="82.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="686.0" y="40.0" width="178.0" height="84.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="775.0" y="62.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Operations</text>
+<text x="775.0" y="82.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">One Toolpath</text>
+<text x="775.0" y="99.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">for each</text>
+<rect x="20.0" y="194.0" width="178.0" height="84.0" rx="6" fill="#e6eefb" stroke="#1a2028" stroke-width="1.5"/>
+<text x="109.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Dressups</text>
+<text x="109.0" y="236.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Changed</text>
+<text x="109.0" y="253.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Toolpaths</text>
+<line x1="202.0" y1="236.0" x2="238.0" y2="236.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="242.0" y="194.0" width="178.0" height="84.0" rx="6" fill="#f3f5f8" stroke="#1a2028" stroke-width="1.5"/>
+<text x="331.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Simulation</text>
+<text x="331.0" y="236.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">No object</text>
+<line x1="424.0" y1="236.0" x2="460.0" y2="236.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="464.0" y="194.0" width="178.0" height="84.0" rx="6" fill="#f3f5f8" stroke="#1a2028" stroke-width="1.5"/>
+<text x="553.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Post-processing</text>
+<text x="553.0" y="236.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Post-Processor</text>
+<line x1="646.0" y1="236.0" x2="682.0" y2="236.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="686.0" y="194.0" width="178.0" height="84.0" rx="6" fill="#e5f3e9" stroke="#1a2028" stroke-width="1.5"/>
+<text x="775.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">G-code file</text>
+<text x="775.0" y="236.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">Outside the</text>
+<text x="775.0" y="253.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">document</text>
+<path d="M 775.0 128 L 775.0 159 L 109.0 159 L 109.0 190" fill="none" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="20.0" y="10.0" width="18.0" height="14.0" rx="2" fill="#e6eefb" stroke="#1a2028" stroke-width="1"/>
+<text x="46.0" y="22.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="start" font-weight="normal">The stage adds an object below the Job</text>
+</svg>

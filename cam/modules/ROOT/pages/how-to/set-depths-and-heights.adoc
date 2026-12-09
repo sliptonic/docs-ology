@@ -16,7 +16,7 @@ See xref:explanation/depths-and-heights.adoc[Depths and heights].
 . Open the _Heights_ page.
 +
 .The Heights page of a Profile
-image::reference/commands/profile/heights.png[The Heights page. A diagram at the left shows the levels Clearance, Retract, Start, Step down, and Final. At the right of each level is its field. Below is the group Linking.,331]
+image::reference/commands/profile/heights.png["The Heights page. A diagram at the left shows the levels Clearance, Retract, Start, Step down, and Final. At the right of each level is its field. Below is the group Linking.",331]
 . In *Clearance*, type a height above all clamps and above the part.
 . In *Retract*, type the height for rapid moves in the Operation.
 It must not be above *Clearance*.

@@ -9,7 +9,7 @@
 A flat pattern can be correct, and the part can still be impossible: two flanges can fold into the same space. Each Sheet Design feature measures this. Its property *Overlap* is the volume of material that two Panels or bends have in the same space.
 
 .Two flanges that collide at a corner (red), and the same corner with miters
-image::explanation/overlap/miter.png[Two parts with a wall on two sides and a flange on each wall. In the first part the two flanges go through each other at the corner. In the second part each flange has a cut at 45 degrees, and they meet.,640]
+image::explanation/overlap/miter.png["Two parts with a wall on two sides and a flange on each wall. In the first part the two flanges go through each other at the corner. In the second part each flange has a cut at 45 degrees, and they meet.",640]
 
 == What the value tells you
 

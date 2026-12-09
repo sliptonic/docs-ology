@@ -7,7 +7,7 @@
 A part can be correct in its folded state and still not be possible to fold. Flaps can collide on the way. The xref:reference/glossary.adoc#fold-state[Fold State] shows the way.
 
 .The Fold State of a box with bellows ends. The scores of each end fold together.
-image::how-to/check-the-fold/coupled.gif[An animation. A flat blank with diagonal scores folds to a closed box. At each end, four diagonal scores and the scores of the end panels move at the same time.,720]
+image::how-to/check-the-fold/coupled.gif["An animation. A flat blank with diagonal scores folds to a closed box. At each end, four diagonal scores and the scores of the end panels move at the same time.",720]
 
 == Before you start
 
@@ -23,7 +23,7 @@ The part must have a Flat Pattern. Select the last feature and select image:Shee
 The 3D view shows a preview of the part in that state.
 
 .The Fold State group of the Flat Pattern panel is below the table of the Scores
-image::reference/commands/flat-pattern/panel.png[The Flat Pattern panel. Below the table is the group Fold State with a slider, the checkbox Fold in the bend sequence, and the buttons Check Fold and Save Frames.,480]
+image::reference/commands/flat-pattern/panel.png["The Flat Pattern panel. Below the table is the group Fold State with a slider, the checkbox Fold in the bend sequence, and the buttons Check Fold and Save Frames.",480]
 
 === Select how the Scores fold
 

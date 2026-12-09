@@ -2,13 +2,16 @@
 :page-form: tutorial
 :page-status: draft
 :page-sources: Path/Op/Drilling.py, Path/Op/Deburr.py
-:description: Drill the holes of a plate with a peck cycle, and chamfer the top edges with Deburr.
+:description: Drill the holes of a plate with a peck cycle, and chamfer the top outer edge with Deburr.
 
 == What you make
 
 You make a xref:reference/glossary.adoc#job[Job] for a plate with four through holes.
 The Job drills the holes with a peck cycle.
-Then it cuts a small chamfer on the top edges of the plate and of the holes.
+Then it cuts a small chamfer on the top outer edge of the plate.
+
+.The result: Drilling at the four holes and Deburr on the outer edge
+image::tutorials/holes/result.png[A transparent plate with four holes. A vertical toolpath goes into each hole. Red rapid moves connect the holes. A green loop goes around the top outer edge of the plate.,560]
 
 == Before you start
 
@@ -58,7 +61,7 @@ The 3D view shows a vertical Toolpath at each hole.
 
 WARNING: Put a sacrificial board below the plate. The drill tip cuts below the bottom face.
 
-=== 4. Chamfer the top edges
+=== 4. Chamfer the top outer edge
 
 . Select the top face of the plate in the 3D view.
 . Select image:CAM_Deburr.svg[Deburr,16] menu:CAM[Deburr].
@@ -67,7 +70,9 @@ WARNING: Put a sacrificial board below the plate. The drill tip cuts below the b
 . Keep *h =* at `0.5 mm`.
 . Click btn:[OK].
 
-The 3D view shows a Toolpath around the outer edge of the top face and around each hole.
+The 3D view shows a Toolpath around the outer edge of the top face.
+There is no Toolpath around the holes. The tip of the `45 Deg. Chamfer` has a diameter of 5 mm, and it does not go into a hole of 5 mm.
+Deburr chamfers a hole only if the tip of the tool goes into it.
 
 === 5. Simulate and write the G-code
 
@@ -80,7 +85,7 @@ The G-code contains a `G83` cycle for each hole. The `Q` word of each cycle is t
 == Result
 
 You have a Job with two xref:reference/glossary.adoc#operation[Operations]: Drilling and Deburr.
-The simulation shows four through holes and a chamfer on the top edges.
+The simulation shows four through holes and a chamfer on the top outer edge.
 
 == Next steps
 

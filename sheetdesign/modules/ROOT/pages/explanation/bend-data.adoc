@@ -9,7 +9,7 @@
 The material in a bend stretches on the outer side and compresses on the inner side. The flat length of a part thus depends on a value for each bend. There are three usual forms of that value. The workbench accepts all three.
 
 .The section of a bend, with the two ways to measure it
-image::explanation/bend-data/section.svg[The side view of a bend of 90 degrees. The legs are measured to the lines where the bend starts. The outer sizes are measured to the virtual sharp, where the outer faces meet. The bend allowance is the length of the line in the middle of the bend.,640]
+image::explanation/bend-data/section.svg["The side view of a bend of 90 degrees. The legs are measured to the lines where the bend starts. The outer sizes are measured to the virtual sharp, where the outer faces meet. The bend allowance is the length of the line in the middle of the bend.",640]
 
 == Bend allowance
 

@@ -43,6 +43,9 @@ A later stage uses the objects of the stages before it.
 |A G-code file outside the document
 |===
 
+.The stages from a model to a G-code file
+image::explanation/cam-workflow/stages.svg["Eight boxes connected by arrows: Model, Job, Tools, Operations, Dressups, Simulation, Post-processing, and the G-code file. The Job, Tools, Operations, and Dressups boxes are blue: they add objects below the Job.",720]
+
 == The stages
 
 === Model

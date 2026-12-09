@@ -7,7 +7,7 @@
 A design can have more than one xref:reference/glossary.adoc#piece-container[Piece]. Examples are a box and its cover, or an outer box with an insert and a product. This procedure keeps the tree view clear and puts each piece in its position.
 
 .A design with an outer box, four partition cards, and a product. Each piece is in its own part container.
-image::how-to/organize-several-pieces/tree.png[The tree view with a Sheet Rule at the top, then one part container for the product, one for the outer box, and one for each card. Each card container holds a Body and a Flat Pattern.,360]
+image::how-to/organize-several-pieces/tree.png["The tree view with a Sheet Rule at the top, then one part container for the product, one for the outer box, and one for each card. Each card container holds a Body and a Flat Pattern.",360]
 
 == Steps
 
@@ -32,7 +32,7 @@ A Sheet Design feature that uses an object of a different container reads the gl
 == Share one Sheet Rule
 
 .Each part uses the nearest Sheet Rule
-image::explanation/rules-and-materials/search.svg[A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body.,600]
+image::explanation/rules-and-materials/search.svg["A document tree with a Sheet Rule at the top, a Sheet Rule in a group, and a Sheet Rule in one Body.",600]
 
 A part looks for a xref:reference/glossary.adoc#sheet-rule[Sheet Rule] in its Body. If the Body has none, the part looks in the container of the Body, and then up to the top of the document.
 

@@ -24,7 +24,7 @@ The side of the selected edge gives the direction of the bend.
 == Options
 
 .The Flange panel
-image::reference/commands/flange/panel.png[The Flange panel with the groups Edge, Size, Position, Ends, Corners, and Relief.,300]
+image::reference/commands/flange/panel.png["The Flange panel with the groups Edge, Size, Position, Ends, Corners, and Relief.",300]
 
 The panel has these groups:
 

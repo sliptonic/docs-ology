@@ -45,6 +45,9 @@ The Finish Depth must not be larger than the Step Down.
 Not all Operations use all depths.
 For example, xref:reference/commands/mill-facing.adoc[Mill Facing] and xref:reference/commands/slot.adoc[Slot] have no Finish Depth.
 
+.The heights, the depths, and the cut levels of a pocket
+image::explanation/depths-and-heights/levels.svg["A section through a pocket. Above the part are the Clearance Height and the Safe Height. The Start Depth is at the top of the part and the Final Depth at the bottom of the pocket. Four cut levels go across the pocket: two full Step Downs, one smaller step, and the Finish Depth.",640]
+
 == Initial values
 
 The xref:reference/glossary.adoc#setup-sheet[Setup Sheet] of the Job gives each new Operation an expression for each value:

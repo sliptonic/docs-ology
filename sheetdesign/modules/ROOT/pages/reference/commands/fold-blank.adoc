@@ -24,7 +24,7 @@ xref:how-to/fold-a-blank.adoc[Fold a flat blank] has the full procedure.
 == Options
 
 .The Fold Blank panel
-image::reference/commands/fold-blank/panel.png[The Fold Blank panel with the outline, the bend lines, and a table with one angle for each line.,400]
+image::reference/commands/fold-blank/panel.png["The Fold Blank panel with the outline, the bend lines, and a table with one angle for each line.",400]
 
 * *Angles*: one row for each bend line. A negative angle bends to the opposite side. The angle `0` keeps the line flat.
 * *Refine shape*: merges faces of the solid that are on the same surface.
