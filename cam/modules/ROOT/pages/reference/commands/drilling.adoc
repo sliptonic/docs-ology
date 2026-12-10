@@ -74,6 +74,7 @@ include::partial$generated/properties/drilling.adoc[]
 == Related
 
 * xref:how-to/drill-holes.adoc[Drill holes]
+* xref:explanation/retract-mode.adoc[Retract mode of drill cycles]
 * xref:tutorials/holes.adoc[Drill holes and chamfer the edges]
 * xref:reference/commands/helix.adoc[Helix]
 * xref:reference/commands/thread-milling.adoc[Thread Milling]

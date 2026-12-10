@@ -1,13 +1,126 @@
 = Retract mode of drill cycles
 :page-form: explanation
-:page-status: stub
+:page-status: draft
 :page-sources: Path/Op/Drilling.py, Path/Op/Gui/Drilling.py, Path/Base/Generator/drill.py, Path/Base/MachineState.py, Path/Post/Utils.py
-:description: The reader knows where the tool goes between holes and after a drill cycle (G98 or G99, Keep Tool Down, Peck Retract, Safe Height, Clearance Height), and how the Post-Processor writes it.
-
-This page is not written yet.
-
-Goal of the page: The reader knows where the tool goes between holes and after a drill cycle (G98 or G99, Keep Tool Down, Peck Retract, Safe Height, Clearance Height), and how the Post-Processor writes it.
+:description: Where the tool goes after each hole and between the holes of a drill cycle: the R plane, G98 and G99, Keep tool down, Peck retract, and the collision avoidance strategy.
 
 == Overview
 
+The xref:reference/commands/drilling.adoc[Drilling] Operation writes one canned cycle for each hole, for example `G81` or `G83`.
+A canned cycle is one G-code command, and the control makes all the moves for that hole.
+After the hole, the tool retracts along the xref:reference/glossary.adoc#tool-axis[Tool Axis].
+The retract mode tells the control the height where the tool stops.
+Then the tool moves to the next hole.
+
+These settings control the moves:
+
+* *Retract* (the Safe Height) and *Clearance* (the Clearance Height) on the _Heights_ tab.
+* *Collision Avoidance Strategy* in the _Linking_ group of the _Heights_ tab.
+* *Peck retract* and *Keep tool down* on the _Operation_ tab.
+
+*Keep tool down* does not always make the moves between holes lower.
+It does that only in one case.
+<<between-holes,The moves between holes>> gives that case.
+
+== The heights of one cycle
+
+Each cycle uses three heights:
+
+*Start height*:: The height of the tool before the cycle. The Drilling Operation moves the tool to the Safe Height before the first hole.
+*R plane*:: The `R` word of the cycle. The tool moves at the rapid speed down to this height. The feed starts at this height.
+*Z*:: The bottom of the hole. It is the Final Depth plus the *Extend depth*.
+
+The Operation sets the R plane as this table shows.
+
+[cols="2,3",options="header"]
+|===
+|Cycle |R plane
+|Without *Peck* (`G81`, `G82`, `G85`) |The Safe Height. The value of *Peck retract* has no effect.
+|With *Peck* (`G83`, `G73`) |*Peck retract*. Its initial value is an expression that is equal to the Safe Height.
+|Strategy `Tapping` (`G84`, `G74`) |The Start Depth.
+|===
+
+*Peck retract* is not the *Retract* field of the _Heights_ tab.
+The *Retract* field is the Safe Height.
+The names are almost the same, but the values are different.
+
+A peck cycle goes back to the R plane after each peck.
+A *Peck retract* below the Safe Height thus makes these retracts shorter.
+This decreases the time for a deep hole.
+When *Peck retract* is at or below the Final Depth, the Operation uses the Safe Height and shows a warning in the Report view.
+
+== G98 and G99
+
+After the hole, the tool retracts to one of two heights:
+
+`G98`:: The tool goes back to the start height. When the R plane is higher, the tool goes back to the R plane.
+`G99`:: The tool goes back to the R plane.
+
+*Keep tool down* selects `G99`.
+When *Keep tool down* is not set, the Operation uses `G98`.
+The initial value is not set, because `G98` is the safer mode.
+
+Without *Peck*, the R plane and the start height are both the Safe Height.
+Thus `G98` and `G99` give the same moves.
+
+[#between-holes]
+== The moves between holes
+
+For each hole after the first, the Operation calculates the move from the previous hole.
+The *Collision Avoidance Strategy* controls this move.
+
+[cols="2,3,3",options="header"]
+|===
+|Strategy |*Keep tool down* not set (`G98`) |*Keep tool down* set (`G99`)
+|`Retract Height` (the initial value of a new Operation)
+|At the Safe Height.
+|At the Safe Height. When the R plane is lower, the tool first retracts to the Safe Height.
+|`Clearance Height`
+|At the Clearance Height.
+|At the Clearance Height.
+|`Line of Sight`, `Tool Diameter`, or `Tool Shape`
+|At the Safe Height, when the move does not touch the xref:reference/glossary.adoc#model[Model]. If it touches the Model, at the Clearance Height.
+|At the R plane, when the move does not touch the Model. If it touches the Model, at the lowest of the Safe Height and the Clearance Height that is safe.
+|===
+
+Thus *Keep tool down* makes the moves between holes lower only when all these conditions are true:
+
+* *Peck* is set.
+* *Peck retract* is below the Safe Height.
+* The strategy is `Line of Sight`, `Tool Diameter`, or `Tool Shape`.
+
+The strategies `Retract Height` and `Clearance Height` do not examine the Model.
+Thus they do not let the tool move below the Safe Height.
+
+WARNING: The strategy `Tapping` does not calculate the moves between holes. With *Keep tool down*, the tool moves from hole to hole at the Start Depth. The Operation does not examine these moves for a collision with the Model or a clamp.
+
+== What the Post-Processor writes
+
+The Operation does not put `G98`, `G99`, or `G80` in the xref:reference/glossary.adoc#toolpath[Toolpath].
+It writes the cycle commands and gives each one the annotation `RetractMode` with the value `G98` or `G99`.
+The xref:reference/glossary.adoc#post-processor[Post-Processor] adds the modal commands:
+
+* `G98` or `G99` before the first cycle of a group.
+* `G80` at the end of a group.
+
+A group ends at a command that is not a cycle, for example a `G0` move between two holes.
+A group also ends when a cycle parameter other than `X` and `Y` changes, or when the retract mode changes.
+With the strategy `Retract Height` and without *Peck*, all the holes of the Operation are thus one group: one `G98`, the cycles, and one `G80`.
+When the Operation adds moves between holes, each set of holes between these moves is a separate group.
+
+Some controls cannot run canned cycles.
+For such a control, set *Translate Drill Cycles* in the xref:reference/glossary.adoc#machine[Machine] editor.
+The Post-Processor then writes `G0` and `G1` moves to the same heights.
+It does not change the tap cycles `G84` and `G74`.
+
+A Post-Processor that uses the `Processor` class adds `G98`, `G99`, and `G80` automatically.
+A legacy Post-Processor script must call `PostUtils.cannedCycleTerminator()` with the path of each object.
+Without this call, the output has no `G98`, `G99`, or `G80`.
+
 == Related
+
+* xref:how-to/drill-holes.adoc[Drill holes]
+* xref:reference/commands/drilling.adoc[Drilling]
+* xref:explanation/depths-and-heights.adoc[Depths and heights]
+* xref:reference/g-code.adoc[Path commands and G-code]
+* xref:how-to/customize-a-post-processor.adoc[Customize a post-processor]

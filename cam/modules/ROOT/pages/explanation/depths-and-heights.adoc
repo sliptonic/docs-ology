@@ -92,3 +92,4 @@ If one check fails, the Report view shows the problem and the Operation makes no
 * xref:explanation/operations.adoc[How an operation makes a toolpath]
 * xref:explanation/coordinates.adoc[Coordinate systems and Work Planes]
 * xref:explanation/job.adoc[The Job, the model, and the stock]
+* xref:explanation/retract-mode.adoc[Retract mode of drill cycles]

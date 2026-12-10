@@ -36,7 +36,8 @@ image::how-to/drill-holes/result.png[A transparent plate with four holes. A gree
 |Thread with a tap |*Strategy* `Tapping` |`G84` or `G74`
 |===
 
-For many holes, set *Keep tool down*. The tool then stays at the R plane between holes.
+*Keep tool down* makes the moves between holes lower only with *Peck* and some settings of the _Heights_ tab.
+xref:explanation/retract-mode.adoc[Retract mode of drill cycles] tells when.
 xref:reference/commands/drilling.adoc[Drilling] gives each option.
 
 WARNING: Examine *Extend depth* and *Final Depth* before you cut. A through hole with an extended depth cuts into the surface below the part.
