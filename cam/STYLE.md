@@ -1,6 +1,6 @@
 # CAM documentation style guide
 
-Draft 0.2, 2026-12-08, for the development version (branch `main`). It is the style guide of the
+Draft 0.3, 2026-12-10, for the development version (branch `main`). It is the style guide of the
 Sheet Design documentation, with the examples of CAM. The organization (section 5) follows
 Diátaxis. The language (sections 2 to 4) follows ASD-STE100 Simplified Technical English and
 ADR-000 of the workbench.
@@ -235,6 +235,82 @@ Pipe tables (`|===`) with a header row, for data that has columns. Not for layou
 | The glossary, the tool bit shapes page, the post-processors page | `tools/generate.py` |
 
 A person does not edit a generated file. A tool does not change a page after it made the stub.
+
+## 11. When a change needs documentation
+
+The documentation must be correct, but it must not become long and pedantic. These rules decide
+which FreeCAD changes need documentation work. camwatch uses them to screen each merged pull
+request (PR). A writer uses them to keep an edit small.
+
+### 11.1 The test
+
+A merged PR needs documentation work when one of these conditions is true:
+
+- A reader sees something wrong in the documentation: a sentence, a figure, or a code example.
+- A reader, a script writer, or a post-processor author cannot do a documented task without
+  something that no page gives: a step, a choice, a value, or an interface.
+
+When nobody can name the wrong item or the missing item, the PR needs no work. Each issue gives the
+kinds of work that it needs: text, figures, interface.
+
+### 11.2 Text
+
+1. A new command, Operation, or Dressup needs an entry in `structure.yml`. A person adds it.
+2. A command, a menu entry, a task panel control, or a property that a page names is renamed or
+   removed. Change each sentence that names it.
+3. A default, a unit, a limit, or an output that a page gives is different. Change that sentence.
+4. A new choice in a task panel gets one bullet in *Options* of the command page.
+5. A procedure changes (a control moves, or the sequence of steps changes). Change the tutorial or
+   the how-to guide that uses it.
+6. A fix makes a documented limitation, warning, or workaround false. Remove that text.
+
+### 11.3 Figures
+
+7. The content of a task panel changes: a control is added, removed, renamed, or moved, a group
+   changes, or a default that the panel shows changes. Capture the panel of that command again.
+8. An Operation makes a different toolpath, and a figure shows that toolpath. Capture that figure
+   again. A fix of a toolpath needs a new capture only when a figure shows the old result.
+9. A change of appearance only (theme, colors, icons) needs no work for each PR. The full capture
+   before each release (`make figures`) shows it.
+
+### 11.4 Interface for scripts and post-processors
+
+10. A change to an interface that a script or a custom post-processor uses needs documentation work,
+    also when the graphical interface does not change. These are the interfaces:
+    - Python access to a Job, an Operation, and a Tool Controller (make, change, recompute);
+    - `Path.Command` and `Path.Path`;
+    - the `Processor` class, its arguments and its hooks, and the `export()` and `parse()` contract of
+      a legacy post-processor script;
+    - the path commands that a post-processor gets (`GCode-description.md`);
+    - the file format of a Machine.
+11. A rename, a removal, a changed signature, and a changed behavior with the same signature are
+    changes. Example: `Command.Parameters` replaces the parameters, and before it merged them.
+12. A code example on a page that does not run, or that gives a different result, is wrong text.
+13. The pages of this kind are `reference/python-api.adoc`, `how-to/script-a-job.adoc`,
+    `how-to/customize-a-post-processor.adoc`, `explanation/post-processing.adoc`, and
+    `reference/post-processors.adoc`.
+
+### 11.5 No work
+
+14. A fix after which the software does what the pages, the figures, and the examples show.
+15. Refactoring, performance, internal code that no script and no post-processor uses, tests, CI,
+    build, and translations.
+16. Content that the tools make: property lists, infoboxes, menu texts, tooltips, the glossary, and
+    the list of post-processors. `make facts generate` updates it. It needs no issue.
+17. A feature behind the preference for experimental features, until it is not experimental.
+
+### 11.6 Size
+
+18. One fact has one page. The other pages link to it. A change edits that page. It edits a
+    different page only when the different page has something wrong.
+19. Make the smallest edit that makes the page correct. An issue for a change does not ask for
+    general improvements. The improvement of pages against the current code is a different task.
+20. An issue has text work on a maximum of three pages. A change that needs more pages is a
+    question about the structure for the owner of `structure.yml`. Figures do not count.
+21. A rare case gets no text, unless a user meets it in normal work.
+22. The central pages (post-processors, Job, Machine) change only for a value that a user selects or
+    sets, or for an interface change of section 11.4.
+23. No history and no change notes (section 2).
 
 ## Appendix: review list
 
