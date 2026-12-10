@@ -280,6 +280,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="depths-and-heights.html">Depths and heights</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="retract-mode.html">Retract mode of drill cycles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="clearing.html">Clearing strategies and cut direction</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -852,6 +855,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 </div>
 <div class="paragraph">
 <p>An Operation on a <a href="../reference/glossary.html#work-plane" class="xref page">Work Plane</a> keeps its Toolpath in the coordinates of that Work Plane. The Post-Processor moves the Toolpath into the coordinates of the machine. <a href="../reference/g-code.html" class="xref page">Path commands and G-code</a> lists the commands.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/explanation/post-processing/flow.svg" alt="At the top, seven path commands of a Profile with feeds in millimeters per second. In the middle, the linuxcnc_legacy Post-Processor. At the bottom, the same seven moves as G-code with feeds in millimeters per minute." width="640">
+</div>
+<div class="title">Figure 1. The same moves as path commands and as G-code</div>
 </div>
 </div>
 </div>

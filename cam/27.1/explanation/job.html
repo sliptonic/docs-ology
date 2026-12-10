@@ -280,6 +280,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     <a class="nav-link" href="depths-and-heights.html">Depths and heights</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="retract-mode.html">Retract mode of drill cycles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="clearing.html">Clearing strategies and cut direction</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -855,6 +858,12 @@ When you delete the Job, FreeCAD deletes all these objects. The original model s
 </div>
 <div class="paragraph">
 <p>A document can have more than one Job. Each Job is independent, with its own Stock, tools, and output.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/explanation/job/structure.svg" alt="Your object is outside the Job. An arrow labeled Resource Clone goes from it to the Model group of the Job. The Job also contains the groups Operations, Stock, SetupSheet, Tools, and Workplanes, and the output settings." width="640">
+</div>
+<div class="title">Figure 1. The content of a Job</div>
 </div>
 </div>
 </div>

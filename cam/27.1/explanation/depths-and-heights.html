@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Depths and heights :: Sliptonic&#x27;s Documentation Test Bed</title>
     <link rel="prev" href="operations.html">
-    <link rel="next" href="clearing.html">
+    <link rel="next" href="retract-mode.html">
     <meta name="description" content="The meaning of each depth and height of an operation, how FreeCAD calculates their initial values, and how the depths divide the cut into levels.">
     <meta name="generator" content="Antora 3.1.15">
 <link rel="stylesheet" href="../../../_/css/site.css">
@@ -278,6 +278,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   </li>
   <li class="nav-item is-current-page" data-depth="2">
     <a class="nav-link" href="depths-and-heights.html">Depths and heights</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="retract-mode.html">Retract mode of drill cycles</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="clearing.html">Clearing strategies and cut direction</a>
@@ -896,6 +899,12 @@ The Finish Depth must not be larger than the Step Down.</p>
 <p>Not all Operations use all depths.
 For example, <a href="../reference/commands/mill-facing.html" class="xref page">Mill Facing</a> and <a href="../reference/commands/slot.html" class="xref page">Slot</a> have no Finish Depth.</p>
 </div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/explanation/depths-and-heights/levels.svg" alt="A section through a pocket. Above the part are the Clearance Height and the Safe Height. The Start Depth is at the top of the part and the Final Depth at the bottom of the pocket. Four cut levels go across the pocket: two full Step Downs, one smaller step, and the Finish Depth." width="640">
+</div>
+<div class="title">Figure 1. The heights, the depths, and the cut levels of a pocket</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1005,13 +1014,16 @@ To change the expressions for all new Operations, edit the Setup Sheet.</p>
 <li>
 <p><a href="job.html" class="xref page">The Job, the model, and the stock</a></p>
 </li>
+<li>
+<p><a href="retract-mode.html" class="xref page">Retract mode of drill cycles</a></p>
+</li>
 </ul>
 </div>
 </div>
 </div>
 <nav class="pagination">
   <span class="prev"><a href="operations.html">How an operation makes a toolpath</a></span>
-  <span class="next"><a href="clearing.html">Clearing strategies and cut direction</a></span>
+  <span class="next"><a href="retract-mode.html">Retract mode of drill cycles</a></span>
 </nav>
 </article>
   </div>

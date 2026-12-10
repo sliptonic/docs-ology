@@ -6,7 +6,7 @@
     <title>Drill holes and chamfer the edges :: Sliptonic&#x27;s Documentation Test Bed</title>
     <link rel="prev" href="first-job.html">
     <link rel="next" href="sign.html">
-    <meta name="description" content="Drill the holes of a plate with a peck cycle, and chamfer the top edges with Deburr.">
+    <meta name="description" content="Drill the holes of a plate with a peck cycle, and chamfer the top outer edge with Deburr.">
     <meta name="generator" content="Antora 3.1.15">
 <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/freecad.css">
@@ -278,6 +278,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../explanation/depths-and-heights.html">Depths and heights</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../explanation/retract-mode.html">Retract mode of drill cycles</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../explanation/clearing.html">Clearing strategies and cut direction</a>
@@ -826,7 +829,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 <div class="paragraph">
 <p>You make a <a href="../reference/glossary.html#job" class="xref page">Job</a> for a plate with four through holes.
 The Job drills the holes with a peck cycle.
-Then it cuts a small chamfer on the top edges of the plate and of the holes.</p>
+Then it cuts a small chamfer on the top outer edge of the plate.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/tutorials/holes/result.png" alt="A transparent plate with four holes. A vertical toolpath goes into each hole. Red rapid moves connect the holes. A green loop goes around the top outer edge of the plate." width="560">
+</div>
+<div class="title">Figure 1. The result: Drilling at the four holes and Deburr on the outer edge</div>
 </div>
 </div>
 </div>
@@ -962,7 +971,7 @@ Put a sacrificial board below the plate. The drill tip cuts below the bottom fac
 </div>
 </div>
 <div class="sect2">
-<h3 id="4-chamfer-the-top-edges"><a class="anchor" href="#4-chamfer-the-top-edges"></a>4. Chamfer the top edges</h3>
+<h3 id="4-chamfer-the-top-outer-edge"><a class="anchor" href="#4-chamfer-the-top-outer-edge"></a>4. Chamfer the top outer edge</h3>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
@@ -986,7 +995,9 @@ Put a sacrificial board below the plate. The drill tip cuts below the bottom fac
 </ol>
 </div>
 <div class="paragraph">
-<p>The 3D view shows a Toolpath around the outer edge of the top face and around each hole.</p>
+<p>The 3D view shows a Toolpath around the outer edge of the top face.
+There is no Toolpath around the holes. The tip of the <code>45 Deg. Chamfer</code> has a diameter of 5 mm, and it does not go into a hole of 5 mm.
+Deburr chamfers a hole only if the tip of the tool goes into it.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1015,7 +1026,7 @@ Put a sacrificial board below the plate. The drill tip cuts below the bottom fac
 <div class="sectionbody">
 <div class="paragraph">
 <p>You have a Job with two <a href="../reference/glossary.html#operation" class="xref page">Operations</a>: Drilling and Deburr.
-The simulation shows four through holes and a chamfer on the top edges.</p>
+The simulation shows four through holes and a chamfer on the top outer edge.</p>
 </div>
 </div>
 </div>
