@@ -5,6 +5,7 @@
 * xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]: The reader knows how a shape, a tool bit, a library, and a Tool Controller relate, and which of them a Job keeps.
 * xref:explanation/operations.adoc[How an operation makes a toolpath]: The reader knows the inputs of an operation (base geometry, Tool Controller, depths, heights) and when FreeCAD calculates the toolpath again.
 * xref:explanation/depths-and-heights.adoc[Depths and heights]: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
+* xref:explanation/retract-mode.adoc[Retract mode of drill cycles]: The reader knows where the tool goes between holes and after a drill cycle (G98 or G99, Keep Tool Down, Peck Retract, Safe Height, Clearance Height), and how the Post-Processor writes it.
 * xref:explanation/clearing.adoc[Clearing strategies and cut direction]: The reader knows the clearing patterns (zigzag, offset, spiral, adaptive), climb and conventional milling, and when to use each.
 * xref:explanation/dressups.adoc[Dressups]: The reader knows that a dressup changes the toolpath of one operation, how dressups stack, and what they cannot change.
 * xref:explanation/post-processing.adoc[Post-processing and G-code]: The reader knows how FreeCAD turns path commands into G-code for one controller, and the difference between a legacy and a machine-based post-processor.

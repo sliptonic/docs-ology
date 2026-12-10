@@ -266,6 +266,10 @@ sections:
         title: Depths and heights
         goal: The reader knows the meaning of each depth and height of an operation and how FreeCAD sets their default values.
         sources: [Path/Op/Base.py, Path/Op/Util.py]
+      - path: explanation/retract-mode.adoc
+        title: Retract mode of drill cycles
+        goal: The reader knows where the tool goes between holes and after a drill cycle (G98 or G99, Keep Tool Down, Peck Retract, Safe Height, Clearance Height), and how the Post-Processor writes it.
+        sources: [Path/Op/Drilling.py, Path/Op/Gui/Drilling.py, Path/Base/Generator/drill.py, Path/Base/MachineState.py, Path/Post/Utils.py]
       - path: explanation/clearing.adoc
         title: Clearing strategies and cut direction
         goal: The reader knows the clearing patterns (zigzag, offset, spiral, adaptive), climb and conventional milling, and when to use each.

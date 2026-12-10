@@ -268,8 +268,11 @@ kinds of work that it needs: text, figures, interface.
 
 7. The content of a task panel changes: a control is added, removed, renamed, or moved, a group
    changes, or a default that the panel shows changes. Capture the panel of that command again.
-8. An Operation makes a different toolpath, and a figure shows that toolpath. Capture that figure
-   again. A fix of a toolpath needs a new capture only when a figure shows the old result.
+8. A figure shows a toolpath that the page discusses: the text refers to the figure, or the figure
+   shows the result of the steps or the effect that the page explains. The PR changes the toolpath
+   that the Operation makes for that case. Capture that figure again. A figure in which the
+   toolpath is incidental (a hero image, a decoration, an overview of the interface) needs no new
+   capture.
 9. A change of appearance only (theme, colors, icons) needs no work for each PR. The full capture
    before each release (`make figures`) shows it.
 

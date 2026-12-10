@@ -58,6 +58,7 @@
 ** xref:explanation/tools.adoc[Tool bits, libraries, and Tool Controllers]
 ** xref:explanation/operations.adoc[How an operation makes a toolpath]
 ** xref:explanation/depths-and-heights.adoc[Depths and heights]
+** xref:explanation/retract-mode.adoc[Retract mode of drill cycles]
 ** xref:explanation/clearing.adoc[Clearing strategies and cut direction]
 ** xref:explanation/dressups.adoc[Dressups]
 ** xref:explanation/post-processing.adoc[Post-processing and G-code]
