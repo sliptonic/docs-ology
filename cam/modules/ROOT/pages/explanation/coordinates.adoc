@@ -18,13 +18,14 @@ image::explanation/coordinates/frames.svg["Three panels. In the first, the Job m
 
 == The document and the Job
 
-A Job has no position of its own. The coordinates of the Job are the coordinates of the document, and the origin of the Job is the origin of the document.
-The G-code gives each position in these coordinates. A tilted Work Plane is different: see <<work-planes,Work Planes>>.
+The origin of the Job is a point in the document. A new Job has its origin at the origin of the document.
+The G-code measures each coordinate from the origin of the Job. A tilted Work Plane is different: see <<work-planes,Work Planes>>.
 
-The part has its position in the document from its design. That position is frequently not the correct one for the machine.
-For this reason, the Job uses a clone of the part. The Job task panel moves and turns the clone and the Stock, so that the zero point of the part comes to the origin.
-The original part does not move.
-While the Job is visible, the 3D view shows the axes of the origin.
+The part has its position in the document from its design. btn:[Set Origin] in the Job task panel puts the origin of the Job on the zero point of the part.
+The Models and the Stock do not move. Each Job has its own origin, so several Jobs can have their parts on one machine table in one document.
+
+The Job uses a clone of the part. The Job task panel can also move and turn the clone and the Stock. The original part does not move.
+While the Job is visible, the 3D view shows the axes of the origin of the Job.
 
 == The work coordinate systems
 
