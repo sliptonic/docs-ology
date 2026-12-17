@@ -12,8 +12,8 @@ translations, thus a language site reads only that branch.
 --local     relative links, so the site opens from the disk.
 --pr-base   a pull request build: the checked-out content (HEAD) replaces BRANCH, the branch
             that the pull request targets. Branch main must exist locally.
---only-base with --pr-base: build only BRANCH as it is committed (the 'before' side of
-            tools/render_diff.py).
+--only-base with --pr-base: build the committed branches only, with BRANCH as it is committed (the
+            'before' side of tools/render_diff.py).
 
 Antora reads the local branches of this clone (26.3, wiki) and the working tree of the
 branch that is checked out. In CI, make the branches local first.
@@ -60,10 +60,9 @@ def pull_request(playbook, base, only_base):
     for source in playbook["content"]["sources"]:
         branches = ["main" if branch == "HEAD" else branch for branch in as_list(source["branches"])]
         if only_base:
-            if base not in branches:
-                continue
-            source["branches"] = [base]
-            source["worktrees"] = False  # the committed branch, not the checked-out files
+            # Keep the other versions: pages on the base branch link to them (home -> 26.3@cam).
+            source["branches"] = branches
+            source["worktrees"] = False  # the committed branches, not the checked-out files
         else:
             source["branches"] = ["HEAD" if branch == base else branch for branch in branches]
         sources.append(source)
