@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="490" viewBox="0 0 820 490">
+<rect width="820" height="490" fill="#ffffff"/>
+<path d="M 180.0 127.0 L 430.0 127.0 A 88.0 88.0 0 0 1 518.0 215.0 L 518.0 385.0 L 474.0 385.0 L 474.0 215.0 A 44.0 44.0 0 0 0 430.0 171.0 L 180.0 171.0 Z" fill="#a9b8cf" stroke="#1a2028" stroke-width="2"/>
+<line x1="180.0" y1="152.5" x2="430.0" y2="152.5" stroke="#6b7785" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="492.5" y1="215.0" x2="492.5" y2="385.0" stroke="#6b7785" stroke-width="1.2" stroke-dasharray="6 4"/>
+<path d="M 430.0 152.5 A 62.480000000000004 62.480000000000004 0 0 1 492.5 215.0" fill="none" stroke="#1b8a3a" stroke-width="4"/>
+<line x1="430.0" y1="113.0" x2="430.0" y2="223.0" stroke="#1a2028" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="422.0" y1="215.0" x2="532.0" y2="215.0" stroke="#1a2028" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="430.0" y1="127.0" x2="518.0" y2="127.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="518.0" y1="127.0" x2="518.0" y2="215.0" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="518.0" cy="127.0" r="5" fill="#c0392b"/>
+<text x="530.0" y="119.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="bold">Virtual Sharp</text>
+<line x1="180.0" y1="81.0" x2="430.0" y2="81.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="305.0" y="73.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1f5fbf" text-anchor="middle" font-weight="normal">leg 1</text>
+<line x1="180.0" y1="47.0" x2="518.0" y2="47.0" stroke="#c0392b" stroke-width="1.5"/>
+<text x="349.0" y="39.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#c0392b" text-anchor="middle" font-weight="normal">outer size 1</text>
+<line x1="180.0" y1="75.0" x2="180.0" y2="87.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<line x1="430.0" y1="75.0" x2="430.0" y2="87.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<line x1="180.0" y1="41.0" x2="180.0" y2="53.0" stroke="#c0392b" stroke-width="1.5"/>
+<line x1="518.0" y1="41.0" x2="518.0" y2="53.0" stroke="#c0392b" stroke-width="1.5"/>
+<line x1="564.0" y1="215.0" x2="564.0" y2="385.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="574.0" y="305.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1f5fbf" text-anchor="start" font-weight="normal">leg 2</text>
+<line x1="638.0" y1="127.0" x2="638.0" y2="385.0" stroke="#c0392b" stroke-width="1.5"/>
+<text x="648.0" y="261.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#c0392b" text-anchor="start" font-weight="normal">outer size 2</text>
+<line x1="558.0" y1="215.0" x2="570.0" y2="215.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<line x1="558.0" y1="385.0" x2="570.0" y2="385.0" stroke="#1f5fbf" stroke-width="1.5"/>
+<line x1="632.0" y1="127.0" x2="644.0" y2="127.0" stroke="#c0392b" stroke-width="1.5"/>
+<line x1="632.0" y1="385.0" x2="644.0" y2="385.0" stroke="#c0392b" stroke-width="1.5"/>
+<line x1="370.0" y1="293.0" x2="474.2" y2="170.8" stroke="#1b8a3a" stroke-width="1.2"/>
+<text x="364.0" y="299.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1b8a3a" text-anchor="end" font-weight="bold">bend allowance</text>
+<text x="416.0" y="245.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="end" font-weight="normal">bend radius</text>
+<line x1="430.0" y1="215.0" x2="461.1" y2="183.9" stroke="#1a2028" stroke-width="1.2"/>
+<text x="186.0" y="193.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#1a2028" text-anchor="start" font-weight="normal">thickness</text>
+<line x1="260.0" y1="127.0" x2="260.0" y2="171.0" stroke="#1a2028" stroke-width="1.2"/>
+<text x="40.0" y="440.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#1b8a3a" text-anchor="start" font-weight="bold">Flat length = leg 1 + leg 2 + bend allowance</text>
+<text x="40.0" y="466.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#c0392b" text-anchor="start" font-weight="bold">Flat length = outer size 1 + outer size 2 − bend deduction</text>
+</svg>

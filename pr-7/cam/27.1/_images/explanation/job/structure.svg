@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="370" viewBox="0 0 790 370">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2028"/></marker><marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7785"/></marker></defs>
+<rect width="790" height="370" fill="#ffffff"/>
+<rect x="20.0" y="120.0" width="180.0" height="70.0" rx="6" fill="#f3f5f8" stroke="#1a2028" stroke-width="1.5"/>
+<text x="110.0" y="142.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#1a2028" text-anchor="middle" font-weight="bold">Your object</text>
+<text x="110.0" y="162.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#6b7785" text-anchor="middle" font-weight="normal">In the document</text>
+<rect x="330.0" y="20.0" width="440.0" height="330.0" rx="10" fill="#e6eefb" stroke="#1f5fbf" stroke-width="1.5"/>
+<text x="350.0" y="50.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#1f5fbf" text-anchor="start" font-weight="bold">Job</text>
+<rect x="350.0" y="70.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="89.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">Operations</text>
+<text x="482.0" y="89.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">In the sequence of the output</text>
+<rect x="350.0" y="108.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="127.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">Model</text>
+<text x="482.0" y="127.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">A Resource Clone of each Model</text>
+<rect x="350.0" y="146.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="165.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">Stock</text>
+<text x="482.0" y="165.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">The material before the first cut</text>
+<rect x="350.0" y="184.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="203.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">SetupSheet</text>
+<text x="482.0" y="203.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">Default values for new Operations</text>
+<rect x="350.0" y="222.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="241.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">Tools</text>
+<text x="482.0" y="241.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">The Tool Controllers</text>
+<rect x="350.0" y="260.0" width="120.0" height="28.0" rx="4" fill="#ffffff" stroke="#1a2028" stroke-width="1.2"/>
+<text x="410.0" y="279.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="middle" font-weight="bold">Workplanes</text>
+<text x="482.0" y="279.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="normal">The Work Planes</text>
+<text x="350.0" y="316.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">Output settings: the Machine or the Post-Processor,</text>
+<text x="350.0" y="332.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">the output file, the Fixtures</text>
+<line x1="204.0" y1="155.0" x2="346.0" y2="122.0" stroke="#1a2028" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="206.0" y="60.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#1a2028" text-anchor="start" font-weight="bold">Resource Clone</text>
+<text x="206.0" y="76.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">The Job moves</text>
+<text x="206.0" y="92.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">the clone.</text>
+<text x="20.0" y="214.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">Your object does not move.</text>
+<text x="20.0" y="230.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">A change to it goes</text>
+<text x="20.0" y="246.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal">to the clone.</text>
+</svg>
