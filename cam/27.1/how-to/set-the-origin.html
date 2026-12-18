@@ -6,7 +6,7 @@
     <title>Set the origin and the fixtures :: Sliptonic&#x27;s Documentation Test Bed</title>
     <link rel="prev" href="define-stock.html">
     <link rel="next" href="use-work-planes.html">
-    <meta name="description" content="Put the point of the part that is the machine zero at the origin of the Job, and select the work coordinate systems (G54 and the others).">
+    <meta name="description" content="Put the origin of the Job on the point of the part that is the machine zero, and select the work coordinate systems (G54 and the others).">
     <meta name="generator" content="Antora 3.1.15">
 <link rel="stylesheet" href="../../../_/css/site.css">
 <link rel="stylesheet" href="../../../_/css/freecad.css">
@@ -838,7 +838,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 </ul>
 </div>
 <div class="paragraph">
-<p>The G-code uses the coordinates of the document. The origin of the document is the zero of the selected work coordinate system on the machine.
+<p>The G-code measures each coordinate from the origin of the Job. The origin of the Job is the zero of the selected work coordinate system on the machine.
 <a href="../explanation/coordinates.html" class="xref page">Coordinate systems and Work Planes</a> gives the background.</p>
 </div>
 </div>
@@ -860,7 +860,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 <p>In the 3D view, select the zero point: a vertex, an edge, or a face.</p>
 </li>
 <li>
-<p>In the <em>Origin &amp;&amp; Alignment</em> group, press <b class="button">Set Origin</b>. FreeCAD moves the Models and the Stock so that the point is at the origin.</p>
+<p>In the <em>Origin &amp;&amp; Alignment</em> group, press <b class="button">Set Origin</b>. FreeCAD puts the origin of the Job on the point. The Models and the Stock do not move.</p>
 </li>
 <li>
 <p>Press <b class="button">OK</b>.</p>
@@ -868,11 +868,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 </ol>
 </div>
 <div class="paragraph">
-<p>For an edge, the point is the middle of a straight edge or the center of an arc. For a face, the point is the center of the face.</p>
+<p>For an edge, the point is the middle of a straight edge or the center of an arc. For a face, the point is the center of the face.
+To move the selected object instead, press <b class="button">Move to Origin</b> in place of <b class="button">Set Origin</b>. FreeCAD moves only that object, so that the point is at the origin of the Job.</p>
 </div>
 <div class="paragraph">
 <p>To set one coordinate only, select <strong>Link stock and model</strong>. Then select the element and press <b class="button">X=0</b>, <b class="button">Y=0</b>, or <b class="button">Z=0</b>.
-For example, select the top face of the Stock and press <b class="button">Z=0</b> to put the top of the Stock at Z = 0.
+For example, select the top face of the Stock and press <b class="button">Z=0</b> to put the origin of the Job at the top of the Stock.
 Without <strong>Link stock and model</strong>, these buttons move only the selected object.</p>
 </div>
 </div>
@@ -917,7 +918,7 @@ Without <strong>Link stock and model</strong>, these buttons move only the selec
 <h2 id="result"><a class="anchor" href="#result"></a>Result</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The 3D view shows the zero point of the part at the origin of the Job.
+<p>The 3D view shows the axes of the origin of the Job at the zero point of the part.
 The G-code repeats the Operations for each selected <a href="../reference/glossary.html#fixture" class="xref page">Fixture</a>, with its code (<code>G54</code>, <code>G55</code>, &#8230;&#8203;).
 On the machine, set the zero of each work coordinate system on its part.</p>
 </div>
