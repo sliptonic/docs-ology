@@ -83,6 +83,7 @@ Before it makes a xref:reference/glossary.adoc#toolpath[Toolpath], the Operation
 * The Final Depth must not be above the Start Depth.
 * The Start Depth must not be above the Safe Height.
 * The Safe Height must not be above the Clearance Height.
+* The Finish Depth must not be larger than the Step Down.
 
 If one check fails, the Report view shows the problem and the Operation makes no Toolpath.
 
