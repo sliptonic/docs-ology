@@ -61,7 +61,6 @@ include::partial$generated/properties/profile.adoc[]
 * With a top face as Base Geometry, the initial Final Depth is the height of that face. Set the Final Depth.
 * With no Base Geometry, the initial depths go from the top to the bottom of the xref:reference/glossary.adoc#stock[Stock].
 * Profile cuts all roughing passes at one level before it goes to the next level. The finishing passes come last.
-* Profile has no Finish Depth.
 * The tool plunges straight down at the start. To enter on a ramp, add a xref:reference/commands/dressup-ramp-entry.adoc[Ramp Entry] or xref:reference/commands/dressup-lead-in-out.adoc[Lead In/Out] Dressup.
 
 == Related
