@@ -2,14 +2,14 @@
 :page-form: how-to
 :page-status: draft
 :page-sources: Path/Main/Job.py, Path/Main/Gui/Job.py
-:description: Put the point of the part that is the machine zero at the origin of the Job, and select the work coordinate systems (G54 and the others).
+:description: Put the origin of the Job on the point of the part that is the machine zero, and select the work coordinate systems (G54 and the others).
 
 == Before you start
 
 * A xref:reference/glossary.adoc#job[Job] with its xref:reference/glossary.adoc#stock[Stock]. See xref:how-to/define-stock.adoc[Define the stock].
 * Know which point of the stock or the part is the zero for the machine operator. An example is the front left corner of the top of the stock.
 
-The G-code uses the coordinates of the document. The origin of the document is the zero of the selected work coordinate system on the machine.
+The G-code measures each coordinate from the origin of the Job. The origin of the Job is the zero of the selected work coordinate system on the machine.
 xref:explanation/coordinates.adoc[Coordinate systems and Work Planes] gives the background.
 
 == Steps
@@ -19,13 +19,14 @@ xref:explanation/coordinates.adoc[Coordinate systems and Work Planes] gives the 
 . Double-click the Job in the tree view. The Job task panel opens on the _Setup_ tab. The 3D view shows the axes of the origin.
 . In the _Selection Target_ group, press btn:[Stock] to select on the Stock, or btn:[Model] to select on the Model.
 . In the 3D view, select the zero point: a vertex, an edge, or a face.
-. In the _Origin && Alignment_ group, press btn:[Set Origin]. FreeCAD moves the Models and the Stock so that the point is at the origin.
+. In the _Origin && Alignment_ group, press btn:[Set Origin]. FreeCAD puts the origin of the Job on the point. The Models and the Stock do not move.
 . Press btn:[OK].
 
 For an edge, the point is the middle of a straight edge or the center of an arc. For a face, the point is the center of the face.
+To move the selected object instead, press btn:[Move to Origin] in place of btn:[Set Origin]. FreeCAD moves only that object, so that the point is at the origin of the Job.
 
 To set one coordinate only, select *Link stock and model*. Then select the element and press btn:[X=0], btn:[Y=0], or btn:[Z=0].
-For example, select the top face of the Stock and press btn:[Z=0] to put the top of the Stock at Z = 0.
+For example, select the top face of the Stock and press btn:[Z=0] to put the origin of the Job at the top of the Stock.
 Without *Link stock and model*, these buttons move only the selected object.
 
 === Select the work coordinate systems
@@ -41,7 +42,7 @@ Without *Link stock and model*, these buttons move only the selected object.
 
 == Result
 
-The 3D view shows the zero point of the part at the origin of the Job.
+The 3D view shows the axes of the origin of the Job at the zero point of the part.
 The G-code repeats the Operations for each selected xref:reference/glossary.adoc#fixture[Fixture], with its code (`G54`, `G55`, ...).
 On the machine, set the zero of each work coordinate system on its part.
 
